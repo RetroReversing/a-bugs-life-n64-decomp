@@ -1,5 +1,5 @@
-#include "common_local_source_193273528680.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, w; } SV;
 typedef struct { s32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } S3;
@@ -55,3 +55,4 @@ s32 func_80031C94(s32 *best, s32 *outD0, s32 *outD1, SV *outN, V3 *pos, S3 *vel)
     }
     return ret;
 }
+

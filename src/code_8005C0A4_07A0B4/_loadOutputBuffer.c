@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _loadOutputBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047D58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8244,3 +8244,4 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
     return ptr;
 }
+

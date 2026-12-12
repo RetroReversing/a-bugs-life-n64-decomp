@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80090314 in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800914F4 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099CFC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ extern s32 D_80091BC4;
 s32 func_80081B24(void) {
     return D_80091BC4 - D_80091BC0;
 }
+

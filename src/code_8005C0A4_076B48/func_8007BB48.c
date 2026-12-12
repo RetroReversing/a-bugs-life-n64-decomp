@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008CEC0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CF80 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80013950 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */

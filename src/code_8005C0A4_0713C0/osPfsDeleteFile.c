@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osPfsDeleteFile in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsDeleteFile in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008A460 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
@@ -736,3 +736,25 @@ s32 __osPfsReleasePages(OSPfs *pfs, __OSInode *inode, u8 start_page, u16 *sum, u
  
 s32 func_80059BFC(OSPfs *pfs, u8 page_no, u16 *sum, u8 bank)
 ;
+          
+            
+                
+            
+                           
+                                                       
+                           
+     
+                                                                               
+                     
+         
+                                
+                               
+                       
+         
+                                                        
+     
+                        
+                             
+               
+ 
+

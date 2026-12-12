@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8002F768 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090CFC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FF9F0 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ void func_80081B4C(s8 *arg0, s8 arg1, s32 arg2) {
         } while (var_v0 != -1);
     }
 }
+

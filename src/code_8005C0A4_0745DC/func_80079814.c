@@ -1,5 +1,5 @@
-#include "common_local_source_193273528420.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern f64 D_80083948;
 extern f64 D_80083950;
 
@@ -27,3 +27,4 @@ void *func_80079814(void *arg0, Rec_arg1 *arg1) {
     a0->mDC = (f32)(D_80083950 / (f64)(f32)a0->mD5);
     return (u8 *)arg1 + 1;
 }
+

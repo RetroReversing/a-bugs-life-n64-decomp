@@ -1,5 +1,5 @@
-#include "common_local_source_193273528541.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u8 unk0, unk1;
     u8 unk2[0x13];
@@ -65,3 +65,4 @@ s32 func_8001D4B8(Save_1D4B8 *p, s32 arg1) {
     }
     return -(s != p->checksum);
 }
+

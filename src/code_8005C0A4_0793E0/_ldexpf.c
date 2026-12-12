@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _ldexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _ldexpf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047078 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ f64 _ldexpf(f64 arg0, s32 arg2) {
     }
     return var_fa0;
 }
+

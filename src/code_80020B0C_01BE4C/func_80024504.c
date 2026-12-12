@@ -1,5 +1,5 @@
-#include "common_local_source_193273528569.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_800305E4();
 void func_8003BFD4();
 extern u8 D_8008651E[];
@@ -71,3 +71,4 @@ void func_80024504(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,3 +36,4 @@ temp_v0 = (*held_D_801BEB1F) - D_801BE123;
     }
     D_801BE914 = (u32) D_801BE914 >> (D_801BE122 & 0x1F);
 }
+

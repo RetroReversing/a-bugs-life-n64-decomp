@@ -1,5 +1,5 @@
-#include "common_local_source_193273528688.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, w, h; } R4;
 typedef struct { s32 x; s32 p4; s32 y; s32 pc; s32 *ptr; s32 x2; s32 p18; s32 y2; s32 p20; s32 w; s32 h; s16 en; s16 p2e; } EntB;
 typedef struct { s16 hdr; s16 n; s16 x; s16 w; s16 y; s16 h; } Hdr;
@@ -81,3 +81,4 @@ s32 func_800345DC(R4 *arg0, s32 arg1) {
     D_801BE0F4 = saved;
     return r.y;
 }
+

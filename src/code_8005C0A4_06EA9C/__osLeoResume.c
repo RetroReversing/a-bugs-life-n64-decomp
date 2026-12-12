@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to __osLeoResume in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_801BAD6E[];
 extern char D_8008C808[];
@@ -35,3 +35,4 @@ void __osLeoResume(void) {
         }
     }
 }
+

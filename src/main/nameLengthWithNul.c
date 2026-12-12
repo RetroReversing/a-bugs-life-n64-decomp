@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80002838 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800788E8 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076CA8 in BATTLETANX (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ s32 nameLengthWithNul(u8 *arg0)
     }
     return p - arg0;
 }
+

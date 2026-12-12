@@ -1,5 +1,5 @@
-#include "common_local_source_193273528517.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -42,3 +42,5 @@ void func_80019B48(void) {
     D_801E1E50 |= 0x1000;
   }
 }
+
+

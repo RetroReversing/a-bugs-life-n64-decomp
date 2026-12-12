@@ -1,5 +1,5 @@
-#include "common_local_source_193273529437.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define CH(o) (((u8 **)D_801ECDC4)[(o)/4][1])
 #define F(a,b,c,d) func_8005E7FC(a,b,c,d,m1,m1)
 void func_80008008();
@@ -139,3 +139,4 @@ s32 func_80000744_raw_slot_19(void)
   func_80011920();
   return r;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in guScaleF in HARVESTMOON64 (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D5A0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ void guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
     M2C_FIELD(arg0, f32 *, 0x28) = arg3;
     M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
 }
+

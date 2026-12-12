@@ -1,5 +1,5 @@
-#include "common_local_source_193273528562.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern unsigned short D_8009BC06;
 extern struct { short value; } D_8009BC04;
 extern int D_8009BBDC, D_8009BBE0;
@@ -87,3 +87,4 @@ void func_80021FC4(void) {
         D_801D8B78 = f;
     }
 }
+

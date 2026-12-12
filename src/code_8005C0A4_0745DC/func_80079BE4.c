@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800365B8 in CruisnExotica (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007FFBC in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* identical to func_80098A1C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -21,3 +21,5 @@ u8 *func_80079BE4(N8C9ECA *arg0, u8 *arg1) {
     arg0->f84 = arg0->f74->f1C + v * 6;
     return arg1;
 }
+
+

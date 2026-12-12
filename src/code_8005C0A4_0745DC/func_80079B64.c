@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008E6CC in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800150DC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FE2CC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -60,3 +60,4 @@ void *func_80079B64(void *arg0, u8 *arg1) {
     M2C_FIELD(arg0, u8 *, 0xCF) = (u8) *arg1++;
     return arg1;
 }
+

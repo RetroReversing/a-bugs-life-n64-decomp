@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8003E0B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 func_80073324();
@@ -71,3 +71,4 @@ done:
   }
   func_8006EDA0(savedIntLevel);
 }
+

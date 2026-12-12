@@ -1,5 +1,5 @@
-#include "common_local_source_193273528428.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern void func_8005D560(char *, void *);
 extern char D_801C1BE0[];
 extern s32 D_801ECDF4;
@@ -12,3 +12,4 @@ void func_800123C4(void) {
     buf[0xC] = n % 10 + 0x30;
     func_8005D560(buf, D_801C1BE0);
 }
+

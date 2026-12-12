@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 D_801BE130;
 extern u8 D_801DCBC8;
 
@@ -27,3 +27,4 @@ s32 func_80001AD8_raw_slot_20(s32 arg0) {
     } while (var_a1 < 0x400);
     return 0;
 }
+

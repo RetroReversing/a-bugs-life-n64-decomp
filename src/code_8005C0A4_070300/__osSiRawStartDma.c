@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80012860 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011660 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
@@ -74,3 +74,13 @@ s32 func_8029D588(void *, void *, s32);
 s32 func_8029DC78(void *, void *, s32);
 
 void func_8029C5A4(void) ;
+             
+
+                          
+                       
+                                                            
+                                         
+     
+                                         
+ 
+

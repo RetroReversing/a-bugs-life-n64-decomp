@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8006765C in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800535CC in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EBA8 in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ void *func_80079BB4(void *arg0, const u8 *arg1) {
     M2C_FIELD(arg0, u8 *, 0xD3) = (u8) *arg1;
     return arg1 + 1;
 }
+

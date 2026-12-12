@@ -1,5 +1,5 @@
-#include "common_local_source_193273528609.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_800113D4(void);
 void func_8001CAEC(s32, s32, s32, s32);
 void func_800138D4(s32, s32);
@@ -69,3 +69,4 @@ s32 func_8002A5A8(s32 arg0, s32 arg1) {
     D_801E0634 = 0;
     return result;
 }
+

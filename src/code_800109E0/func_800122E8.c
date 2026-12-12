@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern void func_8005DA54(s32, s32, s32);
 extern s32 *D_800844E0[];
 
@@ -41,3 +41,4 @@ void func_800122E8(void) {
         dead_count_4++;
     } while (v != (s32 *)-1);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528491.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 func_80017EDC(s32, s32, s32, s32, s32, s32);
 
 typedef struct {
@@ -48,3 +48,4 @@ s32 func_800180B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     }
     return id;
 }
+

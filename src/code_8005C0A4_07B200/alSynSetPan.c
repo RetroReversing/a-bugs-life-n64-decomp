@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alSynSetPan in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048B40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetPan in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@ void alSynSetPan(void *synth, void *voice, s32 pan)
     }
   }
 }
+

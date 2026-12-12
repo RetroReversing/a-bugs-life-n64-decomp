@@ -1,5 +1,5 @@
-#include "common_local_source_193273528614.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -57,3 +57,4 @@ void func_8002AF58(void *arg0) {
     } while (var_s0 < 5);
     func_80019BFC((((Rec_func_8002AF58_arg0 *) arg0)->m0), (((Rec_func_8002AF58_arg0 *) arg0)->m4), (((Rec_func_8002AF58_arg0 *) arg0)->m8), 0x4060, 0x10);
 }
+

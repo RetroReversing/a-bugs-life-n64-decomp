@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800ACBBC in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* identical to func_8006546C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002D3EC in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ s32 func_80079C40(S88008 *obj, u8 *data)
     x += hi_x;
     return (*(s32 *)((char *)obj + 0x80)) + x;
 }
+

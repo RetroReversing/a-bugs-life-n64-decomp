@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800907DC in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in synAllocFx in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynAllocFX in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ M2C_UNK func_8007EEB0(s32, M2C_UNK, s32);           /* extern */
     func_8007DCE0(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
     return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
 }
+

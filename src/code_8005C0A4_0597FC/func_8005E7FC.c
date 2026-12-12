@@ -1,5 +1,5 @@
-#include "common_local_source_193273528738.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8005EC38(s32, s32, s32, s32);
 extern s32 D_80092CC4;
 extern s32 D_8009B6E8;
@@ -61,3 +61,4 @@ void func_8005E7FC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, u32 arg4, u32 arg5) {
     V->unk2 -= V->unk6;
     V->unk0 -= V->unk8 / 2;
 }
+

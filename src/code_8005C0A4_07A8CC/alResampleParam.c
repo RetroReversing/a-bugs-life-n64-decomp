@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8006551C in SPACE INVADERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F3EC in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006913C in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
@@ -122,3 +122,4 @@ s32 alResampleParam(AlResample *resample, s32 param, ParamWord value) {
     }
     return 0;
 }
+

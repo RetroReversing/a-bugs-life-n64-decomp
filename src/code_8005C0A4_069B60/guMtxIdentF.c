@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guMtxIdentF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ void guMtxIdentF(s32 *arg0)
     arg0 += 4;
   } while (i < 4);
 }
+

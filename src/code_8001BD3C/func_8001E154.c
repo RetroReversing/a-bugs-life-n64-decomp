@@ -1,5 +1,5 @@
-#include "common_local_source_193273528549.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; s16 pad[5]; } Part;
 typedef struct {
     s32 unk0;
@@ -88,3 +88,4 @@ void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
     out->yaw = outYaw;
     out->pitch = pitch;
 }
+

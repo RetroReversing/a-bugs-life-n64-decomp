@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern f32 D_800829E0;
 extern s16 D_80084BC0[];
 
@@ -22,3 +22,4 @@ f32 func_80017D7C(s32 arg0) {
     i = a + (b - a) * i / 128;
     return (f32)i / D_800829E0;
 }
+

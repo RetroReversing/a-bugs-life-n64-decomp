@@ -1,5 +1,5 @@
-#include "common_local_source_193273529112.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern int alSynSetPitch(void *, int, float);
 extern float func_8007C100(float);
 extern double D_80083978;
@@ -53,3 +53,4 @@ void func_8007BA38(S *s, int idx, float add) {
         alSynSetPitch(D_801DDD08, D_80091918 + idx * 0x1C, v);
     }
 }
+

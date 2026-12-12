@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _loadBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -8215,3 +8215,4 @@ Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
     return ptr;
 
 }
+

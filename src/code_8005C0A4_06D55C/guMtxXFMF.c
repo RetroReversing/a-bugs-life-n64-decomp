@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guMtxXFMF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ void guMtxXFMF(void *arg0, f32 arg1, f32 arg2, f32 arg3, f32 *arg4, f32 *arg5, f
     *arg5 = (M2C_FIELD(arg0, f32 *, 4) * arg1) + (M2C_FIELD(arg0, f32 *, 0x14) * arg2) + (M2C_FIELD(arg0, f32 *, 0x24) * arg3) + M2C_FIELD(arg0, f32 *, 0x34);
     *arg6 = (M2C_FIELD(arg0, f32 *, 8) * arg1) + (M2C_FIELD(arg0, f32 *, 0x18) * arg2) + (M2C_FIELD(arg0, f32 *, 0x28) * arg3) + M2C_FIELD(arg0, f32 *, 0x38);
 }
+

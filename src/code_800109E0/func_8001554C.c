@@ -1,5 +1,5 @@
-#include "common_local_source_193273528465.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 D_800881A0[];
 
 #define SIN(a) (D_800881A0[(a) & 0xFFF] / 4)
@@ -27,3 +27,4 @@ Mtx3_8001554C *func_8001554C(s16 *angles, Mtx3_8001554C *out) {
     out->m[2][2] = (cx * cy) >> 12;
     return out;
 }
+

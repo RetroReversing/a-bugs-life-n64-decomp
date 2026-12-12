@@ -1,5 +1,5 @@
-#include "common_local_source_193273528617.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 func_8002D2F0();
 extern u16 D_800881A0[];
 
@@ -11,3 +11,4 @@ void func_8002B240(s32 *arg0) {
                       (s16)D_800881A0[(i + 0x400) & 0xFFF] >> 6, 0x40, 0x2C);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80062850 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 
 
@@ -595,3 +595,4 @@ void __osViSwapContext(void) {
     D_8008C780 = vc;
     *D_8008C784 = *D_8008C780;
 }
+

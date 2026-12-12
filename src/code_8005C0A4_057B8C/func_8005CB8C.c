@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } DVec;
 typedef struct { s16 x, y, z; } Vec3;
 typedef struct {
@@ -161,3 +161,4 @@ void func_8005CB8C(Obj *obj, s32 sr, s32 sg, s32 sb) {
         p = (Prim *)((u8 *)p + 4);
     } while (more == 1);
 }
+

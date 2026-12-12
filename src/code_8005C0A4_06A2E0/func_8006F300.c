@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800378C0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C8E0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 extern s32 D_8008C6E0[];
@@ -41,3 +41,4 @@ u32 func_8006F300(s32 *a)
   func_8006FC20();
   return r;
 }
+

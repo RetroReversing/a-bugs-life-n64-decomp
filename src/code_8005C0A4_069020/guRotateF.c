@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 f32 func_80079380(f32);
 extern void guNormalize(float *x, float *y, float *z);
@@ -42,3 +42,4 @@ void guRotateF(float mf[4][4], float angle, float x, float y, float z)
 	mf[1][0] = ab - (z * sine);
 	mf[0][1] = ab + (z * sine);
 }
+

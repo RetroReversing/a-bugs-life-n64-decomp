@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_800181F0();
 s32 setVoiceChannelsForOwner(s32, s32);
 extern s32 D_800927C8;
@@ -46,3 +46,4 @@ void func_800304E0(void) {
         var_s2 += 0x10;
     } while ((s32) var_s0 < (s32) (__base_D_801E0430 + 0x100));
 }
+

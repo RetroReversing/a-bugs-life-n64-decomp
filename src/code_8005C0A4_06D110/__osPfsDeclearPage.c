@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to __osPfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsDeclearPage in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@ s32 __osPfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *a
     *arg6 = 0;
     return ret;
 }
+

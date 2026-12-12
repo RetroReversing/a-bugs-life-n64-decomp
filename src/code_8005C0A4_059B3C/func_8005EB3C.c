@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -60,3 +61,5 @@ block_6:
     M2C_FIELD(temp_v0, s8 *, 1) = (s8) ((arg1 % 10) + 0x30);
     return temp_v0;
 }
+
+

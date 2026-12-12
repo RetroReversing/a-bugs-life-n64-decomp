@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -33,3 +33,4 @@ void func_800004B8_raw_slot_09(s32 *arg0) {
     } while (var_a0 >= 0);
     (*(s16 *)((s8 *)var_v0 + 0x32)) = 1;
 }
+

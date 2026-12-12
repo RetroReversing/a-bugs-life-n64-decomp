@@ -1,5 +1,5 @@
-#include "common_local_source_193273528663.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 id; s16 timer; s16 vol; s16 target; s16 delay; s16 padA; s32 owner; } Voice;
 typedef struct { u8 pad0[0x20]; s16 m00; s16 m01; s16 m02; u8 pad26[6]; s16 m20; s16 m21; s16 m22; } Camera;
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
@@ -99,3 +99,4 @@ s32 func_8002FFF8(s32 owner, s32 sound, s32 vol, s32 arg3, Vec3 *pos, s32 delay)
     }
     return (left + right) / 2;
 }
+

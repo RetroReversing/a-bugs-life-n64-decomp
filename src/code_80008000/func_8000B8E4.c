@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 D_800841A0;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *D_801BE558;
@@ -17,3 +17,4 @@ void func_8000B8E4(void) {
     gRaw(D_801BE558++, 0xB7000000, 1);
     gRaw(D_801BE558++, 0xFF10013F, D_800841A0 ? 0x281000 : 0x2A6800);
 }
+

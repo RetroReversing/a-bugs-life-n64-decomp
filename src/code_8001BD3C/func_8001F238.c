@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_80008FF4();
 s32 func_8000C2A4();
 extern char D_80085C50[];
@@ -74,3 +74,4 @@ void func_8001F238(s32 *arg0) {
   }
   *arg0 = mag;
 }
+

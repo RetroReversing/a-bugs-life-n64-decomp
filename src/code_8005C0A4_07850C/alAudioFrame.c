@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alAudioFrame in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alAudioFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alAudioFrame in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -4317,3 +4317,4 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen)
 
     return cmdlEnd;
 }
+

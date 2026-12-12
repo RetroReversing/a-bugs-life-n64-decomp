@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533067096 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -29,3 +29,4 @@ void func_80024CAC(void *arg0, s32 arg1, s16 arg2) {
         M2C_FIELD(((arg2 * 4) + temp_a1), M2C_UNK **, 8) = (void *) (M2C_FIELD(arg0, s32 *, 8) + (s32)arg0);
     }
 }
+

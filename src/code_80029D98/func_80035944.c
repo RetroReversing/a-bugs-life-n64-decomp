@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,3 +27,4 @@ s16 func_80035944(s32 arg0, u8 *arg1) {
     var_v0 = *(u16 *)(D_801E1F36 + (*(s32 *)((u8 *)&D_800994D0 + (arg0 * 0x14)) * 0x30));
     return var_v0;
 }
+

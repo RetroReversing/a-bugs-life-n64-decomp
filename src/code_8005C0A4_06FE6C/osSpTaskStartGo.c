@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osSpTaskStartGo in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800511FC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -22,3 +22,4 @@ void osSpTaskStartGo(void) {
     } while (func_80074EA0() != 0);
     func_80074F80(0x125);
 }
+

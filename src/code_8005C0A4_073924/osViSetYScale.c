@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800475C8_program_80000400 in Madden NFL 2002 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetYScale in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80021090 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -72,3 +72,4 @@ void osViSetYScale(f32 arg0) {
     M2C_FIELD(D_8008C784, u16 *, 0) = (u16) (M2C_FIELD(D_8008C784, u16 *, 0) | 4);
     func_8006EDA0(temp_v0);
 }
+

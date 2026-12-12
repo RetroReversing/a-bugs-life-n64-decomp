@@ -1,5 +1,5 @@
-#include "common_local_source_193273528417.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef union { GfxW words; long long force_structure_alignment; } Gfx;
 
@@ -202,3 +202,4 @@ void func_8000F2A0(void) {
     osSendMesg(D_801ECDC0, t, 1);
     D_800841A0 ^= 1;
 }
+

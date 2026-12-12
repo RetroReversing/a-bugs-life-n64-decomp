@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005F060 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 func_8006ED80(void);
@@ -15,3 +15,4 @@ s32 func_80075280(void) {
     func_8006EDA0(temp_v0);
     return temp_s0;
 }
+

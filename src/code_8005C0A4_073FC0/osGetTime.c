@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005E010 in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
 
 
@@ -597,3 +597,4 @@ OSTime osGetTime(void) {
     func_8006EDA0(saveMask);
     return currentCount + elapseCount;
 }
+

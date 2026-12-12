@@ -1,5 +1,5 @@
-#include "common_local_source_193273529121.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 static __inline__ f64 poly(f32 x, f32 x2) {
     f32 x4;
     return x * 0.693147180559945 + 1.0 + x2 * 0.240226506959101 + x2 * x * 0.0555041086648216

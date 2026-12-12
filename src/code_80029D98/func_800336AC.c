@@ -1,5 +1,5 @@
-#include "common_local_source_193273528685.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3_C;
 typedef struct { s32 x, y, z, w; } Vec4_C;
 typedef struct { s16 x, y, z; } SVec_C;
@@ -210,3 +210,4 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
         flags->hit = 1;
     }
 }
+

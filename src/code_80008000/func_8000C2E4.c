@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 D_8009BFD0;
 extern s16 D_8009BFD2;
 extern s16 D_8009BFD4;
@@ -45,3 +45,4 @@ s32 func_8000C2E4(Vec3 *arg0, Obj *arg1) {
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529347.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Draft from identical target func_80000400_raw_slot_01, retargeted and judged independently. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -67,3 +67,4 @@ if (var_a2 != temp_t0) goto __repair_rows;
     } while (var_a1_2 < 0x80);
     func_8000ECEC(var_a0, var_a1_2, var_a2, var_a3); } while (0);
 }
+

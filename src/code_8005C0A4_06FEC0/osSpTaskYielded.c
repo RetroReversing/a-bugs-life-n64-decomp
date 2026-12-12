@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osSpTaskYielded in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskYielded in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80051640 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ s32 osSpTaskYielded(void *task)
   }
   return signal;
 }
+

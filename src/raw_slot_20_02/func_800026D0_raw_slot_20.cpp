@@ -1,5 +1,5 @@
-#include "common_local_source_193273529331.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x290];
     s32 unk290;
@@ -267,3 +267,4 @@ cancel:
     }
     return ret;
 }
+

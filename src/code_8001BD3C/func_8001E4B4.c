@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8001902C(s32, s32);
 void func_8001E154(s32, s32, s32, s32, void *, s32);
 void func_8002D2F0(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -67,3 +67,4 @@ void func_8001E4B4(R *obj) {
     func_8002D2F0(x, y, z, (D_800881A0[yaw] >> 4) * 3, pitch, (D_800881A0[(yaw + 0x400) & 0xFFF] >> 4) * 3, 0x80, kind);
     func_8001902C(2, 0);
 }
+

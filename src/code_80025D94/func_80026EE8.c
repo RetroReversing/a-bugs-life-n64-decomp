@@ -1,5 +1,5 @@
-#include "common_local_source_193273528593.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[4];
     u8 pos[0x18];
@@ -31,3 +31,4 @@ s32 func_80026EE8(Own26EE8 *o) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { s32 x, y, z, w; } Trail;
 typedef struct {
@@ -222,3 +222,5 @@ void func_80000660_raw_slot_08(void) {
         func_8002D2F0(D_801D8B68 + i, D_801D8B6C - 0x18000, D_801D8B70 + dz, 0, 0x2000, 0, 0, 0x3F);
     }
 }
+
+

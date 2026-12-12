@@ -1,5 +1,5 @@
-#include "common_local_source_193273529419.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80000400_raw_slot_19 in A Bug's Life (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -69,3 +69,5 @@ if (var_a2 != temp_t0) goto __repair_rows;
     } while (var_a1 < 0x80);
     func_8000ECEC(temp_v1, var_a0, var_a1, var_a3);
 }
+
+

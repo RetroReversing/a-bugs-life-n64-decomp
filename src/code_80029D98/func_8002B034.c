@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 func_80019BFC();
 extern s32 func_8002D2F0();
 extern u16 D_800881A0[];
@@ -26,3 +26,4 @@ void func_8002B034(Obj_8002B034 *obj) {
     }
     func_80019BFC(obj->x, obj->y, obj->z, RGB(D_80085AE4[obj->info->type]), 0x14);
 }
+

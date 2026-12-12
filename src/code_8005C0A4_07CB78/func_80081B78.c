@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80068CBC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EC08 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003FD2C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -48,3 +48,5 @@ void func_80081B78(u8 *arg0, u8 *arg1, s32 arg2) {
         }
     }
 }
+
+

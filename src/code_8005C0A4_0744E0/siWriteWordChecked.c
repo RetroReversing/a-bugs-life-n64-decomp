@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8003B710 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in Armorines Project S. (local match library) (matched), with its names changed by decompdecomp */
@@ -19,3 +19,4 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     *(vs32 *)(arg0 | 0xA0000000) = arg1;
     return 0;
 }
+

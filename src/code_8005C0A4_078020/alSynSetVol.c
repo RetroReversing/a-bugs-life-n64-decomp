@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800489E0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetVol in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynSetVol in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ void alSynSetVol(void *synth, void *voice, s32 vol, s32 t)
         }
     }
 }
+

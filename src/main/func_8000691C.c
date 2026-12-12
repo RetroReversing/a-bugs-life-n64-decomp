@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80074F7C in Extreme G 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006F2EC in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in spinDelay in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -25,3 +25,4 @@ extern volatile s32 D_8008DD40;
         ++D_8008DD40;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529366.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_80034D30(s32 *, s32, s32, u16 *);
 extern u16 *D_801C4984;
 extern s32 D_801E19E8;
@@ -43,3 +43,4 @@ void func_800004B0_raw_slot_10(void) {
         D_801E19EC = func_80034D30(base, a1, a2, tbl) - 0x100;
     }
 }
+

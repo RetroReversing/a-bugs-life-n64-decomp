@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alFxPull in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxPull in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F4B0 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -155,3 +155,4 @@ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
     aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
     return ptr;
 }
+

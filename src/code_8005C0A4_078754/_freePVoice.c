@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _freePVoice in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _freePVoice in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045174 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ void _freePVoice(s32 arg0, M2C_UNK arg1) {
     alUnlink(arg1);
     alLink(arg1, arg0 + 0x14);
 }
+

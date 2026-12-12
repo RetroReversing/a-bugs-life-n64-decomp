@@ -1,5 +1,5 @@
-#include "common_local_source_193273528364.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u16 button;
     s8 stick_x;
@@ -281,3 +281,4 @@ void func_8000866C(s32 arg0, s32 arg1) {
     } } while (0);
     func_800304E0();
 }
+

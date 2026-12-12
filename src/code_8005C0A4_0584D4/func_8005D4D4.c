@@ -1,5 +1,5 @@
-#include "common_local_source_193273528727.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 a, b, c;
     s16 w, h;
@@ -22,3 +22,4 @@ void func_8005D4D4(s32 arg0, s32 arg1, s32 arg2) {
         func_8005D3BC(&tex->data[arg2 * w * h / 2], a, b, c, w, h, 7);
     }
 }
+

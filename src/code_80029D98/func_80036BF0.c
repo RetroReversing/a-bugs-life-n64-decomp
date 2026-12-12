@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_36BF0;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; s16 rg, ba; } Vtx_36BF0;
 typedef struct { s16 vx, vy, vz, pad; } SVec_36BF0;
@@ -244,3 +244,4 @@ void func_80036BF0(void) {
     }
     GFX(D_801BE558++, 0xE7000000, 0);
 }
+

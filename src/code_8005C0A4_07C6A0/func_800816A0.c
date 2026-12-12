@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80074080 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005AE50 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009AD30 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,5 @@ s32 func_800816A0(void)
 {
   return inline_fn(0 - 1);
 }
+
+

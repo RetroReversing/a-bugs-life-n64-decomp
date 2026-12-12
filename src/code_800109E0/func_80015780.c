@@ -1,5 +1,5 @@
-#include "common_local_source_193273528466.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,3 +78,4 @@ s32 func_80015780(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(D_801ECDD4, u16 *, 0xA) = m2c_initial_frame.view_sp22.value;
     return ((s16)(*(u16 *)((s8 *)ptr_cdc8 + 6)) + (s16)(*(u16 *)((s8 *)ptr_cdcc + 6)) + (s16)(*(u16 *)((s8 *)ptr_cdd4 + 6))) / 12;
 }
+

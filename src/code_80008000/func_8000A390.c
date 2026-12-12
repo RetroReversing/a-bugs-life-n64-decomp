@@ -1,5 +1,5 @@
-#include "common_local_source_193273528380.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s16 a, b, c, d, e, f;
 } LevelDef;
@@ -117,3 +117,4 @@ void func_8000A390(s32 arg0) {
     D_801BE130 = ptr;
     D_801DCFC8 = (u8 *) (ptr - D_801DCFC8);
 }
+

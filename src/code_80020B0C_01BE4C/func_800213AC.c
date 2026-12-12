@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w; } Pos34978;
 
 typedef struct {
@@ -381,3 +381,4 @@ s1 = D_801E19A0 + ((D_800881A0[(cam->target.components.rotY + 0x400) & 0xFFF] * 
         cam->target.components.rotX += D_800881A0[((D_801E1A1C.value + 0x1800) * 2) & 0xFFE] >> 10;
     }
 }
+

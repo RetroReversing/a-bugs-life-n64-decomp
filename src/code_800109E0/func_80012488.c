@@ -1,5 +1,5 @@
-#include "common_local_source_193273528429.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 D_80099148;
 extern char D_800996C0[];
@@ -35,3 +35,4 @@ void func_80012488(void) {
     } while (var_a2 < 0x200);
     D_801D3E2C = 2;
 }
+

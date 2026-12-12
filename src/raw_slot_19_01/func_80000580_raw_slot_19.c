@@ -1,5 +1,5 @@
-#include "common_local_source_193273529435.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_80060384();
 extern s32 D_8009B80C;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -24,3 +24,4 @@ void func_80000580_raw_slot_19(void) {
     }
     gRawWords(D_801BE558++, 0xBA000C02, 0);
 }
+

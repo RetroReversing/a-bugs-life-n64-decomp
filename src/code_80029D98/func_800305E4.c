@@ -1,5 +1,5 @@
-#include "common_local_source_193273528670.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,3 +42,4 @@ s32 func_800305E4(void) {
     if (D_8008A62C != 0 || D_8008A624 != 0) { return 1; }
     return 0;
 }
+

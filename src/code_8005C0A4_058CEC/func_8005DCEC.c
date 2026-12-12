@@ -1,5 +1,5 @@
-#include "common_local_source_193273528733.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u32 *unk0;
     u32 *unk4;
@@ -172,3 +172,4 @@ s32 func_8005DCEC(s32 arg0) {
     }
     return (s32)dest - (s32)D_801BE130;
 }
+

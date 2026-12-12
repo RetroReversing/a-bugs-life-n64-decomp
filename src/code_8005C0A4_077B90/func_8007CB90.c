@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, tried by autopilot */
 extern s32 D_80091914;
 extern void *D_8009191C;
@@ -27,3 +27,4 @@ void func_8007CB90(s32 arg0, s32 arg1, s32 arg2) {
         } while (var_a3 < D_80091914);
     }
 }
+

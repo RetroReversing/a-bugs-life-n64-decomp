@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80077DA0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80011BD0 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A0940 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@
 s32 func_800753C0(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
+

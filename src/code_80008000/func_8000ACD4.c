@@ -1,5 +1,5 @@
-#include "common_local_source_193273528383.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -67,3 +67,4 @@ void func_8000ACD4(void) {
     gCmd(D_801BE558++, 0xF8000000, 0);
     gCmd(D_801BE558++, 0xB9000201, 0);
 }
+

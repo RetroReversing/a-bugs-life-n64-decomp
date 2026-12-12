@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008EB80 in EARTHWORM JIM 3D (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in audioHeapAlloc in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -22,3 +22,4 @@ extern M2C_UNK D_80091BC0;
 /* Allocates a block of the given size from the global audio heap. */ void audioHeapAlloc(s32 size) {
     alHeapDBAlloc(0, 0, &D_80091BC0, 1, size);
 }
+

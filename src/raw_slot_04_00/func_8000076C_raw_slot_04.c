@@ -1,5 +1,5 @@
-#include "common_local_source_193273529357.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_80019534(s32, s32);
 void func_8001979C(s32, s32);
 s32 func_8001AA68(void *, void *, s32);
@@ -41,3 +41,4 @@ void func_8000076C_raw_slot_04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
         func_800481E4(arg7, 0, D_80001560[arg7], 0);
     }
 }
+

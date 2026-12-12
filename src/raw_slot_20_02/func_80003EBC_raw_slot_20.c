@@ -1,5 +1,5 @@
-#include "common_local_source_193273529332.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_80008008();
 void func_800113D4();
 void func_8001CAEC();
@@ -47,3 +47,4 @@ tail:
     func_80017AB0(-0x12);
     return var_s0;
 }
+

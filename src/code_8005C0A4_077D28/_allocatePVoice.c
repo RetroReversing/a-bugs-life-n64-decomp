@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80048678 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _allocatePVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _allocatePVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
     }
     return found;
 }
+

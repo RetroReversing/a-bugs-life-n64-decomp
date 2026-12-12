@@ -1,5 +1,5 @@
-#include "common_local_source_193273528362.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern unsigned char *D_801E1F00;
 extern double D_800825A0;
 extern double D_800825A8;
@@ -20,3 +20,4 @@ float func_800082DC(int x, int y) {
         return h00 + (b * fx) / D_800825A8 + ((d - b) * fy) / D_800825A8;
     }
 }
+

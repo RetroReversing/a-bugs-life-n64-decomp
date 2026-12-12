@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w; } V4_67330;
 typedef struct { s16 x, y, z, pad; } SV4_67330;
 typedef struct {
@@ -49,3 +49,4 @@ void func_80067330(s32 idx, s32 count, s16 type, V4_67330 *pos, V4_67330 *dir, s
     }
     D_801D2370[idx].pts[0].w = a10;
 }
+

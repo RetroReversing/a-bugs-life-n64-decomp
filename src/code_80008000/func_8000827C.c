@@ -1,5 +1,5 @@
-#include "common_local_source_193273528361.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 float func_800750E0(float); /* matched callee */
 float func_80079380(float); /* matched callee */
@@ -16,3 +16,4 @@ void func_8000827C(f32 arg0) {
     D_800841A4 = D_800841C4 * temp_fs0;
     D_800841AC = temp_fv1;
 }
+

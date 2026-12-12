@@ -1,5 +1,5 @@
-#include "common_local_source_193273528410.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } VecE694;
 typedef struct { s16 m[3][3]; s32 t[3]; } MtxE694;
 typedef struct { u8 b[4]; } PtE694;
@@ -151,3 +151,4 @@ void func_8000E694(s32 *data, MtxE694 *m, VecE694 *t) {
         data = (s32 *)face;
     }
 }
+

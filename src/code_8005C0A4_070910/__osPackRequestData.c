@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to __osPackRequestData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPackRequestData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_801E03F0[];
@@ -41,3 +41,4 @@ void __osPackRequestData(u8 cmd)
     }
     *(u8 *) out = 0xFE;
 }
+

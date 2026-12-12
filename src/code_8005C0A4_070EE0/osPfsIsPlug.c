@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osPfsIsPlug in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 type; u8 status; u8 errno; } CS;
 extern u8 D_801DDE34;
@@ -44,3 +44,4 @@ s32 osPfsIsPlug(s32 queue, u8 *pattern) {
     *pattern = cntrlrs;
     return ret;
 }
+

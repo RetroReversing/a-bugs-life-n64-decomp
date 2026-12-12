@@ -1,5 +1,5 @@
-#include "common_local_source_193273528457.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u16 type;
     u8 status;
@@ -53,3 +53,4 @@ s32 func_80014E74(void) {
     }
     return D_800846A8;
 }
+

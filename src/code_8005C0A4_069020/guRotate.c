@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guRotate in TWINE (local match library) (matched), with its names changed by decompdecomp */
 f32 func_80079380(f32);
 typedef struct { f32 m[4][4]; } Mtx;
@@ -51,3 +51,4 @@ void guRotate(Mtx *m, f32 angleDeg, f32 axisX, f32 axisY, f32 axisZ) {
     r[0][1] = xyOneMinusCos + (axisZn * sine);
     guMtxF2L(r, m);
 }
+

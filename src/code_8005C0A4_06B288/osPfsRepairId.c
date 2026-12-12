@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osPfsRepairId in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsRepairId in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BED0 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
@@ -693,3 +693,4 @@ s32 osPfsRepairId(OSPfs *pfs) {
     ret = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (ret != 0) return ret;
     return 0;
 }
+

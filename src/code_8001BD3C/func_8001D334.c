@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -63,3 +63,4 @@ void func_8001D334(Save8001D334 *arg0) {
     sum += arg0->unk288[6];
     arg0->checksum = sum;
 }
+

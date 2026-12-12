@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8002FD54();
 extern s16 D_8009BB68;
 extern char D_8009C000[];
@@ -53,3 +53,4 @@ void func_80019424(void) {
         var_a0 += 2;
     } while (var_s4 < 0x14);
 }
+

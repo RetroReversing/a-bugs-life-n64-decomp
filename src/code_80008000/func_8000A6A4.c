@@ -1,5 +1,5 @@
-#include "common_local_source_193273528381.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8005DB24();
 void func_80063F80();
 void func_80000400_raw_slot_00();
@@ -156,3 +156,4 @@ void func_8000A6A4(s32 arg0, u32 arg1) {
         D_801DDC7C = D_801DCFFC;
     }
 }
+

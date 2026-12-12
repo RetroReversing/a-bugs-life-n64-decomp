@@ -1,5 +1,5 @@
-#include "common_local_source_193273528432.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8000C204();
 void func_8000C248();
 s32 func_800131EC();
@@ -259,3 +259,4 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
     D_8009930C = (u8 *)dest - D_801C22E8;
     return len;
 }
+

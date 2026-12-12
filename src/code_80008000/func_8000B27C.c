@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -24,3 +24,4 @@ void func_8000B27C(void) {
     gRawWords(D_801BE558++, 0xBA001402, 0x300000);
     gDPPipeSync(D_801BE558++);
 }
+

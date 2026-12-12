@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alEnvmixerNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800457DC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerNew in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -46,3 +46,4 @@ void alEnvmixerNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
     M2C_FIELD(arg0, s32 *, 0x44) = 0;
 }
+

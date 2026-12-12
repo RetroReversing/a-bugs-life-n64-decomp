@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 vx, vy, vz, pad; } SVec_9220;
 typedef struct { s16 m[3][3]; s32 t[3]; } Mtx_9220;
 typedef struct { s32 x, y, z, pad; s32 pos[4]; Mtx_9220 view; } Cam_9220;
@@ -117,3 +117,4 @@ void func_80009220(Arg_9220 *arg0) {
  } }
     }
 }
+

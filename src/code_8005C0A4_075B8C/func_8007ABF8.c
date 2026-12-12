@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008D9FC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FBB98 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80087AA8 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@ void func_8007ABF8(void *arg0) {
         D_80091940 = arg0;
     }
 }
+

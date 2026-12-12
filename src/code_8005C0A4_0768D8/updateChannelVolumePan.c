@@ -1,5 +1,5 @@
-#include "common_local_source_193273529111.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008F1E4 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in updateChannelVolumePan in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 void alSynSetPan(void *synth, void *voice, s32 pan);
@@ -40,3 +40,4 @@ void updateChannelVolumePan(u8 *chan, s32 voiceIndex) {
         alSynSetPan(D_801DDD08, D_80091918 + voiceIndex * 0x1C, volume);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted_init in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted_init in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -5423,3 +5423,4 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
+

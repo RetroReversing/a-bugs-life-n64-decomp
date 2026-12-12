@@ -1,5 +1,5 @@
-#include "common_local_source_193273529120.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80088F08 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_800976C8 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007EC68 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -62,3 +62,4 @@
         }
     } while (*(s32 *)(voice + 0x18) - *(s32 *)(voice + 0xC) < 0);
 }
+

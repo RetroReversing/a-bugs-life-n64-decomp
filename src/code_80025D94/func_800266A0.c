@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct Obj {
     s32 type;
     s32 x, y, z;
@@ -137,3 +137,4 @@ void func_800266A0(Obj *obj, s32 flags) {
         D_8009B6F0[j] = 0;
     }
 }
+

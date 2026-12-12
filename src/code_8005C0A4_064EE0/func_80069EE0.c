@@ -1,5 +1,5 @@
-#include "common_local_source_193273528792.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, pad; } Vec_69EE0;
 typedef struct { s16 x, y, z, pad; } SVec_69EE0;
 typedef struct {
@@ -131,3 +131,4 @@ void func_80069EE0(void) {
         }
     }
 }
+

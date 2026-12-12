@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008F154 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in chanStartVoice in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -29,3 +29,4 @@ extern M2C_UNK D_801DDD08;
     alSynStartVoice(&D_801DDD08, D_80091918 + (voiceIndex * 0x1C), M2C_FIELD(chan, s32 *, 8));
     M2C_FIELD(chan, s32 *, 8) = 0;
 }
+

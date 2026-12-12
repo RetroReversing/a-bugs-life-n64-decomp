@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to pi_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad00[5];
@@ -63,3 +63,4 @@ s32 func_800776C0(PiDev *arg0, s32 arg1, s32 *arg2) {
     *arg2 = *(volatile s32 *)((arg0->addr | arg1) | 0xA0000000);
     return 0;
 }
+

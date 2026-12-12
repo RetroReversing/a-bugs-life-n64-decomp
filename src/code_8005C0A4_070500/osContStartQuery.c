@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osContStartQuery in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ s32 osContStartQuery(s32 mq)
     func_8006FC20();
     return result;
 }
+

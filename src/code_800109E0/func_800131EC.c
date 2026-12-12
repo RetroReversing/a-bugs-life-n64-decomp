@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533066902 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -46,3 +46,4 @@ s32 func_800131EC(s32 arg0) {
     }
     return D_801C33E8 * 4;
 }
+

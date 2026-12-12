@@ -1,5 +1,5 @@
-#include "common_local_source_193273529380.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef union { struct { u32 w0; u32 w1; } words; long long force_align; } SlotGfx;
 #define SLOT_GFX(a, b) { SlotGfx *_g = D_801BE558++; _g->words.w0 = (a); _g->words.w1 = (b); }
 
@@ -87,3 +87,4 @@ void func_800004C8_raw_slot_20(void) {
     }
     SLOT_GFX(0xBA000C02, 0);
 }
+

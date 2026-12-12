@@ -1,5 +1,5 @@
-#include "common_local_source_193273528560.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8000C2A4();
 
 typedef struct { s32 x, y, z; } Vec_80021230;
@@ -38,3 +38,4 @@ void func_80021230(Cam_80021230 *obj) {
     }
     obj->pitch = (obj->pitch + (a >> 2)) & 0xFFF;
 }
+

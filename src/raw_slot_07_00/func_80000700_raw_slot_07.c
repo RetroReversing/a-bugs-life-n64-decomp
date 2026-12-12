@@ -1,5 +1,5 @@
-#include "common_local_source_193273529361.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_800004B0_raw_slot_07(void);
 extern s16 D_801DF0FE;
 extern s16 D_801DF10A;
@@ -65,3 +65,4 @@ void func_80000700_raw_slot_07(void) {
         F(0x114) = -0x180;
     }
 }
+

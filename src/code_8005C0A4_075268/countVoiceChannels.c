@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80087798 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80186B28 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8005410C in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ extern u8 *D_8009191C;
     }
     return count;
 }
+

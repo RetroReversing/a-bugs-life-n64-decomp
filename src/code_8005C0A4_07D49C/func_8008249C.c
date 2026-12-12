@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800901F4 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FEEBC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080B2C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ s32 func_8008249C(void) {
     }
     return var_a1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u8 map[0x340];
     u8 glyphs[1][64];
@@ -43,3 +43,4 @@ void func_80000C90_raw_slot_20(void) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533067135 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern u8 *D_801BE0DC;
@@ -48,3 +48,4 @@ s32 func_8002CB8C(s32 arg0, s32 arg1) {
     }
     return var_a1;
 }
+

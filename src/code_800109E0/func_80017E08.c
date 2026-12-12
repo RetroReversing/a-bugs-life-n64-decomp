@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -51,3 +51,4 @@ void func_80017E08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     setVoiceChannelsByOwner(*temp_s0, var_s1);
     setVoiceGroupVolume(*temp_s0, temp_fs0);
 }
+

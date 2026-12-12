@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void func_80008008();
 void func_8001CAEC();
@@ -65,3 +65,4 @@ func_80062CA0();
     func_80008008((s32) &func_80008000);
 } while (0);
 }
+

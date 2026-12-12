@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in computeRampRate in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* identical to _getRate in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern double D_80083ED0,D_80083ED8,D_80083EE0,D_80083EE8,D_80083EF0,D_80083EF8,D_80083F00,D_80083F08,D_80083F10,D_80083F18;
@@ -21,3 +21,4 @@ y=(tab[(s32)(mant*D_80083EF8)-8]+(double)exp2)*D_80083F00/D_80083F08;z=D_80083F1
 while(power){if(power&1)z*=y;power>>=1;y*=y;}
 z*=z;z*=z;z*=z;whole=(s16)(s32)z;*fracOut=(s16)(s32)((z-(double)(float)whole)*D_80083F18);return whole;
 }
+

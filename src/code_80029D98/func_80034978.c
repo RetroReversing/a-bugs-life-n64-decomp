@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 
 typedef struct 
 {
@@ -155,3 +156,5 @@ s32 func_80034978(Pos34978 *arg0)
   D_801BE0F4 = saved;
   return pos.y;
 }
+
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529430.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 D_80001900[];
 extern s32 D_80001928;
 extern s32 D_80001940, D_80001944;
@@ -61,3 +61,4 @@ void func_80000544_raw_slot_14(void) {
         }
     }
 }
+

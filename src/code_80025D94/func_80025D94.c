@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s16 func_80025D94(s16 *arg0, s16 *arg1) {
     s16 temp_v1_2;
     s16 var_a0;
@@ -18,3 +18,4 @@ s16 func_80025D94(s16 *arg0, s16 *arg1) {
     var_a0 = (var_a0 < -0x800) ? var_a0 + 0x1000 : var_a0;
     return var_a0;
 }
+

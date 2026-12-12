@@ -1,5 +1,5 @@
-#include "common_local_source_193273528468.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, pad; } Vec15BDC;
 typedef struct { s16 x, y; } Pt15BDC;
 typedef struct { s16 x, y, z; } Vec3_15BDC;
@@ -66,3 +66,4 @@ void func_80015BDC(Vec15BDC *a, Vec15BDC *b, Vec15BDC *c, Vec15BDC *d, Out15BDC 
     out->screen[3].y = v[3].y;
     out->depth = (v[0].z + v[1].z + v[2].z + v[3].z) / 16;
 }
+

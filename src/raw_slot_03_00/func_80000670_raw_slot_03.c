@@ -1,5 +1,5 @@
-#include "common_local_source_193273529352.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_80034D30(s32 *, s32, s32, u16 *);
 extern u16 *D_801C4984;
 extern s32 D_801E19E8;
@@ -45,3 +45,4 @@ void func_80000670_raw_slot_03(void) {
     }
     F(&func_80001674_raw_slot_20, s32 *, 0x3B4) = F(&func_80001674_raw_slot_20, s32 *, 0x36C);
 }
+

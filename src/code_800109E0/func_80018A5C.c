@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef union { u32 l; u16 w[2]; u8 b[4]; } Reg68;
 extern Reg68 D_801BE914;
 extern Reg68 D_801BEB1C;
@@ -29,3 +29,4 @@ void func_80018A5C(void) {
     d5->l = (d5->l << 16) | (d5->l >> 16);
     *d7b -= *d3b;
 }
+

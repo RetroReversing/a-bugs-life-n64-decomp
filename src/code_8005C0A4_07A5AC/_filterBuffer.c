@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _filterBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _filterBuffer in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048250 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ void *_filterBuffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
     *((s32 *) ((char *) arg0 + 0x2C)) = 0;
     return new_var;
 }
+

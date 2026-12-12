@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533066895 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -42,3 +42,5 @@ void func_80012260(u16 *arg0, s32 arg1) {
         D_801BE558 += 8;
     } while (var_a2 == 0);
 }
+
+

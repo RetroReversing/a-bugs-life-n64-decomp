@@ -1,5 +1,5 @@
-#include "common_local_source_193273528661.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_80017E08();
 s32 func_80017EDC();
 
@@ -92,3 +92,4 @@ s32 func_8002FA44(s32 owner, s32 sound, s32 pitch, s32 volume, s32 delay) {
     }
     return (left + right) / 2;
 }
+

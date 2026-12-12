@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -53,3 +53,4 @@ void func_8003BB60(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     (((Rec_func_8003BB60_temp_v0_2 *) temp_v0_2)->m12) = 0x1000;
     D_8009BBD4 += 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osViSetEvent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA250 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetEvent in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
     M2C_FIELD(D_8008C784, s16 *, 2) = retraceCount;
     func_8006EDA0(saved);
 }
+

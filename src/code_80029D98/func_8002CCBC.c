@@ -1,5 +1,5 @@
-#include "common_local_source_193273528640.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; char pc[0x18]; s16 unk24; char p26[6]; s16 type; char p2e[5]; u8 flags; } Obj;
 typedef struct { char p[0x12]; u16 flags; } Ent;
 void func_8001CEA8(void);
@@ -132,3 +132,4 @@ void func_8002CCBC(Obj *arg0) {
         break;
     }
 }
+

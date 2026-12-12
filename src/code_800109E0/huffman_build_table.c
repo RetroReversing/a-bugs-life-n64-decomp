@@ -1,5 +1,5 @@
-#include "common_local_source_193273528501.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef union {
     u32 l;
     u8 *p;
@@ -96,3 +96,4 @@ void huffman_build_table(void) {
         SP.p += 0x10;
     }
 }
+

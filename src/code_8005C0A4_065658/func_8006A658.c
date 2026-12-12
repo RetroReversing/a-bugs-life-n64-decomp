@@ -1,5 +1,5 @@
-#include "common_local_source_193273528793.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern char D_801D2370[];
 void func_80067330();
 void func_8006A658(int arg0, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6) {

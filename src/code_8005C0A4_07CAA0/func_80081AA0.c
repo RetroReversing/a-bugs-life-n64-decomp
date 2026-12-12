@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80091760 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initAudioHeap in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -24,3 +24,4 @@ extern char D_80091BC0[];
     func_80081B4C(heapBase, 0, heapSize);
     alHeapInit(D_80091BC0, heapBase, heapSize);
 }
+

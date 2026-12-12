@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800378DC in CyberTiger (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osScRemoveClient in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in HERCULES (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,5 @@ void osScRemoveClient(void *arg0, s32 arg1)
   }
   func_80073D40(temp_a0);
 }
+
+

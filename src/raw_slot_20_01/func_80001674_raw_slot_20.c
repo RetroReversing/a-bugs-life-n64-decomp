@@ -1,5 +1,5 @@
-#include "common_local_source_193273529382.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_80008008(s32);
 s32 func_80014A6C(void);
 void func_80062CA0(void);
@@ -154,3 +154,4 @@ s32 func_80001674_raw_slot_20(s32 arg0, s32 arg1) {
         return 0;
     }
 }
+

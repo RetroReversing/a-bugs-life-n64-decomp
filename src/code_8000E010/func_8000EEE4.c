@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80011B3C in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -34,3 +34,4 @@ void func_8000EEE4(s32 arg0, s32 arg1) {
         M2C_FIELD(temp_v0, s8 *, 8) = (s8) ((temp_v1 & 0x3F) + (arg1 << 6));
     } while (var_a2 < 0xC);
 }
+

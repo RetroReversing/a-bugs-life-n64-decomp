@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_33bb10515932d32cf379.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8002897C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,3 +37,4 @@ void issueDiskCommand(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } while (func_800068E0((s32 *)0xB1FFFFE0) != 0);
     func_800068E0((s32 *)0xB1FFFFDC);
 }
+

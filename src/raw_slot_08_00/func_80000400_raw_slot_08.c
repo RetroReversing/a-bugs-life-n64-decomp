@@ -1,5 +1,5 @@
-#include "common_local_source_193273529362.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -66,3 +66,4 @@ if (var_a2 != temp_t0) goto __repair_rows;
     } while (var_a1 < 0x80);
     func_8000ECEC(var_a0, var_a1, var_a2, var_a3);
 }
+

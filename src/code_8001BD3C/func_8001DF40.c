@@ -1,5 +1,5 @@
-#include "common_local_source_193273528547.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define F(expr, type, offset) (((struct { __typeof__(*(type *)0) v; } *)((s8 *)(expr) + (offset)))->v)
 void func_80008FC8();
 s32 func_80034D30();
@@ -60,3 +60,4 @@ void func_8001DF40(s32 *arg0, s32 arg1) {
     D_801DCFD0 = 0;
     D_801EA628 = 0;
 }
+

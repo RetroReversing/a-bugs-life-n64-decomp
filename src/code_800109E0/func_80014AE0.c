@@ -1,5 +1,5 @@
-#include "common_local_source_193273528454.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { int a,b,c,d,e,f,g,h; } E;
 extern int func_800145B8(void);
 extern int func_80014650();
@@ -22,3 +22,4 @@ int func_80014AE0(int arg0) {
     func_80014650();
     return r;
 }
+

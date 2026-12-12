@@ -1,5 +1,5 @@
-#include "common_local_source_193273528618.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8001902C();
 s32 func_8002D058();
 extern unsigned char D_80092D08[];

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528476.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,3 +41,5 @@ void func_8001692C(s16 arg0, s16 arg1, s16 arg2, M2C_UNK *arg3) {
     guMtxCatL(repair_stack_record.sp98, repair_stack_record.sp58, repair_stack_record.spD8);
     guMtxCatL(repair_stack_record.spD8, repair_stack_record.sp18, arg3);
 }
+
+

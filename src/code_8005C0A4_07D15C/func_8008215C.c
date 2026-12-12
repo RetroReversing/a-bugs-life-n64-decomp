@@ -1,5 +1,5 @@
-#include "common_local_source_193273529238.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct Node2215C {
     s16 unk0;
     char pad2[0x12];
@@ -117,3 +117,4 @@ void func_8008215C(s32 *args) {
         }
     }
 }
+

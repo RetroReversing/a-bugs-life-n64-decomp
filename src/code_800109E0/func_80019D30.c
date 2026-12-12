@@ -1,5 +1,5 @@
-#include "common_local_source_193273528519.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, color; } Light19D30;
 typedef struct { s16 x, y, z, w; s32 color; } Out19D30;
 
@@ -110,3 +110,4 @@ void func_80019D30(void) {
         }
     }
 }
+

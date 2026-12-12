@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to _saveBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _saveBuffer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -8211,3 +8211,4 @@ Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
     return ptr;
 
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008E628 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setPendingValue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -18,3 +18,4 @@ extern s32 D_80091948;
         D_80091944 = value;
     }
 }
+

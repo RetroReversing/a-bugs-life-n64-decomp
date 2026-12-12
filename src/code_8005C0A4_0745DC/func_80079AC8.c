@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80067570 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E670 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80015040 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -81,3 +81,4 @@ s32 func_80079AC8(void *arg0, s32 arg1) {
     }
     return var_a1;
 }
+

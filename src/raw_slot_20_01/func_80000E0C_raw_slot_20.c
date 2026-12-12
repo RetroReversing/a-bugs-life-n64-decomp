@@ -1,5 +1,5 @@
-#include "common_local_source_193273529324.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u32 time;
     u8 unk4[6];
@@ -142,3 +142,4 @@ void func_80000E0C_raw_slot_20(void) {
         ((u8 *) screen)[j + 0x2E0] = *s++;
     }
 }
+

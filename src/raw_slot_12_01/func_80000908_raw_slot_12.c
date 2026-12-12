@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Pos908;
 
 typedef struct {
@@ -353,3 +353,4 @@ void func_80000908_raw_slot_12(void) {
         D_801BE0E9 = 1;
     }
 }
+

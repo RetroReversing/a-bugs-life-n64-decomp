@@ -1,5 +1,5 @@
-#include "common_local_source_193273528477.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,3 +35,4 @@ void func_80016A98(void *arg0, void *arg1) {
     D_801DCBAC = (s32) ((M2C_FIELD(arg0, s16 *, 0xC) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 0xE) * M2C_FIELD(arg1, s16 *, 8)) + (M2C_FIELD(arg0, s16 *, 0x10) * M2C_FIELD(arg1, s16 *, 0xE))) >> 0xC;
     D_801DCBB0 = (s32) ((M2C_FIELD(arg0, s16 *, 0xC) * M2C_FIELD(arg1, s16 *, 4)) + (M2C_FIELD(arg0, s16 *, 0xE) * M2C_FIELD(arg1, s16 *, 0xA)) + (M2C_FIELD(arg0, s16 *, 0x10) * M2C_FIELD(arg1, s16 *, 0x10))) >> 0xC;
 }
+

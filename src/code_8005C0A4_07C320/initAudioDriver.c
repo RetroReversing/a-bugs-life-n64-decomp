@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800913E0 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initAudioDriver in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Cfg908D0 {
@@ -71,3 +71,4 @@ extern char D_801DDD08[];
     osCreateThread(D_800919C0, 3, audioThreadLoop, 0, (void *)(D_80091B70 + 0x2000), cfg->fC);
     osStartThread(D_800919C0);
 }
+

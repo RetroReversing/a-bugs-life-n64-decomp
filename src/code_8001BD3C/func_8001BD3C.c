@@ -1,5 +1,5 @@
-#include "common_local_source_193273529399.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8003BDC4(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8003BEB8(void);
 extern s32 D_8009916C;
@@ -15,3 +15,4 @@ void func_8001BD3C(void) {
         func_8003BEB8();
     }
 }
+

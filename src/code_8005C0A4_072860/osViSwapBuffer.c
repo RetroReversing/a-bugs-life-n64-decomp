@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osViSwapBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA2B0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSwapBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ extern void *D_8008C784;
     M2C_FIELD(D_8008C784, u16 *, 0) = (u16) (M2C_FIELD(D_8008C784, u16 *, 0) | 0x10);
     func_8006EDA0(int_state);
 }
+

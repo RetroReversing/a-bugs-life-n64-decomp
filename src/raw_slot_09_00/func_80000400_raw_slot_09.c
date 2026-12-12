@@ -1,5 +1,5 @@
-#include "common_local_source_193273529364.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8000ECEC();
 typedef struct { s16 start, end, cur, count; } Anim;
 typedef struct { s32 w[53]; } Tbl;
@@ -28,3 +28,4 @@ void func_80000400_raw_slot_09(void) {
         func_8000ECEC(a, p, i);
     }
 }
+

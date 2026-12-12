@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8009050C in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in synthDriverInit in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alSynNew in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -4311,3 +4311,4 @@ s32 timeToSamples(ALSynth *synth, s32 micros);
 
     drvr->heap = heap;
 }
+

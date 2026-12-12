@@ -1,5 +1,5 @@
-#include "common_local_source_193273528409.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef union { GfxW words; long long force_structure_alignment; } Gfx;
 typedef struct { s16 m[3][3]; s32 t[3]; } MtxE;
@@ -141,3 +141,4 @@ void func_8000E010(s32 *model, MtxE *mtx, VecE *ofs, s32 scale) {
         model = (s32 *)f;
     }
 }
+

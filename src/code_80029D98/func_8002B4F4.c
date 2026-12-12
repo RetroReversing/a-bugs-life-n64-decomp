@@ -1,5 +1,5 @@
-#include "common_local_source_193273528621.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 func_8002D2F0();
 extern void func_8001902C(s32, void *);
 extern void *func_8002D058(s32, s32, s32, s32, s32);
@@ -39,3 +39,4 @@ void func_8002B4F4(Obj_8002B4F4 *arg0) {
     o->m2A = b;
     func_8001902C(0x69, arg0);
 }
+

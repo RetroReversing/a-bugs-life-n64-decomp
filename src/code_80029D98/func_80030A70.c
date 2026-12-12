@@ -1,5 +1,5 @@
-#include "common_local_source_193273528677.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8000C204();
 s32 func_8000C248();
 s32 func_8005D560();
@@ -143,3 +143,4 @@ s32 func_80030A70(char *arg0, s32 arg1, s16 **arg2) {
     }
     return total;
 }
+

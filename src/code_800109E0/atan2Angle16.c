@@ -1,5 +1,5 @@
-#include "common_local_source_193273528473.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 D_800846E0[];
 
 int atan2Angle16(s32 x, s32 y) {
@@ -48,3 +48,4 @@ int atan2Angle16(s32 x, s32 y) {
         return angle + 0x4000;
     }
 }
+

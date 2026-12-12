@@ -1,5 +1,5 @@
-#include "common_local_source_193273528678.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 f0; s32 f4; s32 f8; s32 fC; s32 f10; } Slot_C;
 typedef struct { s16 start; s16 count; s32 x, z, w, d; } Cell_C;
 typedef struct { s32 x, y, z, fC; s16 *mesh; s32 minX, f18, minZ, f20, w, d; s16 type; s16 f2E; } Obj_C;
@@ -241,3 +241,4 @@ void func_80030FE8(s32 arg0, s32 arg1, s32 level) {
     func_80036AB0();
     D_800996B8 += 0xC80;
 }
+

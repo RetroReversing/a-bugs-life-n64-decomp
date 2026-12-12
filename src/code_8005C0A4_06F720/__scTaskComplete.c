@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_800517A0 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F810 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scTaskComplete in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -58,3 +58,4 @@ s32 __scTaskComplete(s32 arg0, void *arg1) {
     }
     return 0;
 }
+

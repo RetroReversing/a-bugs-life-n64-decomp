@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80097ED8 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* identical to func_80067764 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 s32 resetSeqChannel();
@@ -36,3 +36,4 @@ if (0) { do { goto __repair_rows; } while (0); }
   ((__repair_record_arg0 *) arg0)->field_4 = __repair_phase_temp_v1;
   return ((__repair_record_arg0 *) arg0)->field_44;
 }
+

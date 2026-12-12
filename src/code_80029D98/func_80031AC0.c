@@ -1,5 +1,5 @@
-#include "common_local_source_193273528679.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 int abs(int);
 s32 func_80031AC0(s32 x, s32 y, s32 x1, s32 y1, s32 x2, s32 y2) {
     if (y1 == y2) {

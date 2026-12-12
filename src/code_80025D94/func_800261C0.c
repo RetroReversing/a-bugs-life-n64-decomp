@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u16 unk0;
     u16 frames;
@@ -84,3 +84,4 @@ void func_800261C0(void *arg0, s32 timeA, Anim25DF4 *b, s32 timeB, s32 frac, s16
         }
     }
 }
+

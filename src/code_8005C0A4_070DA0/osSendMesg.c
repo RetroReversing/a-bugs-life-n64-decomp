@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osSendMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ extern void osStartThread(OSThread *);
     func_8006EDA0(saveMask);
     return 0;
 }
+

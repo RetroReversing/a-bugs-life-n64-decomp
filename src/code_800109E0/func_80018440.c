@@ -1,5 +1,5 @@
-#include "common_local_source_193273529448.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_800189D8(void);
 void func_80018820(void);
 void func_80018B30(void);
@@ -93,3 +93,4 @@ start:
     if ((s16)--D_801BE560.w.lo != -1) goto match;
     if (D_801BE124.p < D_801BE138.p) goto block;
 }
+

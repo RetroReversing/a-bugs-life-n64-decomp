@@ -1,5 +1,5 @@
-#include "common_local_source_193273529413.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } V63C;
 typedef struct { u16 count; u16 pad; V63C pts[1]; } Path63C;
 typedef struct {
@@ -130,3 +130,4 @@ void func_8000063C_raw_slot_01(void) {
         }
     }
 }
+

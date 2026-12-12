@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008DEB8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in playVoiceClip in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Entry {
@@ -55,3 +55,4 @@ s32 playVoiceClip(s32 slot, s32 p1, s32 p2, s32 useDyn, s32 param) {
     D_8009193C = 0;
     return result;
 }
+

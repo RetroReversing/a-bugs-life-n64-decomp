@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 func_8003BFD4();
 unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
 {
@@ -66,3 +66,5 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
     func_8003BFD4(var_a0, 0, var_a2);
   }
 }
+
+

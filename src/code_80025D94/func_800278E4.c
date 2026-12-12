@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -438,3 +438,4 @@ if (D_80092358 == 5) {
 }
 
 #undef SLOT_ADDRESS_278E4
+

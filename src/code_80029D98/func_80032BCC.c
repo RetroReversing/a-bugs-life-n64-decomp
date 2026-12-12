@@ -1,5 +1,5 @@
-#include "common_local_source_193273528683.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w; } Vec32_2BCC;
 typedef struct { s16 x, y, z, w; } Vec16_2BCC;
 typedef struct { s16 nx, ny, nz; s16 px, py, pz; s16 e0, e1, e2, e3, e4, e5; } Face_2BCC;
@@ -127,3 +127,4 @@ s32 func_80032BCC(Vec16_2BCC *vel, Vec32_2BCC *pos, Vec32_2BCC *arg2, Hit_2BCC *
     pos->z += vel->z;
     return 0;
 }
+

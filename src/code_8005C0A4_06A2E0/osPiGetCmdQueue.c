@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8003D4B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BAEC0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiGetCmdQueue in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ extern s32 D_8008D6C8;
   }
   return D_8008D6C8;
 }
+

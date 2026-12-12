@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008FDB8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in resetSeqChannel in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 D_80091924;
@@ -53,3 +53,4 @@ extern s32 D_80091940;
     *(s32 *) (chan + 0x7C) = bank;
     chan[0xC9] = keptByte;
 }
+

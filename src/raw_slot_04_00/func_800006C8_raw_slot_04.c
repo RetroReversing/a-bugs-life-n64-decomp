@@ -1,5 +1,5 @@
-#include "common_local_source_193273529356.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 func_80028DA0();
 extern s32 D_80086C10;
@@ -21,3 +21,4 @@ void func_800006C8_raw_slot_04(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg
     M2C_FIELD(arg0, u16 *, 0x5C) &= 0xFFFD;
     M2C_FIELD(arg0, u8 *, 0x48) = 0xE0;
 }
+

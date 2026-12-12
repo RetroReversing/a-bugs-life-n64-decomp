@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guMtxL2F in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void guMtxL2F(f32 *arg0, s32 *arg1)
         arg0 += 4;
     } while (var_t1 < 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alResampleNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045944 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alResampleNew in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ void alResampleNew(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
 }
+

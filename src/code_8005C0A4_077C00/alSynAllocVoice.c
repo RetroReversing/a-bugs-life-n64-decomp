@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80048550 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -8175,3 +8175,4 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
     return (pvoice != 0);
 }
+

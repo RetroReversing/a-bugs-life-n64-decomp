@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008A554 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_800802B4 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098D14 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -16,3 +16,5 @@ void applyDelayFxPreset();
     }
     return cursor;
 }
+
+

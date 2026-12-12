@@ -1,5 +1,5 @@
-#include "common_local_source_193273529329.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 words[8]; } Entry20;
 typedef s32 M2C_UNK;
 
@@ -76,3 +76,4 @@ done:
     }
     return 0;
 }
+

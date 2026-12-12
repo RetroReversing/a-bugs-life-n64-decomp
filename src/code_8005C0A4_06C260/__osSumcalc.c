@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to __osSumcalc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSumcalc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSumcalc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -13,3 +13,4 @@ u16 __osSumcalc(u8 *arg0, s32 arg1) {
     }
     return sum;
 }
+

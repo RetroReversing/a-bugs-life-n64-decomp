@@ -1,5 +1,5 @@
-#include "common_local_source_193273528635.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8002D058(s32, s32, s32, s32, s32);
 extern u8 *D_801BE0DC;
 
@@ -11,3 +11,4 @@ void func_8002BDDC(s32 *arg0) {
         func_8002D058(arg0[0] + a * 8, arg0[1], arg0[2] + b * 8, 1, 1);
     }
 }
+

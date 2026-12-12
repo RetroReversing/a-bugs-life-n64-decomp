@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8005BA28 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F76C in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B4A0 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
@@ -39,3 +39,4 @@ void func_80082440(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x1C) = 6;
     M2C_FIELD(arg0, M2C_UNK **, 0x20) = &D_8008DB88;
 }
+

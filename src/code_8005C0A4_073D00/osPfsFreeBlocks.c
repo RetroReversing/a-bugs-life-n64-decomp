@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osPfsFreeBlocks in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsFreeBlocks in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A900 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,4 @@ s32 osPfsFreeBlocks(S0A900 *arg0, s32 *arg1) {
     *arg1 = count << 8;
     return 0;
 }
+

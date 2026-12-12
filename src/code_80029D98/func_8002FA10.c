@@ -1,5 +1,5 @@
-#include "common_local_source_193273528660.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ void func_8002FA10(s32 arg0, s32 arg1, s32 arg2) {
         func_80017EDC(arg0, arg2, arg2, 0, 0, arg1);
     }
 }
+

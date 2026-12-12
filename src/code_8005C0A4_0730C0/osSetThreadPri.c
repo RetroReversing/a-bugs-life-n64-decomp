@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osSetThreadPri in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSetThreadPri in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ void osSetThreadPri(void *arg0, s32 arg1)
   }
   func_8006EDA0(temp_s2);
 }
+

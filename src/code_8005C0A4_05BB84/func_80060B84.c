@@ -1,5 +1,5 @@
-#include "common_local_source_193273528745.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define CMD(a, b) { G *_g = D_801BE558++; _g->w0 = (a); _g->w1 = (b); }
 #define SET(Y) v->y = (Y); v->z = -0x9D; v->s = 0; v->t = 0; v->rg = 0xFFFF; v->ba = 0xFF00 | alpha;
 typedef struct 
@@ -39,3 +39,5 @@ void func_80060B84(void)
   D_8008A708 = D_8008A708 + D_8008A70C;
  do { if (D_8008A708 >= 0x100) { D_8008A708 = 0x100; } D_8008A714 = D_8008A710 + (((D_8008A718 - D_8008A710) * D_8008A708) / 256); if (D_8008A714 != 0) { CMD(0xBB000000, 0); CMD(0xB7000000, 4); CMD(0xFCFFFFFF, 0xFFFE793C); CMD((unsigned int) 0xB900031D, 0x504B50); if (D_8008A704 == 1) { CMD(0x0400103F, (u32) D_8009B804); CMD(0xB1040200, 0x60400); c = 0xBB000001; *((s16 *) D_8009B804) = -0xA0; v = D_8009B804++; SET(-0x78); *((s16 *) D_8009B804) = 0xA0; v = D_8009B804++; SET(-0x78); *((s16 *) D_8009B804) = 0xA0; v = D_8009B804; SET(0x78); D_8009B804++; v = D_8009B804; v->x = -0xA0; SET(inline_fn(0x78)); D_8009B804++; CMD(c, 0); CMD(0xFC127E24, 0xFFFFF3F9); } } } while (0);
 }
+
+

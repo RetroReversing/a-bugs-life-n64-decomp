@@ -1,5 +1,5 @@
-#include "common_local_source_193273528557.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 D_800881A0[];
 typedef struct { s32 x, y, z; } V;
 typedef struct { s16 x, y, z; } R;
@@ -22,3 +22,4 @@ void func_80020EF8(s32 x, s32 y, s32 z, s16 angle, s16 len, u16 col) {
     D_8009BBD8.type = 2;
     D_8009BBD8.col = col;
 }
+

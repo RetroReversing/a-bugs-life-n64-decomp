@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8008C380 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FDD20 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80189014 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
@@ -29,3 +29,4 @@ s32 func_80079560(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
     return 0;
 }
+

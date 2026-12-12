@@ -1,5 +1,5 @@
-#include "common_local_source_193273529325.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_800113D4(void);
 void func_8001CB24(void);
 extern u16 D_8009BFF0;
@@ -15,3 +15,4 @@ void func_800012A4_raw_slot_20(s32 arg0, s32 arg1) {
         func_800113D4();
     }
 }
+

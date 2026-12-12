@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80068DA8 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F66C in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002DB98 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ u32 func_80081894(s32 arg0) {
     
     return (temp_a1);
 }
+

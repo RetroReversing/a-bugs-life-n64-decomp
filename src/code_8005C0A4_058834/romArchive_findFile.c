@@ -1,5 +1,5 @@
-#include "common_local_source_193273528729.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void func_8005DA54();
 extern u8 *D_80092350;
 extern u8 D_00000000[];
@@ -86,3 +86,4 @@ s32 romArchive_findFile(u8 *name, s32 *outOffset, s32 *outSize) {
     } while (found == 0);
     return found;
 }
+

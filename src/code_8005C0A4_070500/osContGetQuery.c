@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osContGetQuery in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048F40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetQuery in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,3 +15,4 @@ void osContGetQuery(void *queryBuf) {
 
     func_8007585C(&initData, (s32)queryBuf);
 }
+

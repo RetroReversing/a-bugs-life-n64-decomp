@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_80032680 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to rspStartTask in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80039820 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -77,3 +77,4 @@ s32 func_80074EA0(void);
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
+

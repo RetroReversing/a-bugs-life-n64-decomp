@@ -1,5 +1,5 @@
-#include "common_local_source_193273528704.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 vx, vy, vz, pad; } SVec379;
 typedef struct { s32 vx, vy, vz, pad; } Vec379;
 typedef struct { s16 m[3][3]; s32 t[3]; } Mtx379;
@@ -76,3 +76,4 @@ void func_800379DC(s32 x, s32 y, s32 z, s32 w, s32 h, s32 id, s32 frame, s32 zof
         D_801C48A4++;
     }
 }
+

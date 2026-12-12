@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct 
 {
   u8 width;
@@ -57,3 +57,4 @@ s32 func_8005E438(u8 *str, s32 x, s32 maxX)
   }
   return max;
 }
+

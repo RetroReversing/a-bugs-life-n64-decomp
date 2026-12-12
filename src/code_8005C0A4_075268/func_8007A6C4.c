@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80080F08 in CARMAGEDDON64 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007D2F8 in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* identical to func_800655A8 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -59,3 +59,4 @@ void func_8007A6C4(s32 typeMask, s32 fadeFrames) {
         }
     }
 }
+

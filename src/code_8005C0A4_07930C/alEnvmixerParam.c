@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to alEnvmixerParam in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046BF0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alEnvmixerParam in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -55,3 +55,4 @@ s32 alEnvmixerParam(char *arg0, s32 arg1, s32 *arg2)
     }
     return 0;
 }
+

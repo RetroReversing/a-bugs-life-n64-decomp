@@ -1,5 +1,5 @@
-#include "common_local_source_193273529427.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x; s32 y; s32 z; } Vec;
 typedef struct { s32 unk0; Vec pos; } Obj;
 typedef struct { s16 v; } H;
@@ -45,3 +45,4 @@ void func_80000718_raw_slot_12(void) {
     D_8009BBFC = 0xC00;
     D_8009BC04 = 0;
 }
+

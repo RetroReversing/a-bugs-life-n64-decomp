@@ -1,5 +1,5 @@
-#include "common_local_source_193273529117.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #158913791769 in project #37; rechecked locally. */
 /* adapted from similar verified C in func_80088D88 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* identical to func_80097548 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ f32 func_8007BE6C(void *arg0) {
     }
     return (f32) M2C_FIELD(arg0, s8 *, 0xD1);
 }
+

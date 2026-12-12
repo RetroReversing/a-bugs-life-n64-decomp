@@ -1,5 +1,5 @@
-#include "common_local_source_193273529418.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 unk0;
     s32 x;
@@ -142,3 +142,4 @@ void func_80000790_raw_slot_05(void) {
         }
     }
 }
+

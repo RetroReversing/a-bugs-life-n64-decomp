@@ -1,5 +1,5 @@
-#include "common_local_source_193273528576.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { unsigned m0; unsigned m4; } __attribute__((packed)) U8x;
 extern void func_8000C204();
 extern void func_8000C248(void *, void *);
@@ -56,3 +56,4 @@ void func_80024AB4(int arg0, int *arg1, void **arg2, short arg3, int *arg4, void
         func_800520FC(*(short *)((char *)s0 + 4));
     }
 }
+

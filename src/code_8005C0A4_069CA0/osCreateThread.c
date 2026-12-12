@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to osCreateThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateThread in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   D_8008C80C = thread;
   func_8006EDA0(mask);
 }
+

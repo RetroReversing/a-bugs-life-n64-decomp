@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to guMtxCatL in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098340 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ void guMtxCatL(s32 arg0, s32 arg1, M2C_UNK arg2) {
     guMtxCatF(sp10, sp50, sp90);
     guMtxF2L(sp90, arg2);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529436.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -42,3 +42,4 @@ void func_800006A4_raw_slot_19(void) {
     func_80060384(D_801EA374, 0, 0, 0x808080FF, -1);
     gRawWords(D_801BE558++, 0xBA000C02, 0);
 }
+

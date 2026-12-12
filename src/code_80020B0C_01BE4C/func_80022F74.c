@@ -1,5 +1,5 @@
-#include "common_local_source_193273528565.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void Letterbox_Init(void);
 void func_8000C1F0();
 void func_80011438();
@@ -299,3 +299,4 @@ done:
     func_80023904(6, 0x80);
     func_8000906C();
 }
+
