@@ -1,0 +1,1442 @@
+name: A Bug'S Life (North America)
+sha1: 697c1e895fc840826fcb6a6f37411a2af6d6f47c
+options:
+  disassemble_all: true
+  auto_decompile_empty_functions: false
+  basename: abug'slife
+  target_path: baserom.z64
+  elf_path: build/abug'slife.elf
+  base_path: .
+  platform: n64
+  compiler: KMC
+  ld_script_path: abug'slife.ld
+  ld_dependencies: true
+  find_file_boundaries: true
+  header_encoding: ASCII
+  o_as_suffix: true
+  use_legacy_include_asm: false
+  mips_abi_float_regs: o32
+  symbol_addrs_path:
+  - symbol_addrs.txt
+  reloc_addrs_path:
+  - reloc_addrs.txt
+  extensions_path: tools/splat_ext
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+  create_bss_pads: false
+segments:
+- name: header
+  type: header
+  start: 0
+- name: ipl3
+  type: bin
+  start: 64
+- name: entry
+  type: code
+  start: 4096
+  vram: 2147508224
+  subsegments:
+  - - 4096
+    - hasm
+  - - 4156
+    - data
+- name: main
+  type: code
+  start: 6208
+  vram: 2147510336
+  follows_vram: entry
+  subsegments:
+  - - 6208
+    - c
+    - main
+- name: code_80008000
+  type: code
+  start: 12288
+  vram: 2147516416
+  subsegments:
+  - - 12288
+    - c
+    - code_80008000
+  exclusive_ram_id: load_00003000
+- name: code_8000E010
+  type: code
+  start: 36880
+  vram: 2147541008
+  subsegments:
+  - - 36880
+    - c
+    - code_8000E010
+  exclusive_ram_id: load_00009010
+- name: code_800109E0
+  type: code
+  start: 47584
+  vram: 2147551712
+  subsegments:
+  - - 47584
+    - c
+    - code_800109E0
+  exclusive_ram_id: load_0000B9E0
+- name: code_8001BD3C
+  type: code
+  start: 93500
+  vram: 2147597628
+  subsegments:
+  - - 93500
+    - c
+    - code_8001BD3C
+  exclusive_ram_id: load_00016D3C
+- name: code_80020B0C
+  type: code
+  start: 113420
+  vram: 2147617548
+  subsegments:
+  - - 113420
+    - c
+    - code_80020B0C
+  - - 113440
+    - c
+    - code_80020B0C_01BB20
+  - - 114252
+    - c
+    - code_80020B0C_01BE4C
+  exclusive_ram_id: load_0001BB0C
+- name: code_80025D94
+  type: code
+  start: 134548
+  vram: 2147638676
+  subsegments:
+  - - 134548
+    - c
+    - code_80025D94
+  exclusive_ram_id: load_00020D94
+- name: code_80029D98
+  type: code
+  start: 150936
+  vram: 2147655064
+  subsegments:
+  - - 150936
+    - c
+    - code_80029D98
+  exclusive_ram_id: load_00024D98
+- name: code_800481E4
+  type: code
+  start: 274916
+  vram: 2147779044
+  subsegments:
+  - - 274916
+    - c
+    - code_800481E4
+  exclusive_ram_id: load_000431E4
+- name: code_8005C0A4
+  type: code
+  start: 356516
+  vram: 2147860644
+  subsegments:
+  - - 356516
+    - c
+    - code_8005C0A4
+  - - 356576
+    - c
+    - code_8005C0A4_0570E0
+  - - 357256
+    - c
+    - code_8005C0A4_057388
+  - - 357360
+    - c
+    - code_8005C0A4_0573F0
+  - - 359308
+    - c
+    - code_8005C0A4_057B8C
+  - - 361404
+    - c
+    - code_8005C0A4_0583BC
+  - - 361684
+    - c
+    - code_8005C0A4_0584D4
+  - - 361820
+    - c
+    - code_8005C0A4_05855C
+  - - 361824
+    - c
+    - code_8005C0A4_058560
+  - - 362548
+    - c
+    - code_8005C0A4_058834
+  - - 363092
+    - c
+    - code_8005C0A4_058A54
+  - - 363300
+    - c
+    - code_8005C0A4_058B24
+  - - 363512
+    - c
+    - code_8005C0A4_058BF8
+  - - 363756
+    - c
+    - code_8005C0A4_058CEC
+  - - 365256
+    - c
+    - code_8005C0A4_0592C8
+  - - 365624
+    - c
+    - code_8005C0A4_059438
+  - - 365824
+    - c
+    - code_8005C0A4_059500
+  - - 366176
+    - c
+    - code_8005C0A4_059660
+  - - 366588
+    - c
+    - code_8005C0A4_0597FC
+  - - 367032
+    - c
+    - code_8005C0A4_0599B8
+  - - 367420
+    - c
+    - code_8005C0A4_059B3C
+  - - 367672
+    - c
+    - code_8005C0A4_059C38
+  - - 369352
+    - c
+    - code_8005C0A4_05A2C8
+  - - 373636
+    - c
+    - code_8005C0A4_05B384
+  - - 375560
+    - c
+    - code_8005C0A4_05BB08
+  - - 375684
+    - c
+    - code_8005C0A4_05BB84
+  - - 376292
+    - c
+    - code_8005C0A4_05BDE4
+  - - 377348
+    - c
+    - code_8005C0A4_05C204
+  - - 378028
+    - c
+    - code_8005C0A4_05C4AC
+  - - 378220
+    - c
+    - code_8005C0A4_05C56C
+  - - 378364
+    - c
+    - code_8005C0A4_05C5FC
+  - - 378396
+    - c
+    - code_8005C0A4_05C61C
+  - - 378428
+    - c
+    - code_8005C0A4_05C63C
+  - - 379840
+    - c
+    - code_8005C0A4_05CBC0
+  - - 383132
+    - c
+    - code_8005C0A4_05D89C
+  - - 384160
+    - c
+    - code_8005C0A4_05DCA0
+  - - 384256
+    - c
+    - code_8005C0A4_05DD00
+  - - 384308
+    - c
+    - code_8005C0A4_05DD34
+  - - 384352
+    - c
+    - code_8005C0A4_05DD60
+  - - 384540
+    - c
+    - code_8005C0A4_05DE1C
+  - - 384640
+    - c
+    - code_8005C0A4_05DE80
+  - - 384800
+    - c
+    - code_8005C0A4_05DF20
+  - - 385888
+    - c
+    - code_8005C0A4_05E360
+  - - 387232
+    - c
+    - code_8005C0A4_05E8A0
+  - - 387552
+    - c
+    - code_8005C0A4_05E9E0
+  - - 388000
+    - c
+    - code_8005C0A4_05EBA0
+  - - 388992
+    - c
+    - code_8005C0A4_05EF80
+  - - 389532
+    - c
+    - code_8005C0A4_05F19C
+  - - 389724
+    - c
+    - code_8005C0A4_05F25C
+  - - 390016
+    - c
+    - code_8005C0A4_05F380
+  - - 393904
+    - c
+    - code_8005C0A4_0602B0
+  - - 394084
+    - c
+    - code_8005C0A4_060364
+  - - 394368
+    - c
+    - code_8005C0A4_060480
+  - - 396896
+    - c
+    - code_8005C0A4_060E60
+  - - 397384
+    - c
+    - code_8005C0A4_061048
+  - - 397728
+    - c
+    - code_8005C0A4_0611A0
+  - - 402112
+    - c
+    - code_8005C0A4_0622C0
+  - - 402224
+    - c
+    - code_8005C0A4_062330
+  - - 407132
+    - c
+    - code_8005C0A4_06365C
+  - - 411072
+    - c
+    - code_8005C0A4_0645C0
+  - - 411148
+    - c
+    - code_8005C0A4_06460C
+  - - 413408
+    - c
+    - code_8005C0A4_064EE0
+  - - 415320
+    - c
+    - code_8005C0A4_065658
+  - - 415672
+    - c
+    - code_8005C0A4_0657B8
+  - - 415848
+    - c
+    - code_8005C0A4_065868
+  - - 430080
+    - c
+    - code_8005C0A4_069000
+  - - 430112
+    - c
+    - code_8005C0A4_069020
+  - - 432672
+    - c
+    - code_8005C0A4_069A20
+  - - 432824
+    - c
+    - code_8005C0A4_069AB8
+  - - 432992
+    - c
+    - code_8005C0A4_069B60
+  - - 433312
+    - c
+    - code_8005C0A4_069CA0
+  - - 433536
+    - c
+    - code_8005C0A4_069D80
+  - - 433568
+    - c
+    - code_8005C0A4_069DA0
+  - - 433600
+    - c
+    - code_8005C0A4_069DC0
+  - - 433632
+    - c
+    - code_8005C0A4_069DE0
+  - - 433920
+    - c
+    - code_8005C0A4_069F00
+  - - 434336
+    - c
+    - code_8005C0A4_06A0A0
+  - - 434400
+    - c
+    - code_8005C0A4_06A0E0
+  - - 434592
+    - c
+    - code_8005C0A4_06A1A0
+  - - 434912
+    - c
+    - code_8005C0A4_06A2E0
+  - - 437088
+    - c
+    - code_8005C0A4_06AB60
+  - - 437172
+    - c
+    - code_8005C0A4_06ABB4
+  - - 437280
+    - c
+    - code_8005C0A4_06AC20
+  - - 437344
+    - c
+    - code_8005C0A4_06AC60
+  - - 437908
+    - c
+    - code_8005C0A4_06AE94
+  - - 438308
+    - c
+    - code_8005C0A4_06B024
+  - - 438336
+    - c
+    - code_8005C0A4_06B040
+  - - 438560
+    - c
+    - code_8005C0A4_06B120
+  - - 438704
+    - c
+    - code_8005C0A4_06B1B0
+  - - 438832
+    - c
+    - code_8005C0A4_06B230
+  - - 438848
+    - c
+    - code_8005C0A4_06B240
+  - - 438920
+    - c
+    - code_8005C0A4_06B288
+  - - 439488
+    - c
+    - code_8005C0A4_06B4C0
+  - - 439888
+    - c
+    - code_8005C0A4_06B650
+  - - 439904
+    - c
+    - code_8005C0A4_06B660
+  - - 440260
+    - c
+    - code_8005C0A4_06B7C4
+  - - 440288
+    - c
+    - code_8005C0A4_06B7E0
+  - - 440576
+    - c
+    - code_8005C0A4_06B900
+  - - 440640
+    - c
+    - code_8005C0A4_06B940
+  - - 441092
+    - c
+    - code_8005C0A4_06BB04
+  - - 441276
+    - c
+    - code_8005C0A4_06BBBC
+  - - 441712
+    - c
+    - code_8005C0A4_06BD70
+  - - 442168
+    - c
+    - code_8005C0A4_06BF38
+  - - 442176
+    - c
+    - code_8005C0A4_06BF40
+  - - 442704
+    - c
+    - code_8005C0A4_06C150
+  - - 442784
+    - c
+    - code_8005C0A4_06C1A0
+  - - 442952
+    - c
+    - code_8005C0A4_06C248
+  - - 442976
+    - c
+    - code_8005C0A4_06C260
+  - - 443032
+    - c
+    - code_8005C0A4_06C298
+  - - 443100
+    - c
+    - code_8005C0A4_06C2DC
+  - - 443836
+    - c
+    - code_8005C0A4_06C5BC
+  - - 444192
+    - c
+    - code_8005C0A4_06C720
+  - - 444672
+    - c
+    - code_8005C0A4_06C900
+  - - 444868
+    - c
+    - code_8005C0A4_06C9C4
+  - - 445596
+    - c
+    - code_8005C0A4_06CC9C
+  - - 445696
+    - c
+    - code_8005C0A4_06CD00
+  - - 446736
+    - c
+    - code_8005C0A4_06D110
+  - - 447196
+    - c
+    - code_8005C0A4_06D2DC
+  - - 447616
+    - c
+    - code_8005C0A4_06D480
+  - - 447836
+    - c
+    - code_8005C0A4_06D55C
+  - - 448032
+    - c
+    - code_8005C0A4_06D620
+  - - 448780
+    - c
+    - code_8005C0A4_06D90C
+  - - 448800
+    - c
+    - code_8005C0A4_06D920
+  - - 449372
+    - c
+    - code_8005C0A4_06DB5C
+  - - 450772
+    - c
+    - code_8005C0A4_06E0D4
+  - - 451012
+    - c
+    - code_8005C0A4_06E1C4
+  - - 451276
+    - c
+    - code_8005C0A4_06E2CC
+  - - 451348
+    - c
+    - code_8005C0A4_06E314
+  - - 451364
+    - c
+    - code_8005C0A4_06E324
+  - - 453068
+    - c
+    - code_8005C0A4_06E9CC
+  - - 453276
+    - c
+    - code_8005C0A4_06EA9C
+  - - 453472
+    - c
+    - code_8005C0A4_06EB60
+  - - 453952
+    - c
+    - code_8005C0A4_06ED40
+  - - 454592
+    - c
+    - code_8005C0A4_06EFC0
+  - - 455144
+    - c
+    - code_8005C0A4_06F1E8
+  - - 455376
+    - c
+    - code_8005C0A4_06F2D0
+  - - 455644
+    - c
+    - code_8005C0A4_06F3DC
+  - - 455900
+    - c
+    - code_8005C0A4_06F4DC
+  - - 456172
+    - c
+    - code_8005C0A4_06F5EC
+  - - 456480
+    - c
+    - code_8005C0A4_06F720
+  - - 456656
+    - c
+    - code_8005C0A4_06F7D0
+  - - 456828
+    - c
+    - code_8005C0A4_06F87C
+  - - 457136
+    - c
+    - code_8005C0A4_06F9B0
+  - - 457192
+    - c
+    - code_8005C0A4_06F9E8
+  - - 457728
+    - c
+    - code_8005C0A4_06FC00
+  - - 457824
+    - c
+    - code_8005C0A4_06FC60
+  - - 458348
+    - c
+    - code_8005C0A4_06FE6C
+  - - 458400
+    - c
+    - code_8005C0A4_06FEA0
+  - - 458432
+    - c
+    - code_8005C0A4_06FEC0
+  - - 458528
+    - c
+    - code_8005C0A4_06FF20
+  - - 458560
+    - c
+    - code_8005C0A4_06FF40
+  - - 458624
+    - c
+    - code_8005C0A4_06FF80
+  - - 458656
+    - c
+    - code_8005C0A4_06FFA0
+  - - 458688
+    - c
+    - code_8005C0A4_06FFC0
+  - - 458848
+    - c
+    - code_8005C0A4_070060
+  - - 458880
+    - c
+    - code_8005C0A4_070080
+  - - 458976
+    - c
+    - code_8005C0A4_0700E0
+  - - 459392
+    - c
+    - code_8005C0A4_070280
+  - - 459456
+    - c
+    - code_8005C0A4_0702C0
+  - - 459520
+    - c
+    - code_8005C0A4_070300
+  - - 459712
+    - c
+    - code_8005C0A4_0703C0
+  - - 459744
+    - c
+    - code_8005C0A4_0703E0
+  - - 459840
+    - c
+    - code_8005C0A4_070440
+  - - 459872
+    - c
+    - code_8005C0A4_070460
+  - - 460032
+    - c
+    - code_8005C0A4_070500
+  - - 460352
+    - c
+    - code_8005C0A4_070640
+  - - 460384
+    - c
+    - code_8005C0A4_070660
+  - - 460892
+    - c
+    - code_8005C0A4_07085C
+  - - 461072
+    - c
+    - code_8005C0A4_070910
+  - - 461280
+    - c
+    - code_8005C0A4_0709E0
+  - - 461440
+    - c
+    - code_8005C0A4_070A80
+  - - 461524
+    - c
+    - code_8005C0A4_070AD4
+  - - 461840
+    - c
+    - code_8005C0A4_070C10
+  - - 461936
+    - c
+    - code_8005C0A4_070C70
+  - - 462208
+    - c
+    - code_8005C0A4_070D80
+  - - 462240
+    - c
+    - code_8005C0A4_070DA0
+  - - 462560
+    - c
+    - code_8005C0A4_070EE0
+  - - 463196
+    - c
+    - code_8005C0A4_07115C
+  - - 463360
+    - c
+    - code_8005C0A4_071200
+  - - 463808
+    - c
+    - code_8005C0A4_0713C0
+  - - 464396
+    - c
+    - code_8005C0A4_07160C
+  - - 464812
+    - c
+    - code_8005C0A4_0717AC
+  - - 465024
+    - c
+    - code_8005C0A4_071880
+  - - 465216
+    - c
+    - code_8005C0A4_071940
+  - - 465344
+    - c
+    - code_8005C0A4_0719C0
+  - - 465440
+    - c
+    - code_8005C0A4_071A20
+  - - 466272
+    - c
+    - code_8005C0A4_071D60
+  - - 466304
+    - c
+    - code_8005C0A4_071D80
+  - - 466752
+    - c
+    - code_8005C0A4_071F40
+  - - 467232
+    - c
+    - code_8005C0A4_072120
+  - - 468416
+    - c
+    - code_8005C0A4_0725C0
+  - - 468480
+    - c
+    - code_8005C0A4_072600
+  - - 468576
+    - c
+    - code_8005C0A4_072660
+  - - 468672
+    - c
+    - code_8005C0A4_0726C0
+  - - 469088
+    - c
+    - code_8005C0A4_072860
+  - - 469184
+    - c
+    - code_8005C0A4_0728C0
+  - - 469728
+    - c
+    - code_8005C0A4_072AE0
+  - - 471232
+    - c
+    - code_8005C0A4_0730C0
+  - - 471936
+    - c
+    - code_8005C0A4_073380
+  - - 473036
+    - c
+    - code_8005C0A4_0737CC
+  - - 473380
+    - c
+    - code_8005C0A4_073924
+  - - 474080
+    - c
+    - code_8005C0A4_073BE0
+  - - 474176
+    - c
+    - code_8005C0A4_073C40
+  - - 474368
+    - c
+    - code_8005C0A4_073D00
+  - - 474656
+    - c
+    - code_8005C0A4_073E20
+  - - 474720
+    - c
+    - code_8005C0A4_073E60
+  - - 475072
+    - c
+    - code_8005C0A4_073FC0
+  - - 475232
+    - c
+    - code_8005C0A4_074060
+  - - 476032
+    - c
+    - code_8005C0A4_074380
+  - - 476384
+    - c
+    - code_8005C0A4_0744E0
+  - - 476512
+    - c
+    - code_8005C0A4_074560
+  - - 476636
+    - c
+    - code_8005C0A4_0745DC
+  - - 479848
+    - c
+    - code_8005C0A4_075268
+  - - 482188
+    - c
+    - code_8005C0A4_075B8C
+  - - 482484
+    - c
+    - code_8005C0A4_075CB4
+  - - 482528
+    - c
+    - code_8005C0A4_075CE0
+  - - 482656
+    - c
+    - code_8005C0A4_075D60
+  - - 483136
+    - c
+    - code_8005C0A4_075F40
+  - - 483240
+    - c
+    - code_8005C0A4_075FA8
+  - - 483380
+    - c
+    - code_8005C0A4_076034
+  - - 483516
+    - c
+    - code_8005C0A4_0760BC
+  - - 484324
+    - c
+    - code_8005C0A4_0763E4
+  - - 485448
+    - c
+    - code_8005C0A4_076848
+  - - 485592
+    - c
+    - code_8005C0A4_0768D8
+  - - 485944
+    - c
+    - code_8005C0A4_076A38
+  - - 486216
+    - c
+    - code_8005C0A4_076B48
+  - - 486328
+    - c
+    - code_8005C0A4_076BB8
+  - - 486808
+    - c
+    - code_8005C0A4_076D98
+  - - 486836
+    - c
+    - code_8005C0A4_076DB4
+  - - 487020
+    - c
+    - code_8005C0A4_076E6C
+  - - 487108
+    - c
+    - code_8005C0A4_076EC4
+  - - 487212
+    - c
+    - code_8005C0A4_076F2C
+  - - 487408
+    - c
+    - code_8005C0A4_076FF0
+  - - 487680
+    - c
+    - code_8005C0A4_077100
+  - - 488140
+    - c
+    - code_8005C0A4_0772CC
+  - - 488548
+    - c
+    - code_8005C0A4_077464
+  - - 488692
+    - c
+    - code_8005C0A4_0774F4
+  - - 488996
+    - c
+    - code_8005C0A4_077624
+  - - 489452
+    - c
+    - code_8005C0A4_0777EC
+  - - 489508
+    - c
+    - code_8005C0A4_077824
+  - - 489688
+    - c
+    - code_8005C0A4_0778D8
+  - - 489900
+    - c
+    - code_8005C0A4_0779AC
+  - - 490384
+    - c
+    - code_8005C0A4_077B90
+  - - 490496
+    - c
+    - code_8005C0A4_077C00
+  - - 490792
+    - c
+    - code_8005C0A4_077D28
+  - - 491068
+    - c
+    - code_8005C0A4_077E3C
+  - - 491100
+    - c
+    - code_8005C0A4_077E5C
+  - - 491168
+    - c
+    - code_8005C0A4_077EA0
+  - - 491328
+    - c
+    - code_8005C0A4_077F40
+  - - 491424
+    - c
+    - code_8005C0A4_077FA0
+  - - 491552
+    - c
+    - code_8005C0A4_078020
+  - - 491744
+    - c
+    - code_8005C0A4_0780E0
+  - - 491904
+    - c
+    - code_8005C0A4_078180
+  - - 492064
+    - c
+    - code_8005C0A4_078220
+  - - 492096
+    - c
+    - code_8005C0A4_078240
+  - - 492812
+    - c
+    - code_8005C0A4_07850C
+  - - 493244
+    - c
+    - code_8005C0A4_0786BC
+  - - 493288
+    - c
+    - code_8005C0A4_0786E8
+  - - 493312
+    - c
+    - code_8005C0A4_078700
+  - - 493396
+    - c
+    - code_8005C0A4_078754
+  - - 493460
+    - c
+    - code_8005C0A4_078794
+  - - 493532
+    - c
+    - code_8005C0A4_0787DC
+  - - 493608
+    - c
+    - code_8005C0A4_078828
+  - - 494048
+    - c
+    - code_8005C0A4_0789E0
+  - - 494112
+    - c
+    - code_8005C0A4_078A20
+  - - 494428
+    - c
+    - code_8005C0A4_078B5C
+  - - 494816
+    - c
+    - code_8005C0A4_078CE0
+  - - 494880
+    - c
+    - code_8005C0A4_078D20
+  - - 496396
+    - c
+    - code_8005C0A4_07930C
+  - - 496608
+    - c
+    - code_8005C0A4_0793E0
+  - - 497636
+    - c
+    - code_8005C0A4_0797E4
+  - - 498276
+    - c
+    - code_8005C0A4_079A64
+  - - 499376
+    - c
+    - code_8005C0A4_079EB0
+  - - 499892
+    - c
+    - code_8005C0A4_07A0B4
+  - - 500428
+    - c
+    - code_8005C0A4_07A2CC
+  - - 500796
+    - c
+    - code_8005C0A4_07A43C
+  - - 501164
+    - c
+    - code_8005C0A4_07A5AC
+  - - 501320
+    - c
+    - code_8005C0A4_07A648
+  - - 501964
+    - c
+    - code_8005C0A4_07A8CC
+  - - 502176
+    - c
+    - code_8005C0A4_07A9A0
+  - - 502340
+    - c
+    - code_8005C0A4_07AA44
+  - - 503516
+    - c
+    - code_8005C0A4_07AEDC
+  - - 503700
+    - c
+    - code_8005C0A4_07AF94
+  - - 503876
+    - c
+    - code_8005C0A4_07B044
+  - - 504016
+    - c
+    - code_8005C0A4_07B0D0
+  - - 504108
+    - c
+    - code_8005C0A4_07B12C
+  - - 504200
+    - c
+    - code_8005C0A4_07B188
+  - - 504288
+    - c
+    - code_8005C0A4_07B1E0
+  - - 504320
+    - c
+    - code_8005C0A4_07B200
+  - - 506496
+    - c
+    - code_8005C0A4_07BA80
+  - - 506924
+    - c
+    - code_8005C0A4_07BC2C
+  - - 507328
+    - c
+    - code_8005C0A4_07BDC0
+  - - 507392
+    - c
+    - code_8005C0A4_07BE00
+  - - 507768
+    - c
+    - code_8005C0A4_07BF78
+  - - 508112
+    - c
+    - code_8005C0A4_07C0D0
+  - - 508544
+    - c
+    - code_8005C0A4_07C280
+  - - 508704
+    - c
+    - code_8005C0A4_07C320
+  - - 509408
+    - c
+    - code_8005C0A4_07C5E0
+  - - 509440
+    - c
+    - code_8005C0A4_07C600
+  - - 509600
+    - c
+    - code_8005C0A4_07C6A0
+  - - 509632
+    - c
+    - code_8005C0A4_07C6C0
+  - - 509664
+    - c
+    - code_8005C0A4_07C6E0
+  - - 509984
+    - c
+    - code_8005C0A4_07C820
+  - - 510100
+    - c
+    - code_8005C0A4_07C894
+  - - 510176
+    - c
+    - code_8005C0A4_07C8E0
+  - - 510624
+    - c
+    - code_8005C0A4_07CAA0
+  - - 510704
+    - c
+    - code_8005C0A4_07CAF0
+  - - 510756
+    - c
+    - code_8005C0A4_07CB24
+  - - 510780
+    - c
+    - code_8005C0A4_07CB3C
+  - - 510796
+    - c
+    - code_8005C0A4_07CB4C
+  - - 510840
+    - c
+    - code_8005C0A4_07CB78
+  - - 510976
+    - c
+    - code_8005C0A4_07CC00
+  - - 511040
+    - c
+    - code_8005C0A4_07CC40
+  - - 511132
+    - c
+    - code_8005C0A4_07CC9C
+  - - 511852
+    - c
+    - code_8005C0A4_07CF6C
+  - - 512004
+    - c
+    - code_8005C0A4_07D004
+  - - 512348
+    - c
+    - code_8005C0A4_07D15C
+  - - 513088
+    - c
+    - code_8005C0A4_07D440
+  - - 513112
+    - c
+    - code_8005C0A4_07D458
+  - - 513180
+    - c
+    - code_8005C0A4_07D49C
+  - - 513248
+    - c
+    - code_8005C0A4_07D4E0
+  - - 513348
+    - c
+    - code_8005C0A4_07D544
+  - - 536992
+    - rodata
+    - code_8005C0A4_data_831A0
+  - - 545184
+    - c
+    - code_8005C0A4_text_851A0
+  exclusive_ram_id: load_000570A4
+- name: raw_slot_00
+  type: code
+  start: 560448
+  vram: 2147484672
+  subsegments:
+  - - 560448
+    - c
+    - raw_slot_00_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_00
+  symbol_name_format_no_rom: $VRAM_raw_slot_00
+- type: bin
+  start: 560640
+- name: raw_slot_01
+  type: code
+  start: 562112
+  vram: 2147484672
+  subsegments:
+  - - 562112
+    - c
+    - raw_slot_01_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_01
+  symbol_name_format_no_rom: $VRAM_raw_slot_01
+- type: bin
+  start: 563940
+- name: raw_slot_02
+  type: code
+  start: 564832
+  vram: 2147484672
+  subsegments:
+  - - 564832
+    - c
+    - raw_slot_02_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_02
+  symbol_name_format_no_rom: $VRAM_raw_slot_02
+- type: bin
+  start: 565024
+- name: raw_slot_03
+  type: code
+  start: 569376
+  vram: 2147484672
+  subsegments:
+  - - 569376
+    - c
+    - raw_slot_03_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_03
+  symbol_name_format_no_rom: $VRAM_raw_slot_03
+- type: bin
+  start: 573684
+- name: raw_slot_04
+  type: code
+  start: 575072
+  vram: 2147484672
+  subsegments:
+  - - 575072
+    - c
+    - raw_slot_04_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_04
+  symbol_name_format_no_rom: $VRAM_raw_slot_04
+- type: bin
+  start: 578016
+- name: raw_slot_05
+  type: code
+  start: 579552
+  vram: 2147484672
+  subsegments:
+  - - 579552
+    - c
+    - raw_slot_05_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_05
+  symbol_name_format_no_rom: $VRAM_raw_slot_05
+- type: bin
+  start: 581600
+- name: raw_slot_06
+  type: code
+  start: 583136
+  vram: 2147484672
+  subsegments:
+  - - 583136
+    - c
+    - raw_slot_06_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_06
+  symbol_name_format_no_rom: $VRAM_raw_slot_06
+- type: bin
+  start: 583328
+- name: raw_slot_07
+  type: code
+  start: 585760
+  vram: 2147484672
+  subsegments:
+  - - 585760
+    - c
+    - raw_slot_07_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_07
+  symbol_name_format_no_rom: $VRAM_raw_slot_07
+- type: bin
+  start: 592692
+- name: raw_slot_08
+  type: code
+  start: 594528
+  vram: 2147484672
+  subsegments:
+  - - 594528
+    - c
+    - raw_slot_08_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_08
+  symbol_name_format_no_rom: $VRAM_raw_slot_08
+- type: bin
+  start: 597208
+- name: raw_slot_09
+  type: code
+  start: 599904
+  vram: 2147484672
+  subsegments:
+  - - 599904
+    - c
+    - raw_slot_09_00
+  - - 600264
+    - bin
+    - raw_slot_09_gap_1
+  - - 600708
+    - c
+    - raw_slot_09_01
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_09
+  symbol_name_format_no_rom: $VRAM_raw_slot_09
+- type: bin
+  start: 604744
+- name: raw_slot_10
+  type: code
+  start: 605760
+  vram: 2147484672
+  subsegments:
+  - - 605760
+    - c
+    - raw_slot_10_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_10
+  symbol_name_format_no_rom: $VRAM_raw_slot_10
+- type: bin
+  start: 606200
+- name: raw_slot_11
+  type: code
+  start: 608640
+  vram: 2147484672
+  subsegments:
+  - - 608640
+    - c
+    - raw_slot_11_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_11
+  symbol_name_format_no_rom: $VRAM_raw_slot_11
+- type: bin
+  start: 608840
+- name: raw_slot_12
+  type: code
+  start: 612192
+  vram: 2147484672
+  subsegments:
+  - - 612192
+    - c
+    - raw_slot_12_00
+  - - 612376
+    - c
+    - raw_slot_12_00_095818
+  - - 612384
+    - c
+    - raw_slot_12_01
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_12
+  symbol_name_format_no_rom: $VRAM_raw_slot_12
+- type: bin
+  start: 616456
+- name: raw_slot_13
+  type: code
+  start: 617888
+  vram: 2147484672
+  subsegments:
+  - - 617888
+    - c
+    - raw_slot_13_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_13
+  symbol_name_format_no_rom: $VRAM_raw_slot_13
+- type: bin
+  start: 618064
+- name: raw_slot_14
+  type: code
+  start: 621856
+  vram: 2147484672
+  subsegments:
+  - - 621856
+    - c
+    - raw_slot_14_00
+  - - 622120
+    - bin
+    - raw_slot_14_gap_1
+  - - 622180
+    - c
+    - raw_slot_14_01
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_14
+  symbol_name_format_no_rom: $VRAM_raw_slot_14
+- type: bin
+  start: 626496
+- name: raw_slot_15
+  type: code
+  start: 627456
+  vram: 2147484672
+  subsegments:
+  - - 627456
+    - c
+    - raw_slot_15_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_15
+  symbol_name_format_no_rom: $VRAM_raw_slot_15
+- type: bin
+  start: 627640
+- name: raw_slot_16
+  type: code
+  start: 633056
+  vram: 2147484672
+  subsegments:
+  - - 633056
+    - c
+    - raw_slot_16_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_16
+  symbol_name_format_no_rom: $VRAM_raw_slot_16
+- type: bin
+  start: 633256
+- name: raw_slot_17
+  type: code
+  start: 635552
+  vram: 2147484672
+  subsegments:
+  - - 635552
+    - c
+    - raw_slot_17_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_17
+  symbol_name_format_no_rom: $VRAM_raw_slot_17
+- type: bin
+  start: 636820
+- name: raw_slot_18
+  type: code
+  start: 642560
+  vram: 2147484672
+  subsegments:
+  - - 642560
+    - c
+    - raw_slot_18_00
+  - - 643000
+    - bin
+    - raw_slot_18_gap_1
+  - - 643008
+    - c
+    - raw_slot_18_01
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_18
+  symbol_name_format_no_rom: $VRAM_raw_slot_18
+- type: bin
+  start: 643820
+- name: raw_slot_19
+  type: code
+  start: 647008
+  vram: 2147484672
+  subsegments:
+  - - 647008
+    - c
+    - raw_slot_19_00
+  - - 647200
+    - bin
+    - raw_slot_19_gap_1
+  - - 647208
+    - c
+    - raw_slot_19_01
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_19
+  symbol_name_format_no_rom: $VRAM_raw_slot_19
+- type: bin
+  start: 651992
+- name: raw_slot_20
+  type: code
+  start: 661632
+  vram: 2147484672
+  subsegments:
+  - - 661632
+    - c
+    - raw_slot_20_00
+  - - 661824
+    - bin
+    - raw_slot_20_gap_1
+  - - 661832
+    - c
+    - raw_slot_20_01
+  - - 668168
+    - c
+    - raw_slot_20_01_0A3208
+  - - 670028
+    - c
+    - raw_slot_20_02
+  - - 676932
+    - bin
+    - raw_slot_20_gap_3
+  - - 680432
+    - c
+    - raw_slot_20_03
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_20
+  symbol_name_format_no_rom: $VRAM_raw_slot_20
+- type: bin
+  start: 681340
+- name: raw_slot_21
+  type: code
+  start: 685024
+  vram: 2147484672
+  subsegments:
+  - - 685024
+    - c
+    - raw_slot_21_00
+  exclusive_ram_id: raw_slot_80000400
+  symbol_name_format: $VRAM_raw_slot_21
+  symbol_name_format_no_rom: $VRAM_raw_slot_21
+- type: bin
+  start: 685216
+- - 12582912
