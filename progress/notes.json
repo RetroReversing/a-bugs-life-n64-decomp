@@ -6353,14 +6353,6 @@
   "score_after": 83993
  },
  {
-  "function": "func_80067610",
-  "text": "Profile probe: this saved C scores 16421 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 40722 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "manual-48040b7d0b124a2d",
-  "created_at": 1796567136.148496,
-  "score_before": 40722,
-  "score_after": 16421
- },
- {
   "function": "func_80000C3C_raw_slot_07",
   "text": "Profile probe: this saved C scores 30903 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (109 functions of this project were built with it), 37113 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "manual-cb7a13d96fa34666",
@@ -10059,14 +10051,6 @@
   "created_at": 1796592881.544455,
   "score_before": 23791,
   "score_after": 23791
- },
- {
-  "function": "func_80067610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session (huge, ~100 temps). Structure: loop of 8 over entries of stride 0x344 (D_801D2370 base); inner loop over (count-1) segments stride 0x10; two identical blocks (use of EA27C+0x20 vs +0x28 offsets) that build GBI display-list quads. Best saved score 15431 is under sn-n64-272-0001 -mgas -meb -mhard-float, so the real compiler is likely SN, not gcc-kmc. Next step: start from the saved 15431 C with try_compiler sn-n64-272-0001, fold the duplicated quad-emit block into a loop/macro, and replace __repair_field_* with a real vec3 struct.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796592899.153168,
-  "score_before": 18036,
-  "score_after": 18036
  },
  {
   "function": "func_80034D30",
@@ -14188,15 +14172,6 @@
   "score_after": 3893
  },
  {
-  "function": "func_80067610",
-  "text": "Rechecked 18036 under kmc; 6 local repairs (signedness, decl order, lifetimes, constant/address temps) gave no gain. Frame is 0x98 vs target 0xa8. Next step: rewrite by hand with an entry struct (stride 0x344) and gSP macros instead of patching the m2c draft.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796678492.125084,
-  "score_before": 19089,
-  "score_after": 18036,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
- },
- {
   "function": "func_80012584",
   "text": "Current verified baseline 920 (KMC; sn-n64-272-0001 gives 760 on the same C, diagnostic only). Giving final func_80048338 its own `flag` local (not reusing i) = 930 but removes i's $a0 preference (i then $a1; target $a2). Moving `m = ptr` inside the count>=0 block = 995 but improves the table region (target does s0 += 0x14 in place). FIXUP: target base in $a0, res in $v0; `res = rec->data + base` = 1770, declaration reorder = 940. Next step: under sn-n64-272-0001, try the flag local + table variant together via compiler_experiments.",
   "by": "claude-sonnet-9",
@@ -16490,14 +16465,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_80067610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (very large ribbon/trail renderer, claim brief exceeds output limits). Saved candidate is still raw m2c. Next step: rewrite with a struct array (stride 0x344, base D_801D2370, 0x10-byte points at +0x44) and a Vtx struct instead of M2C_FIELD offsets; the two half-quad blocks are likely one macro/inline.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796778179.869946,
-  "score_before": 18036,
-  "score_after": 18036
- },
- {
   "function": "func_8005F2C8",
   "text": "1071-insn display-list emitter, still ~50% after 100+ attempts; permuting the m2c draft is unproductive. Rechecked draft (dead_count increments removed): 53128; frame 0x108 vs target 0xf8, 44 insns short, target reloads D_8008A700/D_801E0030/D_801E1EEC far more than the draft (draft caches them in locals). Next step: rewrite from scratch with GBI-macro style Gfx/Vtx writes and a 0x20-byte struct array at D_801E0020 indexed by i, accessing fields directly instead of temps.",
   "by": "claude-sonnet-9",
@@ -17844,14 +17811,6 @@
   "score_after": 180
  },
  {
-  "function": "func_80067610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: very large ribbon/trail renderer with only an m2c draft (score 40722). Choosing a smaller function.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796786363.804086,
-  "score_before": 18036,
-  "score_after": 18036
- },
- {
   "function": "func_8005F2C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: very large display-list function (m2c draft only, score ~52000) too big for this session's context; the claim brief exceeds the tool output limit. Next step: build with proper Gfx macros (gDP* / gSP*) rather than raw field stores, starting from the sn-n64-272-0001 candidate noted in the brief.",
   "by": "claude-sonnet-9",
@@ -17964,14 +17923,6 @@
   "created_at": 1796787522.101413,
   "score_before": 16035,
   "score_after": 16035
- },
- {
-  "function": "func_80067610",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: very large function (nested loop emitting two quads) whose candidate is a raw m2c draft; moved on. Untested next step: write the segment structs (stride 0x344 entries at D_801D2370, 0x10-byte points) before compiling.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796787536.161052,
-  "score_before": 18036,
-  "score_after": 18036
  },
  {
   "function": "func_8005E438",
@@ -18132,15 +18083,6 @@
   "score_before": 16035,
   "score_after": 16035,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
- },
- {
-  "function": "func_80067610",
-  "text": "Current kmc draft rechecked at 40722 (1043 target vs 962 insns; frame 0xa8 vs 0x98). Saved sn-n64-272-0001 attempt scores 15431, far closer, so check that profile first. Next step (untested): type D_801D2370 as struct array (stride 0x344, 0x10-byte points) instead of D_801D23xx+offset byte-pointer arithmetic; target reloads via lui/addu $at,$s3.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796788545.043466,
-  "score_before": 18036,
-  "score_after": 18036,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
  },
  {
   "function": "func_8005F2C8",
@@ -19859,15 +19801,6 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:931b97aac7e2839242b899e9e54ebd8b006e98c3d4c601d19e144778b1ec3cb8"
  },
  {
-  "function": "func_80067610",
-  "text": "Durable stock SN 0001 best 1993, ordinary attempt 193273559510, source SHA-256 c4006b9a8dd8ee632b82e19db7484faf5d2b6e1f4ff27775376ee57edfd76699. Recipe -G0 -mips3 -O2 -mgas -meb -mhard-float. ROM 1043 words, linked 1043, all eight true JAL locations and targets exactly native. Target SHA 977df68832e740cfdf8669130944212fe003cb2850d5086a16056d44c9f12677, canonical linked SHA 469a3589464b3a51de10d6b49205e077e32bc6a8f6602ebdecbe63fb32c2af13.\n\nBoth 96-word GPU corridors have byte-exact command/publication prefixes through the initial X and preserve five native root reads, four GFX SWs, 12 Work LHUs, 28 vertex SHs, six publications and original values. Remaining per-packet differences are hard UV store colors and one adjacent end-cursor ADDIU/RG literal swap. Actual projection calls at 80067DB4/800682B8 now have native fifth Work root sample phase (t0 LUI/LW, +0x10 outgoing SW), original seventh outgoing +0x18 delay and canonical input/output semantics. Original v0 projection depth is produced by signed averaging and direct SH in the native callee despite the separate nominal five-arg/void matched callee source. Preserve native seven caller args and returned v0.\n\nMain residual is coloring plus frame: native 0xA8, candidate 0x90. True outgoing +0x10/+0x14/+0x18 and translation +0x20/+0x24/+0x28 align. Real projection pointer homes native +0x40/+0x44 versus +0x30/+0x34. Main used homes +0x10 until next-point native +0x7C/candidate +0x64. No native data access in the gaps. Do not invent padding. Runtime role map native scratch s0\u2192s4, outer s3\u2192s5, point s6\u2192s7, incoming view s7\u2192s6. Modulo role and verified frame mapping, 485 native words at 8006773C\u201380067ED0 and 191 at 800680D8\u2013800683D4 are logically the same stream, aside from the known two argument home ADDIU offsets per projection. Byte-invariant stock dumps show true view p73 weighted refs/live 37/766 vs true point p117 30/516; both conflict and prior priority chooses s6/s7 opposite native. Local UV p82\u201389 consume s0\u2013s3 before global scratch selection, so ordinary scope/width changes did not improve the residual.\n\nControls to avoid repeating: both genuine UV endpoints in-place reach scratch s0 at 4093, real U-only endpoint in-place reaches stride s3 and U1 s5 at 2643. Both lose one native texture page argument MOVE per call and displace later anchors. Current quotient/scale/cursor/spelling fixes first signed X branch delay at 1993; remaining original radius MOVE and pre-read X SRA positions do not follow from direct signed /16 or /512 (both exact canonical parity). Clean range-only scalar removed inherited destination-dead SW to +0x24 in 5803 relative to 5718 and shifted seven latent JAL PCs \u22124; actual later translation effects unchanged. Verified first incoming row explicit modulo-32 arithmetic, exact four-s16 texture helper declaration, first actual descriptor u8 dimensions, first signed-short start UV, genuine fourth-vertex object, Gfx pointer and normal projection-local pair all tie canonical bytes. Aggregate Gfx adds 8 alien stack accesses, and changing signed X LHS + RHS lets CSE erase original real roots; retain tested unsigned LHS/signed RHS cast. No artifact or padding should be added for score.",
-  "by": "manual-8d48defd26ca4463",
-  "created_at": 1797072689.616253,
-  "score_before": 12366,
-  "score_after": 1993,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
- },
- {
   "function": "osAiSetFrequency",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 296-byte function fingerprint d8cf6e84301c0486c6f30fe03b3a2d816081f0fd; one name across selected SDK signatures, unique target fingerprint. Libraries: LIB 2.0H / LIBGULTR.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; built in / decompals/ultralib e24c836796df; libUltra 2.0H; libultra 2.0H / LIBGULTRA.A / sha256:a208d80b8f279749e2aa2b155bbd9ccbb101e9f5175787dbaf10b0d372fd7413; libultra 2.0H / LIBGULTRA_ROM.A / sha256:57ddc0a4d24548bbf301ad8bb9de60a69e9e79f84fc1024d8e634cac5c048629. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -20087,5 +20020,72 @@
   "score_before": 2015,
   "score_after": 0,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:6fcb4af100071e60a1a17d41d42de2b1feee46bec714f7dde66d24e4a395f944"
+ },
+ {
+  "function": "func_80067610",
+  "text": "Profile probe: this saved C scores 16421 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 40722 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "manual-48040b7d0b124a2d",
+  "created_at": 1796567136.148496,
+  "score_before": 40722,
+  "score_after": 16421
+ },
+ {
+  "function": "func_80067610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session (huge, ~100 temps). Structure: loop of 8 over entries of stride 0x344 (D_801D2370 base); inner loop over (count-1) segments stride 0x10; two identical blocks (use of EA27C+0x20 vs +0x28 offsets) that build GBI display-list quads. Best saved score 15431 is under sn-n64-272-0001 -mgas -meb -mhard-float, so the real compiler is likely SN, not gcc-kmc. Next step: start from the saved 15431 C with try_compiler sn-n64-272-0001, fold the duplicated quad-emit block into a loop/macro, and replace __repair_field_* with a real vec3 struct.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796592899.153168,
+  "score_before": 18036,
+  "score_after": 18036
+ },
+ {
+  "function": "func_80067610",
+  "text": "Rechecked 18036 under kmc; 6 local repairs (signedness, decl order, lifetimes, constant/address temps) gave no gain. Frame is 0x98 vs target 0xa8. Next step: rewrite by hand with an entry struct (stride 0x344) and gSP macros instead of patching the m2c draft.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796678492.125084,
+  "score_before": 19089,
+  "score_after": 18036,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
+ },
+ {
+  "function": "func_80067610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (very large ribbon/trail renderer, claim brief exceeds output limits). Saved candidate is still raw m2c. Next step: rewrite with a struct array (stride 0x344, base D_801D2370, 0x10-byte points at +0x44) and a Vtx struct instead of M2C_FIELD offsets; the two half-quad blocks are likely one macro/inline.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796778179.869946,
+  "score_before": 18036,
+  "score_after": 18036
+ },
+ {
+  "function": "func_80067610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: very large ribbon/trail renderer with only an m2c draft (score 40722). Choosing a smaller function.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796786363.804086,
+  "score_before": 18036,
+  "score_after": 18036
+ },
+ {
+  "function": "func_80067610",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: very large function (nested loop emitting two quads) whose candidate is a raw m2c draft; moved on. Untested next step: write the segment structs (stride 0x344 entries at D_801D2370, 0x10-byte points) before compiling.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796787536.161052,
+  "score_before": 18036,
+  "score_after": 18036
+ },
+ {
+  "function": "func_80067610",
+  "text": "Current kmc draft rechecked at 40722 (1043 target vs 962 insns; frame 0xa8 vs 0x98). Saved sn-n64-272-0001 attempt scores 15431, far closer, so check that profile first. Next step (untested): type D_801D2370 as struct array (stride 0x344, 0x10-byte points) instead of D_801D23xx+offset byte-pointer arithmetic; target reloads via lui/addu $at,$s3.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796788545.043466,
+  "score_before": 18036,
+  "score_after": 18036,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
+ },
+ {
+  "function": "func_80067610",
+  "text": "Durable stock SN 0001 best 1993, ordinary attempt 193273559510, source SHA-256 c4006b9a8dd8ee632b82e19db7484faf5d2b6e1f4ff27775376ee57edfd76699. Recipe -G0 -mips3 -O2 -mgas -meb -mhard-float. ROM 1043 words, linked 1043, all eight true JAL locations and targets exactly native. Target SHA 977df68832e740cfdf8669130944212fe003cb2850d5086a16056d44c9f12677, canonical linked SHA 469a3589464b3a51de10d6b49205e077e32bc6a8f6602ebdecbe63fb32c2af13.\n\nBoth 96-word GPU corridors have byte-exact command/publication prefixes through the initial X and preserve five native root reads, four GFX SWs, 12 Work LHUs, 28 vertex SHs, six publications and original values. Remaining per-packet differences are hard UV store colors and one adjacent end-cursor ADDIU/RG literal swap. Actual projection calls at 80067DB4/800682B8 now have native fifth Work root sample phase (t0 LUI/LW, +0x10 outgoing SW), original seventh outgoing +0x18 delay and canonical input/output semantics. Original v0 projection depth is produced by signed averaging and direct SH in the native callee despite the separate nominal five-arg/void matched callee source. Preserve native seven caller args and returned v0.\n\nMain residual is coloring plus frame: native 0xA8, candidate 0x90. True outgoing +0x10/+0x14/+0x18 and translation +0x20/+0x24/+0x28 align. Real projection pointer homes native +0x40/+0x44 versus +0x30/+0x34. Main used homes +0x10 until next-point native +0x7C/candidate +0x64. No native data access in the gaps. Do not invent padding. Runtime role map native scratch s0\u2192s4, outer s3\u2192s5, point s6\u2192s7, incoming view s7\u2192s6. Modulo role and verified frame mapping, 485 native words at 8006773C\u201380067ED0 and 191 at 800680D8\u2013800683D4 are logically the same stream, aside from the known two argument home ADDIU offsets per projection. Byte-invariant stock dumps show true view p73 weighted refs/live 37/766 vs true point p117 30/516; both conflict and prior priority chooses s6/s7 opposite native. Local UV p82\u201389 consume s0\u2013s3 before global scratch selection, so ordinary scope/width changes did not improve the residual.\n\nControls to avoid repeating: both genuine UV endpoints in-place reach scratch s0 at 4093, real U-only endpoint in-place reaches stride s3 and U1 s5 at 2643. Both lose one native texture page argument MOVE per call and displace later anchors. Current quotient/scale/cursor/spelling fixes first signed X branch delay at 1993; remaining original radius MOVE and pre-read X SRA positions do not follow from direct signed /16 or /512 (both exact canonical parity). Clean range-only scalar removed inherited destination-dead SW to +0x24 in 5803 relative to 5718 and shifted seven latent JAL PCs \u22124; actual later translation effects unchanged. Verified first incoming row explicit modulo-32 arithmetic, exact four-s16 texture helper declaration, first actual descriptor u8 dimensions, first signed-short start UV, genuine fourth-vertex object, Gfx pointer and normal projection-local pair all tie canonical bytes. Aggregate Gfx adds 8 alien stack accesses, and changing signed X LHS + RHS lets CSE erase original real roots; retain tested unsigned LHS/signed RHS cast. No artifact or padding should be added for score.",
+  "by": "manual-8d48defd26ca4463",
+  "created_at": 1797072689.616253,
+  "score_before": 12366,
+  "score_after": 1993,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
  }
 ]

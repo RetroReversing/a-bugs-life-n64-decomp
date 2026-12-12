@@ -76051,6 +76051,104 @@
    "vram": 2147935840,
    "unit": "code_8005C0A4_069020",
    "mode": "rom"
+  },
+  "func_80067610": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "697c1e895fc840826fcb6a6f37411a2af6d6f47c"
+   },
+   "symbols_sha256": "fba139235a067ba7dd12be6adfcb72e8c423320cebeaa79dae39ce434e04a1e1",
+   "recorded_at": 1797091966.222181,
+   "attempt_id": 193273559738,
+   "source_sha256": "4450509a89fce841ecb54bf6b144ca5c6072cbda58e5e49b31b999659bf23ebb",
+   "header_sha256": "8f14abd49563af6036b601719e49749fc384a8a521a29e956b2338bb9d88ab34",
+   "context_version": 1,
+   "compiler": {
+    "toolchain": "sn-n64-272-0001",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0001",
+    "registry_sha256": "871cc0e356458594e5821cc10016a94e4ee1f0fd5e54dcfe30c9b2b4e1589940",
+    "install_sha256": "60745b28c3e547b54e1c7ce9dc16282f13a56fbd1d2c77c8a110ca1625e6a5a9",
+    "executables": {
+     "cc1n64.exe": "f19bab2b617b50ab949e437284f3e2a6b19fe69e6f2e9d54b2994e801bbb5179"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0001",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O2",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "compile invocation snapshot",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "697c1e895fc840826fcb6a6f37411a2af6d6f47c",
+     "game_code": "NBYE",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "effective_command": [
+     "/Users/a/Documents/GitHub/decompdecomp-rr/gateway/target/checkout/decomp-mcp-gateway",
+     "sn64",
+     "--cc",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1n64.exe",
+     "--cxx",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1pln64.exe",
+     "--cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cppn64.exe",
+     "--native-cpp",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
+     "--assembler",
+     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/asn64.exe",
+     "--converter",
+     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
+     "--runner",
+     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
+     "{src}",
+     "{obj}",
+     "{include}",
+     "-G0",
+     "-mips3",
+     "-O2",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "language": "c",
+    "context_unit": "",
+    "scoring_revision": "159f8294fbb2dab5490319d17aa62a52a3d014a542e9c0a65f66e7a861cadecd",
+    "context_sha256": "8f14abd49563af6036b601719e49749fc384a8a521a29e956b2338bb9d88ab34"
+   },
+   "target_sha256": "977df68832e740cfdf8669130944212fe003cb2850d5086a16056d44c9f12677",
+   "relocations_sha256": "b403132ed725d2ca57a2411688d39f20efc58ff93cc8b02335d727da5de8eb84",
+   "vram": 2147907088,
+   "unit": "code_8005C0A4_062330",
+   "mode": "rom"
   }
  },
  "sources": {
@@ -76897,7 +76995,8 @@
   "9895ae47550126210d78a2b8acb43d916181a853ec1ee1155336000eaa6fdfec": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern u8 D_80063CD2;\nextern s32 D_80084B04;\nextern s32 D_80092CC4;\nextern s32 D_8009BFFC;\nextern s32 D_801C48B8[];\n\nvoid func_8005DC00(void) {\n    u8 __repair_frame[8];\n    s32 var_v1;\n    u8 *var_a0;\n    u8 temp_a1;\n\n    var_a0 = &D_80063CD2;\n    if (D_80084B04 != 0) {\n        var_v1 = 0;\n        if (D_80084B04 > 0) {\n            do {\nloop_3:\n                var_a0 += 1;\n                if (M2C_FIELD(var_a0, u8 *, 0) != 0) {\n                    if (M2C_FIELD(var_a0, u8 *, 1) != 0) {\n                        goto loop_3;\n                    }\n                }\n                var_v1 += 1;\n                var_a0 += 2;\n            } while (var_v1 < D_80084B04);\n        }\n    }\n    D_80092CC4 = 0;\n    D_8009BFFC = 0;\n    if (*var_a0 != 0) {\n        do {\n            D_801C48B8[D_80092CC4] = var_a0;\n            D_80092CC4 += 1;\nloop_9:\n            temp_a1 = *var_a0;\n            var_a0 += 1;\n            if (temp_a1 >= 0x10 && temp_a1 <= 0x1F) {\n                D_8009BFFC |= 1 << (temp_a1 - 0x10);\n            }\n            if (*var_a0 != 0) {\n                goto loop_9;\n            }\n            var_a0 += 1;\n        } while (*var_a0 != 0);\n    }\n}\n",
   "3740c8803de5a4a3aebd19b23c1995448c4daaee7b33b8f220d5b1fa4165950b": "/* Partial candidate from function #910533066895 in project #212; rechecked locally. */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_801BE558;\n\nvoid func_80012260(u16 *arg0, s32 arg1) {\n    s32 var_a2;\n    u8 temp_v0;\n    u16 *temp;\n    s8 *temp2;\n\n    var_a2 = 0;\n    temp2 = (s8 *) arg0 + 8;\n    D_801BE558 = temp2;\n    temp = (u16 *) ((s8 *) arg0 + (((s16) *arg0 / 2) * 2));\n    do {\n        temp_v0 = M2C_FIELD(D_801BE558, u8 *, 0);\n        if (temp_v0 == 0xB8) {\n            var_a2 = 1;\n        }\n        if (temp_v0 == 4) {\n            M2C_FIELD(D_801BE558, s32 *, 4) = M2C_FIELD(D_801BE558, s32 *, 4) + (s32) temp - arg1;\n        }\n        D_801BE558 += 8;\n    } while (var_a2 == 0);\n}\n\n",
   "b245b77ac4d434f1891de876f0676d3ff3a444c2aad15dd29612a1ed9c6c12b2": "typedef struct Obj {\n    s32 type;\n    s32 x, y, z;\n    u8 pad10[0xC];\n    s32 vx;\n    s32 pad20;\n    s32 vz;\n    u8 pad28[0x20];\n    u8 unk48;\n    u8 unk49;\n    s16 unk4A;\n    u8 pad4C[0xE];\n    s16 unk5A;\n    s16 flags;\n    u8 pad5E[4];\n    s16 unk62;\n    u8 pad64[0xA];\n    s16 state;\n} Obj;\ntypedef struct { u8 pad0[0x24]; s16 owner; } Fx;\n\nextern void func_80018FE0(void *);\nextern void func_8001A0A8(void *);\nextern void func_80028DA0(Obj *, s32, s32);\nextern void func_8002B62C(Obj *);\nextern void func_8002BB3C(Obj *);\nextern Fx *func_8002D058(s32, s32, s32, s32, s32);\nextern Obj *D_8009B6F0[];\nextern u8 D_8009BB20[];\nextern u8 *D_801BE0DC;\nextern u8 D_801DDE90[];\nextern s16 D_801E1A26;\nextern s16 D_801E1A2C;\nextern u8 D_801EA260[];\n\nvoid func_800266A0(Obj *obj, s32 flags) {\n    s32 i, j;\n\n    if (flags & 1) {\n        if (obj->state == 0x3E6) {\n            s16 *count;\n\n            func_80018FE0(D_801EA260);\n            count = &D_801E1A26;\n            obj->unk62 = 0;\n            if (--*count == 0) {\n                func_8001A0A8(D_8009BB20);\n            }\n            func_8002D058(obj->x, obj->y, obj->z, 0x78, 0x19);\n            func_8002BB3C(obj);\n        } else {\n            func_8002B62C(obj);\n        }\n        if (obj->flags & 0x8000) {\n            func_8002D058(obj->x, obj->y - 0x1000, obj->z, 0x45, 0xD)->owner = (u8 *) obj - D_801DDE90;\n        } else {\n            s32 level = D_801E1A2C;\n\n            if ((u32) level < 4) {\n                u8 bits = *D_801BE0DC++;\n\n                level = (2 << level) - 1;\n                if (!(bits & level)) {\n                    if (!(obj->flags & 0x40)) {\n                        func_8002D058(obj->x, obj->y - 0x1000, obj->z, 0x26, 0xD);\n                    }\n                }\n            }\n        }\n        obj->unk48 = 0xC0;\n        obj->unk49 = 0xC0;\n        obj->vx = 0;\n        obj->vz = 0;\n        switch (obj->type) {\n        case 6:\n            func_80028DA0(obj, 1, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 9:\n            func_80028DA0(obj, 1, 0x15);\n            obj->unk4A = -0x41;\n            break;\n        case 10:\n            func_80028DA0(obj, 2, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 13:\n            func_80028DA0(obj, 3, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 15:\n            func_80028DA0(obj, 3, 0x19);\n            obj->unk4A = -0x31;\n            break;\n        case 17:\n            func_80028DA0(obj, 1, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 19:\n            func_80028DA0(obj, 1, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 34:\n            func_80028DA0(obj, 0, 0xD);\n            obj->unk4A = -0x1F;\n            break;\n        case 37:\n            func_80028DA0(obj, 1, 0x19);\n            obj->unk4A = -0x31;\n            break;\n        case 39:\n            func_80028DA0(obj, 2, 1);\n            obj->unk4A = -0x2F;\n            break;\n        case 41:\n            func_80028DA0(obj, 2, 1);\n            obj->unk4A = -0x2F;\n            break;\n        default:\n            obj->unk4A = -1;\n            break;\n        }\n    }\n    if (flags & 2) {\n        if (obj->unk62 == 0) {\n            obj->type = 0;\n        }\n        obj->state = 0;\n        obj->unk5A = 0;\n        for (i = 0; D_8009B6F0[i] != obj; i++) {\n        }\n        for (j = i; D_8009B6F0[j + 1] != 0; j++) {\n        }\n        D_8009B6F0[i] = D_8009B6F0[j];\n        D_8009B6F0[j] = 0;\n    }\n}\n",
-  "213bb0ac6119794f4ee80cffe9fa72f2f98bbb5ba9f3c82779375549a5fada3d": "/* adapted from similar verified C in guScaleF in HARVESTMOON64 (matched), with its names changed by decompdecomp */\n/* identical to guScaleF in Glover (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000D5A0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */\n/* identical to guScaleF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 guMtxIdentF();\n\nvoid guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {\n    guMtxIdentF(arg0);\n    M2C_FIELD(arg0, f32 *, 0) = arg1;\n    M2C_FIELD(arg0, f32 *, 0x14) = arg2;\n    M2C_FIELD(arg0, f32 *, 0x28) = arg3;\n    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;\n}\n"
+  "213bb0ac6119794f4ee80cffe9fa72f2f98bbb5ba9f3c82779375549a5fada3d": "/* adapted from similar verified C in guScaleF in HARVESTMOON64 (matched), with its names changed by decompdecomp */\n/* identical to guScaleF in Glover (local match library) (matched), with its names changed by decompdecomp */\n/* identical to func_8000D5A0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */\n/* identical to guScaleF in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 guMtxIdentF();\n\nvoid guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {\n    guMtxIdentF(arg0);\n    M2C_FIELD(arg0, f32 *, 0) = arg1;\n    M2C_FIELD(arg0, f32 *, 0x14) = arg2;\n    M2C_FIELD(arg0, f32 *, 0x28) = arg3;\n    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;\n}\n",
+  "4450509a89fce841ecb54bf6b144ca5c6072cbda58e5e49b31b999659bf23ebb": "typedef struct { s16 x, y; } Sxy_67610;\ntypedef struct { s16 x, y, z; } Xyz_67610;\ntypedef struct { u8 pad[0x18]; Sxy_67610 sxy[4]; Xyz_67610 v[4]; } Scr_67610;\ntypedef struct { s16 x, y, z; u16 flag; s16 s, t; s16 rg; u16 ba; } Vtx_67610;\ntypedef struct { u32 w0, w1; } Gfx_67610;\ntypedef struct {\n    u16 basePage;\n    u8 width, height;\n    u16 page;\n    s16 clut;\n    u8 u, v;\n} Tex_67610;\ntypedef struct { s16 x, y, z, pad; } SVec_67610;\ntypedef struct { SVec_67610 v[4]; SVec_67610 a; SVec_67610 b; } Quad_67610;\ntypedef struct { s32 x, y, z, w; } Pt_67610;\ntypedef struct {\n    s16 count;\n    s16 unk2;\n    s16 unk4;\n    u8 tex;\n    u8 pad7[0x24 - 7];\n    s32 pos[3];\n    s32 unk30;\n    s32 center[3];\n    s32 radius;\n    Pt_67610 pts[48];\n} Trail_67610;\ntypedef struct { s32 x, y, z; s32 pad[5]; s16 m[9]; } Cam_67610;\ntypedef struct { s16 m[3][3]; s32 t[3]; } Mtx_67610;\n\nint abs(int);\nvoid *func_8000C570();\ns32 gfx_load_texture();\ns32 func_800151C0();\ns32 func_80015234();\ns32 func_80015260();\ns32 func_80015BDC();\nextern Vtx_67610 *D_8009B804;\nextern Cam_67610 *D_8009B808;\nextern Gfx_67610 *D_801BE558;\nextern Tex_67610 *D_801C46A0[];\nextern s32 D_801C55B0;\nextern Trail_67610 D_801D2370[];\nextern s32 D_801DCFFC;\nextern Scr_67610 *D_801EA27C;\n\n#define SETVTX(i, tu, tv) \\\n    *(s16 *)D_8009B804 = D_801EA27C->v[i].x; \\\n    D_8009B804->y = -D_801EA27C->v[i].y; \\\n    D_8009B804->z = -D_801EA27C->v[i].z; \\\n    D_8009B804->s = tu; \\\n    D_8009B804->t = tv; \\\n    D_8009B804->rg = rg; \\\n    D_8009B804->ba = ba; \\\n    D_8009B804++\n\n#define HALF(c) \\\n    q->v[1].x = q->c.x + D_801D2370[i].pts[j].x / 32; \\\n    q->v[1].y = q->c.y + D_801D2370[i].pts[j].y / 32; \\\n    q->v[1].z = q->c.z + D_801D2370[i].pts[j].z / 32; \\\n    q->v[3].x = D_801D2370[i].pts[j].x / 32 - q->c.x; \\\n    q->v[3].y = D_801D2370[i].pts[j].y / 32 - q->c.y; \\\n    q->v[3].z = D_801D2370[i].pts[j].z / 32 - q->c.z; \\\n    q->v[0].x = q->c.x + D_801D2370[i].pts[j + 1].x / 32; \\\n    q->v[0].y = q->c.y + D_801D2370[i].pts[j + 1].y / 32; \\\n    q->v[0].z = q->c.z + D_801D2370[i].pts[j + 1].z / 32; \\\n    q->v[2].x = D_801D2370[i].pts[j + 1].x / 32 - q->c.x; \\\n    q->v[2].y = D_801D2370[i].pts[j + 1].y / 32 - q->c.y; \\\n    q->v[2].z = D_801D2370[i].pts[j + 1].z / 32 - q->c.z; \\\n    otz = func_80015BDC(&q->v[0], &q->v[1], &q->v[2], &q->v[3], D_801EA27C, &p, &flag); \\\n    if (otz > 40 && otz < D_801C55B0 \\\n        && (D_801EA27C->sxy[0].x <= 320 || D_801EA27C->sxy[1].x <= 320 || D_801EA27C->sxy[2].x <= 320 || D_801EA27C->sxy[3].x <= 320) \\\n        && (D_801EA27C->sxy[0].x >= 0 || D_801EA27C->sxy[1].x >= 0 || D_801EA27C->sxy[2].x >= 0 || D_801EA27C->sxy[3].x >= 0) \\\n        && (D_801EA27C->sxy[0].y <= 240 || D_801EA27C->sxy[1].y <= 240 || D_801EA27C->sxy[2].y <= 240 || D_801EA27C->sxy[3].y <= 240) \\\n        && (D_801EA27C->sxy[0].y >= 0 || D_801EA27C->sxy[1].y >= 0 || D_801EA27C->sxy[2].y >= 0 || D_801EA27C->sxy[3].y >= 0)) { \\\n        tex = D_801C46A0[D_801D2370[i].tex]; \\\n        v0 = tex->v; \\\n        u0 = tex->u; \\\n        page = tex->page & 0x1F; \\\n        u1 = u0 + tex->width; \\\n        v1 = v0 + tex->height; \\\n        tile = (v0 & 0xC0) / 16 + (u0 & 0xC0) / 64; \\\n        v0 = (v0 & 0x3F) << 4; \\\n        u0 = (u0 & 0x3F) << 4; \\\n        u1 = (u1 & 0x3F) << 4; \\\n        v1 = (v1 & 0x3F) << 4; \\\n        gfx_load_texture(page, tile, page, tile); \\\n        { \\\n            Gfx_67610 *g = D_801BE558++; \\\n            g->w0 = 0x0400103F; \\\n            g->w1 = (u32)D_8009B804; \\\n        } \\\n        { \\\n            Gfx_67610 *g = D_801BE558++; \\\n            g->w0 = 0xB1040200; \\\n            g->w1 = 0x00060204; \\\n        } \\\n        SETVTX(0, u0, v0); \\\n        SETVTX(1, u1, v0); \\\n        SETVTX(2, u0, v1); \\\n        SETVTX(3, u1, v1); \\\n    }\n\nvoid func_80067610(s32 *pos, Mtx_67610 *mtx) {\n    s32 v[3];\n    Tex_67610 *tex;\n    s16 u0, v0, u1, v1;\n    s16 page;\n    s16 tile;\n    s32 pad[4];\n    s32 p;\n    s32 flag;\n    Quad_67610 *q;\n    s32 j;\n    s32 lim;\n    s32 i;\n    s32 dx, dz;\n    s32 r;\n    s32 rad;\n    s32 otz;\n    s32 dist;\n    s16 rg;\n    u16 ba;\n\n    q = func_8000C570(0);\n    rg = 0x2C80;\n    ba = 0x80FF;\n    lim = (D_801DCFFC * 5 / 16) * (D_801DCFFC * 5 / 16);\n    for (i = 0; i < 8; i++) {\n        if (D_801D2370[i].count != 0) {\n            dist = ((D_801D2370[i].center[0] - D_8009B808->x) / 512) * ((D_801D2370[i].center[0] - D_8009B808->x) / 512);\n            dist += ((D_801D2370[i].center[2] - D_8009B808->z) / 512) * ((D_801D2370[i].center[2] - D_8009B808->z) / 512);\n            r = D_801D2370[i].radius;\n            if (dist - (r / 16) * (r / 16) < lim) {\n                v[0] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[0] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[1] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[2]) / 0x20000;\n                v[1] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[3] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[4] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[5]) / 0x20000;\n                v[2] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[6] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[7] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[8]) / 0x20000;\n                rad = D_801D2370[i].radius;\n                if (-rad < v[2] && abs(v[0]) - rad < v[2] && v[2] * 120 / 160 > abs(v[1]) - rad) {\n                    v[0] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[0][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[0][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[0][2]) / 0x20000;\n                    v[1] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[1][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[1][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[1][2]) / 0x20000;\n                    v[2] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[2][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[2][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[2][2]) / 0x20000;\n                    q->a.x = D_801D2370[i].pts[0].w * mtx->m[0][0] / 4096;\n                    q->a.y = D_801D2370[i].pts[0].w * mtx->m[0][1] / 4096;\n                    q->a.z = D_801D2370[i].pts[0].w * mtx->m[0][2] / 4096;\n                    q->b.x = D_801D2370[i].pts[0].w * mtx->m[1][0] / 4096;\n                    q->b.y = D_801D2370[i].pts[0].w * mtx->m[1][1] / 4096;\n                    q->b.z = D_801D2370[i].pts[0].w * mtx->m[1][2] / 4096;\n                    func_800151C0(mtx);\n                    func_80015260(mtx, v);\n                    func_80015234(mtx);\n                    for (j = 0; j < D_801D2370[i].count - 1; j++) {\n                        HALF(a)\n                        HALF(b)\n                    }\n                }\n            }\n        }\n    }\n}\n"
  },
  "headers": {
   "8f14abd49563af6036b601719e49749fc384a8a521a29e956b2338bb9d88ab34": "/* context.h for A Bug's Life: shared by every function. Agents grow it with edit_context:\n * add a prototype or struct the moment you work one out, so the next function benefits. */\n\ntypedef signed char s8;\ntypedef unsigned char u8;\ntypedef signed short s16;\ntypedef unsigned short u16;\ntypedef signed int s32;\ntypedef unsigned int u32;\ntypedef signed long long s64;\ntypedef unsigned long long u64;\ntypedef float f32;\ntypedef double f64;\ntypedef volatile u8 vu8;\ntypedef volatile u16 vu16;\ntypedef volatile u32 vu32;\ntypedef volatile s32 vs32;\ntypedef int s32_bool;\n\n#define NULL ((void *)0)\n#define TRUE 1\n#define FALSE 0\n#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))\n",
