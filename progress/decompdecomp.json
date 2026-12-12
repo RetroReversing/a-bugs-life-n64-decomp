@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797091966.630358,
- "revision": 7342,
+ "saved_at": 1797096814.626694,
+ "revision": 7395,
  "title": "A Bug's Life",
  "platform": "n64",
  "game": {
@@ -8488,6 +8488,20 @@
    "timeout": 20,
    "function": "func_80067610",
    "vram": 2147907088
+  },
+  "215488:2147719616": {
+   "toolchain": "sn-n64-272-0001",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "function": "func_800399C0",
+   "vram": 2147719616
   }
  },
  "instructions": "",
@@ -8774,7 +8788,8 @@
   "local_source_193273529449": "common_local_source_193273529449.h",
   "local_source_193273529450": "common_local_source_193273529450.h",
   "local_source_193273529451": "common_local_source_193273529451.h",
-  "code_8005C0A4_062330": "common_code_8005C0A4_062330.h"
+  "code_8005C0A4_062330": "common_code_8005C0A4_062330.h",
+  "code_80029D98": "common_code_80029D98.h"
  },
  "functions": {
   "func_80000400_raw_slot_03": {
@@ -11119,8 +11134,8 @@
   },
   "func_800399C0": {
    "vram": 2147719616,
-   "best_score": 1360,
-   "best_by": "manual-97b8f6d43c104e6f"
+   "matched_by": "manual-94c8226ae3c94a2a",
+   "readable": false
   },
   "func_8003AAAC": {
    "vram": 2147723948,
@@ -19420,30 +19435,6 @@
  ],
  "symbols": [
   {
-   "name": "entrypoint",
-   "address": 2147508224,
-   "size": 0,
-   "kind": "func"
-  },
-  {
-   "name": "main",
-   "address": 2147516508,
-   "size": 0,
-   "kind": "func"
-  },
-  {
-   "name": "__nextSampleTime",
-   "address": 2147997736,
-   "size": 168,
-   "kind": "func"
-  },
-  {
-   "name": "osAiSetFrequency",
-   "address": 2148013792,
-   "size": 296,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_00",
    "address": 2147484672,
    "size": 192,
@@ -19456,19 +19447,6 @@
    "size": 192,
    "kind": "func",
    "unit": "raw_slot_01_00"
-  },
-  {
-   "name": "func_800004C0_raw_slot_01",
-   "address": 2147484864,
-   "size": 380,
-   "kind": "func",
-   "unit": "local_source_193273529349"
-  },
-  {
-   "name": "func_8000063C_raw_slot_01",
-   "address": 2147485244,
-   "size": 1256,
-   "kind": "func"
   },
   {
    "name": "func_80000400_raw_slot_02",
@@ -19485,31 +19463,6 @@
    "unit": "local_source_193273529292"
   },
   {
-   "name": "func_800004B0_raw_slot_03",
-   "address": 2147484848,
-   "size": 448,
-   "kind": "func",
-   "unit": "local_source_193273529351"
-  },
-  {
-   "name": "func_80000670_raw_slot_03",
-   "address": 2147485296,
-   "size": 280,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000788_raw_slot_03",
-   "address": 2147485576,
-   "size": 264,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000890_raw_slot_03",
-   "address": 2147485840,
-   "size": 3140,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_04",
    "address": 2147484672,
    "size": 200,
@@ -19517,61 +19470,11 @@
    "unit": "local_source_193273529353"
   },
   {
-   "name": "func_800004C8_raw_slot_04",
-   "address": 2147484872,
-   "size": 392,
-   "kind": "func",
-   "unit": "local_source_193273529354"
-  },
-  {
-   "name": "func_80000650_raw_slot_04",
-   "address": 2147485264,
-   "size": 120,
-   "kind": "func"
-  },
-  {
-   "name": "func_800006C8_raw_slot_04",
-   "address": 2147485384,
-   "size": 164,
-   "kind": "func"
-  },
-  {
-   "name": "func_8000076C_raw_slot_04",
-   "address": 2147485548,
-   "size": 452,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000930_raw_slot_04",
-   "address": 2147486000,
-   "size": 1616,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_05",
    "address": 2147484672,
    "size": 200,
    "kind": "func",
    "unit": "local_source_193273529358"
-  },
-  {
-   "name": "func_800004C8_raw_slot_05",
-   "address": 2147484872,
-   "size": 168,
-   "kind": "func",
-   "unit": "raw_slot_05_00"
-  },
-  {
-   "name": "func_80000570_raw_slot_05",
-   "address": 2147485040,
-   "size": 544,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000790_raw_slot_05",
-   "address": 2147485584,
-   "size": 1136,
-   "kind": "func"
   },
   {
    "name": "func_80000400_raw_slot_06",
@@ -19588,61 +19491,11 @@
    "unit": "raw_slot_07_00"
   },
   {
-   "name": "func_800004B0_raw_slot_07",
-   "address": 2147484848,
-   "size": 296,
-   "kind": "func",
-   "unit": "local_source_193273529360"
-  },
-  {
-   "name": "func_800005D8_raw_slot_07",
-   "address": 2147485144,
-   "size": 296,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000700_raw_slot_07",
-   "address": 2147485440,
-   "size": 596,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000954_raw_slot_07",
-   "address": 2147486036,
-   "size": 744,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000C3C_raw_slot_07",
-   "address": 2147486780,
-   "size": 4824,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_08",
    "address": 2147484672,
    "size": 184,
    "kind": "func",
    "unit": "local_source_193273529362"
-  },
-  {
-   "name": "func_800004B8_raw_slot_08",
-   "address": 2147484856,
-   "size": 108,
-   "kind": "func",
-   "unit": "raw_slot_08_00"
-  },
-  {
-   "name": "func_80000524_raw_slot_08",
-   "address": 2147484964,
-   "size": 316,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000660_raw_slot_08",
-   "address": 2147485280,
-   "size": 2072,
-   "kind": "func"
   },
   {
    "name": "func_80000400_raw_slot_09",
@@ -19652,44 +19505,11 @@
    "unit": "local_source_193273529364"
   },
   {
-   "name": "func_800004B8_raw_slot_09",
-   "address": 2147484856,
-   "size": 88,
-   "kind": "func",
-   "unit": "raw_slot_09_00"
-  },
-  {
-   "name": "func_80000510_raw_slot_09",
-   "address": 2147484944,
-   "size": 88,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000724_raw_slot_09",
-   "address": 2147485476,
-   "size": 32,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000744_raw_slot_09",
-   "address": 2147485508,
-   "size": 4004,
-   "kind": "func",
-   "unit": "raw_slot_09_01"
-  },
-  {
    "name": "func_80000400_raw_slot_10",
    "address": 2147484672,
    "size": 176,
    "kind": "func",
    "unit": "local_source_193273529303"
-  },
-  {
-   "name": "func_800004B0_raw_slot_10",
-   "address": 2147484848,
-   "size": 264,
-   "kind": "func",
-   "unit": "local_source_193273529366"
   },
   {
    "name": "func_80000400_raw_slot_11",
@@ -19706,25 +19526,6 @@
    "unit": "local_source_193273529368"
   },
   {
-   "name": "func_800004C0_raw_slot_12",
-   "address": 2147484864,
-   "size": 600,
-   "kind": "func",
-   "unit": "local_source_193273529426"
-  },
-  {
-   "name": "func_80000718_raw_slot_12",
-   "address": 2147485464,
-   "size": 496,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000908_raw_slot_12",
-   "address": 2147485960,
-   "size": 2976,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_13",
    "address": 2147484672,
    "size": 176,
@@ -19737,18 +19538,6 @@
    "size": 192,
    "kind": "func",
    "unit": "local_source_193273529369"
-  },
-  {
-   "name": "func_80000544_raw_slot_14",
-   "address": 2147484996,
-   "size": 404,
-   "kind": "func"
-  },
-  {
-   "name": "func_800006D8_raw_slot_14",
-   "address": 2147485400,
-   "size": 3912,
-   "kind": "func"
   },
   {
    "name": "func_80000400_raw_slot_15",
@@ -19772,35 +19561,11 @@
    "unit": "raw_slot_17_00"
   },
   {
-   "name": "func_800005D0_raw_slot_17",
-   "address": 2147485136,
-   "size": 736,
-   "kind": "func"
-  },
-  {
-   "name": "func_800008B0_raw_slot_17",
-   "address": 2147485872,
-   "size": 68,
-   "kind": "func"
-  },
-  {
    "name": "func_80000400_raw_slot_18",
    "address": 2147484672,
    "size": 252,
    "kind": "func",
    "unit": "local_source_193273529373"
-  },
-  {
-   "name": "func_800004FC_raw_slot_18",
-   "address": 2147484924,
-   "size": 188,
-   "kind": "func"
-  },
-  {
-   "name": "func_800005C0_raw_slot_18",
-   "address": 2147485120,
-   "size": 812,
-   "kind": "func"
   },
   {
    "name": "func_80000400_raw_slot_19",
@@ -19810,6 +19575,210 @@
    "unit": "local_source_193273529376"
   },
   {
+   "name": "func_80000400_raw_slot_20",
+   "address": 2147484672,
+   "size": 192,
+   "kind": "func",
+   "unit": "local_source_193273529379"
+  },
+  {
+   "name": "func_80000400_raw_slot_21",
+   "address": 2147484672,
+   "size": 192,
+   "kind": "func",
+   "unit": "local_source_193273529386"
+  },
+  {
+   "name": "func_800004B0_raw_slot_03",
+   "address": 2147484848,
+   "size": 448,
+   "kind": "func",
+   "unit": "local_source_193273529351"
+  },
+  {
+   "name": "func_800004B0_raw_slot_07",
+   "address": 2147484848,
+   "size": 296,
+   "kind": "func",
+   "unit": "local_source_193273529360"
+  },
+  {
+   "name": "func_800004B0_raw_slot_10",
+   "address": 2147484848,
+   "size": 264,
+   "kind": "func",
+   "unit": "local_source_193273529366"
+  },
+  {
+   "name": "func_800004B0_raw_slot_08",
+   "address": 2147484848,
+   "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B0_raw_slot_09",
+   "address": 2147484848,
+   "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B0_raw_slot_12",
+   "address": 2147484848,
+   "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B0_raw_slot_15",
+   "address": 2147484848,
+   "size": 288,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_08",
+   "address": 2147484856,
+   "size": 108,
+   "kind": "func",
+   "unit": "raw_slot_08_00"
+  },
+  {
+   "name": "func_800004B8_raw_slot_09",
+   "address": 2147484856,
+   "size": 88,
+   "kind": "func",
+   "unit": "raw_slot_09_00"
+  },
+  {
+   "name": "func_800004B8_raw_slot_00",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_01",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_02",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_06",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_12",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func",
+   "unit": "local_source_193273529425"
+  },
+  {
+   "name": "func_800004B8_raw_slot_14",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_19",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_20",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004B8_raw_slot_21",
+   "address": 2147484856,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_01",
+   "address": 2147484864,
+   "size": 380,
+   "kind": "func",
+   "unit": "local_source_193273529349"
+  },
+  {
+   "name": "func_800004C0_raw_slot_12",
+   "address": 2147484864,
+   "size": 600,
+   "kind": "func",
+   "unit": "local_source_193273529426"
+  },
+  {
+   "name": "func_800004C0_raw_slot_00",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_04",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_05",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_11",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_16",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_19",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_20",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C0_raw_slot_21",
+   "address": 2147484864,
+   "size": 72,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004C8_raw_slot_04",
+   "address": 2147484872,
+   "size": 392,
+   "kind": "func",
+   "unit": "local_source_193273529354"
+  },
+  {
+   "name": "func_800004C8_raw_slot_05",
+   "address": 2147484872,
+   "size": 168,
+   "kind": "func",
+   "unit": "raw_slot_05_00"
+  },
+  {
    "name": "func_800004C8_raw_slot_19",
    "address": 2147484872,
    "size": 184,
@@ -19817,9 +19786,123 @@
    "unit": "raw_slot_19_01"
   },
   {
+   "name": "func_800004C8_raw_slot_00",
+   "address": 2147484872,
+   "size": 1312,
+   "kind": "func"
+  },
+  {
+   "name": "func_800004FC_raw_slot_18",
+   "address": 2147484924,
+   "size": 188,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000510_raw_slot_09",
+   "address": 2147484944,
+   "size": 88,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000524_raw_slot_08",
+   "address": 2147484964,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000524_raw_slot_11",
+   "address": 2147484964,
+   "size": 316,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000530_raw_slot_14",
+   "address": 2147484976,
+   "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000544_raw_slot_14",
+   "address": 2147484996,
+   "size": 404,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000568_raw_slot_05",
+   "address": 2147485032,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000570_raw_slot_05",
+   "address": 2147485040,
+   "size": 544,
+   "kind": "func"
+  },
+  {
    "name": "func_80000580_raw_slot_19",
    "address": 2147485056,
    "size": 292,
+   "kind": "func"
+  },
+  {
+   "name": "func_8000058C_raw_slot_02",
+   "address": 2147485068,
+   "size": 20,
+   "kind": "func"
+  },
+  {
+   "name": "func_800005B8_raw_slot_18",
+   "address": 2147485112,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_800005C0_raw_slot_18",
+   "address": 2147485120,
+   "size": 812,
+   "kind": "func"
+  },
+  {
+   "name": "func_800005D0_raw_slot_17",
+   "address": 2147485136,
+   "size": 736,
+   "kind": "func"
+  },
+  {
+   "name": "func_800005D8_raw_slot_07",
+   "address": 2147485144,
+   "size": 296,
+   "kind": "func"
+  },
+  {
+   "name": "func_8000061C_raw_slot_15",
+   "address": 2147485212,
+   "size": 8,
+   "kind": "func"
+  },
+  {
+   "name": "func_8000063C_raw_slot_01",
+   "address": 2147485244,
+   "size": 1256,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000650_raw_slot_04",
+   "address": 2147485264,
+   "size": 120,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000660_raw_slot_08",
+   "address": 2147485280,
+   "size": 2072,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000670_raw_slot_03",
+   "address": 2147485296,
+   "size": 280,
    "kind": "func"
   },
   {
@@ -19829,6 +19912,43 @@
    "kind": "func"
   },
   {
+   "name": "func_800006C8_raw_slot_04",
+   "address": 2147485384,
+   "size": 164,
+   "kind": "func"
+  },
+  {
+   "name": "func_800006D8_raw_slot_14",
+   "address": 2147485400,
+   "size": 3912,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000700_raw_slot_07",
+   "address": 2147485440,
+   "size": 596,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000718_raw_slot_12",
+   "address": 2147485464,
+   "size": 496,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000724_raw_slot_09",
+   "address": 2147485476,
+   "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000744_raw_slot_09",
+   "address": 2147485508,
+   "size": 4004,
+   "kind": "func",
+   "unit": "raw_slot_09_01"
+  },
+  {
    "name": "func_80000744_raw_slot_19",
    "address": 2147485508,
    "size": 1668,
@@ -19836,23 +19956,64 @@
    "unit": "local_source_193273529437"
   },
   {
-   "name": "func_80000DC8_raw_slot_19",
-   "address": 2147487176,
+   "name": "func_8000076C_raw_slot_04",
+   "address": 2147485548,
+   "size": 452,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000788_raw_slot_03",
+   "address": 2147485576,
+   "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000788_raw_slot_05",
+   "address": 2147485576,
+   "size": 264,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000790_raw_slot_05",
+   "address": 2147485584,
+   "size": 1136,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000890_raw_slot_03",
+   "address": 2147485840,
+   "size": 3140,
+   "kind": "func"
+  },
+  {
+   "name": "func_800008B0_raw_slot_17",
+   "address": 2147485872,
+   "size": 68,
+   "kind": "func"
+  },
+  {
+   "name": "func_800008B8_raw_slot_17",
+   "address": 2147485880,
+   "size": 60,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000908_raw_slot_12",
+   "address": 2147485960,
+   "size": 2976,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000930_raw_slot_04",
+   "address": 2147486000,
+   "size": 1616,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000954_raw_slot_07",
+   "address": 2147486036,
    "size": 744,
    "kind": "func"
-  },
-  {
-   "name": "func_800010B0_raw_slot_19",
-   "address": 2147487920,
-   "size": 1736,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000400_raw_slot_20",
-   "address": 2147484672,
-   "size": 192,
-   "kind": "func",
-   "unit": "local_source_193273529379"
   },
   {
    "name": "func_800009E8_raw_slot_20",
@@ -19867,9 +20028,21 @@
    "kind": "func"
   },
   {
+   "name": "func_80000C3C_raw_slot_07",
+   "address": 2147486780,
+   "size": 4824,
+   "kind": "func"
+  },
+  {
    "name": "func_80000C90_raw_slot_20",
    "address": 2147486864,
    "size": 332,
+   "kind": "func"
+  },
+  {
+   "name": "func_80000DC8_raw_slot_19",
+   "address": 2147487176,
+   "size": 744,
    "kind": "func"
   },
   {
@@ -19885,6 +20058,12 @@
    "kind": "func"
   },
   {
+   "name": "func_800010B0_raw_slot_19",
+   "address": 2147487920,
+   "size": 1736,
+   "kind": "func"
+  },
+  {
    "name": "func_800012A4_raw_slot_20",
    "address": 2147488420,
    "size": 144,
@@ -19894,6 +20073,18 @@
    "name": "func_80001334_raw_slot_20",
    "address": 2147488564,
    "size": 408,
+   "kind": "func"
+  },
+  {
+   "name": "func_800014CC_raw_slot_03",
+   "address": 2147488972,
+   "size": 424,
+   "kind": "func"
+  },
+  {
+   "name": "func_800014CC_raw_slot_20",
+   "address": 2147488972,
+   "size": 424,
    "kind": "func"
   },
   {
@@ -19963,11 +20154,10 @@
    "kind": "func"
   },
   {
-   "name": "func_80000400_raw_slot_21",
-   "address": 2147484672,
-   "size": 192,
-   "kind": "func",
-   "unit": "local_source_193273529386"
+   "name": "entrypoint",
+   "address": 2147508224,
+   "size": 0,
+   "kind": "func"
   },
   {
    "name": "osDisableInt",
@@ -20096,6 +20286,12 @@
    "kind": "func"
   },
   {
+   "name": "main",
+   "address": 2147516508,
+   "size": 0,
+   "kind": "func"
+  },
+  {
    "name": "gfx_load_texture",
    "address": 2147551712,
    "size": 1908,
@@ -20135,6 +20331,12 @@
    "name": "Letterbox_Init",
    "address": 2147882524,
    "size": 32,
+   "kind": "func"
+  },
+  {
+   "name": "guScaleF",
+   "address": 2147935840,
+   "size": 96,
    "kind": "func"
   },
   {
@@ -20462,6 +20664,12 @@
    "kind": "func"
   },
   {
+   "name": "__osLeoInterrupt",
+   "address": 2147955904,
+   "size": 1292,
+   "kind": "func"
+  },
+  {
    "name": "__osLeoAbnormalResume",
    "address": 2147957196,
    "size": 208,
@@ -20489,6 +20697,12 @@
    "name": "guTranslate",
    "address": 2147958324,
    "size": 112,
+   "kind": "func"
+  },
+  {
+   "name": "osLeoDiskInit",
+   "address": 2147958464,
+   "size": 244,
    "kind": "func"
   },
   {
@@ -20864,6 +21078,12 @@
    "kind": "func"
   },
   {
+   "name": "osViSetXScale",
+   "address": 2147977888,
+   "size": 200,
+   "kind": "func"
+  },
+  {
    "name": "osViSetYScale",
    "address": 2147978112,
    "size": 68,
@@ -20873,6 +21093,12 @@
    "name": "osVirtualToPhysical",
    "address": 2147978208,
    "size": 84,
+   "kind": "func"
+  },
+  {
+   "name": ".L80078C3C",
+   "address": 2147978300,
+   "size": 4,
    "kind": "func"
   },
   {
@@ -21230,6 +21456,18 @@
    "kind": "func"
   },
   {
+   "name": "__nextSampleTime",
+   "address": 2147997736,
+   "size": 168,
+   "kind": "func"
+  },
+  {
+   "name": "alSavePull",
+   "address": 2147997920,
+   "size": 256,
+   "kind": "func"
+  },
+  {
    "name": "alSaveParam",
    "address": 2147998176,
    "size": 40,
@@ -21458,6 +21696,12 @@
    "kind": "func"
   },
   {
+   "name": "osAiSetFrequency",
+   "address": 2148013792,
+   "size": 296,
+   "kind": "func"
+  },
+  {
    "name": "computeAudioBufferSizes",
    "address": 2148014112,
    "size": 116,
@@ -21521,235 +21765,6 @@
    "name": "applyDelayFxPreset",
    "address": 2148017376,
    "size": 100,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000788_raw_slot_05",
-   "address": 2147485576,
-   "size": 264,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000524_raw_slot_11",
-   "address": 2147484964,
-   "size": 316,
-   "kind": "func"
-  },
-  {
-   "name": "func_800008B8_raw_slot_17",
-   "address": 2147485880,
-   "size": 60,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_00",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_00",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C8_raw_slot_00",
-   "address": 2147484872,
-   "size": 1312,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_01",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_02",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_8000058C_raw_slot_02",
-   "address": 2147485068,
-   "size": 20,
-   "kind": "func"
-  },
-  {
-   "name": "func_800014CC_raw_slot_03",
-   "address": 2147488972,
-   "size": 424,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_04",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_05",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000568_raw_slot_05",
-   "address": 2147485032,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_06",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B0_raw_slot_08",
-   "address": 2147484848,
-   "size": 288,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B0_raw_slot_09",
-   "address": 2147484848,
-   "size": 288,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_11",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B0_raw_slot_12",
-   "address": 2147484848,
-   "size": 288,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_12",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func",
-   "unit": "local_source_193273529425"
-  },
-  {
-   "name": "func_800004B8_raw_slot_14",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_80000530_raw_slot_14",
-   "address": 2147484976,
-   "size": 20,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B0_raw_slot_15",
-   "address": 2147484848,
-   "size": 288,
-   "kind": "func"
-  },
-  {
-   "name": "func_8000061C_raw_slot_15",
-   "address": 2147485212,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_16",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800005B8_raw_slot_18",
-   "address": 2147485112,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_19",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_19",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_20",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_20",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "func_800014CC_raw_slot_20",
-   "address": 2147488972,
-   "size": 424,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004B8_raw_slot_21",
-   "address": 2147484856,
-   "size": 8,
-   "kind": "func"
-  },
-  {
-   "name": "func_800004C0_raw_slot_21",
-   "address": 2147484864,
-   "size": 72,
-   "kind": "func"
-  },
-  {
-   "name": "osViSetXScale",
-   "address": 2147977888,
-   "size": 200,
-   "kind": "func"
-  },
-  {
-   "name": ".L80078C3C",
-   "address": 2147978300,
-   "size": 4,
-   "kind": "func"
-  },
-  {
-   "name": "guScaleF",
-   "address": 2147935840,
-   "size": 96,
-   "kind": "func"
-  },
-  {
-   "name": "__osLeoInterrupt",
-   "address": 2147955904,
-   "size": 1292,
-   "kind": "func"
-  },
-  {
-   "name": "osLeoDiskInit",
-   "address": 2147958464,
-   "size": 244,
-   "kind": "func"
-  },
-  {
-   "name": "alSavePull",
-   "address": 2147997920,
-   "size": 256,
    "kind": "func"
   }
  ],

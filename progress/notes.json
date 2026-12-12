@@ -10089,15 +10089,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:35eeffa827615e3458507aa389b867e56336eafffd86e9d95270c4fddd164c9f"
  },
  {
-  "function": "func_800399C0",
-  "text": "1083-insn function (per-object loop over D_8009B6F0 list, 5-case-ish jump table on D_80083608, repeated 3x3 matrix multiply blocks). Only a stub was compiled this session (108105). Saved best 45259; a closer attempt 23367 exists under sn-n64-272-0001. Next step: try_compiler with sn-n64-272-0001 on the 23367 attempt (get_function brief shows its C), then dedupe the repeated case bodies.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796592980.649855,
-  "score_before": 30834,
-  "score_after": 30834,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
- },
- {
   "function": "func_8000ECEC",
   "text": "Run 13 revisit, best unchanged 110 (3-row plateau: target lui/addiu v0,&D_801C486C + move a0,v0; candidate materializes directly in a0). New ideas tested: (1) compiler_experiments full-flags -fno-cse, -fno-cse -g, -fno-regmove all refused by toolchain; flags-only -g or no-cse-follow-jumps+g score 11620 because flags replace rather than append to the base profile; (2) register s32 *__g_D_801C486C stayed 110; (3) swapping the var_a0 assignment and the D_801C486C store gave 325; (4) spelling the store as D_801C486C = &D_8008A494 gave 360. The extra copy is a GCC 2.7 regalloc/coalescing artifact with no verified C anchor; 2 agents have hit this same diff 22 times. Cannot get closer with source edits under this toolchain.",
   "by": "manual-d71f18c3eec74326",
@@ -10157,15 +10148,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:239085e32bc9e3d371f1b85072a31f35380e4bca3ed22d10ce4453d9c398ac58"
- },
- {
-  "function": "func_800399C0",
-  "text": "Run 11 release with explicit reason after judging restored saved best (45259, revision 84dadbdc1adc4f94d7d9): candidate emits 902 instructions vs target 1083 (260 deleted diff rows) because the m2c draft collapses the repeated 3x3 matrix-multiply case bodies; frame 0x48 vs 0x70 cannot be fixed by simple padding (head pads 0x14/0x28 scored 45399/45377, both worse and reverted); jump-table data D_80083608 differs from ROM and needs edit_context, which this worker is forbidden to call; known SN64 profile 23367 is not an exact match. Needs a structured rewrite of the five case bodies before further register work.",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796593092.917591,
-  "score_before": 30834,
-  "score_after": 30834,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
  },
  {
   "function": "func_8001F458",
@@ -12001,14 +11983,6 @@
   "created_at": 1796567176.806575,
   "score_before": 19303,
   "score_after": 13220
- },
- {
-  "function": "func_800399C0",
-  "text": "Profile probe: this saved C scores 23367 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 65601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1796567216.834788,
-  "score_before": 65601,
-  "score_after": 23367
  },
  {
   "function": "func_80029D98",
@@ -16648,14 +16622,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:026660b455b15b05ef94e822778b3a32ed83fe329976f3b1a70a2a9a52829bfc"
  },
  {
-  "function": "func_800399C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new experiments this session (1083 insns). Saved best 45259 (kmc); an attempt scored 23367 under sn-n64-272-0001. Next step: try_compiler sn-n64-272-0001 on that attempt, then dedupe repeated case bodies.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796780106.052632,
-  "score_before": 30797,
-  "score_after": 30797
- },
- {
   "function": "func_80000C3C_raw_slot_07",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: very large state-machine function (candidate 36083, closer 28898 attempt under -fno-cse-skip-blocks). Moved on to smaller work. Next step: treat &func_800024CC_raw_slot_20 offsets as one struct global at its address and start from the 28898 source.",
   "by": "claude-sonnet-9",
@@ -17951,14 +17917,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:026660b455b15b05ef94e822778b3a32ed83fe329976f3b1a70a2a9a52829bfc"
  },
  {
-  "function": "func_800399C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Moving on without compiling: 1083-insn function, brief/current C exceed this session's tool output limit, 100 prior attempts. Best 45259 kmc; 23367 under sn-n64-272-0001. Next step: try_compiler sn-n64-272-0001 on the SN attempt, then dedupe the repeated matrix-scale case bodies.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796787711.069059,
-  "score_before": 30797,
-  "score_after": 30797
- },
- {
   "function": "func_80000C3C_raw_slot_07",
   "text": "[Released without compiling it once; notes not checked by a compile.] Read only, no compile this session. Very large function; saved_best (~36083, permuter) is an m2c draft with a defect: __base_D_801DEE8C and __base_D_801DF120 are assigned only inside conditional branches but used on other paths (should be plain D_801DEE8C / D_801DF120 or assigned unconditionally). The state at &func_800024CC_raw_slot_20+0xB4..0x168 is accessed via casts. Next step: rewrite with one typed struct for that state block and for the 0x84-stride actors (D_801DEE8C, D_801DEF10, ..., D_801DF120), then compare against the rechecked baseline; untested.",
   "by": "claude-sonnet-9",
@@ -18109,15 +18067,6 @@
   "score_before": 10556,
   "score_after": 10556,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:026660b455b15b05ef94e822778b3a32ed83fe329976f3b1a70a2a9a52829bfc"
- },
- {
-  "function": "func_800399C0",
-  "text": "1083 insns; m2c candidate at 45259 (902 insns, frame 0x48 vs 0x70) is structurally far. Next step: rewrite the loop with a typed object struct and local MATRIX/VECTOR use (GTE-like matrix mult repeated per case) rather than patching the m2c draft; check the jump table at D_80083608.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796788644.780174,
-  "score_before": 30834,
-  "score_after": 30834,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
  },
  {
   "function": "func_80000C3C_raw_slot_07",
@@ -19932,24 +19881,6 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_800399C0",
-  "text": "Renderer routine 800399C0 remains open at durable 1360 (98.7%), improved from 38384 on acquisition. Ordinary attempt 193273559630, source b64b07b277d6e5b95131234a5fa5a10c37b859ba8dd2bffeb0c0a8cd52f163f1. Stock SN sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, target b306cfa7e1db9e45a207f4f787c3671d7fe015889f043abf4db3d016468930c9. Linked body 957a27ea8773961ba387db7c58493302e63ec879dc23f1c6ee619b9432e78907. No profile change. All ten absolute switch words at 80083608 match ROM. Physical .rdata and full target comparison confirmed 1083 words, exact 0x70 frame and saved homes, 29 native calls, five outgoing renderer argument homes, complete native view/draw/angle local arrays, and exact final common renderer JAL at 8003AA1C. Cases 1 and 9, shared renderer, outer latch and return are byte-exact.\n\nRecovered semantics include the 65-slot zero-terminated actor list, native signed angle inputs and all four three-word draw vectors, defined O32 low-word dot products and visible view origins, exact guarded render eligibility, the separate original negative-alpha output, high/low animation ABI values, and true renderer fifth operands. The actor-list entry and latch use distinct observed reads. The per-part latch rereads actor type and descriptor after all calls and uses the real signed upper comparison.\n\nThere are 192 address-aligned differing words. Seven differences in each case 0/2/4/8 are one physical projection Z hard-register choice. LREG assigns view SP+0x20 to v0 and Z projection to v1; GREG inherits the conflict. Its later mode LH and rematerialized literal account for the other three. Local owner, product, load and signed division trials are closed. Adjacent eligibility/origin regions appear shifted by a word due native empty delay placement in alpha. Stock pass trace confirms DBR moves the existing cap literal into the empty branch delay. The high-resource direct load rematerializes a base meanwhile; the invariant trace establishes this when the real hoisted table root loses a use, changing s6/s7 allocation priority.\n\nKeep the isolated 965 high resource address-to-pointer witness, source 5c78660256eb3c4a4018ab1cef807178d714c9d26b7be78781a3dbb3bb3ca895. It restores the native high lookup through the actual held base and the native s6 root/s7 bias. Its 1082-word body places all ten absolute table targets four bytes early. The proven alternate source has the same real effects but no justified independent way was found to recover the native predispatch slot; no ordinary save. Separate typed 1554C/25DF4 ABI and genuine 128-pointer resource table witnesses link byte-identically to 1360, so these stayed private. Straight numeric O32 part+0x54 cleanup of inherited single-shot loops recovers source-level wrap but creates a fourth advancing part+0x44 root, spills actor ordinal, raises frame to 0x78 and shifts all ten table words +8. It scored 17647. Retain current latch spelling and no fake compensating operations. The immutable artifact ledger and full block counts are in target-800399C0-private-evidence.md.",
-  "by": "manual-97b8f6d43c104e6f",
-  "created_at": 1797084802.40449,
-  "score_before": 37842,
-  "score_after": 1360,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
- },
- {
-  "function": "func_800399C0",
-  "text": "Handed off at durable 1360 (attempt 193273559630). The checkpoint includes ten exact linked table entries, the true high resource 965 witness with independent extent drift, and the measured compiler blockers.",
-  "by": "manual-97b8f6d43c104e6f",
-  "created_at": 1797084802.840082,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
- },
- {
   "function": "func_8004CAA0",
   "text": "4CAA0 durable 293156, ordinary attempt 193273559643, stock SN 0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Canonical C fef30f5c1ea0c4672c7f0efb458181bf47fb7b17879d61bf67133157596a4db0, ELF eebb1d7c664da5032e869582b78aab4ae100093ad1ee9b2978cae4225d3aeb48, linked 62ec604d9e149f4523e03fbea04a2441bc288861d30d7d0c029ccee8debce31f. ROM 5519 words/frame 0x268, candidate 5177/0x2B8. Exact compiler, target and authoritative persisted source verified.\n\nRepaired true signed byte-cache countdown and all ten BNEZ/SLL cache delays, 60 each genuine LWL/LWR/SWL/SWR (15 packed input and 15 projected copies), 23 scale-4 model pointer reads, 14 unsigned pose-header samples and 18 ordered 151C0/15234 calls. D80092E50 300x0x54 records; +0x34 pose pointer has 9 signed LH and 3 signed LW leaves. The five dynamic routes preserve 15 bank LW and 10 header LHU. Latest mode2/final red restores two early real packet+0 LBUs and frees s7 for D80091BE0 across three preliminary loops (six fewer HILO pairs). All 28 vertex effects per branch / four cursor publications, bucket limit/links and true 55 typed bucket effects, complete signed cache/geometry and projected scratch byte strides, defined shade low-word products and all five signed clip quotient phases are retained.\n\nRemaining raw differences include frame/private shade slots, dynamic prepass duplicate biased packet/output IVs and ten real pose remats. Named 80092E84 member alias, uint numeric packet tag, and explicit original actor/packet read stages tie all 5177 linked words. Shared output IV 293201 still reconstructs two physical IVs. True all-shade aggregate 342934 restores 80 native private SW/LW effects but moves the frame. First slow vertex-root capture 293306 restores the early D8009B804 read but reverses native B1 word stores, and u32 B1 fields are exact parity. Mode2 raw/normalized second-vertex U 289741/289061 restore early packet+12 yet add 8 bytes to the frame; excluded. First fast packet stage 407610 and mode2 U0 carrier 404751 held. No private result overwrote the durable candidate.\n\nFour original 0x268-frame ambient LBU bytes are at incoming SP minus 151/149/141/139 hex, five uses each with no in-callee definitions, packed into vertex BA. Candidate still inherits four uninitialized C values, with five physical LW each at current-frame +24/2C/34/3C (absolute incoming SP minus 294/28C/284/27C). Do not move those current absolute observations or manufacture defaults. Proven ancestry 0C80C:D89C/D8B8\u21920F92C\u2192152A8 before 3AAAC:BAB8, with possible last writers E010/E694/3C858/6E6C0 and sibling 53C9C. No universal reaching writer. Two bounded original-input VM runs reached native level17 default tint zero, so no renderer sample. Unlock R+CU was observed but timed selection remained index0.\n\nPacket backing caveat: decoded all 52 mode9 precursor objects (428 0x30 quads, 100 0x24 triangles; mixed in 32). 520FC converts to type10 and mutates in place while advancing +0x30, including tag SB at 5269C and analogs. A finite fixed Quad array per member lacks bounds proof because native-step scan of raw assets ends at loader terminator for 24, in later member span for 16, and needs runtime mutation or larger backing proof for 12. Preserve real native strides and byte addresses. Full local raw, scope notes and controls remain in the matching scratch ledger.",
   "by": "manual-8d48defd26ca4463",
@@ -20087,5 +20018,74 @@
   "score_before": 12366,
   "score_after": 1993,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
+ },
+ {
+  "function": "func_800399C0",
+  "text": "1083-insn function (per-object loop over D_8009B6F0 list, 5-case-ish jump table on D_80083608, repeated 3x3 matrix multiply blocks). Only a stub was compiled this session (108105). Saved best 45259; a closer attempt 23367 exists under sn-n64-272-0001. Next step: try_compiler with sn-n64-272-0001 on the 23367 attempt (get_function brief shows its C), then dedupe the repeated case bodies.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796592980.649855,
+  "score_before": 30834,
+  "score_after": 30834,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
+ },
+ {
+  "function": "func_800399C0",
+  "text": "Run 11 release with explicit reason after judging restored saved best (45259, revision 84dadbdc1adc4f94d7d9): candidate emits 902 instructions vs target 1083 (260 deleted diff rows) because the m2c draft collapses the repeated 3x3 matrix-multiply case bodies; frame 0x48 vs 0x70 cannot be fixed by simple padding (head pads 0x14/0x28 scored 45399/45377, both worse and reverted); jump-table data D_80083608 differs from ROM and needs edit_context, which this worker is forbidden to call; known SN64 profile 23367 is not an exact match. Needs a structured rewrite of the five case bodies before further register work.",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796593092.917591,
+  "score_before": 30834,
+  "score_after": 30834,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
+ },
+ {
+  "function": "func_800399C0",
+  "text": "Profile probe: this saved C scores 23367 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 65601 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1796567216.834788,
+  "score_before": 65601,
+  "score_after": 23367
+ },
+ {
+  "function": "func_800399C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new experiments this session (1083 insns). Saved best 45259 (kmc); an attempt scored 23367 under sn-n64-272-0001. Next step: try_compiler sn-n64-272-0001 on that attempt, then dedupe repeated case bodies.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796780106.052632,
+  "score_before": 30797,
+  "score_after": 30797
+ },
+ {
+  "function": "func_800399C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Moving on without compiling: 1083-insn function, brief/current C exceed this session's tool output limit, 100 prior attempts. Best 45259 kmc; 23367 under sn-n64-272-0001. Next step: try_compiler sn-n64-272-0001 on the SN attempt, then dedupe the repeated matrix-scale case bodies.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796787711.069059,
+  "score_before": 30797,
+  "score_after": 30797
+ },
+ {
+  "function": "func_800399C0",
+  "text": "1083 insns; m2c candidate at 45259 (902 insns, frame 0x48 vs 0x70) is structurally far. Next step: rewrite the loop with a typed object struct and local MATRIX/VECTOR use (GTE-like matrix mult repeated per case) rather than patching the m2c draft; check the jump table at D_80083608.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796788644.780174,
+  "score_before": 30834,
+  "score_after": 30834,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
+ },
+ {
+  "function": "func_800399C0",
+  "text": "Renderer routine 800399C0 remains open at durable 1360 (98.7%), improved from 38384 on acquisition. Ordinary attempt 193273559630, source b64b07b277d6e5b95131234a5fa5a10c37b859ba8dd2bffeb0c0a8cd52f163f1. Stock SN sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, target b306cfa7e1db9e45a207f4f787c3671d7fe015889f043abf4db3d016468930c9. Linked body 957a27ea8773961ba387db7c58493302e63ec879dc23f1c6ee619b9432e78907. No profile change. All ten absolute switch words at 80083608 match ROM. Physical .rdata and full target comparison confirmed 1083 words, exact 0x70 frame and saved homes, 29 native calls, five outgoing renderer argument homes, complete native view/draw/angle local arrays, and exact final common renderer JAL at 8003AA1C. Cases 1 and 9, shared renderer, outer latch and return are byte-exact.\n\nRecovered semantics include the 65-slot zero-terminated actor list, native signed angle inputs and all four three-word draw vectors, defined O32 low-word dot products and visible view origins, exact guarded render eligibility, the separate original negative-alpha output, high/low animation ABI values, and true renderer fifth operands. The actor-list entry and latch use distinct observed reads. The per-part latch rereads actor type and descriptor after all calls and uses the real signed upper comparison.\n\nThere are 192 address-aligned differing words. Seven differences in each case 0/2/4/8 are one physical projection Z hard-register choice. LREG assigns view SP+0x20 to v0 and Z projection to v1; GREG inherits the conflict. Its later mode LH and rematerialized literal account for the other three. Local owner, product, load and signed division trials are closed. Adjacent eligibility/origin regions appear shifted by a word due native empty delay placement in alpha. Stock pass trace confirms DBR moves the existing cap literal into the empty branch delay. The high-resource direct load rematerializes a base meanwhile; the invariant trace establishes this when the real hoisted table root loses a use, changing s6/s7 allocation priority.\n\nKeep the isolated 965 high resource address-to-pointer witness, source 5c78660256eb3c4a4018ab1cef807178d714c9d26b7be78781a3dbb3bb3ca895. It restores the native high lookup through the actual held base and the native s6 root/s7 bias. Its 1082-word body places all ten absolute table targets four bytes early. The proven alternate source has the same real effects but no justified independent way was found to recover the native predispatch slot; no ordinary save. Separate typed 1554C/25DF4 ABI and genuine 128-pointer resource table witnesses link byte-identically to 1360, so these stayed private. Straight numeric O32 part+0x54 cleanup of inherited single-shot loops recovers source-level wrap but creates a fourth advancing part+0x44 root, spills actor ordinal, raises frame to 0x78 and shifts all ten table words +8. It scored 17647. Retain current latch spelling and no fake compensating operations. The immutable artifact ledger and full block counts are in target-800399C0-private-evidence.md.",
+  "by": "manual-97b8f6d43c104e6f",
+  "created_at": 1797084802.40449,
+  "score_before": 37842,
+  "score_after": 1360,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
+ },
+ {
+  "function": "func_800399C0",
+  "text": "Handed off at durable 1360 (attempt 193273559630). The checkpoint includes ten exact linked table entries, the true high resource 965 witness with independent extent drift, and the measured compiler blockers.",
+  "by": "manual-97b8f6d43c104e6f",
+  "created_at": 1797084802.840082,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:2f882a85f8aa053edd7777e5ed655df27e72a567076cca8cae37b43e641aa79f"
  }
 ]
