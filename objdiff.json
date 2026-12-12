@@ -4401,9 +4401,10 @@
       "name": "code_80029D98/func_800399C0",
       "target_path": "build/asm/nonmatchings/code_80029D98/func_800399C0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80029D98/func_800399C0.c"
+      },
+      "base_path": "build/src/code_80029D98/func_800399C0.o"
     },
     {
       "name": "code_80029D98/func_8003AAAC",
