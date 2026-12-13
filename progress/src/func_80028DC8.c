@@ -555,7 +555,7 @@ block_46:
     temp_t0 = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x1C);
     temp_a2_3 = (s16)((u16 *)sinTable)[(0x1400 - scriptOrYaw.yaw) & 0xFFF] >> 2;
     var_a3 = M2C_FIELD(__repair_hdr_arg0, s32 *, 0x24);
-    temp_a1_4 = (s16)((u16 *)sinTable)[(0x1000 - scriptOrYaw.yaw) & 0xFFF] >> 2;
+    temp_a1_4 = ((s16)((u16 *)sinTable)[(0x1000 - scriptOrYaw.yaw) & 0xFFF] >> 2) + (((u16 *)sinTable)[0] & 0x10000);
     var_a0 = (s32)((u32)temp_t0 * (u32)temp_a2_3 + (u32)var_a3 * (u32)temp_a1_4);
     if (var_a0 < 0) {
         var_a0 += 0xFFF;
