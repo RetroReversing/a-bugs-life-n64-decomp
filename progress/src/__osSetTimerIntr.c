@@ -3,22 +3,22 @@
 /* adapted from similar verified C in __osSetTimerIntr in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
 typedef struct OSTimer_s OSTimer;
-extern u32 func_8006ED80(void);
-extern void func_8006EDA0(u32);
-extern u32 func_80075640(void);
-extern void func_80075D80(u32);
-extern u32 D_801BE0FC;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern u32 __osGetCount(void);
+extern void __osSetCompare(u32);
+extern u32 __osCurrentTime;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
-void __osSetTimerIntr(OSTime tim)
+/* Schedules the next timer interrupt: compare = current count + interval, with interrupts masked while writing the compare register. */ void __osSetTimerIntr(OSTime interval)
 {
     OSTime newCompare;
     u32 savedMask;
 
-    savedMask = func_8006ED80();
-    D_801BE0FC = func_80075640();
-    newCompare = D_801BE0FC + tim;
-    func_80075D80(newCompare);
-    func_8006EDA0(savedMask);
+    savedMask = __osDisableInt();
+    __osCurrentTime = __osGetCount();
+    newCompare = __osCurrentTime + interval;
+    __osSetCompare(newCompare);
+    __osRestoreInt(savedMask);
 }

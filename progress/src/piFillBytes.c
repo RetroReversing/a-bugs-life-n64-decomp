@@ -14,29 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void func_800068A8(u8 *, u32);
+void piWriteWord(u8 *, u32);
 void piWriteByte(u8 *, u8);
 
 /* Fills n bytes at dst with value c. Unaligned head and tail bytes go through
- * piWriteByte; the aligned middle is written a word at a time with func_800068A8. */
-void piFillBytes(u8 *dst, u8 value, u32 count) {
-    u32 word;
+ * piWriteByte; the aligned middle is written a word at a time with piWriteWord. */
+/* Fills count bytes at dst with fillByte through the PI bus: unaligned head and tail bytes use piWriteByte, and the aligned middle is written a word at a time. */ void piFillBytes(u8 *dst, u8 fillByte, u32 count) {
+    u32 fillWord;
 
     while (count != 0 && ((u32) dst & 3) != 0) {
-        piWriteByte(dst++, value & 0xFF);
+        piWriteByte(dst++, fillByte & 0xFF);
         count--;
     }
     if (count >= 4) {
-        {u32 t = value & 0xFF;
-        word = (t << 24) | (t << 16) | (t << 8) | t;}
+        {u32 b = fillByte & 0xFF;
+        fillWord = (b << 24) | (b << 16) | (b << 8) | b;}
         do {
-            func_800068A8(dst, word);
+            piWriteWord(dst, fillWord);
             count -= 4;
             dst += 4;
         } while (count >= 4);
     }
     while (count != 0) {
-        piWriteByte(dst++, value & 0xFF);
+        piWriteByte(dst++, fillByte & 0xFF);
         count--;
     }
 }

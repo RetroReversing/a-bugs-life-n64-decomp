@@ -420,8 +420,8 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
-extern s32 D_80000300;
+extern void *osRomBase;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
@@ -650,36 +650,36 @@ extern OSPifRam __osEepPifRam;
 extern OSPifRam D_800BF2F0;
 extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
-s32 osPfsRepairId(OSPfs *pfs) {
-    int k;
+/* Reads the pak's ID block, repairs it if its checksum or device ID is bad, then fills in the pfs geometry and re-reads the label. */ s32 osPfsRepairId(OSPfs *pfs) {
+    int i;
     u16 sum;
     u16 isum;
     u8 temp[32];
     __OSPackId newid;
-    s32 ret;
+    s32 result;
     __OSPackId *id;
-    if (pfs->activebank != 0) { pfs->activebank = 0; ret = __osPfsSelectBank(pfs); if (ret != 0) return ret; } (void)0;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)&temp); if (ret != 0) return ret;
+    if (pfs->activebank != 0) { pfs->activebank = 0; result = __osPfsSelectBank(pfs); if (result != 0) return result; } (void)0;
+    result = __osContRamRead(pfs->queue, pfs->channel, 1, (u8*)&temp); if (result != 0) return result;
     __osIdCheckSum((u16*)&temp, &sum, &isum);
     id = (__OSPackId*)&temp;
     if (id->checksum != sum || id->inverted_checksum != isum) {
-        ret = __osCheckPackId(pfs, id);
-        if (ret == 10) {
-            ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
+        result = __osCheckPackId(pfs, id);
+        if (result == 10) {
+            result = __osRepairPackId(pfs, id, &newid); if (result != 0) return result;
             id = &newid;
-        } else if (ret != 0) {
-            return ret;
+        } else if (result != 0) {
+            return result;
         }
     }
     if ((id->deviceid & 1) == 0) {
-        ret = __osRepairPackId(pfs, id, &newid); if (ret != 0) return ret;
+        result = __osRepairPackId(pfs, id, &newid); if (result != 0) return result;
         id = &newid;
         if ((id->deviceid & 1) == 0) {
             return 11;
         }
     }
-    for (k = 0; k < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); k++) {
-        pfs->id[k] = ((u8*)id)[k];
+    for (i = 0; i < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); i++) {
+        pfs->id[i] = ((u8*)id)[i];
     }
     pfs->version = id->version;
     pfs->banks = id->banks;
@@ -688,6 +688,6 @@ s32 osPfsRepairId(OSPfs *pfs) {
     pfs->inode_table = 8;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (ret != 0) return ret;
+    result = __osContRamRead(pfs->queue, pfs->channel, 7, pfs->label); if (result != 0) return result;
     return 0;
 }

@@ -18,24 +18,24 @@ typedef s32 M2C_UNK32;
 s32 osJamMesg(s32, void *, M2C_UNK);                /* extern */
 s32 osPiGetCmdQueue();                              /* extern */
 s32 osSendMesg(s32, void *, M2C_UNK);               /* extern */
-extern s32 D_8008D6C0;
+extern s32 piManagerReady;
 
-s32 osEPiStartDma(s32 arg0, void *arg1, s32 arg2) {
-    s32 ret;
+/* Queues a cartridge (EPI) DMA request described by ioMesg, as a write when isWrite is set; returns -1 if the PI manager is not initialised. */ s32 osEPiStartDma(s32 devAddr, void *ioMesg, s32 isWrite) {
+    s32 result;
 
-    if (D_8008D6C0 == 0) {
+    if (piManagerReady == 0) {
         return -1;
     }
-    M2C_FIELD(arg1, s32 *, 0x14) = arg0;
-    if (arg2 == 0) {
-        M2C_FIELD(arg1, s16 *, 0) = 0xF;
+    M2C_FIELD(ioMesg, s32 *, 0x14) = devAddr;
+    if (isWrite == 0) {
+        M2C_FIELD(ioMesg, s16 *, 0) = 0xF;
     } else {
-        M2C_FIELD(arg1, s16 *, 0) = 0x10;
+        M2C_FIELD(ioMesg, s16 *, 0) = 0x10;
     }
-    if (M2C_FIELD(arg1, u8 *, 2) == 1) {
-        ret = osJamMesg(osPiGetCmdQueue(), arg1, 0);
+    if (M2C_FIELD(ioMesg, u8 *, 2) == 1) {
+        result = osJamMesg(osPiGetCmdQueue(), ioMesg, 0);
     } else {
-        ret = osSendMesg(osPiGetCmdQueue(), arg1, 0);
+        result = osSendMesg(osPiGetCmdQueue(), ioMesg, 0);
     }
-    return ret;
+    return result;
 }

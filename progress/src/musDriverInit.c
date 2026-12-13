@@ -37,90 +37,90 @@ typedef struct Config {
     s32 x40;
 } Config;
 
-void func_8007A268(s32, s32);
+void setMasterVolume(s32, s32);
 void alSynAddPlayer(void *, Player *);
 void alSynAllocVoice(void *, Voice *, VoiceCfg *);
 void initSoundBankOnce(s32, s32);
-void func_8007AD60(s32);
+void relocateVoiceBank(s32);
 void initEventQueue(s32);
 void resetSeqChannel(Chan *);
-void func_800818E0(s32);
+void setMusicScheduler(s32);
 void initAudioDriver(Config *, s32, s32);
-void func_80081AA0(s32, s32);
+void initAudioHeap(s32, s32);
 void *audioHeapAlloc(s32);
-void func_80081B24(void);
-s32 func_8007B158(void *);
+void audioHeapFreeBytes(void);
+s32 musFrameTick(void *);
 
-extern s32 D_80000300;
-extern Player D_80091900;
-extern Player *D_80091904;
+extern s32 osTvType;
+extern Player musPlayer;
+extern Player *musPlayerList;
 extern void *D_80091908;
-extern s32 D_80091914;
-extern Voice *D_80091918;
-extern Chan *D_8009191C;
-extern Chan *D_80091920;
-extern s32 D_80091924;
-extern s32 D_80091928;
-extern s32 D_80091934;
-extern s32 D_80091938;
-extern s32 D_8009193C;
-extern s32 D_80091940;
-extern s32 D_80091948;
-extern s32 D_8009194C;
-extern s32 D_80091950;
-extern s32 D_80091954;
+extern s32 musChannelCount;
+extern Voice *musVoicePool;
+extern Chan *musChannels;
+extern Chan *dynVoices;
+extern s32 musFrameRate;
+extern s32 musFrameUsec;
+extern s32 nextSeqId;
+extern s32 noiseState;
+extern s32 gVoiceBankTag;
+extern s32 soundBankHandle;
+extern s32 lastAudioEventValue;
+extern s32 currentVoiceBank;
+extern s32 pendingVoiceBank;
+extern s32 actorCommandCallback;
 extern s32 D_801D8780;
 extern s32 D_801EA584;
-extern char D_801DDD08[];
+extern char gMusSynth[];
 
-/* Sets up the music driver from its config: the synth player, voice and channel pools, frame timing (60 Hz on NTSC, 50 Hz otherwise) and the master volume. */ void musDriverInit(Config *config) {
+/* Sets up the music driver from its config: the synth playerPosX, voice and channel pools, frame timing (60 Hz on NTSC, 50 Hz otherwise) and the master volume. */ /* Sets up the music driver from its config: the synth playerPosX, voice and channel pools, frame timing (60 Hz on NTSC, 50 Hz otherwise) and the master volume. */ void musDriverInit(Config *config) {
     VoiceCfg voiceCfg;
     s32 i;
 
     D_801EA584 = config->x40;
     D_801D8780 = config->x0;
-    D_80091914 = config->x4 + 4;
-    if (D_80000300 != 0) {
-        D_80091924 = 60;
+    musChannelCount = config->x4 + 4;
+    if (osTvType != 0) {
+        musFrameRate = 60;
     } else {
-        D_80091924 = 50;
+        musFrameRate = 50;
     }
-    D_80091928 = 1000000 / D_80091924;
-    func_80081AA0(config->x10, config->x14);
-    func_800818E0(config->x8);
-    D_80091918 = audioHeapAlloc((D_80091914 - 4) * sizeof(Voice));
-    D_8009191C = audioHeapAlloc(D_80091914 * sizeof(Chan));
-    D_80091920 = D_8009191C + 4;
+    musFrameUsec = 1000000 / musFrameRate;
+    initAudioHeap(config->x10, config->x14);
+    setMusicScheduler(config->x8);
+    musVoicePool = audioHeapAlloc((musChannelCount - 4) * sizeof(Voice));
+    musChannels = audioHeapAlloc(musChannelCount * sizeof(Chan));
+    dynVoices = musChannels + 4;
     initEventQueue(config->x24);
-    D_8009193C = 0;
-    D_80091940 = 0;
+    gVoiceBankTag = 0;
+    soundBankHandle = 0;
     if (config->x18 != 0 && config->x1C != 0) {
         initSoundBankOnce(config->x18, config->x1C);
     }
-    D_80091950 = 0;
-    D_8009194C = 0;
+    pendingVoiceBank = 0;
+    currentVoiceBank = 0;
     if (config->x20 != 0) {
-        func_8007AD60(config->x20);
+        relocateVoiceBank(config->x20);
     }
-    D_80091954 = 0;
-    D_80091948 = 2;
-    initAudioDriver(config, D_80091924, 2);
-    func_8007A268(3, 0x7FFF);
-    D_80091934 = 1;
-    D_80091938 = 0x12345678;
-    D_80091900.next = 0;
-    D_80091908 = func_8007B158;
-    D_80091904 = &D_80091900;
-    alSynAddPlayer(D_801DDD08, &D_80091900);
-    for (i = 0; i < D_80091914; i++) {
-        D_8009191C[i].xC9 = 0;
-        resetSeqChannel(&D_8009191C[i]);
+    actorCommandCallback = 0;
+    lastAudioEventValue = 2;
+    initAudioDriver(config, musFrameRate, 2);
+    setMasterVolume(3, 0x7FFF);
+    nextSeqId = 1;
+    noiseState = 0x12345678;
+    musPlayer.next = 0;
+    D_80091908 = musFrameTick;
+    musPlayerList = &musPlayer;
+    alSynAddPlayer(gMusSynth, &musPlayer);
+    for (i = 0; i < musChannelCount; i++) {
+        musChannels[i].xC9 = 0;
+        resetSeqChannel(&musChannels[i]);
         voiceCfg.unityPitch = 0;
         voiceCfg.priority = config->xC;
         voiceCfg.fxBus = 0;
         if (i >= 4) {
-            alSynAllocVoice(D_801DDD08, &D_80091918[i - 4], &voiceCfg);
+            alSynAllocVoice(gMusSynth, &musVoicePool[i - 4], &voiceCfg);
         }
     }
-    func_80081B24();
+    audioHeapFreeBytes();
 }

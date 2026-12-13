@@ -22,15 +22,15 @@ typedef struct DmaCacheEntry {
     s32 refCount;
 } DmaCacheEntry;
 
-extern DmaCacheEntry *D_80091980;
-extern DmaCacheEntry *D_80091984;
-extern s32 D_80091998;
-extern M2C_UNK D_8009199C;
+extern DmaCacheEntry *dmaCacheListHead;
+extern DmaCacheEntry *dmaFreeBlockList;
+extern s32 dmaPendingCount;
+extern M2C_UNK dmaDoneMesgQueue;
 
 /* Drains pending DMA completion messages, then drops one reference from each
  * cache entry. Entries whose count reaches zero are unlinked from the cache
  * and pushed onto the free list. */
-void dmaCacheSweep(void) {
+/* Drains pending DMA completion messages, then drops one reference from each cache entry; entries whose count reaches zero are unlinked and pushed onto the free list. */ void dmaCacheSweep(void) {
     M2C_UNK msg;
     s32 pending;
     s32 refCount;
@@ -39,14 +39,14 @@ void dmaCacheSweep(void) {
     DmaCacheEntry *prev;
     DmaCacheEntry *freeTop;
 
-    if (D_80091998 != 0) {
+    if (dmaPendingCount != 0) {
         do {
-            osRecvMesg(&D_8009199C, &msg, 0);
-            pending = D_80091998 - 1;
-            D_80091998 = pending;
+            osRecvMesg(&dmaDoneMesgQueue, &msg, 0);
+            pending = dmaPendingCount - 1;
+            dmaPendingCount = pending;
         } while (pending != 0);
     }
-    entry = D_80091980;
+    entry = dmaCacheListHead;
     if (entry != NULL) {
         do {
             refCount = entry->refCount - 1;
@@ -60,11 +60,11 @@ void dmaCacheSweep(void) {
                 if (prev != NULL) {
                     prev->next = entry->next;
                 } else {
-                    D_80091980 = entry->next;
+                    dmaCacheListHead = entry->next;
                 }
-                freeTop = D_80091984;
+                freeTop = dmaFreeBlockList;
                 entry->prev = NULL;
-                D_80091984 = entry;
+                dmaFreeBlockList = entry;
                 entry->next = freeTop;
                 entry = next;
             } else {

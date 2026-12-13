@@ -17,12 +17,12 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-s32 sendDeviceCommandNoIrq(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Issues 64DD command 0x707 with three parameters while interrupts are disabled, then restores the interrupt state. */ s32 sendDeviceCommandNoIrq(s32 param0, M2C_UNK param1, M2C_UNK param2) {
+    s32 result;
+    s32 savedInt;
 
-    temp_s0_2 = osDisableInt();
-    temp_s0 = issueDiskCommand(0x707, arg0, arg1, arg2);
-    osRestoreInt(temp_s0_2);
-    return temp_s0;
+    savedInt = osDisableInt();
+    result = issueDiskCommand(0x707, param0, param1, param2);
+    osRestoreInt(savedInt);
+    return result;
 }

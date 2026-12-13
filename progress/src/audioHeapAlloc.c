@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
-extern M2C_UNK D_80091BC0;
+extern M2C_UNK audioHeap;
 
-/* Allocates a block of the given size from the global audio heap. */ void audioHeapAlloc(s32 size) {
-    alHeapDBAlloc(0, 0, &D_80091BC0, 1, size);
+/* Allocates a block of the given size from the global audio heap. */ /* Allocates a block of the given size from the global audio heap. */ void audioHeapAlloc(s32 size) {
+    alHeapDBAlloc(0, 0, &audioHeap, 1, size);
 }

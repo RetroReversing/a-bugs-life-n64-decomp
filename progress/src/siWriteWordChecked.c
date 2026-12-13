@@ -4,16 +4,16 @@
 /* identical to siWriteWordChecked in All Star Baseball 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in Shadowman (local match library) (matched), with its names changed by decompdecomp */
 /* identical to siWriteWordChecked in PENNY RACERS (matched), with its names changed by decompdecomp */
-void func_80074FA0(char *, char *, s32);
-s32 func_800753C0(void);
+void siAssertStub(char *, char *, s32);
+s32 siDeviceBusy(void);
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
-        func_80074FA0("EX", "sirawwrite.c", 0x34);
+/* Writes a word to a SI (controller) bus address after checking alignment and that the device is not busy; returns -1 if busy. */ s32 siWriteWordChecked(s32 addr, s32 value) {
+    if (addr & 3) {
+        siAssertStub("EX", "sirawwrite.c", 0x34);
     }
-    if (func_800753C0() != 0) {
+    if (siDeviceBusy() != 0) {
         return -1;
     }
-    *(vs32 *)(arg0 | 0xA0000000) = arg1;
+    *(vs32 *)(addr | 0xA0000000) = value;
     return 0;
 }

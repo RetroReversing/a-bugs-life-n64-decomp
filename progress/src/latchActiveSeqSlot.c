@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8009193C;
+extern void *gVoiceBankTag;
 
-void *latchActiveSeqSlot(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        D_8009193C = arg0;
+/* Latches seqSlot as the active voice-bank tag when its field at 0x10 is negative; returns the current tag. */ void *latchActiveSeqSlot(void *seqSlot) {
+    if ((seqSlot != NULL) && (M2C_FIELD(seqSlot, s32 *, 0x10) < 0)) {
+        gVoiceBankTag = seqSlot;
     }
-    return D_8009193C;
+    return gVoiceBankTag;
 }

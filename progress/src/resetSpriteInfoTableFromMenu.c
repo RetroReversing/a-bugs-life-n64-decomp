@@ -1,0 +1,67 @@
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+s32 finishTextureSlots();
+extern void *spriteInfoTable;
+extern s32 D_801C489C;
+extern s32 runMenuSequence;
+
+/* Zeroes a 128-word block, copies a menu table into spriteInfoTable, resets each live entry's start field, then finishes the texture slots. */ void resetSpriteInfoTableFromMenu(void) {
+    char *cursor;
+    s32 count;
+    
+    void **entry;
+    void **src;
+    void **dst;
+    void *srcEnd;
+    void *entryPtr;
+    s32 pad[12];
+
+    /*__repair_loop_weight*/do { count = 0x7F; } while (0);
+    cursor = &D_801C489C;
+    do {
+        *(s32 *)cursor = 0;
+        do { count -= 1; } while (0);
+        cursor -= 4;
+    } while (count >= 0);
+    dst = &spriteInfoTable;
+    src = ((s8 *)&runMenuSequence + 0x270);
+    srcEnd = (s8 *) src + 0xD0;
+    __repair_rows: {
+        M2C_FIELD(dst, s32 **, 0) = M2C_FIELD(src, s32 **, 0);
+        M2C_FIELD(dst, s32 *, 4) = (s32) M2C_FIELD(src, const s32 *, 4);
+        M2C_FIELD(dst, s32 *, 8) = (s32) M2C_FIELD(src, const s32 *, 8);
+        M2C_FIELD(dst, s32 *, 0xC) = (s32) M2C_FIELD(src, const s32 *, 0xC);
+        do { src += 4; } while (0);
+        do { dst += 4; } while (0);
+    }
+if (src != srcEnd) goto __repair_rows;
+    *dst = *src;
+    do { count = 0; } while (0);
+    entry = &spriteInfoTable;
+    do {
+        entryPtr = *entry;
+        do { count += 1; } while (0);
+        if (entryPtr != NULL) {
+            M2C_FIELD(entryPtr, u16 *, 4) = (u16) M2C_FIELD(entryPtr, const u16 *, 0);
+            M2C_FIELD(*entry, s16 *, 6) = 0;
+        }
+        do { entry += 1; } while (0);
+    } while (count < 0x80);
+    finishTextureSlots(entry, count, src, dst);
+}

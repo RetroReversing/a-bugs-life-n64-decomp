@@ -17,17 +17,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alFxNew(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8007DCE0(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8007EEB0(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK appendSynFxEntry(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK alFxDefaultSetParam(s32, M2C_UNK, s32);           /* extern */
 
-s32 alSynAllocFX(void *arg0, s16 arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 temp_a2;
-    s32 temp_s0;
+/* Allocates FX slot fxIndex (0x4C bytes each) from the synth's FX pool, initialises it, and returns its handle. */ s32 alSynAllocFX(void *arg0, s16 fxIndex, M2C_UNK arg2, M2C_UNK arg3) {
+    s32 slot;
+    s32 slotOffset;
 
-    temp_s0 = arg1 * 0x4C;
-    alFxNew(M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20, arg2, arg3);
-    temp_a2 = M2C_FIELD(arg0, s32 *, 0x34) + temp_s0;
-    func_8007EEB0(temp_a2 + 0x20, 1, temp_a2);
-    func_8007DCE0(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20);
-    return M2C_FIELD(arg0, s32 *, 0x34) + temp_s0 + 0x20;
+    slotOffset = fxIndex * 0x4C;
+    alFxNew(M2C_FIELD(arg0, s32 *, 0x34) + slotOffset + 0x20, arg2, arg3);
+    slot = M2C_FIELD(arg0, s32 *, 0x34) + slotOffset;
+    alFxDefaultSetParam(slot + 0x20, 1, slot);
+    appendSynFxEntry(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + slotOffset + 0x20);
+    return M2C_FIELD(arg0, s32 *, 0x34) + slotOffset + 0x20;
 }

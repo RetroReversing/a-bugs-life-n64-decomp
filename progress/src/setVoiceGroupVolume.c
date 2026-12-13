@@ -10,22 +10,22 @@ typedef struct {
     u8 pad94[0x13C - 0x94];
 } Rec;
 
-extern s32 D_80091914;
-extern Rec *D_8009191C;
+extern s32 musChannelCount;
+extern Rec *musChannels;
 
-/* Sets the volume of every voice channel whose group matches groupId to volume plus the channel's base level; returns how many channels changed (0 for groupId 0). */ s32 setVoiceGroupVolume(s32 groupId, f32 volume) {
-    s32 idx;
+/* Sets the volume of every voice channel whose group matches groupId to volume plus the channel's base level; returns how many changed (0 for groupId 0). */ /* Sets the volume of every voice channel whose group matches groupId to volume plus the channel's base level; returns how many channels changed (0 for groupId 0). */ s32 setVoiceGroupVolume(s32 groupId, f32 volume) {
+    s32 i;
     s32 count;
-    Rec *ch;
+    Rec *voice;
 
     if (groupId == 0) {
         return 0;
     }
     count = 0;
-    ch = D_8009191C;
-    for (idx = 0; idx < D_80091914; idx++, ch++) {
-        if (ch->i44 == groupId) {
-            ch->f30 = volume + ch->f90;
+    voice = musChannels;
+    for (i = 0; i < musChannelCount; i++, voice++) {
+        if (voice->i44 == groupId) {
+            voice->f30 = volume + voice->f90;
             count++;
         }
     }

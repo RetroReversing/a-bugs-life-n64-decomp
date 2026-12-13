@@ -26,9 +26,9 @@ typedef struct {
     /* 0xCD */ u8 releaseLevel;
 } Env;
 
-/* Advances a channel's ADSR envelope by one tick: attack, decay, sustain, then release. */ void chanUpdateEnvelope(Env *env) {
+/* Advances a channel's ADSR envelope by one tick: attack, decay, sustain, then release. */ /* Advances a channel's ADSR envelope by one tick: attack, decay, sustain, then release. */ void chanUpdateEnvelope(Env *env) {
     u8 state;
-    s32 stageTime;
+    s32 stageTicks;
 
     if (env->release - env->pos < 0 && env->state < 4) {
         env->state = 4;
@@ -40,18 +40,18 @@ typedef struct {
         env->timer = env->period;
         switch (state) {
         case 1:
-            stageTime = ((u32)(env->pos - env->start) >> 8) * env->rate >> 10;
-            if (stageTime < env->attackTime) {
-                env->level = env->base + (s32)(env->attackScale * stageTime);
+            stageTicks = ((u32)(env->pos - env->start) >> 8) * env->rate >> 10;
+            if (stageTicks < env->attackTime) {
+                env->level = env->base + (s32)(env->attackScale * stageTicks);
             } else {
                 env->state = state + 1;
                 env->level = env->peak;
             }
             break;
         case 2:
-            stageTime = (((u32)(env->pos - env->start) >> 8) - env->attackTime) * env->rate >> 10;
-            if (stageTime < env->decayTime) {
-                env->level = env->peak + (s32)(env->decayScale * stageTime);
+            stageTicks = (((u32)(env->pos - env->start) >> 8) - env->attackTime) * env->rate >> 10;
+            if (stageTicks < env->decayTime) {
+                env->level = env->peak + (s32)(env->decayScale * stageTicks);
             } else {
                 env->state = state + 1;
                 env->level = env->sustain;
@@ -60,9 +60,9 @@ typedef struct {
         case 3:
             break;
         case 4:
-            stageTime = ((u32)(env->pos - env->release) >> 8) * env->rate >> 10;
-            if (stageTime < env->releaseTime) {
-                env->level = env->releaseLevel - (s32)(env->releaseScale * stageTime * env->releaseLevel);
+            stageTicks = ((u32)(env->pos - env->release) >> 8) * env->rate >> 10;
+            if (stageTicks < env->releaseTime) {
+                env->level = env->releaseLevel - (s32)(env->releaseScale * stageTicks * env->releaseLevel);
             } else {
                 env->state = state + 1;
                 env->level = 0;

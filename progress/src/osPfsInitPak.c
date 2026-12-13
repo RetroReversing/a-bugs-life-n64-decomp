@@ -418,8 +418,8 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
-extern s32 D_80000300;
+extern void *osRomBase;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
@@ -650,21 +650,21 @@ extern OSPifRam D_80156BF0;
 extern u8 D_800E81C8;
 extern s32 __osEepromRead16K;
 extern u8 __osPfsInodeCacheBank;
-void func_8006FBB4(void);
-void func_8006FC20(void);
+void piAccessWait(void);
+void wakePiAccessThread(void);
 int func_80062BA0(void);
 void func_80062C60(void);
-s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
-    int k;
+/* Probes the controller pak on a channel, reads and validates its ID block, and fills in the pfs layout (banks, inode and directory offsets, label). */ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
+    int i;
     s32 ret = 0;
-    u16 sum;
-    u16 isum;
-    u8 temp[32];
+    u16 checksum;
+    u16 invChecksum;
+    u8 idBuf[32];
     __OSPackId* id;
-    __OSPackId newid;
-    func_8006FBB4();
+    __OSPackId newId;
+    piAccessWait();
     ret = __osPfsGetStatus(queue, channel);
-    func_8006FC20();
+    wakePiAccessThread();
     if (ret != 0) {
         return ret;
     }
@@ -672,10 +672,10 @@ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
     pfs->channel = channel;
     pfs->status = 0;
     ret = (pfs->activebank = (0), __osPfsSelectBank((pfs))); if (ret != 0) return ret;
-    ret = __osContRamRead(pfs->queue, pfs->channel, 1, temp); if (ret != 0) return ret;
-    __osIdCheckSum((u16*)temp, &sum, &isum);
-    id = (__OSPackId*)temp;
-    if ((id->checksum != sum) || (id->inverted_checksum != isum)) {
+    ret = __osContRamRead(pfs->queue, pfs->channel, 1, idBuf); if (ret != 0) return ret;
+    __osIdCheckSum((u16*)idBuf, &checksum, &invChecksum);
+    id = (__OSPackId*)idBuf;
+    if ((id->checksum != checksum) || (id->inverted_checksum != invChecksum)) {
         ret = __osCheckPackId(pfs, id);
         if (ret != 0) {
             return ret;
@@ -685,17 +685,17 @@ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
         }
     }
     if (!(id->deviceid & 1)) {
-        ret = __osRepairPackId(pfs, id, &newid);
+        ret = __osRepairPackId(pfs, id, &newId);
         if (ret != 0) {
             return ret;
         }
-        id = &newid;
+        id = &newId;
         if (!(id->deviceid & 1)) {
             return 11;
         }
     }
-    for (k = 0; k < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); k++) {
-        pfs->id[k] = ((u8 *)id)[k];
+    for (i = 0; i < ((s32)(sizeof(pfs->id) / sizeof(pfs->id[0]))); i++) {
+        pfs->id[i] = ((u8 *)id)[i];
     }
     pfs->version = id->version;
     pfs->banks = id->banks;

@@ -17,12 +17,12 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 issueDiskCommand(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-s32 diskRunStatusCommand(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Issues disk command 0x101 with interrupts disabled and returns the command's result. */ s32 diskRunStatusCommand(void) {
+    s32 result;
+    s32 intState;
 
-    temp_s0_2 = osDisableInt();
-    temp_s0 = issueDiskCommand(0x101, 0, 0, 0);
-    osRestoreInt(temp_s0_2);
-    return temp_s0;
+    intState = osDisableInt();
+    result = issueDiskCommand(0x101, 0, 0, 0);
+    osRestoreInt(intState);
+    return result;
 }

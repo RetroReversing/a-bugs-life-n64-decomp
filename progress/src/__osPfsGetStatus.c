@@ -6,25 +6,26 @@ s32 __osPfsRequestOneChannel(s32);
 s32 __osPfsGetOneChannelData(s32, void *);
 s32 osRecvMesg(s32, void *, s32);
 
-s32 __osPfsGetStatus(s32 arg0, s32 arg1) {
-    u8 sp10[8];
-    u8 sp18[8];
-    s32 temp_s0;
+/* Requests the pak status on a channel and reads it back. Returns 2, 1 or 4 for the matching error state, otherwise the DMA status. */
+s32 __osPfsGetStatus(s32 mq, s32 channel) {
+    u8 channelData[8];
+    u8 ackBuf[8];
+    s32 dmaStatus;
 
-    __osPfsRequestOneChannel(arg1);
+    __osPfsRequestOneChannel(channel);
     __osSiRawStartDma(1, D_801D3E30);
-    osRecvMesg(arg0, sp18, 1);
-    temp_s0 = __osSiRawStartDma(0, D_801D3E30);
-    osRecvMesg(arg0, sp18, 1);
-    __osPfsGetOneChannelData(arg1, sp10);
-    if ((sp10[2] & 1) && (sp10[2] & 2)) {
+    osRecvMesg(mq, ackBuf, 1);
+    dmaStatus = __osSiRawStartDma(0, D_801D3E30);
+    osRecvMesg(mq, ackBuf, 1);
+    __osPfsGetOneChannelData(channel, channelData);
+    if ((channelData[2] & 1) && (channelData[2] & 2)) {
         return 2;
     }
-    if ((*(u16 *)&sp10[2] & 0x1FF) != 0x100) {
+    if ((*(u16 *)&channelData[2] & 0x1FF) != 0x100) {
         return 1;
     }
-    if (sp10[2] & 4) {
+    if (channelData[2] & 4) {
         return 4;
     }
-    return temp_s0;
+    return dmaStatus;
 }

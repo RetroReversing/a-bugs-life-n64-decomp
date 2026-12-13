@@ -19,18 +19,18 @@ M2C_UNK piCopyBuffer(M2C_UNK, s32, s32);           /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 s32 nameLengthWithNul(s32);                             /* extern */
 
-s32 diskSendNamedCommand(s32 arg0, M2C_UNK arg1) {
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 var_s0;
+/* Copies a NUL-terminated name into the 64DD buffer, sends it as command 0x303, and returns the sign-extended 16-bit status with interrupts restored. */ s32 diskSendNamedCommand(s32 name, M2C_UNK param) {
+    s32 savedInt;
+    s32 nameLen;
+    s32 status;
 
-    temp_s2 = osDisableInt();
-    temp_v0 = nameLengthWithNul(arg0);
-    piCopyBuffer(0xB1FF0000, arg0, temp_v0);
-    var_s0 = issueDiskCommand(0x303, temp_v0, arg1, 0);
-    if (var_s0 & 0x8000) {
-        var_s0 |= 0xFFFF0000;
+    savedInt = osDisableInt();
+    nameLen = nameLengthWithNul(name);
+    piCopyBuffer(0xB1FF0000, name, nameLen);
+    status = issueDiskCommand(0x303, nameLen, param, 0);
+    if (status & 0x8000) {
+        status |= 0xFFFF0000;
     }
-    osRestoreInt(temp_s2);
-    return var_s0;
+    osRestoreInt(savedInt);
+    return status;
 }

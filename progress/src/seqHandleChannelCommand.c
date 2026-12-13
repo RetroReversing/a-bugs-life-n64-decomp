@@ -22,10 +22,10 @@ typedef struct {
 } Obj;
 
 s32 playDynVoice(s32, s32, s32, s32, s32);
-extern s32 D_80091914;
-extern Rec *D_8009191C;
+extern s32 musChannelCount;
+extern Rec *musChannels;
 
-/* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *seqHandleChannelCommand(Obj *seq, u8 *script) {
+/* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ /* Reads a variable-length value from the sequence script, evaluates it, and copies the sequence's i44/i7C fields into any voice channel whose id matches the result. Returns the advanced script pointer. */ u8 *seqHandleChannelCommand(Obj *seq, u8 *script) {
     s32 value;
     s32 channelId;
     s32 voiceIdx;
@@ -40,8 +40,8 @@ extern Rec *D_8009191C;
     channelId = playDynVoice(seq->i78, value, seq->h9E, seq->hB0, seq->depth48);
     seq->depth48--;
     if (channelId != 0) {
-        channel = D_8009191C;
-        for (voiceIdx = 0; voiceIdx < D_80091914; voiceIdx++, channel++) {
+        channel = musChannels;
+        for (voiceIdx = 0; voiceIdx < musChannelCount; voiceIdx++, channel++) {
             if (channel->i44 == channelId) {
                 channel->i44 = seq->i44;
                 channel->i7C = seq->i7C;

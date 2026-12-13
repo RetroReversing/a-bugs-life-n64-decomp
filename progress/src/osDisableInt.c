@@ -13,13 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800078D4();                                /* extern */
-M2C_UNK func_800078E0(s32);                         /* extern */
+s32 readCop0Status();                                /* extern */
+M2C_UNK writeCop0Status(s32);                         /* extern */
 
+/* Clears the CPU interrupt-enable bit (bit 0 of COP0 Status) and returns whether interrupts were enabled before. */
 s32 osDisableInt(void) {
-    s32 temp_v0;
+    s32 status;
 
-    temp_v0 = func_800078D4();
-    func_800078E0(temp_v0 & ~1);
-    return temp_v0 & 1;
+    status = readCop0Status();
+    writeCop0Status(status & ~1);
+    return status & 1;
 }

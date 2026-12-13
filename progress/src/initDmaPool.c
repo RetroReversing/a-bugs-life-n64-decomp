@@ -9,39 +9,39 @@ typedef struct DmaBuf {
 } DmaBuf;
 s32 osCartRomInit(void);
 s32 audioHeapAlloc(s32);
-void func_80081B4C(DmaBuf *, s32, s32);
+void fillMemory(DmaBuf *, s32, s32);
 void osCreateMesgQueue(void *, s32, s32);
-s32 func_80081050(void);
-extern s32 D_80091980;
-extern DmaBuf *D_80091984;
-extern DmaBuf *D_80091988;
-extern s32 D_8009198C;
-extern s32 D_80091990;
-extern s32 D_80091994;
-extern s32 D_80091998;
-extern u8 D_8009199C[];
+s32 getDmaRomAddrToRamPtr(void);
+extern s32 dmaCacheListHead;
+extern DmaBuf *dmaFreeBlockList;
+extern DmaBuf *dmaBlocks;
+extern s32 dmaBufPool;
+extern s32 dmaMesgBuf;
+extern s32 dmaBufSize;
+extern s32 dmaPendingCount;
+extern u8 dmaDoneMesgQueue[];
 extern s32 D_800919B4;
 
-/* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ void *initDmaPool(s32 blockCount, s32 bufSize) {
-    s32 i;
+/* Builds the DMA block pool: allocates blockCount blocks with bufSize buffers, links them into the free list and creates the DMA message queue. Returns the DMA read function. */ /* Sets up the DMA block pool: allocates blockCount blocks, each with its own bufSize buffer, links them into the free list, and creates the DMA message queue. Returns the DMA read function. */ void *initDmaPool(s32 blockCount, s32 bufSize) {
+    s32 blockIndex;
 
     D_800919B4 = osCartRomInit();
-    D_8009198C = audioHeapAlloc(blockCount * 48);
-    D_80091990 = audioHeapAlloc(blockCount * 8);
-    D_80091988 = (DmaBuf *)audioHeapAlloc(blockCount * sizeof(DmaBuf));
-    func_80081B4C(D_80091988, 0, blockCount * sizeof(DmaBuf));
-    for (i = 0; i < blockCount - 1; i++) {
-        D_80091988[i].f4 = &D_80091988[i] + 1;
-        D_80091988[i + 1].f0 = &D_80091988[i];
-        D_80091988[i].f10 = audioHeapAlloc(bufSize);
-        D_80091988[i].fC = -1;
+    dmaBufPool = audioHeapAlloc(blockCount * 48);
+    dmaMesgBuf = audioHeapAlloc(blockCount * 8);
+    dmaBlocks = (DmaBuf *)audioHeapAlloc(blockCount * sizeof(DmaBuf));
+    fillMemory(dmaBlocks, 0, blockCount * sizeof(DmaBuf));
+    for (blockIndex = 0; blockIndex < blockCount - 1; blockIndex++) {
+        dmaBlocks[blockIndex].f4 = &dmaBlocks[blockIndex] + 1;
+        dmaBlocks[blockIndex + 1].f0 = &dmaBlocks[blockIndex];
+        dmaBlocks[blockIndex].f10 = audioHeapAlloc(bufSize);
+        dmaBlocks[blockIndex].fC = -1;
     }
-    D_80091988[i].f10 = audioHeapAlloc(bufSize);
-    D_80091988[i].fC = -1;
-    D_80091994 = bufSize;
-    D_80091998 = 0;
-    D_80091980 = 0;
-    D_80091984 = D_80091988;
-    osCreateMesgQueue(D_8009199C, D_80091990, blockCount * 2);
-    return func_80081050;
+    dmaBlocks[blockIndex].f10 = audioHeapAlloc(bufSize);
+    dmaBlocks[blockIndex].fC = -1;
+    dmaBufSize = bufSize;
+    dmaPendingCount = 0;
+    dmaCacheListHead = 0;
+    dmaFreeBlockList = dmaBlocks;
+    osCreateMesgQueue(dmaDoneMesgQueue, dmaMesgBuf, blockCount * 2);
+    return getDmaRomAddrToRamPtr;
 }

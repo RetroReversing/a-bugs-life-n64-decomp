@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_800750E0(f32);
+f32 sinf(f32);
 
-/* Returns the spin offset for the remaining steps (count at +0xAA minus the step at +0xB6), stored at +0x68; returns 0 once no steps are left. */ f32 computeSpinOffset(void *effect) {
+/* Returns the remaining spin offset for an effect, stores it at +0x68 when steps remain, and returns 0 otherwise. */ /* Returns the spin offset for the remaining steps (count at +0xAA minus the step at +0xB6), stored at +0x68; returns 0 once no steps are left. */ f32 computeSpinOffset(void *spinEffect) {
     f32 spinOffset;
-    f32 amount;
+    f32 spinAmount;
     s32 stepsLeft;
 
-    stepsLeft = M2C_FIELD(effect, u16 *, 0xAA) - M2C_FIELD(effect, u8 *, 0xB6);
+    stepsLeft = M2C_FIELD(spinEffect, u16 *, 0xAA) - M2C_FIELD(spinEffect, u8 *, 0xB6);
     if (stepsLeft <= 0) {
         spinOffset = 0.0f;
     } else {
-        amount = func_800750E0((f32) stepsLeft * M2C_FIELD(effect, f32 *, 0xDC)) * M2C_FIELD(effect, f32 *, 0x20);
-        M2C_FIELD(effect, f32 *, 0x68) = amount;
-        spinOffset = amount;
+        spinAmount = sinf((f32) stepsLeft * M2C_FIELD(spinEffect, f32 *, 0xDC)) * M2C_FIELD(spinEffect, f32 *, 0x20);
+        M2C_FIELD(spinEffect, f32 *, 0x68) = spinAmount;
+        spinOffset = spinAmount;
     }
     return spinOffset;
 }

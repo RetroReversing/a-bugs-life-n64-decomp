@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007C2CC();                            /* extern */
-extern s32 D_80091940;
+M2C_UNK relocateSoundBank();                            /* extern */
+extern s32 soundBankHandle;
 
-/* Relocates the sound bank, then stores the given handle in D_80091940 the first time only. */ void initSoundBankOnce(s32 bankHandle) {
-    func_8007C2CC();
-    if (D_80091940 == 0) {
-        D_80091940 = bankHandle;
+/* Relocates the sound bank, then stores the handle in soundBankHandle the first time only. */ /* Relocates the sound bank, then stores the given handle in soundBankHandle the first time only. */ void initSoundBankOnce(s32 bankHandle) {
+    relocateSoundBank();
+    if (soundBankHandle == 0) {
+        soundBankHandle = bankHandle;
     }
 }

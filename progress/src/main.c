@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80070F40();                            /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32, s32, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8008EB00;
-extern M2C_UNK func_800080C8;
+extern M2C_UNK mainThread;
+extern M2C_UNK bootThreadEntry;
 
-void main(s32 arg0) {
+/* Entry point: runs the early hardware setup, then creates and starts the boot thread (bootThreadEntry) with its own stack. */ void main(s32 bootArg) {
     func_80070F40();
-    osCreateThread(&D_8008EB00, 3, &func_800080C8, arg0, 0x803FD000, 0xA);
-    osStartThread(&D_8008EB00);
+    osCreateThread(&mainThread, 3, &bootThreadEntry, bootArg, 0x803FD000, 0xA);
+    osStartThread(&mainThread);
 }

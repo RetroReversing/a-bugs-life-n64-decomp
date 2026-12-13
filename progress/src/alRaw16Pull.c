@@ -4176,12 +4176,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7903,20 +7903,20 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *adpcmDecodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 
 
 s32
 alLoadParam(void *filter, s32 paramID, void *param);
-Acmd *_decodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *adpcmDecodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 
 
-Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Pulls raw 16-bit PCM for one output block: DMAs the sample into DMEM and wraps at the loop end. */ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    Acmd        *ptr = p;
+    Acmd        *cmd = cmdList;
     s32         nbytes;
     s32         dramLoc;
     s32         dramAlign;
@@ -7926,64 +7926,42 @@ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
     s32         nSam;
     s32         op;
 
-    ALLoadFilter *f = (ALLoadFilter *)filter;
+    ALLoadFilter *loadFilter = (ALLoadFilter *)filter;
     ALFilter *a = (ALFilter *) filter;
 
     if (outCount == 0)
-        return ptr;
+        return cmd;
 
-    if ((outCount + f->sample > f->loop.end) && (f->loop.count != 0)){
-
-        nSam = f->loop.end - f->sample;
-        nbytes = nSam<<1;
-        if (nSam > 0){
-            dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);
-
-             
-
-
-
+    if ((outCount + loadFilter->sample > loadFilter->loop.end) && (loadFilter->loop.count != 0)) {
+        /* The block runs past the loop end: pull the tail, then restart at loop.start. */
+        nSam = loadFilter->loop.end - loadFilter->sample;
+        nbytes = nSam << 1;
+        if (nSam > 0) {
+            dramLoc = (loadFilter->dma)(loadFilter->memin, nbytes, loadFilter->dmaState);
             dramAlign = dramLoc & 0x7;
             nbytes += dramAlign;
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramLoc - dramAlign );	} ;
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = (((unsigned int) (((unsigned int)( 8 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) | ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 8 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( *outp ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 16 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( nbytes + 8 - (nbytes & 0x7) ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ; }
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = ((unsigned int) (((unsigned int)( 4 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) ; _a->words.w1 = (unsigned int)( dramLoc - dramAlign ); }
         } else
             dramAlign = 0;
 
-         
-
-
         *outp += dramAlign;
 
-        f->memin = (s32) f->table->base + (f->loop.start<<1);
-        f->sample = f->loop.start;
+        loadFilter->memin = (s32) loadFilter->table->base + (loadFilter->loop.start << 1);
+        loadFilter->sample = loadFilter->loop.start;
         op = *outp;
 
-        while (outCount > nSam){
-
-            op += (nSam<<1);
+        while (outCount > nSam) {
+            op += (nSam << 1);
             outCount -= nSam;
-             
 
+            if ((loadFilter->loop.count != -1) && (loadFilter->loop.count != 0))
+                loadFilter->loop.count--;
 
-            if ((f->loop.count != -1) && (f->loop.count != 0))
-                f->loop.count--;
+            nSam = ((outCount) < (loadFilter->loop.end - loadFilter->loop.start) ? (outCount) : (loadFilter->loop.end - loadFilter->loop.start));
+            nbytes = nSam << 1;
 
-             
-
-
-            nSam = (( outCount ) < (  f->loop.end - f->loop.start ) ? ( outCount ) : (  f->loop.end - f->loop.start )) ;
-            nbytes = nSam<<1;
-
-             
-
-
-            dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);
-
-             
-
-
-
+            dramLoc = (loadFilter->dma)(loadFilter->memin, nbytes, loadFilter->dmaState);
             dramAlign = dramLoc & 0x7;
             nbytes += dramAlign;
             if (op & 0x7)
@@ -7991,68 +7969,50 @@ Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
             else
                 dmemAlign = 0;
 
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   op + dmemAlign  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramLoc - dramAlign );	} ;
-
-             
-
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = (((unsigned int) (((unsigned int)( 8 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) | ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 8 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( op + dmemAlign ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 16 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( nbytes + 8 - (nbytes & 0x7) ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ; }
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = ((unsigned int) (((unsigned int)( 4 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) ; _a->words.w1 = (unsigned int)( dramLoc - dramAlign ); }
 
             if (dramAlign || dmemAlign)
-                {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   op+dramAlign+dmemAlign  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   op  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nSam<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-
+                {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = ((unsigned int) (((unsigned int)( 10 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) | ((unsigned int) (((unsigned int)( op+dramAlign+dmemAlign ) & ((0x01 << ( 24 )) - 1)) << ( 0 ))) ; _a->words.w1 = ((unsigned int) (((unsigned int)( op ) & ((0x01 << ( 16 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( nSam<<1 ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ; } ;
         }
 
-        f->sample += outCount;
-        f->memin += (outCount<<1);
+        loadFilter->sample += outCount;
+        loadFilter->memin += (outCount << 1);
 
-        return ptr;
+        return cmd;
     }
 
-     
-
-
-
-
-
-
-    nbytes = outCount<<1;
-    overFlow = f->memin + nbytes - ((s32) f->table->base + f->table->len);
+    nbytes = outCount << 1;
+    overFlow = loadFilter->memin + nbytes - ((s32) loadFilter->table->base + loadFilter->table->len);
     if (overFlow < 0)
         overFlow = 0;
     if (overFlow > nbytes)
         overFlow = nbytes;
 
-    if (overFlow < nbytes){
-        if (outCount > 0){
+    if (overFlow < nbytes) {
+        if (outCount > 0) {
             nbytes -= overFlow;
-            dramLoc = (f->dma)(f->memin, nbytes, f->dmaState);
-
-             
-
-
-
+            dramLoc = (loadFilter->dma)(loadFilter->memin, nbytes, loadFilter->dmaState);
             dramAlign = dramLoc & 0x7;
             nbytes += dramAlign;
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-            {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramLoc - dramAlign );	} ;
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = (((unsigned int) (((unsigned int)( 8 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) | ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 8 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( *outp ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)( 0 ) & ((0x01 << ( 16 )) - 1)) << ( 16 ))) | ((unsigned int) (((unsigned int)( nbytes + 8 - (nbytes & 0x7) ) & ((0x01 << ( 16 )) - 1)) << ( 0 ))) ; }
+            {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = ((unsigned int) (((unsigned int)( 4 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) ; _a->words.w1 = (unsigned int)( dramLoc - dramAlign ); }
         } else
             dramAlign = 0;
         *outp += dramAlign;
 
-        f->sample += outCount;
-        f->memin += outCount<<1;
+        loadFilter->sample += outCount;
+        loadFilter->memin += outCount << 1;
     } else {
-        f->memin += outCount<<1;
+        loadFilter->memin += outCount << 1;
     }
 
-     
-
-
-    if (overFlow){
-        startZero = (outCount<<1) - overFlow;
+    /* Whatever the source didn't cover at the loop wrap is zero-filled. */
+    if (overFlow) {
+        startZero = (outCount << 1) - overFlow;
         if (startZero < 0)
             startZero = 0;
-        {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   startZero + *outp  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  overFlow );	} ;
+        {   Acmd *_a = (Acmd *) cmd++;   _a->words.w0 = ((unsigned int) (((unsigned int)( 2 ) & ((0x01 << ( 8 )) - 1)) << ( 24 ))) | ((unsigned int) (((unsigned int)( startZero + *outp ) & ((0x01 << ( 24 )) - 1)) << ( 0 ))) ; _a->words.w1 = (unsigned int)( overFlow ); }
     }
-    return ptr;
+    return cmd;
 }

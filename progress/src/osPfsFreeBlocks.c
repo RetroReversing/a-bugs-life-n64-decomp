@@ -1,49 +1,44 @@
-/* identical to osPfsFreeBlocks in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osPfsFreeBlocks in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000A900 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-s32 __osCheckId(void *arg0);
-s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
+s32 __osCheckId(void *pfs);
+s32 __osPfsRWInode(void *pfs, u16 *buf, s32 arg2, s32 arg3);
 typedef struct {
-    u32 unk0;
+    u32 flags;
     u8 pad[0x5C];
-    s32 unk60;
-    u8 unk64;
+    s32 firstBlk;
+    u8 pageCount;
 } S0A900;
 
-s32 __osCheckId(void *arg0);
-s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
+/* Counts the free blocks (entries equal to 3) across the pak's inode pages and stores the total size in bytes in *freeBytes. */
+s32 osPfsFreeBlocks(S0A900 *pfs, s32 *freeBytes) {
+    u16 inodePage[128];
+    u32 pageIdx;
+    s32 blk;
+    s32 firstBlk;
+    u32 page;
+    u32 freeCount;
+    s32 ret;
 
-s32 osPfsFreeBlocks(S0A900 *arg0, s32 *arg1) {
-    u16 buf[128];
-    u32 i;
-    s32 j;
-    s32 start;
-    u32 k;
-    u32 count;
-    s32 r;
-
-    count = 0;
-    if ((arg0->unk0 & 1) == 0) {
+    freeCount = 0;
+    if ((pfs->flags & 1) == 0) {
         return 5;
     }
-    if (__osCheckId(arg0) == 2) {
+    if (__osCheckId(pfs) == 2) {
         return 2;
     }
-    i = 0;
-    if (count < arg0->unk64) {
+    pageIdx = 0;
+    if (freeCount < pfs->pageCount) {
         do {
-            k = i & 0xFF;
-            r = __osPfsRWInode(arg0, buf, 0, k);
-            if (r != 0) {
-                return r;
+            page = pageIdx & 0xFF;
+            ret = __osPfsRWInode(pfs, inodePage, 0, page);
+            if (ret != 0) {
+                return ret;
             }
-            start = k ? 1 : arg0->unk60;
-            for (j = start; j < 0x80; j++) {
-                count += (buf[j] == 3);
+            firstBlk = page ? 1 : pfs->firstBlk;
+            for (blk = firstBlk; blk < 0x80; blk++) {
+                freeCount += (inodePage[blk] == 3);
             }
-            i++;
-        } while ((i & 0xFF) < arg0->unk64);
+            pageIdx++;
+        } while ((pageIdx & 0xFF) < pfs->pageCount);
     }
-    *arg1 = count << 8;
+    *freeBytes = freeCount << 8;
     return 0;
 }

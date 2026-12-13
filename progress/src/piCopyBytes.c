@@ -4,7 +4,7 @@
 s32 piReadByte(s32);
 void piWriteByte(s32, s32);
 
-void piCopyBytes(s32 arg0, s32 arg1, s32 arg2) {
+/* Copies count bytes from the PI address srcAddr to dstAddr, one byte at a time through piReadByte and piWriteByte. */ void piCopyBytes(s32 dstAddr, s32 srcAddr, s32 count) {
     s32 pad[2];
-    s32 n = arg2 - 1; if (arg2 != 0) { do { piWriteByte(arg0++, piReadByte(arg1++) & 0xFF); do { n--; } while (0); } while (n != -1); }
+    s32 remaining = count - 1; if (count != 0) { do { piWriteByte(dstAddr++, piReadByte(srcAddr++) & 0xFF); do { remaining--; } while (0); } while (remaining != -1); }
 }

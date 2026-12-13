@@ -16,45 +16,45 @@ typedef struct OSThread_s {
     u8                    context[0x1A0];
 } OSThread;
 
-extern OSThread *D_8008C810;
-extern OSThread *D_8008C808;
-u32 func_8006ED80(void);
-void func_8006EDA0(u32);
-void func_800731C4(OSThread **);
+extern OSThread *__osRunningThread;
+extern OSThread *__osRunQueue;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
+void __osEnqueueAndYield(OSThread **);
 void __osEnqueueThread(OSThread **, OSThread *);
 OSThread *__osPopThread(OSThread **);
-void func_80073324(void);
+void dispatchNextThread(void);
 
 /* Makes a thread runnable. A stopped thread goes straight onto the run queue; a
    thread that is waiting on a queue is moved to the run queue. If the running
    thread has lower priority than the new head of the run queue, it is preempted.
    Runs with interrupts disabled. */
-void osStartThread(OSThread *thread) {
-    register u32 saved_int_mask = func_8006ED80();
+/* Makes a libultra thread runnable: a stopped thread goes onto the run queue, a thread waiting on a queue is moved to the run queue, and the running thread is preempted if the new head has higher priority. */ void osStartThread(OSThread *thread) {
+    register u32 savedIntMask = __osDisableInt();
 
     switch (thread->state) {
         case (1 << 3):
             thread->state = (1 << 1);
-            __osEnqueueThread(&D_8008C808, thread);
+            __osEnqueueThread(&__osRunQueue, thread);
             break;
         case (1 << 0):
-            if (thread->queue == 0 || thread->queue == &D_8008C808) {
+            if (thread->queue == 0 || thread->queue == &__osRunQueue) {
                 thread->state = (1 << 1);
-                __osEnqueueThread(&D_8008C808, thread);
+                __osEnqueueThread(&__osRunQueue, thread);
             } else {
                 thread->state = (1 << 3);
                 __osEnqueueThread(thread->queue, thread);
-                __osEnqueueThread(&D_8008C808, __osPopThread(thread->queue));
+                __osEnqueueThread(&__osRunQueue, __osPopThread(thread->queue));
             }
             break;
     }
 
-    if (D_8008C810 == 0) {
-        func_80073324();
-    } else if (D_8008C810->priority < D_8008C808->priority) {
-        D_8008C810->state = (1 << 1);
-        func_800731C4(&D_8008C808);
+    if (__osRunningThread == 0) {
+        dispatchNextThread();
+    } else if (__osRunningThread->priority < __osRunQueue->priority) {
+        __osRunningThread->state = (1 << 1);
+        __osEnqueueAndYield(&__osRunQueue);
     }
 
-    func_8006EDA0(saved_int_mask);
+    __osRestoreInt(savedIntMask);
 }

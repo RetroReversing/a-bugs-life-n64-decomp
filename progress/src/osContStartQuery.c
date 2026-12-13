@@ -3,27 +3,27 @@
 /* identical to osContStartQuery in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern s32 __osPackRequestData(s32);
 extern s32 osRecvMesg(s32, s32, s32);
-extern s32 func_8006FBB4();
-extern s32 func_8006FC20();
+extern s32 piAccessWait();
+extern s32 wakePiAccessThread();
 extern s32 __osSiRawStartDma(s32, void *);
-extern u8 D_801E1640[];
-extern u8 D_801EB980;
+extern u8 contPifRam[];
+extern u8 contLastCmdRead;
 
-/* Starts a controller status query on the message queue mq. If D_801EB980 is set, it first
+/* Starts a controller status query on the message queue mq. If contLastCmdRead is set, it first
  * packs and writes a request to PIF RAM and waits for the reply on mq. Then it reads the
- * PIF RAM result, clears D_801EB980, and returns the read's status. */
-s32 osContStartQuery(s32 mq)
+ * PIF RAM result, clears contLastCmdRead, and returns the read's status. */
+/* Starts a controller status query, first flushing any pending command to PIF RAM and reading its result. */ s32 osContStartQuery(s32 msgQueue)
 {
     s32 result;
 
-    func_8006FBB4();
-    if (D_801EB980 != 0) {
+    piAccessWait();
+    if (contLastCmdRead != 0) {
         __osPackRequestData(0);
-        __osSiRawStartDma(1, D_801E1640);
-        osRecvMesg(mq, 0, 1);
+        __osSiRawStartDma(1, contPifRam);
+        osRecvMesg(msgQueue, 0, 1);
     }
-    result = __osSiRawStartDma(0, D_801E1640);
-    D_801EB980 = 0;
-    func_8006FC20();
+    result = __osSiRawStartDma(0, contPifRam);
+    contLastCmdRead = 0;
+    wakePiAccessThread();
     return result;
 }

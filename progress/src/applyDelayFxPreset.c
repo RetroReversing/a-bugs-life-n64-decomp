@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8008215C();
-s32 func_8007EEB0();
-extern s32 D_8008DD10;
-extern char D_8008DD14[];
-extern void *D_801E1A50;
+s32 loadDelayFxParams();
+s32 alFxDefaultSetParam();
+extern s32 delayFxPresetCount;
+extern char delayFxPresetList[];
+extern void *delayFxStatePtr;
 
-/* Applies delay FX preset presetIndex to the synth and points its FX source at the delay state; returns 1 if the index is out of range, 0 otherwise. */ s32 applyDelayFxPreset(s32 presetIndex) {
+/* Applies delay FX preset presetIndex to the synth and points its FX source at the delay state; returns 1 if the index is out of range, 0 otherwise. */ /* Applies delay FX preset presetIndex to the synth and points its FX source at the delay state; returns 1 if the index is out of range, 0 otherwise. */ s32 applyDelayFxPreset(s32 presetIndex) {
     s32 fxSource;
 
-    if (presetIndex >= D_8008DD10) {
+    if (presetIndex >= delayFxPresetCount) {
         return 1;
     }
-    func_8008215C(*(s32 *)(D_8008DD14 + (presetIndex * 4)));
-    fxSource = M2C_FIELD(D_801E1A50, s32 *, 0x34);
-    func_8007EEB0(fxSource + 0x20, 1, fxSource);
+    loadDelayFxParams(*(s32 *)(delayFxPresetList + (presetIndex * 4)));
+    fxSource = M2C_FIELD(delayFxStatePtr, s32 *, 0x34);
+    alFxDefaultSetParam(fxSource + 0x20, 1, fxSource);
     return 0;
 }

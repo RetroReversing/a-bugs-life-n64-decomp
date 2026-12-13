@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800078D4();                                /* extern */
-M2C_UNK func_800078E0(s32);                         /* extern */
+s32 readCop0Status();                                /* extern */
+M2C_UNK writeCop0Status(s32);                         /* extern */
 
-void osRestoreInt(s32 arg0) {
-    func_800078E0(func_800078D4() | arg0);
+/* Restores interrupt enable bits by OR-ing mask into the COP0 Status register. */ void osRestoreInt(s32 mask) {
+    writeCop0Status(readCop0Status() | mask);
 }

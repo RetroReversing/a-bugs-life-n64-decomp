@@ -13,37 +13,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80074FA0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK siAssertStub(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80083BA0;
 extern M2C_UNK D_80083BA4;
 
-void __scAppendList(void *arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v0_2;
-    s32 temp_s2;
+/* Appends a scheduler task to the graphics or audio queue, chosen by its type, and clears its link. */ void __scAppendList(void *sc, M2C_UNK *task) {
+    M2C_UNK *lastGfxTask;
+    M2C_UNK *lastAudioTask;
+    s32 taskType;
 
-    temp_s2 = M2C_FIELD(arg1, s32 *, 0x10);
-    if ((u32) (temp_s2 - 1) >= 2U) {
-        func_80074FA0(&D_80083BA0, &D_80083BA4, 0x19C);
+    taskType = M2C_FIELD(task, s32 *, 0x10);
+    if ((u32) (taskType - 1) >= 2U) {
+        siAssertStub(&D_80083BA0, &D_80083BA4, 0x19C);
     }
-    if (temp_s2 == 2) {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x26C);
-        if (temp_v0 != NULL) {
-            *temp_v0 = arg1;
+    if (taskType == 2) {
+        lastGfxTask = M2C_FIELD(sc, M2C_UNK **, 0x26C);
+        if (lastGfxTask != NULL) {
+            *lastGfxTask = task;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x264) = arg1;
+            M2C_FIELD(sc, M2C_UNK **, 0x264) = task;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x26C) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x280) = 1;
+        M2C_FIELD(sc, M2C_UNK **, 0x26C) = task;
+        M2C_FIELD(sc, s32 *, 0x280) = 1;
     } else {
-        temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x270);
-        if (temp_v0_2 != NULL) {
-            *temp_v0_2 = arg1;
+        lastAudioTask = M2C_FIELD(sc, M2C_UNK **, 0x270);
+        if (lastAudioTask != NULL) {
+            *lastAudioTask = task;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x268) = arg1;
+            M2C_FIELD(sc, M2C_UNK **, 0x268) = task;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x270) = arg1;
+        M2C_FIELD(sc, M2C_UNK **, 0x270) = task;
     }
-    M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
+    M2C_FIELD(task, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 8) & 3);
 }

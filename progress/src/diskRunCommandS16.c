@@ -1,5 +1,3 @@
-/* adapted from similar verified C in func_8007980C in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,20 +10,20 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+s32 osDisableInt();
+M2C_UNK osRestoreInt(s32);
+s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);
 
-s32 osDisableInt();                                /* extern */
-M2C_UNK osRestoreInt(s32);                         /* extern */
-s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
+/* Issues 64DD command 0x404 with interrupts off and returns the result sign-extended from 16 bits. */
+s32 diskRunCommandS16(s32 cmdArg) {
+    s32 intState;
+    s32 result;
 
-s32 diskRunCommandS16(s32 arg0) {
-    s32 temp_s1;
-    s32 var_s0;
-
-    temp_s1 = osDisableInt();
-    var_s0 = issueDiskCommand(0x404, arg0, 0, 0);
-    if (var_s0 & 0x8000) {
-        var_s0 |= 0xFFFF0000;
+    intState = osDisableInt();
+    result = issueDiskCommand(0x404, cmdArg, 0, 0);
+    if (result & 0x8000) {
+        result |= 0xFFFF0000;
     }
-    osRestoreInt(temp_s1);
-    return var_s0;
+    osRestoreInt(intState);
+    return result;
 }

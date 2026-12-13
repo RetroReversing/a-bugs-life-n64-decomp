@@ -3,31 +3,31 @@
 /* identical to guMtxIdentF in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdentF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void guMtxIdentF(s32 *arg0)
+/* Sets the 4x4 float matrix mtx (stored as 16 s32 words) to the identity. */ void guMtxIdentF(s32 *mtx)
 {
   s32 i;
   s32 j;
-  s32 *p;
-  s32 *diag;
+  s32 *elem;
+  s32 *diagElem;
   f32 one;
 
   i = 0;
   one = 1.0f;
-  diag = arg0;
+  diagElem = mtx;
   do {
     j = 0;
-    p = arg0;
+    elem = mtx;
     do {
       if (i == j) {
-        *(f32 *)diag = one;
+        *(f32 *)diagElem = one;
       } else {
-        *p = 0;
+        *elem = 0;
       }
       j++;
-      p++;
+      elem++;
     } while (j < 4);
-    diag += 5;
+    diagElem += 5;
     i++;
-    arg0 += 4;
+    mtx += 4;
   } while (i < 4);
 }

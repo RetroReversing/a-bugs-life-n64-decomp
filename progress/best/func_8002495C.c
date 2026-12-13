@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801BE110;
+extern s32 animIndices;
 
 void func_8002495C(s32 arg0) {
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    D_801BE110 = arg0 + 0xC;
+    animIndices = arg0 + 0xC;
 }

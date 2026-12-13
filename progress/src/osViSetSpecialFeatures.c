@@ -1,6 +1,3 @@
-/* identical to osViSetSpecialFeatures in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osViSetSpecialFeatures in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osViSetSpecialFeatures in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
 
@@ -48,9 +45,9 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_8008C784;
-u32 func_8006ED80(void);
-void func_8006EDA0(u32);
+extern __OSViContext *__osViCurr;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
@@ -58,43 +55,43 @@ void func_8006EDA0(u32);
 void osViSetSpecialFeatures(u32 features) {
     register u32 saveMask;
 
-    saveMask = func_8006ED80();
+    saveMask = __osDisableInt();
 
     if ((features & 0x0001) != 0) {
-        D_8008C784->control |= 0x00008;
+        __osViCurr->control |= 0x00008;
     }
 
     if ((features & 0x0002) != 0) {
-        D_8008C784->control &= ~0x00008;
+        __osViCurr->control &= ~0x00008;
     }
 
     if ((features & 0x0004) != 0) {
-        D_8008C784->control |= 0x00004;
+        __osViCurr->control |= 0x00004;
     }
 
     if ((features & 0x0008) != 0) {
-        D_8008C784->control &= ~0x00004;
+        __osViCurr->control &= ~0x00004;
     }
 
     if ((features & 0x0010) != 0) {
-        D_8008C784->control |= 0x00010;
+        __osViCurr->control |= 0x00010;
     }
 
     if ((features & 0x0020) != 0) {
-        D_8008C784->control &= ~0x00010;
+        __osViCurr->control &= ~0x00010;
     }
 
     if ((features & 0x0040) != 0) {
-        D_8008C784->control |= 0x10000;
-        D_8008C784->control &= ~0x00300;
+        __osViCurr->control |= 0x10000;
+        __osViCurr->control &= ~0x00300;
     }
 
     if ((features & 0x0080) != 0) {
-        D_8008C784->control &= ~0x10000;
-        D_8008C784->control |= D_8008C784->modep->comRegs.ctrl & 0x00300;
+        __osViCurr->control &= ~0x10000;
+        __osViCurr->control |= __osViCurr->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_8008C784->state |= 0x08;
+    __osViCurr->state |= 0x08;
 
-    func_8006EDA0(saveMask);
+    __osRestoreInt(saveMask);
 }

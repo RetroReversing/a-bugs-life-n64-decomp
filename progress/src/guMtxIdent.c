@@ -31,7 +31,7 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
       *(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
     }
 }
-void guMtxIdent(Mtx *m)
+/* Writes the identity matrix into m, building it as floats and converting to the fixed-point Mtx layout. */ void guMtxIdent(Mtx *m)
 {
   float mf[4][4];
   identF(mf);

@@ -15,20 +15,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80081B78(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_80091958;
-extern s32 D_8009195C;
-extern s32 D_80091960;
-extern s32 D_80091964;
+M2C_UNK memmoveBytes(s32, s32, M2C_UNK);           /* extern */
+extern s32 eventReadIndex;
+extern s32 eventWriteIndex;
+extern s32 eventQueueSize;
+extern s32 eventQueueBase;
 
-s32 pushEventQueue(s32 arg0) {
-    s32 temp_hi;
+/* Appends an 8-byte event to the ring buffer; returns 0 when the buffer is full. */ s32 pushEventQueue(s32 arg0) {
+    s32 nextTail;
 
-    temp_hi = (s32) (D_8009195C + 1) % (s32) D_80091960;
-    if (temp_hi == D_80091958) {
+    nextTail = (s32) (eventWriteIndex + 1) % (s32) eventQueueSize;
+    if (nextTail == eventReadIndex) {
         return 0;
     }
-    func_80081B78(D_80091964 + (D_8009195C * 8), arg0, 8);
-    D_8009195C = temp_hi;
+    memmoveBytes(eventQueueBase + (eventWriteIndex * 8), arg0, 8);
+    eventWriteIndex = nextTail;
     return 1;
 }

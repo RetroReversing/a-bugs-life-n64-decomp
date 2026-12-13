@@ -99,19 +99,30 @@ static __inline__ void projectRelative(struct LongVecC858 *workVector, const str
     workVector->y -= camera->y;
 }
 
+static __inline__ s32 calculateProjectionScale(const struct LongVecC858 *camera, s32 depth) {
+    return func_800483A0(((depth - camera->z) + 0x1068) * 2);
+}
+
+static __inline__ s16 normalizeVertexHalfword(s32 value) {
+value = (s32)((u32)value << 16);
+value >>= 16;
+return value;
+}
+
 void func_8003C858(s32 *arg0, void *arg1) {
 s16 faceUV3;
 s16 uv_p2;
-s16 uv_p5;
 s32 nativeUV_t2_quad_uv_t2;
-s32 sp11C;
+u16 uv_p4;
 s32 uv_o3;
 s16 uv_o5;
 u16 temp_s6;
-s32 sp144;
+u16 temp_s6_1;
+s16 textureOffset;
 struct LongVecC858 relative;
+s16 negativeOutputDepth;
 struct ShortVecC858 input, position, transformed;
-const struct LongVecC858 *volatile sp8C;
+const struct LongVecC858 *sp8C;
 s16 uv_s0;
 s16 uv_t0;
 s16 uv_s1;
@@ -165,7 +176,6 @@ s16 temp_a1_63;
 s16 temp_t0_25;
 s16 temp_a3_17;
 s32 temp_v0;
-s32 temp_s5_3;
 s32 temp_a0_2;
 s32 temp_a2;
 u8 *var_s4;
@@ -246,6 +256,7 @@ s32 temp_a2_2;
 void *var_t0_20;
 void *temp_a2_39;
 s32 clip_min;
+union { s32 *meshHeader; s32 faceDepth; } active;
 s32 var_a0;
 s32 var_v0;
 s32 temp_v1;
@@ -268,7 +279,6 @@ s32 temp_a2_4;
 s32 temp_v1_6;
 s32 temp_v1_7;
 s32 temp_t9_3;
-s32 temp_s5_4;
 s32 temp_a0_10;
 s32 temp_a2_5;
 s32 temp_a1_8;
@@ -330,7 +340,6 @@ s32 temp_a2_12;
 s32 temp_v1_20;
 s32 temp_v1_21;
 s32 temp_s5_6;
-s32 temp_t9_5;
 s32 temp_a0_26;
 s32 temp_a1_22;
 s32 temp_a0_27;
@@ -356,7 +365,6 @@ s32 var_v0_59;
 s32 temp_v1_27;
 s32 var_a0_26;
 s32 temp_t9_6;
-s32 temp_s5_7;
 s32 faceTextureSelector;
 s32 temp_a0_32;
 s32 temp_a1_27;
@@ -570,7 +578,6 @@ s32 temp_a2_34;
 s32 temp_v1_68;
 s32 temp_v1_69;
 s32 temp_t9_10;
-s32 temp_s5_11;
 s32 temp_a0_74;
 s32 temp_a1_56;
 s32 temp_v0_59;
@@ -606,7 +613,6 @@ s32 temp_a2_37;
 s32 temp_v1_78;
 s32 temp_v1_79;
 s32 temp_t9_11;
-s32 temp_s5_12;
 void *var_t0_5;
 void *temp_a2_15;
 s32 temp_a0_82;
@@ -654,8 +660,8 @@ u16 spBE;
 void *spFC;
 s16 *sp104;
 s32 sp10C;
-u32 sp114;
-s32 uv_p4;
+s32 sp114;
+s32 sp11C;
 s32 sp124;
 u16 faceTag;
 u16 temp_v0_2;
@@ -760,7 +766,7 @@ u16 temp_a1_64;
 u16 temp_a0_84;
 u16 temp_v1_83;
 u32 var_v1_2;
-u32 thirdShadeRed;
+u16 thirdShadeRed;
 u32 temp_a2_19;
 u32 temp_a3_7;
 u32 temp_t1;
@@ -793,23 +799,25 @@ void *temp_s5;
 RenderMatrix *matrix;
 
 u8 var_s7;
-u8 spEF;
+s16 spEF;
 
 
 
 u8 *cacheFlags;
 
 cacheFlags = &D_80091F28;
+active.meshHeader = arg0;
+
 sp8C = (const struct LongVecC858 *)arg1;
 D_80092724 += 1;
-temp_s5 = (u8 *)arg0 + 4;
+temp_s5 = (u8 *)active.meshHeader + 4;
 spFC = temp_s5;
-func_800639E0(spFC, *arg0);
-temp_v0 = *arg0;
+func_800639E0(spFC, *active.meshHeader);
+temp_v0 = *active.meshHeader;
 if (temp_v0 < 0) {
     s32 count = -temp_v0;
     sp104 = (s16 *)((u8 *)temp_s5 + count * 8);
-    *arg0 = count;
+    *active.meshHeader = count;
     sp124 = *sp104;
     ++sp104;
     var_s4 = (u8 *)sp104 + count * 6 - (((count & 1) * 2) - 2);
@@ -819,9 +827,9 @@ if (temp_v0 < 0) {
         do {
             *var_v1++ = 0;
             ++sp114;
-        } while (sp114 < (u32)*arg0);
+        } while ((u32)sp114 < (u32)*active.meshHeader);
     }
-    *arg0 = -*arg0;
+    *active.meshHeader = -*active.meshHeader;
 } else {
     var_s4 = (u8 *)spFC + temp_v0 * 8;
 }
@@ -834,21 +842,22 @@ var_v1_2 = faceTag & 0x1F;
 switch (var_v1_2) {
 case 4:
 {
+const u16 *faceWords;
 temp_v0_2 = M2C_FIELD(var_s4, u16 *, 0);
-temp_s5_3 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = (u32)(M2C_FIELD(var_s4, s16 *, 2));
 var_s4 += 4;
-sp114 = (u32) temp_s5_3;
 sp11C = temp_v0_2 & 0x60;
 spDE = (temp_v0_2 >> 8) & 0x1F;
-if (temp_s5_3 > 0) {
+if (sp114 > 0) {
 do {
-temp_a0_2 = (((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 0xC;
+faceWords = (const u16 *)var_s4 + 5;
+temp_a0_2 = (faceWords[-2] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_2 + sp13C);
-temp_a2 = (((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 0xC;
+temp_a2 = (faceWords[-3] & 0xFFF) * 0xC;
 D_801ECDCC = (DrawVertex *)(temp_a2 + sp13C);
 temp_a1 = (((s16)((MeshFace4 *)var_s4)->indices[0]) & 0xFFF) * 0xC;
 D_801ECDD4 = (DrawVertex *)(temp_a1 + sp13C);
-temp_a0_3 = (((MeshFace4 *)var_s4)->indices[1] & 0xFFF) * 0xC;
+temp_a0_3 = (faceWords[-4] & 0xFFF) * 0xC;
 D_801ECDD8 = (DrawVertex *)(temp_a0_3 + sp13C);
 if (((((ScreenCoordinates *)(temp_a0_2 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a2 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a1 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a0_3 + (u8 *)&D_802FD008))->parts.left < 0x141)) && ((D_801ECDC8->screen.parts.left >= 0) || (D_801ECDCC->screen.parts.left >= 0) || (D_801ECDD4->screen.parts.left >= 0) || (D_801ECDD8->screen.parts.left >= 0)) && ((D_801ECDC8->screen.parts.top < 0xF1) || (D_801ECDCC->screen.parts.top < 0xF1) || (D_801ECDD4->screen.parts.top < 0xF1) || (D_801ECDD8->screen.parts.top < 0xF1)) && ((D_801ECDC8->screen.parts.top >= 0) || (D_801ECDCC->screen.parts.top >= 0) || (D_801ECDD4->screen.parts.top >= 0) || (D_801ECDD8->screen.parts.top >= 0))) {
 temp_a1_2 = D_801ECDC8->z;
@@ -884,26 +893,20 @@ var_a0 = minimumDepth;
 }
 if ((D_801DD008 < var_a0) && (minimumDepth < D_801C55B0) && ((func_80063BA0(D_801ECDC8->screen.packed, D_801ECDCC->screen.packed, D_801ECDD4->screen.packed) > 0) || (func_80063BA0(D_801ECDCC->screen.packed, D_801ECDD8->screen.packed, D_801ECDD4->screen.packed) > 0))) {
 s16 blueGreenBlue;
-temp_v1_2 = ((MeshFace4 *)var_s4)->texture[3];
-temp_a0_4 = ((MeshFace4 *)var_s4)->texture[2];
-uv_s0 = ((temp_v1_2 >> 8) * 0x10);
-uv_t0 = ((temp_v1_2 & 0xFF) * 0x10);
-uv_s1 = ((temp_a0_4 >> 8) * 0x10);
-temp_v1_3 = ((MeshFace4 *)var_s4)->texture[0];
-nativeUV_t2_quad_uv_t2 = ((temp_v1_3 & 0xFF) * 0x10);
-temp_a0_5 = M2C_FIELD((((((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 8) + spFC), u16 *, 6);
+temp_v1_2 = faceWords[2];
+temp_a0_4 = faceWords[1];
+temp_v1_3 = faceWords[-1];
+temp_a0_5 = M2C_FIELD((((faceWords[-2] & 0xFFF) * 8) + spFC), u16 *, 6);
 nativeRedRecord.value = (u16) ((u32) (temp_a0_5 & 0xF800) >> 8);
 sp9E = (u16) ((u32) (temp_a0_5 & 0x7E0) >> 3);
-temp_a1_4 = M2C_FIELD((((((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 8) + spFC), u16 *, 6);
+temp_a1_4 = M2C_FIELD((((faceWords[-3] & 0xFFF) * 8) + spFC), u16 *, 6);
 spA6 = (temp_a0_5 & 0x1F) * 8;
 spAE = (u16) ((u32) (temp_a1_4 & 0xF800) >> 8);
 spB6 = (u16) ((u32) (temp_a1_4 & 0x7E0) >> 3);
 temp_a0_6 = M2C_FIELD((((((s16)((MeshFace4 *)var_s4)->indices[0]) & 0xFFF) * 8) + spFC), u16 *, 6);
 sp166 = (temp_a1_4 & 0x1F) * 8;
-temp_a1_5 = ((MeshFace4 *)var_s4)->indices[1];
-temp_a1_3 = ((MeshFace4 *)var_s4)->texture[1];
-sp15E = (temp_a1_3 & 0xFF) * 0x10;
-faceUV6 = (temp_a1_3 >> 8) * 0x10;
+temp_a1_5 = faceWords[-4];
+temp_a1_3 = faceWords[0];
 thirdShadeRed = ((u32) (temp_a0_6 & 0xF800) >> 8);
 spBE = (u16) ((u32) (temp_a0_6 & 0x7E0) >> 3);
 blueGreenBlue = (s16)((temp_a0_6 & 0x1F) << 3);
@@ -911,9 +914,15 @@ temp_v1_4 = M2C_FIELD((((temp_a1_5 & 0xFFF) * 8) + spFC), u16 *, 6);
 spC6 = (u16) ((u32) (temp_v1_4 & 0xF800) >> 8);
 spCE = (u16) ((u32) (temp_v1_4 & 0x7E0) >> 3);
 spD6 = (temp_v1_4 & 0x1F) * 8;
-uv_s2 = ((temp_v1_3 >> 8) * 0x10);
-faceUV3 = ((temp_a0_4 & 0xFF) * 0x10);
 temp_v1_5 = (temp_a1_5 >> 0xC);
+uv_s0 = ((temp_v1_2 >> 8) * 0x10);
+uv_t0 = ((temp_v1_2 & 0xFF) * 0x10);
+uv_s1 = ((temp_a0_4 >> 8) * 0x10);
+faceUV3 = ((temp_a0_4 & 0xFF) * 0x10);
+uv_s2 = ((temp_v1_3 >> 8) * 0x10);
+nativeUV_t2_quad_uv_t2 = ((temp_v1_3 & 0xFF) * 0x10);
+faceUV6 = (temp_a1_3 >> 8) * 0x10;
+sp15E = (temp_a1_3 & 0xFF) * 0x10;
 temp_v1_5 += D_801BE0F8[spDE];
 {
 s32 faceFogCutoff = D_801C55B0 - 0xA0;
@@ -969,9 +978,9 @@ spEFNative.value = (u8) (spEFNative.value >> 1);
 var_s7 = (u8) ((u32) (var_s7 & 0xFF) >> 1);
 }
 } else if (sp11C != 0x60) {
-var_s7 = 0xB0;
 spF7 = 0xB0;
 spEFNative.value = 0xB0;
+var_s7 = 0xB0;
 spE7Native.value = 0xB0;
 }
 var_v0_2 = var_t2 << 0x10;
@@ -1061,12 +1070,12 @@ D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
 D_8009B804->s = (s16) uv_s1;
 D_8009B804->t = (s16) faceUV3;
 {
-s32 packedHigh = ((s32) (spAE << 0x10) >> 8);
-D_8009B804->rg = (s16) (packedHigh + spB6);
-}
-{
 s32 packedHigh = ((s32) (sp166 << 0x10) >> 8);
 D_8009B804->ba = (s16) (packedHigh + spEFNative.value);
+}
+{
+s32 packedHigh = ((s32) (spAE << 0x10) >> 8);
+D_8009B804->rg = (s16) (packedHigh + spB6);
 }
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
@@ -1075,7 +1084,7 @@ D_8009B804->s = (s16) uv_s2;
 D_8009B804->t = (s16) nativeUV_t2_quad_uv_t2;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 {
-s32 packedHigh = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 packedHigh = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (packedHigh + spBE);
 }
 {
@@ -1108,21 +1117,22 @@ sp114 = temp_t9_3;
 break;
 case 0:
 {
+const u16 *faceWords;
 temp_v0_3 = M2C_FIELD(var_s4, u16 *, 0);
-temp_s5_4 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = (u32)(M2C_FIELD(var_s4, s16 *, 2));
 var_s4 += 4;
-sp114 = (u32) temp_s5_4;
 sp11C = temp_v0_3 & 0x60;
 spDE = (temp_v0_3 >> 8) & 0x1F;
-if (temp_s5_4 > 0) {
+if (sp114 > 0) {
 do {
-temp_a0_10 = (((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 0xC;
+faceWords = (const u16 *)var_s4 + 5;
+temp_a0_10 = (faceWords[-2] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_10 + sp13C);
-temp_a2_5 = (((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 0xC;
+temp_a2_5 = (faceWords[-3] & 0xFFF) * 0xC;
 D_801ECDCC = (DrawVertex *)(temp_a2_5 + sp13C);
 temp_a1_8 = (((s16)((MeshFace4 *)var_s4)->indices[0]) & 0xFFF) * 0xC;
 D_801ECDD4 = (DrawVertex *)(temp_a1_8 + sp13C);
-temp_a0_11 = (((MeshFace4 *)var_s4)->indices[1] & 0xFFF) * 0xC;
+temp_a0_11 = (faceWords[-4] & 0xFFF) * 0xC;
 D_801ECDD8 = (DrawVertex *)(temp_a0_11 + sp13C);
 if (((((ScreenCoordinates *)(temp_a0_10 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a2_5 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a1_8 + (u8 *)&D_802FD008))->parts.left < 0x141) || (((ScreenCoordinates *)(temp_a0_11 + (u8 *)&D_802FD008))->parts.left < 0x141)) && ((D_801ECDC8->screen.parts.left >= 0) || (D_801ECDCC->screen.parts.left >= 0) || (D_801ECDD4->screen.parts.left >= 0) || (D_801ECDD8->screen.parts.left >= 0)) && ((D_801ECDC8->screen.parts.top < 0xF1) || (D_801ECDCC->screen.parts.top < 0xF1) || (D_801ECDD4->screen.parts.top < 0xF1) || (D_801ECDD8->screen.parts.top < 0xF1)) && ((D_801ECDC8->screen.parts.top >= 0) || (D_801ECDCC->screen.parts.top >= 0) || (D_801ECDD4->screen.parts.top >= 0) || (D_801ECDD8->screen.parts.top >= 0))) {
 temp_a1_9 = D_801ECDC8->z;
@@ -1158,26 +1168,20 @@ var_a0_4 = minimumDepth;
 }
 if ((D_801DD008 < var_a0_4) && (minimumDepth < D_801C55B0) && ((func_80063BA0(D_801ECDC8->screen.packed, D_801ECDCC->screen.packed, D_801ECDD4->screen.packed) > 0) || (func_80063BA0(D_801ECDCC->screen.packed, D_801ECDD8->screen.packed, D_801ECDD4->screen.packed) > 0))) {
 s16 blueGreenBlue;
-temp_v1_9 = ((MeshFace4 *)var_s4)->texture[3];
-temp_a0_12 = ((MeshFace4 *)var_s4)->texture[2];
-uv_s0 = ((temp_v1_9 >> 8) * 0x10);
-uv_t0 = ((temp_v1_9 & 0xFF) * 0x10);
-uv_s1 = ((temp_a0_12 >> 8) * 0x10);
-temp_v1_10 = ((MeshFace4 *)var_s4)->texture[0];
-nativeUV_t2_quad_uv_t2 = ((temp_v1_10 & 0xFF) * 0x10);
-temp_a0_13 = M2C_FIELD((((((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 8) + spFC), u16 *, 6);
+temp_v1_9 = faceWords[2];
+temp_a0_12 = faceWords[1];
+temp_v1_10 = faceWords[-1];
+temp_a0_13 = M2C_FIELD((((faceWords[-2] & 0xFFF) * 8) + spFC), u16 *, 6);
 nativeRedRecord.value = (u16) ((u32) (temp_a0_13 & 0xF800) >> 8);
 sp9E = (u16) ((u32) (temp_a0_13 & 0x7E0) >> 3);
-temp_a1_11 = M2C_FIELD((((((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 8) + spFC), u16 *, 6);
+temp_a1_11 = M2C_FIELD((((faceWords[-3] & 0xFFF) * 8) + spFC), u16 *, 6);
 spA6 = (temp_a0_13 & 0x1F) * 8;
 spAE = (u16) ((u32) (temp_a1_11 & 0xF800) >> 8);
 spB6 = (u16) ((u32) (temp_a1_11 & 0x7E0) >> 3);
 temp_a0_14 = M2C_FIELD((((((s16)((MeshFace4 *)var_s4)->indices[0]) & 0xFFF) * 8) + spFC), u16 *, 6);
 sp166 = (temp_a1_11 & 0x1F) * 8;
-temp_a1_12 = ((MeshFace4 *)var_s4)->indices[1];
-temp_a1_10 = ((MeshFace4 *)var_s4)->texture[1];
-sp15E = (temp_a1_10 & 0xFF) * 0x10;
-faceUV6 = (temp_a1_10 >> 8) * 0x10;
+temp_a1_12 = faceWords[-4];
+temp_a1_10 = faceWords[0];
 thirdShadeRed = ((u32) (temp_a0_14 & 0xF800) >> 8);
 spBE = (u16) ((u32) (temp_a0_14 & 0x7E0) >> 3);
 blueGreenBlue = (s16)((temp_a0_14 & 0x1F) << 3);
@@ -1185,9 +1189,15 @@ temp_v1_11 = M2C_FIELD((((temp_a1_12 & 0xFFF) * 8) + spFC), u16 *, 6);
 spC6 = (u16) ((u32) (temp_v1_11 & 0xF800) >> 8);
 spCE = (u16) ((u32) (temp_v1_11 & 0x7E0) >> 3);
 spD6 = (temp_v1_11 & 0x1F) * 8;
-uv_s2 = ((temp_v1_10 >> 8) * 0x10);
-faceUV3 = ((temp_a0_12 & 0xFF) * 0x10);
 temp_v1_12 = (temp_a1_12 >> 0xC);
+uv_s0 = ((temp_v1_9 >> 8) * 0x10);
+uv_t0 = ((temp_v1_9 & 0xFF) * 0x10);
+uv_s1 = ((temp_a0_12 >> 8) * 0x10);
+faceUV3 = ((temp_a0_12 & 0xFF) * 0x10);
+uv_s2 = ((temp_v1_10 >> 8) * 0x10);
+nativeUV_t2_quad_uv_t2 = ((temp_v1_10 & 0xFF) * 0x10);
+faceUV6 = (temp_a1_10 >> 8) * 0x10;
+sp15E = (temp_a1_10 & 0xFF) * 0x10;
 temp_v1_12 += D_801BE0F8[spDE];
 {
 s32 faceFogCutoff = D_801C55B0 - 0xA0;
@@ -1335,12 +1345,12 @@ D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
 D_8009B804->s = (s16) uv_s1;
 D_8009B804->t = (s16) faceUV3;
 {
-s32 packedHigh = ((s32) (spAE << 0x10) >> 8);
-D_8009B804->rg = (s16) (packedHigh + spB6);
-}
-{
 s32 packedHigh = ((s32) (sp166 << 0x10) >> 8);
 D_8009B804->ba = (s16) (packedHigh + spEFNative.value);
+}
+{
+s32 packedHigh = ((s32) (spAE << 0x10) >> 8);
+D_8009B804->rg = (s16) (packedHigh + spB6);
 }
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
@@ -1349,7 +1359,7 @@ D_8009B804->s = (s16) uv_s2;
 D_8009B804->t = (s16) nativeUV_t2_quad_uv_t2;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 {
-s32 packedHigh = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 packedHigh = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (packedHigh + spBE);
 }
 {
@@ -1391,6 +1401,7 @@ sp114 = (u32) temp_s5_5;
 sp11C = temp_v0_4 & 0x60;
 facePalette = (temp_v0_4 >> 8) & 0x1F;
 if (temp_s5_5 > 0) {
+textureOffset = facePalette * 2;
 do {
 temp_a0_18 = (((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_18 + sp13C);
@@ -1458,8 +1469,7 @@ temp_a1_19 = ((MeshFace4 *)var_s4)->indices[1];
 temp_a1_17 = nativeTexture[0];
 faceUV6 = (temp_a1_17 >> 8) * 0x10;
 sp15E = (temp_a1_17 & 0xFF) * 0x10;
-temp_s6 = (u32) (temp_a0_22 & 0xF800) >> 8;
-thirdShadeRed = ((u32) (temp_a0_22 & 0xF800) >> 8);
+thirdShadeRed = (u32) (temp_a0_22 & 0xF800) >> 8;
 spBE = (u16) ((u32) (temp_a0_22 & 0x7E0) >> 3);
 blueGreenBlue = ((temp_a0_22 & 0x1F) * 8);
 temp_v1_18 = M2C_FIELD((((temp_a1_19 & 0xFFF) * 8) + spFC), u16 *, 6);
@@ -1467,7 +1477,7 @@ spC6 = (u16) ((u32) (temp_v1_18 & 0xF800) >> 8);
 spCE = (u16) ((u32) (temp_v1_18 & 0x7E0) >> 3);
 spD6 = (temp_v1_18 & 0x1F) * 8;
 temp_v1_19 = (temp_a1_19 >> 0xC);
-temp_v1_19 += D_801BE0F8[facePalette];
+temp_v1_19 += *(u16 *)((u8 *)D_801BE0F8 + textureOffset);
 {
 s32 faceFogCutoff = D_801C55B0 - 0xA0;
 temp_a1_20 = faceFogCutoff < minimumDepth;
@@ -1595,7 +1605,7 @@ D_80092738 += 1;
 if ((((D_801ECDF4 == 3) | (D_801ECDF4 == 0x10)) != 0) && (sp11C != 0x60)) {
 spE7Native.value = (u8)((spE7Native.value * (((s16) sp96 / 4) + 0xC0)) / 256);
 spEFNative.value = (u8)((spEFNative.value * (((s16) spAE / 4) + 0xC0)) / 256);
-var_s7 = (u8)(((var_s7 & 0xFF) * (((s16)temp_s6 / 4) + 0xC0)) / 256);
+var_s7 = (u8)(((var_s7 & 0xFF) * (((s16)thirdShadeRed / 4) + 0xC0)) / 256);
 spF7 = (u8)((spF7 * (((s16) spC6 / 4) + 0xC0)) / 256);
 }
 {
@@ -1603,7 +1613,7 @@ s16 negativeZ;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 negativeZ = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = (s16) uv_s0;
+*(s16 *)((u8 *)D_8009B804 + 8) = (s16) uv_s0;
 D_8009B804->t = (s16) uv_t0;
 {
 s32 packedHigh = ((s32) (sp96 << 0x10) >> 8);
@@ -1643,7 +1653,7 @@ D_8009B804->z = negativeZ;
 D_8009B804->s = (s16) uv_s2;
 D_8009B804->t = (s16) nativeUV_t2_quad_uv_t2;
 {
-s32 packedHigh = ((s32) (temp_s6 << 0x10) >> 8);
+s32 packedHigh = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (packedHigh + spBE);
 }
 {
@@ -1683,12 +1693,11 @@ break;
 case 1:
 {
 temp_v0_5 = M2C_FIELD(var_s4, u16 *, 0);
-temp_t9_5 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = (u32)(M2C_FIELD(var_s4, s16 *, 2));
 var_s4 += 4;
-sp114 = (u32) temp_t9_5;
 sp11C = temp_v0_5 & 0x60;
 spDE = (temp_v0_5 >> 8) & 0x1F;
-if (temp_t9_5 > 0) {
+if (sp114 > 0) {
 do {
 const u16 *faceTexture = ((const MeshFace3 *)var_s4)->encoded + 3;
 temp_a0_26 = (faceTexture[-1] & 0xFFF) * 0xC;
@@ -1743,8 +1752,8 @@ faceUV3 = ((temp_a0_28 & 0xFF) * 0x10);
 spAE = (u16) ((u32) (temp_a0_29 & 0xF800) >> 8);
 spB6 = (u16) ((u32) (temp_a0_29 & 0x7E0) >> 3);
 temp_v1_24 = M2C_FIELD((((((s16)((MeshFace3 *)var_s4)->fields.indices[0]) & 0xFFF) * 8) + spFC), u16 *, 6);
-sp166 = (temp_a0_29 & 0x1F) * 8;
-thirdShadeRed = ((u32) (temp_v1_24 & 0xF800) >> 8);
+sp166 = ((u32)temp_a0_29 << 3) & 0xF8U;
+temp_s6_1 = ((u32) (temp_v1_24 & 0xF800) >> 8);
 spBEFaceShade = (u16) ((u32) (temp_v1_24 & 0x7E0) >> 3);
 thirdShadeBlue = ((temp_v1_24 & 0x1F) * 8);
 temp_a1_26 = nativePaletteNibble;
@@ -1791,9 +1800,9 @@ var_s7 = (u8) (var_s7 >> 1);
 spEFNative.value = (u8) (spEFNative.value >> 1);
 }
 } else if (sp11C != 0x60) {
-var_s7 = 0xB0;
 spF7 = 0xB0;
 spEFNative.value = 0xB0;
+var_s7 = 0xB0;
 spE7Native.value = 0xB0;
 }
 var_v0_12 = var_t2_4 << 0x10;
@@ -1886,11 +1895,11 @@ D_8009B804->ba = (s16) (packedHigh + spEFNative.value);
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 D_8009B804->s = (s16) uv_s2;
 D_8009B804->t = (s16) uv_t2;
+D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 {
-s32 packedHigh = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 packedHigh = ((s32) ((u32)temp_s6_1 << 0x10) >> 8);
 D_8009B804->rg = (s16) (packedHigh + spBEFaceShade);
 }
 {
@@ -1909,12 +1918,11 @@ sp114 = temp_t9_6;
 break;
 case 3:
 temp_v0_6 = M2C_FIELD(var_s4, u16 *, 0);
-temp_s5_7 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = (u32)(M2C_FIELD(var_s4, s16 *, 2));
 var_s4 += 4;
-sp114 = (u32) temp_s5_7;
 sp11C = temp_v0_6 & 0x60;
 faceTextureSelector = (temp_v0_6 >> 8) & 0x1F;
-if (temp_s5_7 > 0) {
+if (sp114 > 0) {
 do {
 const u16 *faceTexture = ((const MeshFace3 *)var_s4)->encoded + 3;
 temp_a0_32 = (faceTexture[-1] & 0xFFF) * 0xC;
@@ -1928,26 +1936,26 @@ temp_a1_28 = D_801ECDC8->z;
 temp_t0_6 = D_801ECDCC->z;
 temp_a3_5 = D_801ECDD4->z;
 sp10C = (temp_a1_28 + temp_t0_6 + temp_a3_5) / 12;
-clip_min = temp_a1_28;
+active.faceDepth = temp_a1_28;
 var_a0_13 = temp_t0_6;
-if (var_a0_13 < clip_min) {
-var_a0_13 = clip_min;
-clip_min = temp_t0_6;
+if (var_a0_13 < active.faceDepth) {
+var_a0_13 = active.faceDepth;
+active.faceDepth = temp_t0_6;
 }
 if (var_a0_13 < temp_a3_5) {
 var_a0_13 = temp_a3_5;
-} else if (temp_a3_5 < clip_min) {
-clip_min = temp_a3_5;
+} else if (temp_a3_5 < active.faceDepth) {
+active.faceDepth = temp_a3_5;
 }
 var_a0_13 = var_a0_13 >> 2;
-var_s0_10 = clip_min >> 2;
+active.faceDepth = active.faceDepth >> 2;
 if (var_a0_13 >= 0x1771) {
-var_s0_10 = var_a0_13;
+active.faceDepth = var_a0_13;
 }
-if (var_s0_10 < -0x3E8) {
-var_a0_13 = var_s0_10;
+if (active.faceDepth < -0x3E8) {
+var_a0_13 = active.faceDepth;
 }
-if ((D_801DD008 < var_a0_13) && (var_s0_10 < D_801C55B0)) {
+if ((D_801DD008 < var_a0_13) && (active.faceDepth < D_801C55B0)) {
 u16 paletteSelector;
 temp_v1_28 = faceTexture[2];
 temp_a0_34 = faceTexture[1];
@@ -1970,7 +1978,7 @@ spAE = (u16) ((u32) (temp_a0_35 & 0xF800) >> 8);
 spB6 = (u16) ((u32) (temp_a0_35 & 0x7E0) >> 3);
 temp_v1_30 = M2C_FIELD((((((s16)((MeshFace3 *)var_s4)->fields.indices[0]) & 0xFFF) * 8) + spFC), u16 *, 6);
 sp166 = (temp_a0_35 & 0x1F) * 8;
-thirdShadeRed = ((u32) (temp_v1_30 & 0xF800) >> 8);
+temp_s6 = ((u32) (temp_v1_30 & 0xF800) >> 8);
 spBEFaceShade = (u16) ((u32) (temp_v1_30 & 0x7E0) >> 3);
 thirdShadeBlue = ((temp_v1_30 & 0x1F) * 8);
 temp_a1_31 = nativePaletteNibble;
@@ -2017,9 +2025,9 @@ var_s7 = (u8) (var_s7 >> 1);
 spEFNative.value = (u8) (spEFNative.value >> 1);
 }
 } else if (sp11C != 0x60) {
-var_s7 = 0xB0;
 spF7 = 0xB0;
 spEFNative.value = 0xB0;
+var_s7 = 0xB0;
 spE7Native.value = 0xB0;
 }
 var_v0_13 = var_t2_5 << 0x10;
@@ -2112,11 +2120,11 @@ D_8009B804->ba = (s16) (packedHigh + spEFNative.value);
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 D_8009B804->s = (s16) uv_s2;
 D_8009B804->t = (s16) uv_t2;
+D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
 {
-s32 packedHigh = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 packedHigh = ((s32) ((u32)temp_s6 << 0x10) >> 8);
 D_8009B804->rg = (s16) (packedHigh + spBEFaceShade);
 }
 {
@@ -2209,11 +2217,11 @@ var_v0_17 += 0xFFF;
 }
 transformed.z = (var_v0_17 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2249,11 +2257,11 @@ var_v0_20 += 0xFFF;
 }
 transformed.z = (var_v0_20 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2289,11 +2297,11 @@ var_v0_23 += 0xFFF;
 }
 transformed.z = (var_v0_23 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2329,11 +2337,11 @@ var_v0_26 += 0xFFF;
 }
 transformed.z = (var_v0_26 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2399,7 +2407,10 @@ if ((s16) temp_v0_18 >= 0x100) {
 thirdShadeRed = 0xFF;
 }
 temp_v0_19 = (s32) ((s16) spBE * sp124) / 4096;
-spBE = ((s16) temp_v0_19 >= 0x100) ? 0xFF : (u16) temp_v0_19;
+spBE = (u16) temp_v0_19;
+if ((s16) temp_v0_19 >= 0x100) {
+spBE = 0xFF;
+}
 temp_v0_20 = (s32) (thirdShadeBlue * sp124) / 4096;
 thirdShadeBlue = (s16) temp_v0_20;
 if ((s16) temp_v0_20 >= 0x100) {
@@ -2423,16 +2434,16 @@ spD6 = 0xFF;
 }
 uv_p0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 uv_p1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
-uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+uv_s2 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_p3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
-uv_p5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
+textureOffset = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 faceUV6 = M2C_FIELD(D_801EA27C, u8 *, 6) * 0x10;
 sp15E = M2C_FIELD(D_801EA27C, u8 *, 7) * 0x10;
 var_s7 = 0x98;
 if (sp11C == 0x60) {
-spE7 = 0x98;
-spE7Native.value = spE7;
+spE7Native.value = 0x98;
+spE7 = spE7Native.value;
 spEF = 0x98;
 spEFNative.value = spEF;
 temp_a1_35 = (D_801C4A94 + 1);
@@ -2491,8 +2502,8 @@ D_80092738 = previousDrawCount + 1;
 D_800996C0[temp_v1_41].remaining = previousRemaining - 2;
 }
 } else {
-spE7 = 0x98;
-spE7Native.value = spE7;
+spE7Native.value = 0x98;
+spE7 = spE7Native.value;
 spEF = 0x98;
 spEFNative.value = spEF;
 temp_a1_36 = D_801C4A94;
@@ -2554,7 +2565,7 @@ D_800996C0[temp_a0_44].remaining = previousRemaining - 2;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+D_8009B804->s = normalizeVertexHalfword(uv_p0);
 D_8009B804->t = uv_p1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7 + ((s32) (spA6 << 0x10) >> 8));
@@ -2562,7 +2573,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_p3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
@@ -2570,10 +2581,10 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
-D_8009B804->t = uv_p5;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_s2;
+D_8009B804->t = textureOffset;
 {
-s32 highColor = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 highColor = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (spBE + highColor);
 }
 {
@@ -2584,7 +2595,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 {
 s32 highColor = ((s32) (spC6 << 0x10) >> 8);
@@ -2620,7 +2631,7 @@ M2C_FIELD(D_801EA27C, u16 *, 4) = (u16) ((MeshFace4 *)var_s4)->texture[0];
 M2C_FIELD(D_801EA27C, u16 *, 6) = (u16) ((MeshFace4 *)var_s4)->texture[1];
 uv_p0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 uv_o1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
-uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+uv_s2 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_o3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
 uv_o5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
@@ -2666,9 +2677,7 @@ var_v1_14 = D_801ECDD8->z;
 {
 u8 *fogTable = (u8 *)D_8009C0A0;
 s32 fogZ = (var_a0_18 >> 2) + 0x1000;
-do {
 var_s7 = fogTable[fogZ - D_801C55B0];
-} while (0);
 }
 if (var_v1_14 < 0) {
 var_v1_14 += 3;
@@ -2749,31 +2758,33 @@ D_80092738 += 1;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_p0;
 D_8009B804->t = uv_o1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7 + ((s32) (spA6 << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDCC->z;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_o3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
+D_8009B804->z = negativeOutputDepth;
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
+D_8009B804->s = normalizeVertexHalfword(uv_s2);
 D_8009B804->t = uv_o5;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDD4->z;
 D_8009B804->rg = (s16) (spBE + ((s32) (temp_s6 << 0x10) >> 8));
+D_8009B804->z = negativeOutputDepth;
 D_8009B804->ba = (s16) ((var_s7 & 0xFF) + ((s32) (((temp_a0_46 & 0x1F) * 8) << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 D_8009B804->rg = (s16) (spCE + ((s32) (spC6 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spF7 + ((s32) (spD6 << 0x10) >> 8));
@@ -2798,6 +2809,7 @@ sp12C = temp_v0_24 & 0x60;
 spDE = (temp_v0_24 >> 8) & 0x1F;
 if (temp_s5_9 > 0) {
 do {
+s16 quadOverlayThirdS;
 temp_a0_50 = (((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_50 + sp13C);
 temp_a2_23 = (((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 0xC;
@@ -2865,11 +2877,11 @@ var_v0_32 += 0xFFF;
 }
 transformed.z = (var_v0_32 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2905,11 +2917,11 @@ var_v0_35 += 0xFFF;
 }
 transformed.z = (var_v0_35 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2945,11 +2957,11 @@ var_v0_38 += 0xFFF;
 }
 transformed.z = (var_v0_38 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -2985,11 +2997,11 @@ var_v0_41 += 0xFFF;
 }
 transformed.z = (var_v0_41 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -3055,7 +3067,10 @@ if ((s16) temp_v0_35 >= 0x100) {
 thirdShadeRed = 0xFF;
 }
 temp_v0_36 = (s32) ((s16) spBE * sp124) / 4096;
-spBE = ((s16) temp_v0_36 >= 0x100) ? 0xFF : (u16) temp_v0_36;
+spBE = (u16) temp_v0_36;
+if ((s16) temp_v0_36 >= 0x100) {
+spBE = 0xFF;
+}
 temp_v0_37 = (s32) (thirdShadeBlue * sp124) / 4096;
 thirdShadeBlue = (s16) temp_v0_37;
 if ((s16) temp_v0_37 >= 0x100) {
@@ -3079,16 +3094,16 @@ spD6 = 0xFF;
 }
 uv_p0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 uv_p1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
-uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+uv_s2 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_p3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
-uv_p5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
+textureOffset = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 faceUV6 = M2C_FIELD(D_801EA27C, u8 *, 6) * 0x10;
 sp15E = M2C_FIELD(D_801EA27C, u8 *, 7) * 0x10;
 var_s7 = 0x98;
 if (sp11C == 0x60) {
-spE7 = 0x98;
-spE7Native.value = spE7;
+spE7Native.value = 0x98;
+spE7 = spE7Native.value;
 spEF = 0x98;
 spEFNative.value = spEF;
 temp_a1_43 = (D_801C4A94 + 1);
@@ -3147,8 +3162,8 @@ D_80092738 = previousDrawCount + 1;
 D_800996C0[temp_v1_53].remaining = previousRemaining - 2;
 }
 } else {
-spE7 = 0x98;
-spE7Native.value = spE7;
+spE7Native.value = 0x98;
+spE7 = spE7Native.value;
 spEF = 0x98;
 spEFNative.value = spEF;
 temp_a1_44 = D_801C4A94;
@@ -3210,7 +3225,7 @@ D_800996C0[temp_a0_56].remaining = previousRemaining - 2;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+D_8009B804->s = normalizeVertexHalfword(uv_p0);
 D_8009B804->t = uv_p1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7 + ((s32) (spA6 << 0x10) >> 8));
@@ -3218,7 +3233,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_p3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
@@ -3226,10 +3241,10 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
-D_8009B804->t = uv_p5;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_s2;
+D_8009B804->t = textureOffset;
 {
-s32 highColor = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 highColor = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (spBE + highColor);
 }
 {
@@ -3240,7 +3255,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 {
 s32 highColor = ((s32) (spC6 << 0x10) >> 8);
@@ -3276,7 +3291,7 @@ M2C_FIELD(D_801EA27C, u16 *, 4) = (u16) ((MeshFace4 *)var_s4)->texture[0];
 M2C_FIELD(D_801EA27C, u16 *, 6) = (u16) ((MeshFace4 *)var_s4)->texture[1];
 uv_p0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 uv_o1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
-uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+quadOverlayThirdS = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_o3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
 uv_o5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
@@ -3403,31 +3418,33 @@ D_80092738 += 1;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_p0;
 D_8009B804->t = uv_o1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7Native.value + ((s32) (spA6 << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDCC->z;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_o3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
+D_8009B804->z = negativeOutputDepth;
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDD4->z;
+D_8009B804->s = normalizeVertexHalfword(quadOverlayThirdS);
 D_8009B804->t = uv_o5;
+D_8009B804->z = negativeOutputDepth;
 D_8009B804->rg = (s16) (spBE + ((s32) (temp_s6 << 0x10) >> 8));
 D_8009B804->ba = (s16) ((var_s7 & 0xFF) + ((s32) (((temp_a0_58 & 0x1F) * 8) << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 D_8009B804->rg = (s16) (spCE + ((s32) (spC6 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spF7 + ((s32) (spD6 << 0x10) >> 8));
@@ -3453,6 +3470,7 @@ sp12C = temp_v0_41 & 0x60;
 spDE = (temp_v0_41 >> 8) & 0x1F;
 if (temp_s5_10 > 0) {
 do {
+s16 quadOverlayThirdS;
 temp_a0_62 = (((MeshFace4 *)var_s4)->indices[3] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_62 + sp13C);
 temp_a2_29 = (((MeshFace4 *)var_s4)->indices[2] & 0xFFF) * 0xC;
@@ -3520,11 +3538,11 @@ var_v0_47 += 0xFFF;
 }
 transformed.z = (var_v0_47 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -3560,11 +3578,11 @@ var_v0_50 += 0xFFF;
 }
 transformed.z = (var_v0_50 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -3600,11 +3618,11 @@ var_v0_53 += 0xFFF;
 }
 transformed.z = (var_v0_53 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -3640,11 +3658,11 @@ var_v0_56 += 0xFFF;
 }
 transformed.z = (var_v0_56 >> 0xC) + matrix->translation[2];
 position = transformed;
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -3710,7 +3728,10 @@ if ((s16) temp_v0_52 >= 0x100) {
 thirdShadeRed = 0xFF;
 }
 temp_v0_53 = (s32) ((s16) spBE * sp124) / 4096;
-spBE = ((s16) temp_v0_53 >= 0x100) ? 0xFF : (u16) temp_v0_53;
+spBE = (u16) temp_v0_53;
+if ((s16) temp_v0_53 >= 0x100) {
+spBE = 0xFF;
+}
 temp_v0_54 = (s32) (thirdShadeBlue * sp124) / 4096;
 thirdShadeBlue = (s16) temp_v0_54;
 if ((s16) temp_v0_54 >= 0x100) {
@@ -3737,18 +3758,18 @@ uv_p1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
 uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_p3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
-uv_p5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
+textureOffset = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 faceUV6 = M2C_FIELD(D_801EA27C, u8 *, 6) * 0x10;
 sp15E = M2C_FIELD(D_801EA27C, u8 *, 7) * 0x10;
 if (sp11C == 0x60) {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_51 = (D_801C4A94 + 1);
 spF7 = 0x98;
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEF = 0x98;
+spEFNative.value = spEF;
 if (D_800996C0[temp_a1_51].remaining == 0) {
 temp_v1_64 = D_80099148;
 temp_a0_66 = D_800996C0[temp_a1_51].packet;
@@ -3804,12 +3825,12 @@ D_800996C0[temp_v1_65].remaining = previousRemaining - 2;
 } else {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_52 = D_801C4A94;
 spF7 = 0x98;
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEF = 0x98;
+spEFNative.value = spEF;
 if (D_800996C0[temp_a1_52].remaining == 0) {
 temp_v1_66 = D_80099148;
 temp_a0_67 = D_800996C0[temp_a1_52].packet;
@@ -3866,7 +3887,7 @@ D_800996C0[temp_a0_68].remaining = previousRemaining - 2;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+D_8009B804->s = normalizeVertexHalfword(uv_p0);
 D_8009B804->t = uv_p1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7 + ((s32) (spA6 << 0x10) >> 8));
@@ -3874,7 +3895,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_p3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
@@ -3882,10 +3903,10 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
-D_8009B804->t = uv_p5;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_p4;
+D_8009B804->t = textureOffset;
 {
-s32 highColor = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 highColor = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (spBE + highColor);
 }
 {
@@ -3896,7 +3917,7 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 {
 s32 highColor = ((s32) (spC6 << 0x10) >> 8);
@@ -3932,7 +3953,7 @@ M2C_FIELD(D_801EA27C, u16 *, 4) = (u16) ((MeshFace4 *)var_s4)->texture[0];
 M2C_FIELD(D_801EA27C, u16 *, 6) = (u16) ((MeshFace4 *)var_s4)->texture[1];
 uv_p0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 uv_o1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
-uv_p4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+quadOverlayThirdS = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
 uv_p2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 uv_o3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
 uv_o5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
@@ -4059,31 +4080,33 @@ D_80092738 += 1;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = uv_p0;
+*(s16 *)((u8 *)D_8009B804 + 8) = uv_p0;
 D_8009B804->t = uv_o1;
 D_8009B804->rg = (s16) (sp9E + ((s32) (sp96 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spE7Native.value + ((s32) (spA6 << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = uv_p2;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDCC->z;
+D_8009B804->s = normalizeVertexHalfword(uv_p2);
 D_8009B804->t = uv_o3;
 D_8009B804->rg = (s16) (spB6 + ((s32) (spAE << 0x10) >> 8));
 D_8009B804->ba = (s16) (spEFNative.value + ((s32) (sp166 << 0x10) >> 8));
+D_8009B804->z = negativeOutputDepth;
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
-D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = uv_p4;
+negativeOutputDepth = (s16) -(s16) (u16) D_801ECDD4->z;
+D_8009B804->s = normalizeVertexHalfword(quadOverlayThirdS);
 D_8009B804->t = uv_o5;
+D_8009B804->z = negativeOutputDepth;
 D_8009B804->rg = (s16) (spBE + ((s32) (temp_s6 << 0x10) >> 8));
 D_8009B804->ba = (s16) ((var_s7 & 0xFF) + ((s32) (((temp_a0_70 & 0x1F) * 8) << 0x10) >> 8));
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD8->z;
-D_8009B804->s = faceUV6;
+D_8009B804->s = normalizeVertexHalfword(faceUV6);
 D_8009B804->t = sp15E;
 D_8009B804->rg = (s16) (spCE + ((s32) (spC6 << 0x10) >> 8));
 D_8009B804->ba = (s16) (spF7 + ((s32) (spD6 << 0x10) >> 8));
@@ -4101,13 +4124,15 @@ break;
 case 9:
 {
 temp_v0_58 = M2C_FIELD(var_s4, u16 *, 0);
-temp_s5_11 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = M2C_FIELD(var_s4, s16 *, 2);
 var_s4 += 4;
-sp114 = (u32) temp_s5_11;
 sp12C = temp_v0_58 & 0x60;
 spDE = (temp_v0_58 >> 8) & 0x1F;
-if (temp_s5_11 > 0) {
+if (sp114 > 0) {
 do {
+s16 triangleFirstS;
+s16 triangleVertexS;
+s16 triangleVertexT;
 MeshFace3 *faceTri = (MeshFace3 *)var_s4;
 temp_a0_74 = (faceTri->fields.indices[2] & 0xFFF) * 0xC;
 temp_a1_56 = (faceTri->fields.indices[1] & 0xFFF) * 0xC;
@@ -4115,12 +4140,12 @@ D_801ECDC8 = (DrawVertex *)(temp_a0_74 + sp13C);
 D_801ECDCC = (DrawVertex *)(temp_a1_56 + sp13C);
 temp_v0_59 = (((s16)faceTri->fields.indices[0]) & 0xFFF) * 0xC;
 D_801ECDD4 = (DrawVertex *)(temp_v0_59 + sp13C);
-if ((func_80063BA0(((ScreenCoordinates *)(temp_a0_74 + (u8 *)&D_802FD008))->packed, ((ScreenCoordinates *)(temp_a1_56 + (u8 *)&D_802FD008))->packed, ((ScreenCoordinates *)(temp_v0_59 + (u8 *)&D_802FD008))->packed) > 0) && (sp10C > 0) && ((D_801ECDC8->screen.parts.left < 0x141) || (D_801ECDCC->screen.parts.left < 0x141) || (D_801ECDD4->screen.parts.left < 0x141)) && ((D_801ECDC8->screen.parts.left >= 0) || (D_801ECDCC->screen.parts.left >= 0) || (D_801ECDD4->screen.parts.left >= 0)) && ((D_801ECDC8->screen.parts.top < 0xF1) || (D_801ECDCC->screen.parts.top < 0xF1) || (D_801ECDD4->screen.parts.top < 0xF1)) && ((D_801ECDC8->screen.parts.top >= 0) || (D_801ECDCC->screen.parts.top >= 0) || (D_801ECDD4->screen.parts.top >= 0))) {
-temp_a1_57 = D_801ECDC8->z;
+if ((func_80063BA0(*(s32 *)((u8 *)&D_802FD008 + temp_a0_74), *(s32 *)((u8 *)&D_802FD008 + temp_a1_56), *(s32 *)((u8 *)&D_802FD008 + temp_v0_59)) > 0) && (sp10C > 0) && ((D_801ECDC8->screen.parts.left < 0x141) || (D_801ECDCC->screen.parts.left < 0x141) || (D_801ECDD4->screen.parts.left < 0x141)) && ((D_801ECDC8->screen.parts.left >= 0) || (D_801ECDCC->screen.parts.left >= 0) || (D_801ECDD4->screen.parts.left >= 0)) && ((D_801ECDC8->screen.parts.top < 0xF1) || (D_801ECDCC->screen.parts.top < 0xF1) || (D_801ECDD4->screen.parts.top < 0xF1)) && ((D_801ECDC8->screen.parts.top >= 0) || (D_801ECDCC->screen.parts.top >= 0) || (D_801ECDD4->screen.parts.top >= 0))) {
+clip_min = D_801ECDC8->z;
+temp_a1_57 = clip_min;
 temp_t0_20 = D_801ECDCC->z;
 temp_a3_12 = D_801ECDD4->z;
 sp10C = (temp_a1_57 + temp_t0_20 + temp_a3_12) / 12;
-clip_min = temp_a1_57;
 var_a0_25 = temp_t0_20;
 if (var_a0_25 < clip_min) {
 var_a0_25 = clip_min;
@@ -4151,11 +4176,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4176,11 +4201,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4201,11 +4226,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4267,7 +4292,10 @@ if ((s16) temp_v0_69 >= 0x100) {
 thirdShadeRed = 0xFF;
 }
 temp_v0_70 = (s32) ((s16) spBE * sp124) / 4096;
-spBE = ((s16) temp_v0_70 >= 0x100) ? 0xFF : (u16) temp_v0_70;
+spBE = (u16) temp_v0_70;
+if ((s16) temp_v0_70 >= 0x100) {
+spBE = 0xFF;
+}
 temp_v0_71 = (s32) (thirdShadeBlue * sp124) / 4096;
 thirdShadeBlue = (s16) temp_v0_71;
 if ((s16) temp_v0_71 >= 0x100) {
@@ -4279,15 +4307,15 @@ faceUV1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
 faceUV2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 faceUV3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
 faceUV4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
-faceUV5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
+textureOffset = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 if (sp11C == 0x60) {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_60 = (D_801C4A94 + 1);
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEFNative.value = 0x98;
+spEF = (s16)spEFNative.value;
 if (D_800996C0[temp_a1_60].remaining == 0) {
 temp_v1_74 = D_80099148;
 temp_a0_76 = D_800996C0[temp_a1_60].packet;
@@ -4343,11 +4371,11 @@ D_800996C0[temp_v1_75].remaining = previousRemaining - 2;
 } else {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_61 = D_801C4A94;
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEFNative.value = 0x98;
+spEF = (s16)spEFNative.value;
 if (D_800996C0[temp_a1_61].remaining == 0) {
 temp_v1_76 = D_80099148;
 temp_a0_77 = D_800996C0[temp_a1_61].packet;
@@ -4404,8 +4432,8 @@ D_800996C0[temp_a0_78].remaining = previousRemaining - 2;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = faceUV0;
-D_8009B804->t = faceUV1;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV0;
+*(s16 *)((u8 *)D_8009B804 + 10) = faceUV1;
 {
 s32 highByte = ((s32) (sp96 << 0x10) >> 8);
 D_8009B804->rg = (s16) (sp9E + highByte);
@@ -4418,8 +4446,8 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = faceUV2;
-D_8009B804->t = faceUV3;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV2;
+*(s16 *)((u8 *)D_8009B804 + 10) = faceUV3;
 {
 s32 highByte = ((s32) (spAE << 0x10) >> 8);
 D_8009B804->rg = (s16) (spB6 + highByte);
@@ -4432,10 +4460,10 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = faceUV4;
-D_8009B804->t = faceUV5;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV4;
+*(s16 *)((u8 *)D_8009B804 + 10) = textureOffset;
 {
-s32 highByte = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 highByte = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (spBE + highByte);
 }
 {
@@ -4444,18 +4472,20 @@ D_8009B804->ba = (s16) ((var_s7 & 0xFF) + highByte);
 }
 D_8009B804++;
 if (sp11C != 0x60) {
+u16 thirdOverlayWord;
 s16 overlayTriCoord2;
 s16 overlayTriCoord3;
 s32 shapeIndex = (u16) ((MeshFace3 *)var_s4)->fields.indices[1] >> 0xC;
 M2C_FIELD(D_801EA27C, u16 *, 0) = (u16) ((MeshFace3 *)var_s4)->fields.texture[2];
-faceUV0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
+triangleFirstS = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 M2C_FIELD(D_801EA27C, u16 *, 2) = (u16) ((MeshFace3 *)var_s4)->fields.texture[1];
+thirdOverlayWord = (u16) ((MeshFace3 *)var_s4)->fields.texture[0];
 faceUV1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
 overlayTriCoord2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
-M2C_FIELD(D_801EA27C, u16 *, 4) = (u16) ((MeshFace3 *)var_s4)->fields.texture[0];
+M2C_FIELD(D_801EA27C, u16 *, 4) = thirdOverlayWord;
 overlayTriCoord3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
-faceUV5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
-faceUV4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+triangleVertexS = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+triangleVertexT = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 temp_a3_14 = (shapeIndex);
 temp_a3_14 += D_801BE0F8[spDE];
 {
@@ -4567,10 +4597,13 @@ D_801EA274 += 1;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = faceUV0;
+D_8009B804->s = triangleFirstS;
 D_8009B804->t = faceUV1;
 D_8009B804->rg = (s16) (M2C_FIELD(D_801EA27C, u8 *, 9) + (M2C_FIELD(D_801EA27C, u8 *, 8) << 8));
-D_8009B804->ba = (s16) (spE7Native.value + (M2C_FIELD(D_801EA27C, u8 *, 0xA) << 8));
+{
+s32 highWord = M2C_FIELD(D_801EA27C, u8 *, 0xA) << 8;
+D_8009B804->ba = (s16) (highWord + spE7Native.value);
+}
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
@@ -4578,13 +4611,16 @@ D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
 D_8009B804->s = overlayTriCoord2;
 D_8009B804->t = overlayTriCoord3;
 D_8009B804->rg = (s16) (M2C_FIELD(D_801EA27C, u8 *, 0xD) + (M2C_FIELD(D_801EA27C, u8 *, 0xC) << 8));
-D_8009B804->ba = (s16) (spEF + (M2C_FIELD(D_801EA27C, u8 *, 0xE) << 8));
+{
+s32 packedHighWord = M2C_FIELD(D_801EA27C, u8 *, 0xE) << 8;
+D_8009B804->ba = (s16) (packedHighWord + spEF);
+}
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = faceUV4;
-D_8009B804->t = faceUV5;
+D_8009B804->s = triangleVertexS;
+D_8009B804->t = triangleVertexT;
 D_8009B804->rg = (s16) (M2C_FIELD(D_801EA27C, u8 *, 0x11) + (M2C_FIELD(D_801EA27C, u8 *, 0x10) << 8));
 D_8009B804->ba = (s16) ((var_s7 & 0xFF) + (M2C_FIELD(D_801EA27C, u8 *, 0x12) << 8));
 D_8009B804++;
@@ -4601,13 +4637,15 @@ break;
 case 11:
 {
 temp_v0_72 = M2C_FIELD(var_s4, u16 *, 0);
-temp_s5_12 = M2C_FIELD(var_s4, s16 *, 2);
+sp114 = M2C_FIELD(var_s4, s16 *, 2);
 var_s4 += 4;
-sp114 = (u32) temp_s5_12;
 sp12C = temp_v0_72 & 0x60;
 spDE = (temp_v0_72 >> 8) & 0x1F;
-if (temp_s5_12 > 0) {
+if (sp114 > 0) {
 do {
+s16 triangleFirstS;
+s16 triangleVertexS;
+s16 triangleVertexT;
 MeshFace3 *faceTri = (MeshFace3 *)var_s4;
 temp_a0_82 = (faceTri->fields.indices[2] & 0xFFF) * 0xC;
 D_801ECDC8 = (DrawVertex *)(temp_a0_82 + sp13C);
@@ -4620,19 +4658,19 @@ temp_a1_63 = D_801ECDC8->z;
 temp_t0_25 = D_801ECDCC->z;
 temp_a3_15 = D_801ECDD4->z;
 sp10C = (temp_a1_63 + temp_t0_25 + temp_a3_15) / 12;
-clip_min = temp_a1_63;
+active.faceDepth = temp_a1_63;
 var_a0_29 = temp_t0_25;
-if (var_a0_29 < clip_min) {
-var_a0_29 = clip_min;
-clip_min = temp_t0_25;
+if (var_a0_29 < active.faceDepth) {
+var_a0_29 = active.faceDepth;
+active.faceDepth = temp_t0_25;
 }
 if (var_a0_29 < temp_a3_15) {
 var_a0_29 = temp_a3_15;
-} else if (temp_a3_15 < clip_min) {
-clip_min = temp_a3_15;
+} else if (temp_a3_15 < active.faceDepth) {
+active.faceDepth = temp_a3_15;
 }
 var_a0_29 = var_a0_29 >> 2;
-minimumDepth = clip_min >> 2;
+minimumDepth = active.faceDepth >> 2;
 if (var_a0_29 >= 0x1771) {
 minimumDepth = var_a0_29;
 }
@@ -4651,12 +4689,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
-camera = sp8C;
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale((*(const struct LongVecC858 *volatile *)&sp8C), position.z);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4677,11 +4714,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4702,11 +4739,11 @@ struct LongVecC858 *workVector = &relative;
 struct ShortVecC858 position, transformed;
 const struct LongVecC858 *camera;
 position = projectRotated(matrix, input);
-camera = sp8C;
 workVector->x = position.x;
 workVector->y = (s32) position.y;
 workVector->z = (s32) position.z;
-M2C_FIELD(D_8009B808, s32 *, 0x84) = func_800483A0(((position.z - camera->z) + 0x1068) * 2);
+camera = (*(const struct LongVecC858 *volatile *)&sp8C);
+M2C_FIELD(D_8009B808, s32 *, 0x84) = calculateProjectionScale(camera, position.z);
 projectRelative(workVector, camera);
 func_800161A8(&workVector->x, &workVector->x);
 }
@@ -4768,7 +4805,10 @@ if ((s16) temp_v0_82 >= 0x100) {
 thirdShadeRed = 0xFF;
 }
 temp_v0_83 = (s32) ((s16) spBE * sp124) / 4096;
-spBE = ((s16) temp_v0_83 >= 0x100) ? 0xFF : (u16) temp_v0_83;
+spBE = (u16) temp_v0_83;
+if ((s16) temp_v0_83 >= 0x100) {
+spBE = 0xFF;
+}
 temp_v0_84 = (s32) (thirdShadeBlue * sp124) / 4096;
 thirdShadeBlue = (s16) temp_v0_84;
 if ((s16) temp_v0_84 >= 0x100) {
@@ -4780,15 +4820,15 @@ faceUV1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
 faceUV2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
 faceUV3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
 faceUV4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
-faceUV5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
+textureOffset = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 if (sp11C == 0x60) {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_66 = (D_801C4A94 + 1);
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEFNative.value = 0x98;
+spEF = (s16)spEFNative.value;
 if (D_800996C0[temp_a1_66].remaining == 0) {
 temp_v1_84 = D_80099148;
 temp_a0_85 = D_800996C0[temp_a1_66].packet;
@@ -4844,11 +4884,11 @@ D_800996C0[temp_v1_85].remaining = previousRemaining - 2;
 } else {
 spE7 = 0x98;
 spE7Native.value = spE7;
-spEF = 0x98;
-spEFNative.value = spEF;
 temp_a1_67 = D_801C4A94;
 D_80092E48 = -1;
 var_s7 = 0x98;
+spEFNative.value = 0x98;
+spEF = (s16)spEFNative.value;
 if (D_800996C0[temp_a1_67].remaining == 0) {
 temp_v1_86 = D_80099148;
 temp_a0_86 = D_800996C0[temp_a1_67].packet;
@@ -4905,8 +4945,8 @@ D_800996C0[temp_a0_87].remaining = previousRemaining - 2;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = faceUV0;
-D_8009B804->t = faceUV1;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV0;
+*(s16 *)((u8 *)D_8009B804 + 10) = faceUV1;
 {
 s32 highByte = ((s32) (sp96 << 0x10) >> 8);
 D_8009B804->rg = (s16) (sp9E + highByte);
@@ -4919,8 +4959,8 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDCC->z;
-D_8009B804->s = faceUV2;
-D_8009B804->t = faceUV3;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV2;
+*(s16 *)((u8 *)D_8009B804 + 10) = faceUV3;
 {
 s32 highByte = ((s32) (spAE << 0x10) >> 8);
 D_8009B804->rg = (s16) (spB6 + highByte);
@@ -4933,10 +4973,10 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = faceUV4;
-D_8009B804->t = faceUV5;
+*(s16 *)((u8 *)D_8009B804 + 8) = faceUV4;
+*(s16 *)((u8 *)D_8009B804 + 10) = textureOffset;
 {
-s32 highByte = ((s32) (thirdShadeRed << 0x10) >> 8);
+s32 highByte = ((s32) ((u32)thirdShadeRed << 0x10) >> 8);
 D_8009B804->rg = (s16) (spBE + highByte);
 }
 {
@@ -4945,18 +4985,20 @@ D_8009B804->ba = (s16) ((var_s7 & 0xFF) + highByte);
 }
 D_8009B804++;
 if (sp11C != 0x60) {
+u16 thirdOverlayWord;
 s16 overlayTriCoord2;
 s16 overlayTriCoord3;
 s32 shapeIndex = (u16) ((MeshFace3 *)var_s4)->fields.indices[1] >> 0xC;
 M2C_FIELD(D_801EA27C, u16 *, 0) = (u16) ((MeshFace3 *)var_s4)->fields.texture[2];
-faceUV0 = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
+triangleFirstS = M2C_FIELD(D_801EA27C, u8 *, 0) * 0x10;
 M2C_FIELD(D_801EA27C, u16 *, 2) = (u16) ((MeshFace3 *)var_s4)->fields.texture[1];
+thirdOverlayWord = (u16) ((MeshFace3 *)var_s4)->fields.texture[0];
 faceUV1 = M2C_FIELD(D_801EA27C, u8 *, 1) * 0x10;
 overlayTriCoord2 = M2C_FIELD(D_801EA27C, u8 *, 2) * 0x10;
-M2C_FIELD(D_801EA27C, u16 *, 4) = (u16) ((MeshFace3 *)var_s4)->fields.texture[0];
+M2C_FIELD(D_801EA27C, u16 *, 4) = thirdOverlayWord;
 overlayTriCoord3 = M2C_FIELD(D_801EA27C, u8 *, 3) * 0x10;
-faceUV5 = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
-faceUV4 = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+triangleVertexS = M2C_FIELD(D_801EA27C, u8 *, 4) * 0x10;
+triangleVertexT = M2C_FIELD(D_801EA27C, u8 *, 5) * 0x10;
 temp_a3_17 = (shapeIndex);
 temp_a3_17 += D_801BE0F8[spDE];
 {
@@ -5068,10 +5110,13 @@ D_801EA274 += 1;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDC8->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDC8->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDC8->z;
-D_8009B804->s = faceUV0;
+D_8009B804->s = triangleFirstS;
 D_8009B804->t = faceUV1;
 D_8009B804->rg = (s16) (M2C_FIELD(D_801EA27C, u8 *, 9) + (M2C_FIELD(D_801EA27C, u8 *, 8) << 8));
-D_8009B804->ba = (s16) (spE7Native.value + (M2C_FIELD(D_801EA27C, u8 *, 0xA) << 8));
+{
+s32 packedHighWord = M2C_FIELD(D_801EA27C, u8 *, 0xA) << 8;
+D_8009B804->ba = (s16) (packedHighWord + spE7Native.value);
+}
 D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDCC->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDCC->y;
@@ -5084,8 +5129,8 @@ D_8009B804++;
 *(s16 *)D_8009B804 = (u16) (u16) D_801ECDD4->x;
 D_8009B804->y = (s16) -(s16) (u16) D_801ECDD4->y;
 D_8009B804->z = (s16) -(s16) (u16) D_801ECDD4->z;
-D_8009B804->s = faceUV4;
-D_8009B804->t = faceUV5;
+D_8009B804->s = triangleVertexS;
+D_8009B804->t = triangleVertexT;
 D_8009B804->rg = (s16) (M2C_FIELD(D_801EA27C, u8 *, 0x11) + (M2C_FIELD(D_801EA27C, u8 *, 0x10) << 8));
 D_8009B804->ba = (s16) ((var_s7 & 0xFF) + (M2C_FIELD(D_801EA27C, u8 *, 0x12) << 8));
 D_8009B804++;

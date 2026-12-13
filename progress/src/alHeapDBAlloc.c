@@ -4,20 +4,20 @@
 /* identical to alHeapDBAlloc in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alHeapDBAlloc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alHeapDBAlloc in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-u32 alHeapDBAlloc(s32 arg0, s32 arg1, s32 *arg2, s32 arg3, s32 arg4)
+/* Bump-allocates count * elemSize bytes (rounded up to 16) from heap; returns the block or 0 if it doesn't fit. */ u32 alHeapDBAlloc(s32 file, s32 line, s32 *heap, s32 count, s32 elemSize)
 {
-    u32 start;
-    u32 end;
-    u32 ret;
+    u32 cur;
+    u32 next;
+    u32 result;
     u32 size;
 
-    size = ((arg3 * arg4) + 0xF) & -0x10;
-    start = arg2[1];
-    end = start + size;
-    ret = 0;
-    if (arg2[0] + arg2[2] >= end) {
-        ret = start;
-        arg2[1] = end;
+    size = ((count * elemSize) + 0xF) & -0x10;
+    cur = heap[1];
+    next = cur + size;
+    result = 0;
+    if (heap[0] + heap[2] >= next) {
+        result = cur;
+        heap[1] = next;
     }
-    return ret;
+    return result;
 }

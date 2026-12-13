@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_8008D7E0;
+extern s32 synthDriverPtr;
 
-void alInit(s32 arg0) {
-    if (D_8008D7E0 == 0) {
-        D_8008D7E0 = arg0;
+/* Initialises the audio library's synth driver once: stores the driver pointer and creates the synth if none is set yet. */ void alInit(s32 synthDriver) {
+    if (synthDriverPtr == 0) {
+        synthDriverPtr = synthDriver;
         alSynNew();
     }
 }

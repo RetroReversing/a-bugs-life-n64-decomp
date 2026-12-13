@@ -1,5 +1,5 @@
-extern char D_8009C000[];
+extern char sndVoiceSlots[];
 
 void *func_8002F958(void) {
-    return &D_8009C000;
+    return &sndVoiceSlots;
 }

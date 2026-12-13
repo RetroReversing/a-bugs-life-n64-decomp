@@ -1,4 +1,3 @@
-/* adapted from similar verified C in __scMain in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct OSClient {
     struct OSClient* next;
     void* msgQ;
@@ -15,7 +14,8 @@ extern void __scHandleRetrace(OSSched*);
 extern void __scHandleRSP(OSSched*);
 extern void __scHandleRDP(OSSched*);
 
-/* Scheduler thread loop: waits for scheduler messages, dispatches retrace, RSP and RDP events to their handlers, and forwards the 0x29D message to every registered client. */ /* Scheduler thread loop: waits for retrace, RSP and RDP messages and dispatches each to its handler; on a frame-done message it notifies every registered client. */ void __scMain(void* schedArg) {
+/* Scheduler thread loop: waits for retrace, RSP and RDP messages and dispatches each to its handler; on a frame-done message it notifies every registered client. */
+void __scMain(void* schedArg) {
     s32 msg;
     OSSched* sched = (OSSched*)schedArg;
     OSClient* client;

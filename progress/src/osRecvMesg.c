@@ -20,26 +20,26 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_8008C810;
-extern u32 func_8006ED80(void);
-extern void func_8006EDA0(u32);
-extern void func_800731C4(OSThread **);
+extern OSThread *__osRunningThread;
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
+extern void __osEnqueueAndYield(OSThread **);
 extern OSThread *__osPopThread(OSThread **);
 extern void osStartThread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
-/* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
+/* Receives the next message from a queue into *msg (if msg is non-null) and wakes the first blocked sender. If the queue is empty, flags == 0 returns -1; otherwise the running thread blocks until a message arrives. Returns 0 on success. */ /* Receives the next message from a queue, blocking when flags is nonzero and the queue is empty. */ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     register u32 savedInt;
 
-    savedInt = func_8006ED80();
+    savedInt = __osDisableInt();
 
     while (mq->validCount == 0) {
         if (flags == 0) {
-            func_8006EDA0(savedInt);
+            __osRestoreInt(savedInt);
             return -1;
         } else {
-            D_8008C810->state = (1 << 3);
-            func_800731C4(&mq->mtqueue);
+            __osRunningThread->state = (1 << 3);
+            __osEnqueueAndYield(&mq->mtqueue);
         }
     }
 
@@ -54,6 +54,6 @@ extern void osStartThread(OSThread *);
         osStartThread(__osPopThread(&mq->fullqueue));
     }
 
-    func_8006EDA0(savedInt);
+    __osRestoreInt(savedInt);
     return 0;
 }

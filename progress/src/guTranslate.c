@@ -5,15 +5,15 @@
 void guMtxIdentF(f32 *);
 void guMtxF2L(f32 *, void *);
 
-void guTranslate(void *arg0, f32 arg1, f32 arg2, f32 arg3)
+/* Builds a translation matrix from x, y, z and stores it in fixed-point form at mtx. */ void guTranslate(void *mtx, f32 x, f32 y, f32 z)
 {
-    f32 mtx[4][4];
-    f32 *m;
+    f32 tmp[4][4];
+    f32 *mtx4;
 
-    m = &mtx[0][0];
-    guMtxIdentF(m);
-    m[12] = arg1;
-    m[13] = arg2;
-    m[14] = arg3;
-    guMtxF2L(m, arg0);
+    mtx4 = &tmp[0][0];
+    guMtxIdentF(mtx4);
+    mtx4[12] = x;
+    mtx4[13] = y;
+    mtx4[14] = z;
+    guMtxF2L(mtx4, mtx);
 }

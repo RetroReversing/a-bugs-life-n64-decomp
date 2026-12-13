@@ -13,17 +13,17 @@ typedef struct AlUnit { u8 pad00[0xC]; AlOwner *owner; u8 pad10[0xC8]; s32 timeO
 typedef struct AlVoice { u8 pad00[8]; AlUnit *unit; u8 pad0C[0xE]; s16 vel; } AlVoice;
 typedef struct AlSynth { u8 pad00[0x1C]; s32 now; } AlSynth;
 
-void *__allocParam();
+void *allocParam();
 
 /* Queues a start event for a voice on the synth. The event is stamped with the
  * current synth time plus the unit's time offset and handed to the unit's owner. */
-void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
+/* Queues a start event for a voice on the synth, stamped with the synth time plus the unit's time offset. */ void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
     AlEvent *evt;
     AlOwner *owner;
     s32 time;
 
     if (voice->unit != NULL) {
-        evt = __allocParam();
+        evt = allocParam();
         if (evt != NULL) {
             time = synth->now + voice->unit->timeOffset;
             evt->type = AL_EVT_START_VOICE;

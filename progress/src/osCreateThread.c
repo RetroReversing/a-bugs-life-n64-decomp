@@ -5,18 +5,18 @@
 /* identical to osCreateThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {u64 at,v0,v1,a0,a1,a2,a3,t0,t1,t2,t3,t4,t5,t6,t7,s0,s1,s2,s3,s4,s5,s6,s7,t8,t9,gp,sp,s8,ra,lo,hi;u32 sr,pc,cause,badvaddr,rcp,fpcsr;} OSThreadContext;
 typedef struct OSThread {struct OSThread *next;s32 priority;struct OSThread **queue;struct OSThread *tlnext;u16 state,flags;s32 id,fp;void *prof;OSThreadContext context;} OSThread;
-extern char func_80073324[];
-extern OSThread *D_8008C80C;
-u32 func_8006ED80(void);
-void func_8006EDA0(u32);
+extern char dispatchNextThread[];
+extern OSThread *activeThreadQueue;
+u32 __osDisableInt(void);
+void __osRestoreInt(u32);
 
 /* Initialises a thread control block with its id, priority, entry point, argument
  * and stack pointer, sets the initial CPU context (status, RCP and FPU control
  * words), marks it ready (state 1), and links it at the head of the active thread queue
  * with interrupts disabled. */
-void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, void *sp, s32 priority)
+/* Initialises a thread control block and links it at the head of activeThreadQueue with interrupts disabled. */ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, void *sp, s32 priority)
 {
-  u32 mask;
+  u32 savedInt;
   thread->id = id;
   thread->priority = priority;
   thread->next = 0;
@@ -24,15 +24,15 @@ void osCreateThread(OSThread *thread, s32 id, void (*entry)(void*), void *arg, v
   thread->context.pc = (u32) entry;
   thread->context.a0 = (s64)(s32) arg;
   thread->context.sp = (s64)(s32) sp - 16;
-  thread->context.ra = (u64)(func_80073324 + 0x17c);
+  thread->context.ra = (u64)(dispatchNextThread + 0x17c);
   thread->context.sr = 0xff03;
   thread->context.rcp = 0x3f;
   thread->context.fpcsr = 0x1000800;
   thread->fp = 0;
   thread->state = 1;
   thread->flags = 0;
-  mask = func_8006ED80();
-  thread->tlnext = D_8008C80C;
-  D_8008C80C = thread;
-  func_8006EDA0(mask);
+  savedInt = __osDisableInt();
+  thread->tlnext = activeThreadQueue;
+  activeThreadQueue = thread;
+  __osRestoreInt(savedInt);
 }

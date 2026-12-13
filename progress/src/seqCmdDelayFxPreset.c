@@ -5,7 +5,7 @@
 extern s32 D_80091944;
 void applyDelayFxPreset();
 
-/* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_80091944 is 1. Returns the advanced cursor. */ u8 *seqCmdDelayFxPreset(s32 ignored, u8 *cursor) {
+/* Sequence command: reads a delay FX preset index from the stream and applies it when D_80091944 is 1; returns the advanced cursor. */ /* Sequence command: reads a preset index byte from the stream and applies that delay FX preset when D_80091944 is 1. Returns the advanced cursor. */ u8 *seqCmdDelayFxPreset(s32 unusedChannel, u8 *cursor) {
     u8 presetIndex;
 
     presetIndex = *cursor++;

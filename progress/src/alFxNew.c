@@ -1129,7 +1129,7 @@ typedef struct ALFilter_s {
     s16 outp;
     s32 type;
 } ALFilter;
-void func_800801E0(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);
+void alFilterInit(ALFilter *f, ALCmdHandler h, ALSetParam s, s32 type);
 typedef struct {
     ALFilter filter;
     ADPCM_STATE *D_800B8284;
@@ -1194,7 +1194,7 @@ typedef struct {
 } ALFx;
 void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp);
 Acmd *alFxPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32 func_8007EEB0(void *filter, s32 paramID, void *param);
+s32 alFxDefaultSetParam(void *filter, s32 paramID, void *param);
 s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 typedef struct ALMainBus_s {
     ALFilter filter;
@@ -1668,8 +1668,8 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
-extern s32 D_80000300;
+extern void *osRomBase;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
@@ -1778,129 +1778,61 @@ void func_8005ED30(ALLowPass *lp)
  lp->fcvec.fccoef[i] = (s16)(fcoef * 16384);
     }
 }
-void alFxNew(ALFx *r, ALSynConfig *c, ALHeap *hp)
+/* Initialises an effect (reverb/delay) filter from the parameter table for c->fxType, allocating its delay lines and filters from hp. */ void alFxNew(ALFx *fx, ALSynConfig *config, ALHeap *heap)
 {
-    u16 i, j, k;
-    s32 *param = 0;
-    ALFilter *f = (ALFilter *) r;
-    ALDelay *d;
-    func_800801E0(f, 0, func_8007EEB0, AL_FX);
-    f->handler = alFxPull;
-    r->paramHdl = (ALSetFXParam)alFxParamHdl;
-    switch (c->fxType) {
-      case 1: param = D_8008D920; break;
-      case 2: param = D_8008D988; break;
-      case 5: param = D_8008DA10; break;
-      case 3: param = D_8008DA38; break;
-      case 4: param = D_8008DA60; break;
-      case 6: param = c->params; break;
-      default: param = D_8008DA88; break;
+    u16 sectionIdx, paramIdx, tapIdx;
+    s32 *paramTable = 0;
+    ALFilter *filter = (ALFilter *) fx;
+    ALDelay *delay;
+    alFilterInit((ALFilter *) fx, 0, alFxDefaultSetParam, AL_FX);
+    filter->handler = alFxPull;
+    fx->paramHdl = (ALSetFXParam)alFxParamHdl;
+    switch (config->fxType) {
+      case 1: paramTable = D_8008D920; break;
+      case 2: paramTable = D_8008D988; break;
+      case 5: paramTable = D_8008DA10; break;
+      case 3: paramTable = D_8008DA38; break;
+      case 4: paramTable = D_8008DA60; break;
+      case 6: paramTable = config->params; break;
+      default: paramTable = D_8008DA88; break;
     }
-    j = 0;
-    r->section_count = param[j++];
-    r->length = param[j++];
-    r->delay = alHeapDBAlloc(0, 0,(hp),(r->section_count),(sizeof(ALDelay)));
-    r->base = alHeapDBAlloc(0, 0,(hp),(r->length),(sizeof(s16)));
-    r->input = r->base;
-    for ( k=0; k < r->length; k++)
- r->base[k] = 0;
-    for ( i=0; i<r->section_count; i++ ){
- d = &r->delay[i];
- d->input = param[j++];
- d->output = param[j++];
- d->fbcoef = param[j++];
- d->ffcoef = param[j++];
- d->gain = param[j++];
- if (param[j]) {
-     d->rsinc = ((((f32)param[j++])/1000) * 2.0)/c->outputRate;
-     d->rsgain = (((f32) param[j++])/173123.404906676) * (d->output - d->input);
-     d->rsval = 1.0;
-     d->rsdelta = 0.0;
-     d->rs = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ALResampler)));
-     d->rs->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(RESAMPLE_STATE)));
-     d->rs->delta = 0.0;
-     d->rs->first = 1;
+    paramIdx = 0;
+    fx->section_count = paramTable[paramIdx++];
+    fx->length = paramTable[paramIdx++];
+    fx->delay = alHeapDBAlloc(0, 0,(heap),(fx->section_count),(sizeof(ALDelay)));
+    fx->base = alHeapDBAlloc(0, 0,(heap),(fx->length),(sizeof(s16)));
+    fx->input = fx->base;
+    for ( tapIdx=0; tapIdx < fx->length; tapIdx++ )
+ fx->base[tapIdx] = 0;
+    for ( sectionIdx=0; sectionIdx<fx->section_count; sectionIdx++ ){
+ delay = &fx->delay[sectionIdx];
+ delay->input = paramTable[paramIdx++];
+ delay->output = paramTable[paramIdx++];
+ delay->fbcoef = paramTable[paramIdx++];
+ delay->ffcoef = paramTable[paramIdx++];
+ delay->gain = paramTable[paramIdx++];
+ if (paramTable[paramIdx]) {
+     delay->rsinc = ((((f32)paramTable[paramIdx++])/1000) * 2.0)/config->outputRate;
+     delay->rsgain = (((f32) paramTable[paramIdx++])/173123.404906676) * (delay->output - delay->input);
+     delay->rsval = 1.0;
+     delay->rsdelta = 0.0;
+     delay->rs = alHeapDBAlloc(0, 0,(heap),(1),(sizeof(ALResampler)));
+     delay->rs->D_800B8284 = alHeapDBAlloc(0, 0,(heap),(1),(sizeof(RESAMPLE_STATE)));
+     delay->rs->delta = 0.0;
+     delay->rs->first = 1;
  } else {
-     d->rs = 0;
-     j++;
-     j++;
+     delay->rs = 0;
+     paramIdx++;
+     paramIdx++;
  }
- if (param[j]) {
-     d->lp = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ALLowPass)));
-     d->lp->fstate = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(POLEF_STATE)));
-     d->lp->fc = param[j++];
-     func_8005ED30(d->lp);
+ if (paramTable[paramIdx]) {
+     delay->lp = alHeapDBAlloc(0, 0,(heap),(1),(sizeof(ALLowPass)));
+     delay->lp->fstate = alHeapDBAlloc(0, 0,(heap),(1),(sizeof(POLEF_STATE)));
+     delay->lp->fc = paramTable[paramIdx++];
+     func_8005ED30(delay->lp);
  } else {
-     d->lp = 0;
-     j++;
+     delay->lp = 0;
+     paramIdx++;
  }
     }
-}
-void func_8005F26C(ALEnvMixer *e, ALHeap *hp)
-{
-    func_800801E0((ALFilter *) e, func_80060180, func_80060680, AL_ENVMIX);
-    e->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ENVMIX_STATE)));
-    e->first = 1;
-    e->motion = 0;
-    e->volume = 1;
-    e->ltgt = 1;
-    e->rtgt = 1;
-    e->cvolL = 1;
-    e->cvolR = 1;
-    e->dryamt = 0;
-    e->wetamt = 0;
-    e->lratm = 1;
-    e->lratl = 0;
-    e->lratm = 1;
-    e->lratl = 0;
-    e->delta = 0;
-    e->segEnd = 0;
-    e->pan = 0;
-    e->ctrlList = 0;
-    e->ctrlTail = 0;
-    e->sources = 0;
-}
-void func_8005F324(ALLoadFilter *f, ALDMANew dmaNew, ALHeap *hp)
-{
-    s32
-        i;
-    func_800801E0((ALFilter *) f, func_8005F560, func_8005FD40, AL_ADPCM);
-    f->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ADPCM_STATE)));
-    f->lstate = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(ADPCM_STATE)));
-    f->dma = dmaNew(&f->dmaState);
-    f->lastsam = 0;
-    f->first = 1;
-    f->memin = 0;
-}
-void func_8005F3D4(ALResampler *r, ALHeap *hp)
-{
-    func_800801E0((ALFilter *) r, func_80060FC0, func_800611AC, AL_RESAMPLE);
-    r->D_800B8284 = alHeapDBAlloc(0, 0,(hp),(1),(sizeof(RESAMPLE_STATE)));
-    r->delta = 0.0;
-    r->first = 1;
-    r->motion = 0;
-    r->ratio = 1.0;
-    r->upitch = 0;
-    r->ctrlList = 0;
-    r->ctrlTail = 0;
-}
-void func_8005F460(ALAuxBus *m, void *sources, s32 maxSources)
-{
-    func_800801E0((ALFilter *) m, func_80060070, func_8006014C, AL_AUXBUS);
-    m->sourceCount = 0;
-    m->maxSources = maxSources;
-    m->sources = (ALFilter **)sources;
-}
-void func_8005F4BC(ALMainBus *m, void *sources, s32 maxSources)
-{
-    func_800801E0((ALFilter *) m, func_80060E50, func_80060F90, AL_MAINBUS);
-    m->sourceCount = 0;
-    m->maxSources = maxSources;
-    m->sources = (ALFilter **)sources;
-}
-void func_8005F518(ALSave *f)
-{
-    func_800801E0((ALFilter *) f, func_80061E10, func_80061EB8, AL_SAVE);
-    f->dramout = 0;
-    f->first = 1;
 }

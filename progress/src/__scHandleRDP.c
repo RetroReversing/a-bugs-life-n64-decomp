@@ -15,35 +15,35 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK __scExec(void *, s32, s32);                 /* extern */
 s32 __scSchedule(void *, s32 *, s32 *, s32);        /* extern */
-M2C_UNK __scTaskComplete(void *, void *);           /* extern */
-M2C_UNK func_80074FA0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK scTaskComplete(void *, void *);           /* extern */
+M2C_UNK siAssertStub(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80083BA0;
 extern M2C_UNK D_80083BA4;
 
 typedef struct { unsigned char pad[632]; void * value; } __repair_field_278;
-void __scHandleRDP(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 var_s0;
-    void *temp_a1;
+/* RDP-done handler: completes the current task, clears its busy bit, then reschedules and executes the next work. */ void __scHandleRDP(void *sched) {
+    s32 execPtr;
+    s32 execSize;
+    s32 flags;
+    void *task;
 
-    sp10 = 0;
-    sp14 = 0;
-    if (((__repair_field_278 *)arg0)->value == NULL) {
-        func_80074FA0(&D_80083BA0, &D_80083BA4, 0x13D);
+    execPtr = 0;
+    execSize = 0;
+    if (((__repair_field_278 *)sched)->value == NULL) {
+        siAssertStub(&D_80083BA0, &D_80083BA4, 0x13D);
     }
-    if (M2C_FIELD(((__repair_field_278 *)arg0)->value, s32 *, 0x10) != 1) {
-        func_80074FA0(&D_80083BA0, &D_80083BA4, 0x13E);
+    if (M2C_FIELD(((__repair_field_278 *)sched)->value, s32 *, 0x10) != 1) {
+        siAssertStub(&D_80083BA0, &D_80083BA4, 0x13E);
     }
-    temp_a1 = ((__repair_field_278 *)arg0)->value;
-    ((__repair_field_278 *)arg0)->value = NULL;
-    M2C_FIELD(temp_a1, s32 *, 4) = (s32) (M2C_FIELD(temp_a1, s32 *, 4) & ~1);
-    __scTaskComplete(arg0, temp_a1);
-    var_s0 = (M2C_FIELD(arg0, s32 *, 0x274) == 0) * 2;
-    if (((__repair_field_278 *)arg0)->value == NULL) {
-        var_s0 |= 1;
+    task = ((__repair_field_278 *)sched)->value;
+    ((__repair_field_278 *)sched)->value = NULL;
+    M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) & ~1);
+    scTaskComplete(sched, task);
+    flags = (M2C_FIELD(sched, s32 *, 0x274) == 0) * 2;
+    if (((__repair_field_278 *)sched)->value == NULL) {
+        flags |= 1;
     }
-    if (__scSchedule(arg0, &sp10, &sp14, var_s0) != var_s0) {
-        __scExec(arg0, sp10, sp14);
+    if (__scSchedule(sched, &execPtr, &execSize, flags) != flags) {
+        __scExec(sched, execPtr, execSize);
     }
 }

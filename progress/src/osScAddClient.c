@@ -18,14 +18,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80073D40(s32);                             /* extern */
+s32 osSetIntMask(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Links a client into the scheduler's client list with interrupts masked, storing its message queue. */ void osScAddClient(void *sched, void *client, s32 msgQ) {
+    s32 prevIntMask;
 
-    temp_v0 = func_80073D40(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0x260);
-    M2C_FIELD(arg0, void **, 0x260) = arg1;
-    func_80073D40(temp_v0);
+    prevIntMask = osSetIntMask(1);
+    M2C_FIELD(client, s32 *, 4) = msgQ;
+    M2C_FIELD(client, void **, 0) = (void *) M2C_FIELD(sched, void **, 0x260);
+    M2C_FIELD(sched, void **, 0x260) = client;
+    osSetIntMask(prevIntMask);
 }

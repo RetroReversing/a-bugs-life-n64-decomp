@@ -1,85 +1,86 @@
-void func_8005DA54();
+void romDmaRead();
 extern u8 *D_80092350;
 extern u8 D_00000000[];
-extern u8 D_B00A89A0[];
+extern u8 romDmaRamBase[];
 extern u8 D_B00ABEC0[];
 
-static inline void tolow_5D834(u8 *c) {
+static inline void toLowerAscii(u8 *c) {
     if (*c >= 'A' && *c <= 'Z') {
         *c += 0x20;
     }
 }
 
-s32 romArchive_findFile(u8 *name, s32 *outOffset, s32 *outSize) {
-    u8 *p;
-    s32 offset;
+/* Searches the ROM file directory for fileName, ignoring case and treating '/' as '\\'. On a match it sets *outOffset to the file's offset in the archive and *outSize to its size, and returns 1; returns -1 if the directory ends first. */
+s32 romArchive_findFile(u8 *fileName, s32 *outOffset, s32 *outSize) {
+    u8 *entry;
+    s32 dataOffset;
     s32 found;
-    s32 size;
+    s32 entrySize;
     s32 i;
 
-    if (*name == 0) {
+    if (*fileName == 0) {
         return -1;
     }
-    p = D_80092350;
-    p -= 0x4000;
-    func_8005DA54(p, D_00000000, 0x4000);
-    offset = 0;
+    entry = D_80092350;
+    entry -= 0x4000;
+    romDmaRead(entry, D_00000000, 0x4000);
+    dataOffset = 0;
     found = 0;
     do {
-        if (*p == 0) {
+        if (*entry == 0) {
             return -1;
         }
-        tolow_5D834(name);
-        tolow_5D834(p);
-        if (*name == *p) {
+        toLowerAscii(fileName);
+        toLowerAscii(entry);
+        if (*fileName == *entry) {
             i = 0;
             do {
                 i++;
-                if (name[i] == '/') {
-                    name[i] = '\\';
+                if (fileName[i] == '/') {
+                    fileName[i] = '\\';
                 }
-                tolow_5D834(&name[i]);
-                tolow_5D834(&p[i]);
-                if (name[i] != p[i]) {
+                toLowerAscii(&fileName[i]);
+                toLowerAscii(&entry[i]);
+                if (fileName[i] != entry[i]) {
                     found = -1;
                 }
-                if (p[i] == 0) {
+                if (entry[i] == 0) {
                     found = -1;
                 }
-                if (name[i] == 0) {
+                if (fileName[i] == 0) {
                     found = -1;
                 }
             } while (found == 0);
-            found = name[i] == p[i];
-            while (p[i] != 0) {
+            found = fileName[i] == entry[i];
+            while (entry[i] != 0) {
                 i++;
             }
             i += 4;
             i &= ~3;
-            p += i;
-            *outSize = *(s32 *) p;
-            p += 8;
+            entry += i;
+            *outSize = *(s32 *) entry;
+            entry += 8;
             if (found == 0) {
-                offset += *outSize;
-                offset += 7;
-                offset &= ~7;
+                dataOffset += *outSize;
+                dataOffset += 7;
+                dataOffset &= ~7;
             } else {
-                *outOffset = offset - (D_B00A89A0 - D_B00ABEC0);
+                *outOffset = dataOffset - (romDmaRamBase - D_B00ABEC0);
             }
         } else {
             i = 0;
-            while (p[i] != 0) {
+            while (entry[i] != 0) {
                 i++;
             }
             i += 4;
             i &= ~3;
-            p += i;
-            size = *(s32 *) p;
-            p += 8;
-            offset += size;
-            offset += 7;
-            offset &= ~7;
-            *outSize = size;
+            entry += i;
+            entrySize = *(s32 *) entry;
+            entry += 8;
+            dataOffset += entrySize;
+            dataOffset += 7;
+            dataOffset &= ~7;
+            *outSize = entrySize;
         }
     } while (found == 0);
     return found;

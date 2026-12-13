@@ -16,31 +16,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800801E0();
+s32 alFilterInit();
 s32 alHeapDBAlloc();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
 
-void alEnvmixerNew(void *arg0, s32 arg1) {
-    func_800801E0(arg0, &alEnvmixerPull, &alEnvmixerParam, 4);
-    M2C_FIELD(arg0, s32 *, 0x14) = alHeapDBAlloc(0, 0, arg1, 1, 0x50);
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s16 *, 0x1A) = 1;
-    M2C_FIELD(arg0, s16 *, 0x28) = 1;
-    M2C_FIELD(arg0, s16 *, 0x2E) = 1;
-    M2C_FIELD(arg0, s16 *, 0x1C) = 1;
-    M2C_FIELD(arg0, s16 *, 0x1E) = 1;
-    M2C_FIELD(arg0, s16 *, 0x20) = 0;
-    M2C_FIELD(arg0, s16 *, 0x22) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 1;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s16 *, 0x26) = 1;
-    M2C_FIELD(arg0, s16 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s16 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+/* Initialises an envmixer object: sets up its filter base, allocates its 0x50-byte work buffer from heap, and clears the state fields to their defaults. */ void alEnvmixerNew(void *mixer, s32 heap) {
+    alFilterInit(mixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    M2C_FIELD(mixer, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x50);
+    M2C_FIELD(mixer, s32 *, 0x38) = 1;
+    M2C_FIELD(mixer, s32 *, 0x48) = 0;
+    M2C_FIELD(mixer, s16 *, 0x1A) = 1;
+    M2C_FIELD(mixer, s16 *, 0x28) = 1;
+    M2C_FIELD(mixer, s16 *, 0x2E) = 1;
+    M2C_FIELD(mixer, s16 *, 0x1C) = 1;
+    M2C_FIELD(mixer, s16 *, 0x1E) = 1;
+    M2C_FIELD(mixer, s16 *, 0x20) = 0;
+    M2C_FIELD(mixer, s16 *, 0x22) = 0;
+    M2C_FIELD(mixer, s16 *, 0x26) = 1;
+    M2C_FIELD(mixer, s16 *, 0x24) = 0;
+    M2C_FIELD(mixer, s16 *, 0x26) = 1;
+    M2C_FIELD(mixer, s16 *, 0x24) = 0;
+    M2C_FIELD(mixer, s32 *, 0x30) = 0;
+    M2C_FIELD(mixer, s32 *, 0x34) = 0;
+    M2C_FIELD(mixer, s16 *, 0x18) = 0;
+    M2C_FIELD(mixer, s32 *, 0x3C) = 0;
+    M2C_FIELD(mixer, s32 *, 0x40) = 0;
+    M2C_FIELD(mixer, s32 *, 0x44) = 0;
 }

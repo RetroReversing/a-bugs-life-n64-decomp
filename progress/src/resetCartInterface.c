@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 
 s32 osDisableInt();
 s32 osRestoreInt();
-s32 func_800068A8();
+s32 piWriteWord();
 s32 func_800077F0();
 extern s8 D_8008E080;
 extern s8 D_8008E082;
 
-void resetCartInterface(void) {
-    s32 temp_s0;
+/* Resets the cartridge interface with interrupts off: runs func_800077F0, clears two PI registers and sets two flags. */ void resetCartInterface(void) {
+    s32 intState;
 
-    temp_s0 = osDisableInt();
+    intState = osDisableInt();
     func_800077F0();
-    func_800068A8(0xB1FFFFF0, 0);
-    func_800068A8(0xB1FFFFFC, 0);
+    piWriteWord(0xB1FFFFF0, 0);
+    piWriteWord(0xB1FFFFFC, 0);
     D_8008E080 = 1;
     *(u8 *)&D_8008E082 = 0xFF;
-    osRestoreInt(temp_s0);
+    osRestoreInt(intState);
 }
