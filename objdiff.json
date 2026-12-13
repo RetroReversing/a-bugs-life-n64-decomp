@@ -4943,9 +4943,10 @@
       "name": "code_8005C0A4_05D89C/func_8006289C",
       "target_path": "build/asm/nonmatchings/code_8005C0A4_05D89C/func_8006289C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8005C0A4_05D89C/func_8006289C.c"
+      },
+      "base_path": "build/src/code_8005C0A4_05D89C/func_8006289C.o"
     },
     {
       "name": "code_8005C0A4_05DCA0/func_80062CA0",

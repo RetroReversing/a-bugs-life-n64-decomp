@@ -863,7 +863,8 @@
     "src/code_8005C0A4_05F25C/func_8006425C.c": "76b1afd084e38d838ac397e1fd7d72a139d1446cf706c75ef21f6289afa80bea",
     "src/code_80029D98/func_800360A4.c": "a6290e5bc80a57eba8dcf62cba00962dc8a2c430fcd58b30b74b3b17b6753f32",
     "src/code_800481E4/func_80048408.c": "b7881a376ea4704acf6e9b6fbfd5af543196840e2d6543b0d4f144018c861abb",
-    "src/code_80029D98/func_80038684.c": "485ebec09099a8d90992150c14b4ed2e7a4b563aa215d73e463153b9942dab57"
+    "src/code_80029D98/func_80038684.c": "485ebec09099a8d90992150c14b4ed2e7a4b563aa215d73e463153b9942dab57",
+    "src/code_8005C0A4_05D89C/func_8006289C.c": "0d9716d60c67a64948fedededc7c1ab6ace12baae6341bcef15a38d9294b8a76"
   },
   "accepted": [
     "Letterbox_Init",
@@ -1604,6 +1605,7 @@
     "func_800615FC",
     "func_8006163C",
     "func_80061BC0",
+    "func_8006289C",
     "func_80062CA0",
     "func_80062D00",
     "func_80062D34",
@@ -2404,9 +2406,9 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 867,
+  "matched_app": 868,
   "build_tools": {
-    "build.py": "8a3f2756d2e3770001a76a3098394b10ee1d695fe876a5870c69edf6f003b697",
+    "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
   }
 }
