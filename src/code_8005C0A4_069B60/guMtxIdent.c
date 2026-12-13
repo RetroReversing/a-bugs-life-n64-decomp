@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guMtxIdent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,7 +33,7 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
       *(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
     }
 }
-void guMtxIdent(Mtx *m)
+/* Writes the identity matrix into m, building it as floats and converting to the fixed-point Mtx layout. */ void guMtxIdent(Mtx *m)
 {
   float mf[4][4];
   identF(mf);

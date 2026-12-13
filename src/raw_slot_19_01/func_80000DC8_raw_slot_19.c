@@ -10,7 +10,7 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
   return (arg0 + arg1) + arg2;
 }
 
-void func_80000DC8_raw_slot_19(u8 *glyphs, u8 *table, u8 *image)
+/* Draws a scrolling strip of 8x8 glyph cells into a texture image: picks each cell's glyph from the scroll-text table, colours it, and blits its pixels into the 32-wide rows. */ void func_80000DC8_raw_slot_19(u8 *glyphs, u8 *table, u8 *image)
 {
   s32 i;
   s32 x;

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8008E6CC in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800150DC in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
@@ -54,10 +54,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80079B64(void *arg0, u8 *arg1) {
-    M2C_FIELD(arg0, u8 *, 0xD8) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCE) = (u8) *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xCF) = (u8) *arg1++;
-    return arg1;
+/* Reads three bytes from stream into obj's fields at 0xD8, 0xCE and 0xCF, and returns the stream position after them. */ void *func_80079B64(void *obj, u8 *stream) {
+    M2C_FIELD(obj, u8 *, 0xD8) = (u8) *stream++;
+    M2C_FIELD(obj, u8 *, 0xCE) = (u8) *stream++;
+    M2C_FIELD(obj, u8 *, 0xCF) = (u8) *stream++;
+    return stream;
 }
 

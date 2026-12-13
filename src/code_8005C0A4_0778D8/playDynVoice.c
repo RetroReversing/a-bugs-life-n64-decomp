@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8009019C in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in playDynVoice in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-typedef struct Entry {
+typedef struct DynVoice {
     s32 x0;
     s32 used;       /* 0x04 */
     u8 pad08[0x40];
@@ -10,35 +10,36 @@ typedef struct Entry {
     u8 pad4C[0x2C];
     s32 active;     /* 0x78 */
     u8 pad7C[0xC0];
-} Entry;
+} DynVoice;
 
-extern s32 D_80091914;
-extern Entry *D_80091920;
-s32 startVoiceSeq(Entry *e, void *a, s32 b, s32 c, s32 d, s32 f);
+extern s32 musChannelCount;
+extern DynVoice *dynVoices;
+s32 startVoiceSeq(DynVoice *voice, void *seqData, s32 seqIndex, s32 layerIndex, s32 voiceParam, s32 prio);
 
-/* Plays a sequence on a free dynamic voice, or steals the lowest-priority active voice whose priority is below reqPrio; reqPrio -1 uses the entry's default. */ s32 playDynVoice(u8 *seqData, s32 entryIdx, s32 arg2, s32 arg3, s32 reqPrio) {
-    Entry *found;
-    Entry *e;
+/* Plays a sequence on a free dynamic voice, or steals the lowest-priority active voice whose priority is below reqPrio; reqPrio -1 uses the entry's default. */
+s32 playDynVoice(u8 *seqData, s32 entryIdx, s32 layerIndex, s32 voiceParam, s32 reqPrio) {
+    DynVoice *victim;
+    DynVoice *voice;
     s32 voiceIdx;
-    s32 bestPrio;
+    s32 lowestPrio;
 
     if (reqPrio == -1) {
         reqPrio = *(s32 *)(seqData + (entryIdx << 3) + 0x1C);
     }
-    bestPrio = reqPrio + 1;
+    lowestPrio = reqPrio + 1;
     voiceIdx = 4;
-    e = D_80091920;
-    for (; voiceIdx < D_80091914; voiceIdx++, e++) {
-        if (e->used == 0) {
-            return startVoiceSeq(e, seqData, entryIdx, arg2, arg3, reqPrio);
+    voice = dynVoices;
+    for (; voiceIdx < musChannelCount; voiceIdx++, voice++) {
+        if (voice->used == 0) {
+            return startVoiceSeq(voice, seqData, entryIdx, layerIndex, voiceParam, reqPrio);
         }
-        if (e->active != 0 && e->prio < bestPrio) {
-            bestPrio = e->prio;
-            found = e;
+        if (voice->active != 0 && voice->prio < lowestPrio) {
+            lowestPrio = voice->prio;
+            victim = voice;
         }
     }
-    if (bestPrio < reqPrio) {
-        return startVoiceSeq(found, seqData, entryIdx, arg2, arg3, reqPrio);
+    if (lowestPrio < reqPrio) {
+        return startVoiceSeq(victim, seqData, entryIdx, layerIndex, voiceParam, reqPrio);
     }
     return 0;
 }

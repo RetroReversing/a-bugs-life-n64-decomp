@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002FA10(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
+M2C_UNK playSoundClipCentered(s32, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-void func_800193EC(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_a0;
+/* Maps a 1-based sound slot to its entry in the sound table and forwards the play request to playSoundClipCentered. */ void func_800193EC(s32 slot, M2C_UNK param1, M2C_UNK param2) {
+    s32 index;
 
-    temp_a0 = arg0 - 1;
-    func_8002FA10(temp_a0, ((temp_a0 & 0xF) << 7) + 0x1200, arg1, arg2);
+    index = slot - 1;
+    playSoundClipCentered(index, ((index & 0xF) << 7) + 0x1200, param1, param2);
 }
 

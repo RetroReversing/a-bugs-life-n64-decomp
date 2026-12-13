@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8003E0B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80073324();
-s32 func_8006ED80();
-s32 func_8006EDA0();
+s32 dispatchNextThread();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_8008C80C;
-extern void *D_8008C810;
+extern void *activeThreadQueue;
+extern void *__osRunningThread;
 
 typedef struct OSThread
 {
@@ -21,54 +21,54 @@ typedef struct OSThread
 /* Removes a thread (the running thread when arg is NULL) from the thread list and the
  * run queue, then restores the interrupt level saved on entry. The running thread is
  * cleared when it is destroyed. */
-void osDestroyThread(void *thread)
+/* Removes a thread (the running thread when thread is NULL) from activeThreadQueue and its run queue, then dispatches if it was running and restores the saved interrupt level. */ void osDestroyThread(void *thread)
 {
-  s32 savedIntLevel;
-  OSThread *cur;
-  OSThread *prev;
+  s32 savedInt;
+  OSThread *target;
+  OSThread *prevThread;
   OSThread *walk;
 
-  cur = thread;
-  savedIntLevel = func_8006ED80();
+  target = thread;
+  savedInt = __osDisableInt();
   if (thread == NULL)
   {
-    cur = D_8008C810;
+    target = __osRunningThread;
   }
-  else if (((OSThread *)cur)->state != 1)
+  else if (((OSThread *)target)->state != 1)
   {
-    __osDequeueThread(((OSThread *)cur)->queue, cur);
+    __osDequeueThread(((OSThread *)target)->queue, target);
   }
 
-  if (D_8008C80C == cur)
+  if (activeThreadQueue == target)
   {
-    D_8008C80C = ((OSThread *)cur)->next;
+    activeThreadQueue = ((OSThread *)target)->next;
     goto done;
   }
   goto walk;
 unlink:
-  prev->next = ((OSThread *)cur)->next;
+  prevThread->next = ((OSThread *)target)->next;
   goto done;
 walk:
-  prev = D_8008C80C;
-  walk = prev->next;
+  prevThread = activeThreadQueue;
+  walk = prevThread->next;
   if (walk != NULL)
   {
     do
     {
-      if (walk == cur)
+      if (walk == target)
       {
         goto unlink;
       }
-      prev = walk;
+      prevThread = walk;
       walk = walk->next;
     }
     while (walk != NULL);
   }
 done:
-  if (cur == D_8008C810)
+  if (target == __osRunningThread)
   {
-    func_80073324();
+    dispatchNextThread();
   }
-  func_8006EDA0(savedIntLevel);
+  __osRestoreInt(savedInt);
 }
 

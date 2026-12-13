@@ -1,42 +1,42 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-#define CH(o) (((u8 **)D_801ECDC4)[(o)/4][1])
-#define F(a,b,c,d) func_8005E7FC(a,b,c,d,m1,m1)
-void func_80008008();
-void func_800113D4();
-void func_80011920();
-void func_8001413C();
-void func_8001CAEC();
-s32 func_8001CB24();
-s32 func_8005E7FC();
-u8 *func_8005EB3C();
+#define CH(o) (((u8 **)messagePointerTable)[(o)/4][1])
+#define F(a,b,c,d) showMessageInSlot(a,b,c,d,m1,m1)
+void storeWithCacheFlush();
+void runFrameStep();
+void runFadeSteps();
+void loadLevelPicture();
+void setScreenFadeTarget();
+s32 stepFadeChannels();
+s32 showMessageInSlot();
+u8 *formatNumberedMessage();
 struct E { s16 a; s16 b; s16 c; s16 d; };
 struct L { struct E e[1]; };
 extern struct E D_800842E8[];
-extern u32 D_80085EC0[];
+extern u32 levelIdTable[];
 extern s32 D_8009B80C;
-extern s16 D_8009BFF0;
-extern s32 D_801C4A90;
+extern s16 padButtonsPrev;
+extern s32 sceneExitMode;
 extern s32 D_801D1B0C;
 extern s16 D_801D87CA;
 extern s16 D_801DCD24[];
-extern s32 D_801DDC48;
+extern s32 waitTimer;
 extern s32 D_801EA374;
-extern s32 **D_801ECDC4;
-extern s32 func_800006A4_raw_slot_19;
+extern s32 **messagePointerTable;
+extern s32 drawHudImageOverlay;
 struct T { u8 a; u8 b; u8 c; u8 d; u8 e; u8 f; u8 g; u8 h; };
-extern struct T func_80002EB8_raw_slot_20[];
+extern struct T runOptionsMenu[];
 inline static int inline_fn(int arg0) { return arg0 + 0xFF; }
 inline static u8 inline_fn2(struct T *arg0) { return arg0->h; }
 
-s32 func_80000744_raw_slot_19(void)
+/* Shows the score screen for the current level, waits for a start or select press, and returns the choice made (1 or 2). */ s32 func_80000744_raw_slot_19(void)
 {
   s32 s0;
   s32 s1;
   s32 id;
   s32 t;
-  s32 r;
-  s32 i;
+  s32 choice;
+  s32 frames;
   s32 m1 = -1;
   struct L *b2;
   struct T *p;
@@ -61,15 +61,15 @@ s32 func_80000744_raw_slot_19(void)
   }
   b2 = (struct L *)D_800842E8;
   id = D_800842E8[D_801D1B0C].a;
-  D_801C4A90 = (&D_800842E8[D_801D1B0C])->b;
-  func_8001413C(D_801EA374, D_80085EC0[id], 0);
-  r = 0;
-  func_80008008(&func_800006A4_raw_slot_19);
-  func_8001CAEC(0x80, 0x80, 0x80, 6);
-  D_801DDC48 = -1;
+  sceneExitMode = (&D_800842E8[D_801D1B0C])->b;
+  loadLevelPicture(D_801EA374, levelIdTable[id], 0);
+  choice = 0;
+  storeWithCacheFlush(&drawHudImageOverlay);
+  setScreenFadeTarget(0x80, 0x80, 0x80, 6);
+  waitTimer = -1;
   D_8009B80C = 0;
   b2 = (struct L *)D_800842E8;
-  q = func_8005EB3C(s0 + 0xF, s1);
+  q = formatNumberedMessage(s0 + 0xF, s1);
   F(s0 + 0xF, 0, 0, 0x3C);
   if (q)
   {
@@ -109,34 +109,34 @@ s32 func_80000744_raw_slot_19(void)
   F(8, 0xE, 0xC, -0x26);
   F(0x24, 0x11, 0, -0x64);
   D_8009B80C = 0x3FFFF;
-  p = (struct T *) (((u8 *) func_80002EB8_raw_slot_20) + 0x374);
-  while ((p->a != id) || (p->b != D_801C4A90))
+  p = (struct T *) (((u8 *) runOptionsMenu) + 0x374);
+  while ((p->a != id) || (p->b != sceneExitMode))
   {
     p++;
   }
   m1 = inline_fn(((p->f << 24) + (p->g << 16)) + (inline_fn2(p) << 8));
-  func_8005E7FC(p->c, 2, p->d, p->e, m1, m1);
-  i = 0;
+  showMessageInSlot(p->c, 2, p->d, p->e, m1, m1);
+  frames = 0;
   do
   {
-    i++;
-    func_8001CB24();
-    func_800113D4();
-    if (i >= 0x10)
+    frames++;
+    stepFadeChannels();
+    runFrameStep();
+    if (frames >= 0x10)
     {
-      if ((D_801D87CA & 0x4000) && (!(D_8009BFF0 & 0x4000)))
+      if ((D_801D87CA & 0x4000) && (!(padButtonsPrev & 0x4000)))
       {
-        r = 1;
+        choice = 1;
       }
-      if ((D_801D87CA & 0x8000) && (!(D_8009BFF0 & 0x8000)))
+      if ((D_801D87CA & 0x8000) && (!(padButtonsPrev & 0x8000)))
       {
-        r = 2;
+        choice = 2;
       }
     }
   }
-  while (r == 0);
-  func_8001CAEC(0, 0, 0, 6);
-  func_80011920();
-  return r;
+  while (choice == 0);
+  setScreenFadeTarget(0, 0, 0, 6);
+  runFadeSteps();
+  return choice;
 }
 

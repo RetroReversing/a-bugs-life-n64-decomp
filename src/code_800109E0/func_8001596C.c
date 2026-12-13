@@ -4,33 +4,33 @@ typedef struct { short x, y, z, w; } V3;
 typedef struct { short x, y, z, w; char pad[0x20]; } V3L;
 typedef struct { short x, y, z, w; } __attribute__((packed)) PV3;
 typedef struct { short pad; short a, b, c, d, e; } Dst;
-extern Dst *D_801ECDC8, *D_801ECDCC, *D_801ECDD4, *D_801ECDD8;
-extern void func_800638A0(V3 *);
-extern void func_80062E80(V3 *);
+extern Dst *triVertex0, *triVertex1, *triVertex2, *D_801ECDD8;
+extern void applyViewMatrix(V3 *);
+extern void projectToScreen(V3 *);
 
-int func_8001596C(unsigned short i0, unsigned short i1, unsigned short i2, unsigned short i3, char *tab) {
+/* Loads four vertices from vertTable by index, transforms and projects each into its output record, and returns the average depth (z) divided by 16 */ int func_8001596C(unsigned short idx0, unsigned short idx1, unsigned short idx2, unsigned short idx3, char *vertTable) {
     V3 v0, v1, v2;
     V3L v3;
-    *(PV3 *)&v0 = *(PV3 *)(tab + i0 * 2);
-    func_800638A0(&v0);
-    D_801ECDC8->a = v0.x; D_801ECDC8->b = v0.y; D_801ECDC8->c = v0.z;
-    func_80062E80(&v0);
-    D_801ECDC8->d = v0.x; D_801ECDC8->e = v0.y;
-    *(PV3 *)&v1 = *(PV3 *)(tab + i1 * 2);
-    func_800638A0(&v1);
-    D_801ECDCC->a = v1.x; D_801ECDCC->b = v1.y; D_801ECDCC->c = v1.z;
-    func_80062E80(&v1);
-    D_801ECDCC->d = v1.x; D_801ECDCC->e = v1.y;
-    *(PV3 *)&v2 = *(PV3 *)(tab + i2 * 2);
-    func_800638A0(&v2);
-    D_801ECDD4->a = v2.x; D_801ECDD4->b = v2.y; D_801ECDD4->c = v2.z;
-    func_80062E80(&v2);
-    D_801ECDD4->d = v2.x; D_801ECDD4->e = v2.y;
-    *(PV3 *)&v3 = *(PV3 *)(tab + i3 * 2);
-    func_800638A0((V3 *)&v3);
+    *(PV3 *)&v0 = *(PV3 *)(vertTable + idx0 * 2);
+    applyViewMatrix(&v0);
+    triVertex0->a = v0.x; triVertex0->b = v0.y; triVertex0->c = v0.z;
+    projectToScreen(&v0);
+    triVertex0->d = v0.x; triVertex0->e = v0.y;
+    *(PV3 *)&v1 = *(PV3 *)(vertTable + idx1 * 2);
+    applyViewMatrix(&v1);
+    triVertex1->a = v1.x; triVertex1->b = v1.y; triVertex1->c = v1.z;
+    projectToScreen(&v1);
+    triVertex1->d = v1.x; triVertex1->e = v1.y;
+    *(PV3 *)&v2 = *(PV3 *)(vertTable + idx2 * 2);
+    applyViewMatrix(&v2);
+    triVertex2->a = v2.x; triVertex2->b = v2.y; triVertex2->c = v2.z;
+    projectToScreen(&v2);
+    triVertex2->d = v2.x; triVertex2->e = v2.y;
+    *(PV3 *)&v3 = *(PV3 *)(vertTable + idx3 * 2);
+    applyViewMatrix((V3 *)&v3);
     D_801ECDD8->a = v3.x; D_801ECDD8->b = v3.y; D_801ECDD8->c = v3.z;
-    func_80062E80((V3 *)&v3);
+    projectToScreen((V3 *)&v3);
     D_801ECDD8->d = v3.x; D_801ECDD8->e = v3.y;
-    return (D_801ECDC8->c + D_801ECDCC->c + D_801ECDD4->c + D_801ECDD8->c) / 16;
+    return (triVertex0->c + triVertex1->c + triVertex2->c + D_801ECDD8->c) / 16;
 }
 

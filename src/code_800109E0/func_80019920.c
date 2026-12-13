@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019534(M2C_UNK);                     /* extern */
+M2C_UNK playVoiceLine(M2C_UNK);                     /* extern */
 extern s16 D_80099324;
 extern s32 D_801C4698;
 
-void func_80019920(s32 arg0) {
-    D_801C4698 = arg0;
+/* Stores an event parameter, raises the voice flag, and plays voice line 0x33. */ void func_80019920(s32 eventParam) {
+    D_801C4698 = eventParam;
     D_80099324 = 1;
-    func_80019534(0x33);
+    playVoiceLine(0x33);
 }
 

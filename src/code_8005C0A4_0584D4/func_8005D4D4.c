@@ -1,16 +1,17 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-typedef struct {
+typedef struct TextureBlock {
     s32 a, b, c;
     s16 w, h;
     u8 data[1];
-} Tex8005D4D4;
+} TextureBlock;
 
-void func_8005D3BC(u8 *data, s32 a, s32 b, s32 c, s32 w, s32 h, s32 mode);
-extern Tex8005D4D4 *D_801DD418[][4];
+void uploadTextureBlock(u8 *data, s32 a, s32 b, s32 c, s32 w, s32 h, s32 mode);
+extern TextureBlock *textureBuckets[][4];
 
-void func_8005D4D4(s32 arg0, s32 arg1, s32 arg2) {
-    Tex8005D4D4 *tex = D_801DD418[arg0][arg1];
+/* Uploads one frame of texture bucket [bucket][slot] to the RDP; each frame is w*h/2 bytes (4 bits per texel). */
+void func_8005D4D4(s32 bucket, s32 slot, s32 frame) {
+    TextureBlock *tex = textureBuckets[bucket][slot];
 
     if (tex != 0) {
         s32 w = tex->w;
@@ -19,7 +20,6 @@ void func_8005D4D4(s32 arg0, s32 arg1, s32 arg2) {
         s32 b = tex->b;
         s32 c = tex->c;
 
-        func_8005D3BC(&tex->data[arg2 * w * h / 2], a, b, c, w, h, 7);
+        uploadTextureBlock(&tex->data[frame * w * h / 2], a, b, c, w, h, 7);
     }
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8000ADC0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80077E80 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -21,12 +21,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80006A80(s32 arg0, s32 arg1) {
-    s32 temp_a0;
-    s32 temp_a2;
+/* Writes one byte to addr by replacing that byte within its aligned big-endian word. */ void func_80006A80(s32 addr, s32 value) {
+    s32 wordAddr;
+    s32 shift;
 
-    temp_a2 = (~arg0 & 3) * 8;
-    temp_a0 = arg0 & ~3;
-    *(s32 *)temp_a0 = (s32) ((*(s32 *)temp_a0 & ~(0xFF << temp_a2)) | ((arg1 & 0xFF) << temp_a2));
+    shift = (~addr & 3) * 8;
+    wordAddr = addr & ~3;
+    *(s32 *)wordAddr = (s32) ((*(s32 *)wordAddr & ~(0xFF << shift)) | ((value & 0xFF) << shift));
 }
 

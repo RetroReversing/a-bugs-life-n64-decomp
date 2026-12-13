@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_800881A0[];
-extern s32 D_8009BBE4;
-extern s32 D_8009BBEC;
-extern s32 D_8009BBF0;
-extern s32 D_8009BBF8;
+extern char sinTable[];
+extern s32 gOrbitCenterX;
+extern s32 orbitCenterY;
+extern s32 orbitX;
+extern s32 orbitY;
 
-void func_80020FDC(s16 arg0, s16 arg1) {
-    D_8009BBF0 = D_8009BBE4 + ((s32) (*(s16 *)(D_800881A0 + ((arg0 & 0xFFF) * 2)) * arg1) >> 9);
-    D_8009BBF8 = D_8009BBEC - ((s32) (*(s16 *)(D_800881A0 + (((arg0 + 0x400) & 0xFFF) * 2)) * arg1) >> 9);
+/* Sets orbitX/orbitY to the point at the given angle and radius around gOrbitCenterX/orbitCenterY (sine table; cosine is the sine a quarter turn on). */ void func_80020FDC(s16 angle, s16 radius) {
+    orbitX = gOrbitCenterX + ((s32) (*(s16 *)(sinTable + ((angle & 0xFFF) * 2)) * radius) >> 9);
+    orbitY = orbitCenterY - ((s32) (*(s16 *)(sinTable + (((angle + 0x400) & 0xFFF) * 2)) * radius) >> 9);
 }
 

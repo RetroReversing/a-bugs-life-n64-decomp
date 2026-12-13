@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,10 +18,10 @@ M2C_UNK osInvalICache(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern s32 D_801ECDB0;
 
-void func_80008008(s32 arg0) {
+/* Flushes the data cache and invalidates the instruction cache around a store of value into D_801ECDB0. */ void func_80008008(s32 value) {
     osInvalICache(0x80000000, 0x400000);
     osWritebackDCacheAll();
-    D_801ECDB0 = arg0;
+    D_801ECDB0 = value;
     osWritebackDCacheAll();
     osInvalICache(0x80000000, 0x400000);
 }

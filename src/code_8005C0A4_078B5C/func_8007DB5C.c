@@ -1,15 +1,13 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to func_800631B0 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003A230 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009AA20 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80047500 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8018EB50 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80095600 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800C68B0 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006A090 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008B3B0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80036C70 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_8007DB5C(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
+/* Appends a source to a bus's source list when type is 2; always returns 0. */
+int func_8007DB5C(char *bus, int type, int source) {
+    char *sources = *(char **)(bus + 0x1C);
 
+    if (type == 2) {
+        int n = *(int *)(bus + 0x14);
+        *(int *)(bus + 0x14) = n + 1;
+        ((int *)sources)[n] = source;
+    }
+    return 0;
+}

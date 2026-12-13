@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80064FEC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008BF74 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -32,7 +32,7 @@
 /* identical to func_80087C0C in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D96C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800963CC in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007AD60 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to relocateVoiceBank in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 offset; s32 unk4; } BankEntry;
 typedef struct {
     s32 count;
@@ -43,24 +43,24 @@ typedef struct {
     s32 unk14;
     BankEntry entries[1];
 } BankHeader;
-extern BankHeader *D_8009194C;
+extern BankHeader *currentVoiceBank;
 
 /* Converts a sound bank's offsets to absolute addresses once, at the given base.
  * Bit 0 of flags marks the bank as already relocated. */
-void func_8007AD60(s32 base) {
+/* Converts a sound bank's offsets to absolute addresses once, at the given base; bit 0 of flags marks it relocated. */ void func_8007AD60(s32 bankBase) {
     s32 i;
-    BankHeader *header;
+    BankHeader *bank;
 
-    header = (BankHeader *)base;
-    if (!(header->flags & 1)) {
-        if (D_8009194C == NULL) {
-            D_8009194C = header;
+    bank = (BankHeader *)bankBase;
+    if (!(bank->flags & 1)) {
+        if (currentVoiceBank == NULL) {
+            currentVoiceBank = bank;
         }
-        header->flags = 1;
-        header->unk10 = 0;
-        header->unk14 = base + header->unk14;
-        for (i = 0; i < header->count; i++) {
-            header->entries[i].offset = base + header->entries[i].offset;
+        bank->flags = 1;
+        bank->unk10 = 0;
+        bank->unk14 = bankBase + bank->unk14;
+        for (i = 0; i < bank->count; i++) {
+            bank->entries[i].offset = bankBase + bank->entries[i].offset;
         }
     }
 }

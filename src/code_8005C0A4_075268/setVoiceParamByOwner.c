@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80095FB0 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceParamByOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -23,23 +23,23 @@ typedef struct E8D72C {
     s16 f9E;
     u8 padA0[0x13C - 0xA0];
 } E8D72C;
-extern s32 D_80091914;
-extern E8D72C *D_8009191C;
+extern s32 musChannelCount;
+extern E8D72C *musChannels;
 
-/* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 setVoiceParamByOwner(s32 owner, s16 value) {
-    E8D72C *channel;
-    s32 index;
+/* Sets the parameter on every music voice owned by owner and returns how many voices matched; owner 0 matches nothing. */ /* Sets the parameter on every voice channel owned by owner and returns how many channels matched; owner 0 matches nothing. */ s32 setVoiceParamByOwner(s32 owner, s16 value) {
+    E8D72C *voice;
+    s32 voiceIndex;
     s32 matchCount;
 
     if (owner == 0) {
         return 0;
     }
-    index = 0;
+    voiceIndex = 0;
     matchCount = 0;
-    channel = D_8009191C;
-    for (; index < D_80091914; index++, channel++) {
-        if (channel->f44 == owner) {
-            channel->f9E = value;
+    voice = musChannels;
+    for (; voiceIndex < musChannelCount; voiceIndex++, voice++) {
+        if (voice->f44 == owner) {
+            voice->f9E = value;
             matchCount++;
         }
     }

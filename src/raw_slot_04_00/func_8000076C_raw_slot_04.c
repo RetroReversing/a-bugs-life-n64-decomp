@@ -1,44 +1,44 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_80019534(s32, s32);
-void func_8001979C(s32, s32);
-s32 func_8001AA68(void *, void *, s32);
-void func_800358FC(s32);
-void func_800481E4(s32, s32, s32, s32);
-extern u8 *D_801BE0DC;
+void playVoiceLine(s32, s32);
+void triggerAmbientCue(s32, s32);
+s32 isPointInRadius(void *, void *, s32);
+void clearObjSlotState(s32);
+void setSlotOffsetRotation(s32, s32, s32, s32);
+extern u8 *effectRandPtr;
 extern u8 D_801BE0E9;
-extern s32 D_801E1998;
-extern u8 D_801E1A39;
+extern s32 playerPosX;
+extern u8 sceneFrameCounter;
 extern s32 D_8000154C;
 extern s32 D_80001550[];
 extern s32 D_80001560[];
 
-void func_8000076C_raw_slot_04(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 pos[3];
+/* Per-slot unlock: when the playerPosX is within radius of an unlocked slot and enough items are collected, plays the unlock line and arms the slot's countdown; while counting down, scrolls two texture layers. */ void func_8000076C_raw_slot_04(s32 slot, s32 posX, s32 posZ, s32 radius, s32 scrollX, s32 scrollZ, s32 layerA, s32 layerB) {
+    s32 probePos[3];
 
-    if (D_80001550[arg0] == -1) {
-        pos[0] = arg1;
-        pos[2] = arg2;
-        if (func_8001AA68(&D_801E1998, pos, arg3) != 0) {
-            if (D_801E1A39 >= (arg0 + 1) * 10) {
-                func_80019534(0x3F, 0);
-                D_80001550[arg0] = 0x40;
-                func_800358FC(arg0);
-                if (arg0 == 0) {
+    if (D_80001550[slot] == -1) {
+        probePos[0] = posX;
+        probePos[2] = posZ;
+        if (isPointInRadius(&playerPosX, probePos, radius) != 0) {
+            if (sceneFrameCounter >= (slot + 1) * 10) {
+                playVoiceLine(0x3F, 0);
+                D_80001550[slot] = 0x40;
+                clearObjSlotState(slot);
+                if (slot == 0) {
                     D_801BE0E9 = 1;
                 }
             } else if (D_8000154C == 0) {
-                D_8000154C = (*D_801BE0DC++ + 0x3C) * 2;
-                func_8001979C(0x4C, 0);
+                D_8000154C = (*effectRandPtr++ + 0x3C) * 2;
+                triggerAmbientCue(0x4C, 0);
             }
         }
     }
-    if (D_80001550[arg0] > 0) {
-        D_80001550[arg0]--;
-        D_80001560[arg6] += arg4 / 2;
-        D_80001560[arg7] += arg5 / 2;
-        func_800481E4(arg6, 0, D_80001560[arg6], 0);
-        func_800481E4(arg7, 0, D_80001560[arg7], 0);
+    if (D_80001550[slot] > 0) {
+        D_80001550[slot]--;
+        D_80001560[layerA] += scrollX / 2;
+        D_80001560[layerB] += scrollZ / 2;
+        setSlotOffsetRotation(layerA, 0, D_80001560[layerA], 0);
+        setSlotOffsetRotation(layerB, 0, D_80001560[layerB], 0);
     }
 }
 

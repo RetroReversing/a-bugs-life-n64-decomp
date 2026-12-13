@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8008E14C in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E1B0 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -46,14 +46,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800795B0(void *arg0, u8 *arg1) {
-    u8 temp_v0;
+/* Reads a flag byte into obj+0xB8; when it is set, copies the float at obj+0x2C into obj+0x50. Returns the stream past the byte. */ void *func_800795B0(void *obj, u8 *src) {
+    u8 flag;
 
-    temp_v0 = *arg1++;
-    M2C_FIELD(arg0, u8 *, 0xB8) = temp_v0;
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, f32 *, 0x50) = (f32) M2C_FIELD(arg0, f32 *, 0x2C);
+    flag = *src++;
+    M2C_FIELD(obj, u8 *, 0xB8) = flag;
+    if (flag != 0) {
+        M2C_FIELD(obj, f32 *, 0x50) = (f32) M2C_FIELD(obj, f32 *, 0x2C);
     }
-    return arg1;
+    return src;
 }
 

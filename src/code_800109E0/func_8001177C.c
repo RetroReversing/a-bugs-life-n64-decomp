@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 *volatile D_801C4A7C;
+extern u16 *volatile pageSpecTable;
 
-void func_8001177C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+/* Clears the page spec entries whose id matches one of the four ids given: each match gets its 0x80000000 word set and its id byte zeroed. */
+void func_8001177C(s32 id0, s32 id1, s32 id2, s32 id3) {
     u8 __repair_frame[8];
     s32 var_t0;
     char *var_v1;
@@ -29,11 +30,11 @@ void func_8001177C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp2;
     s32 hi;
 
-    { long long phantom_wide = arg0; }
+    { long long phantom_wide = id0; }
     {
-    temp2 = (s32) *D_801C4A7C;
+    temp2 = (s32) *pageSpecTable;
     temp = temp2;
-    var_v1 = (void *)((s8 *) D_801C4A7C);
+    var_v1 = (void *)((s8 *) pageSpecTable);
     var_t0 = 0;
     }
     if (temp > 0) {
@@ -41,13 +42,12 @@ void func_8001177C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_v1 += 0x10;
         do {
             temp_v0 = M2C_FIELD(var_v1, u8 *, 0);
-            if ((temp_v0 == arg0) || (temp_v0 == arg1) || (temp_v0 == arg2) || (temp_v0 == arg3)) {
+            if ((temp_v0 == id0) || (temp_v0 == id1) || (temp_v0 == id2) || (temp_v0 == id3)) {
                 M2C_FIELD(var_v1, s32 *, -8) = hi;
                 M2C_FIELD(var_v1, u8 *, 0) = 0U;
             }
             var_t0 += 1;
             var_v1 += 0x10;
-        } while (var_t0 < (s32) *D_801C4A7C);
+        } while (var_t0 < (s32) *pageSpecTable);
     }
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
 
-void func_80026EB4(void *arg0) {
-    void *temp_a1;
+/* Plays sound 0x28 from the object's record when the record's count at offset 0x44 is below 2. */ void func_80026EB4(void *obj) {
+    void *record;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 4);
-    if (M2C_FIELD(temp_a1, s32 *, 0x44) < 2) {
-        func_8001902C(0x28, temp_a1 + 4);
+    record = M2C_FIELD(obj, void **, 4);
+    if (M2C_FIELD(record, s32 *, 0x44) < 2) {
+        playSoundEvent(0x28, record + 4);
     }
 }
 

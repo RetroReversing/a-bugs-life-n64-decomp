@@ -1,35 +1,33 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to func_8008E7C4 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in getVoiceChannelValue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
-typedef struct {
+typedef struct MusChannel {
     u8 pad0[0x44];
-    s32 i44;
+    s32 soundId;
     u8 pad48[0x74 - 0x48];
-    s32 *p74;
-    s32 *p78;
+    s32 *extraBlock;
+    s32 *fallbackSlots;
     u8 pad7C[0x13C - 0x7C];
-} Rec;
+} MusChannel;
 
-extern s32 D_80091914;
-extern Rec *D_8009191C;
+extern s32 musChannelCount;
+extern MusChannel *musChannels;
 
-/* Returns a value from the voice channel playing soundId (channel[8] if its extra block exists, else the fallback slot), or 0 when soundId is 0 or no channel matches. */ s32 getVoiceChannelValue(s32 soundId) {
+/* Returns a value from the voice channel playing soundId: slot 8 of its extra block if that exists, else slot 5 of the fallback block. Returns 0 when soundId is 0 or no channel matches. */
+s32 getVoiceChannelValue(s32 soundId) {
     s32 i;
-    Rec *channel;
+    MusChannel *channel;
 
     if (soundId == 0) {
         return 0;
     }
-    channel = D_8009191C;
-    for (i = 0; i < D_80091914; i++, channel++) {
-        if (channel->i44 == soundId) {
-            if (channel->p74 != NULL) {
-                return channel->p74[8];
+    channel = musChannels;
+    for (i = 0; i < musChannelCount; i++, channel++) {
+        if (channel->soundId == soundId) {
+            if (channel->extraBlock != NULL) {
+                return channel->extraBlock[8];
             }
-            return channel->p78[5];
+            return channel->fallbackSlots[5];
         }
     }
     return 0;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000C248(u8 *arg0, u8 *arg1) {
-    s32 var_a2;
-    u8 *var_a1;
-    u8 *var_v1;
-    u8 *var_v1_2;
-    u8 temp_v0;
+/* Appends the string src to the end of dst, then writes the terminating zero; does nothing if src is empty. */ void func_8000C248(u8 *dst, u8 *src) {
+    s32 dstLen;
+    u8 *srcPtr;
+    u8 *scanPtr;
+    u8 *writePtr;
+    u8 ch;
 
-    var_a1 = arg1;
-    if (*var_a1 != 0) {
-        var_a2 = 0;
-        if (*arg0 != 0) {
-            var_v1 = arg0;
+    srcPtr = src;
+    if (*srcPtr != 0) {
+        dstLen = 0;
+        if (*dst != 0) {
+            scanPtr = dst;
             do {
-                var_v1 += 1;
-                var_a2 += 1;
-            } while (*var_v1 != 0);
+                scanPtr += 1;
+                dstLen += 1;
+            } while (*scanPtr != 0);
         }
-        { s32 __repair_sum; __repair_sum = var_a2 + (s32) arg0; var_v1_2 = (void *) __repair_sum; }
+        { s32 __repair_sum; __repair_sum = dstLen + (s32) dst; writePtr = (void *) __repair_sum; }
         do {
-            temp_v0 = *var_a1;
-            var_a1 += 1;
-            *var_v1_2 = temp_v0;
-            var_a2 += 1;
-            var_v1_2 += 1;
-        } while (*var_a1 != 0);
-        *(arg0 + var_a2) = 0;
+            ch = *srcPtr;
+            srcPtr += 1;
+            *writePtr = ch;
+            dstLen += 1;
+            writePtr += 1;
+        } while (*srcPtr != 0);
+        *(dst + dstLen) = 0;
     }
 }
 

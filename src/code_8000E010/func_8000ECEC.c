@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 extern s32 D_8008A3E4, D_8008A3FC, D_8008A408, D_8008A414, D_8008A420, D_8008A438, D_8008A444, D_8008A454, D_8008A460, D_8008A46C, D_8008A478, D_8008A488, D_8008A494;
 extern char *D_801C46E0, *D_801C46E4, *D_801C46E8, *D_801C46EC, *D_801C46F0, *D_801C4720, *D_801C4724, *D_801C4728, *D_801C472C, *D_801C4730, *D_801C4744, *D_801C4748, *D_801C474C, *D_801C4750, *D_801C4754;
 extern s32 *D_801C486C[];
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-void func_8000ECEC(void) {
-    s32 i;
-    s32 **p;
-    if (D_801ECDF4 != 0) {
-        i = 0x73;
+/* Patches the shared texture slot table (entries 0x73-0x7F get their base word copied and cleared) and sets the sprite IDs of the HUD texture entries. */ void func_8000ECEC(void) {
+    s32 slot;
+    s32 **entry;
+    if (gameState != 0) {
+        slot = 0x73;
         D_801C486C[0] = &D_8008A494;
         D_801C486C[1] = &D_8008A488;
         D_801C486C[2] = &D_8008A478;
@@ -23,13 +23,13 @@ void func_8000ECEC(void) {
         D_801C486C[10] = &D_8008A414;
         D_801C486C[11] = &D_8008A3FC;
         D_801C486C[12] = &D_8008A3E4;
-        p = D_801C486C;
-        for (i = 0x73; i < 0x80; i++) {
-            if (*p != 0) {
-                ((u16 *)*p)[2] = ((u16 *)*p)[0];
-                ((s16 *)*p)[3] = 0;
+        entry = D_801C486C;
+        for (slot = 0x73; slot < 0x80; slot++) {
+            if (*entry != 0) {
+                ((u16 *)*entry)[2] = ((u16 *)*entry)[0];
+                ((s16 *)*entry)[3] = 0;
             }
-            p++;
+            entry++;
         }
     }
     *(s16 *)(D_801C4720 + 6) = 0xF0;

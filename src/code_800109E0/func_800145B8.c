@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,23 +18,23 @@ M2C_UNK osContGetQuery(M2C_UNK *);                  /* extern */
 M2C_UNK osContGetReadData(M2C_UNK *);               /* extern */
 M2C_UNK osContStartQuery(M2C_UNK *);                /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern s32 D_800846B0;
-extern s32 D_800846CC;
+extern s32 pakReadBusy;
+extern s32 controllerPakState;
 extern M2C_UNK D_80099338;
-extern M2C_UNK D_801EA2C0;
+extern M2C_UNK pakMesgQueue;
 extern M2C_UNK D_801EB988;
 
-void func_800145B8(void) {
-    M2C_UNK sp10;
+/* Polls the controller/pak query when the pak state is not 5: collects any finished read, then starts a new controller query and waits for its reply. */ void func_800145B8(void) {
+    M2C_UNK queueMsg;
 
-    if (D_800846CC != 5) {
-        if (D_800846B0 != 0) {
-            osRecvMesg(&D_801EA2C0, &sp10, 1);
+    if (controllerPakState != 5) {
+        if (pakReadBusy != 0) {
+            osRecvMesg(&pakMesgQueue, &queueMsg, 1);
             osContGetReadData(&D_801EB988);
-            D_800846B0 = 0;
+            pakReadBusy = 0;
         }
-        osContStartQuery(&D_801EA2C0);
-        osRecvMesg(&D_801EA2C0, &sp10, 1);
+        osContStartQuery(&pakMesgQueue);
+        osRecvMesg(&pakMesgQueue, &queueMsg, 1);
         osContGetQuery(&D_80099338);
     }
 }

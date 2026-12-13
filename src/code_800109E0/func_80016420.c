@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,33 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80016420(s32 arg0) {
-    s32 temp_a2;
-    s32 var_a3;
-    s32 var_t0;
-    s32 var_t1;
-    s32 var_v1;
-    u32 var_a1;
+/* Finds how many steps fit in budget, searching step sizes by halving; the cost of each block grows with the step size. */ s32 func_80016420(s32 budget) {
+    s32 stride;
+    s32 sum;
+    s32 term;
+    s32 count;
+    s32 blockCost;
+    u32 step;
 
-    var_t0 = 2;
-    var_a1 = 0x8000;
-    var_t1 = 1;
-    var_a3 = 1;
+    term = 2;
+    step = 0x8000;
+    count = 1;
+    sum = 1;
     do {
-        var_v1 = var_a1 * ((var_t0 + var_a1) - 1);
-        if (var_a3 < (arg0 - var_v1)) {
-            temp_a2 = var_a1 * 2;
+        blockCost = step * ((term + step) - 1);
+        if (sum < (budget - blockCost)) {
+            stride = step * 2;
             do {
-                var_a3 += var_v1;
-                var_t1 += var_a1;
-                var_v1 += temp_a2;
-                var_t0 += temp_a2;
-            } while (var_a3 < (arg0 - var_v1));
-            var_a1 = (u32) ((s32) (var_a1 + (var_a1 >> 0x1F)) >> 1);
+                sum += blockCost;
+                count += step;
+                blockCost += stride;
+                term += stride;
+            } while (sum < (budget - blockCost));
+            step = (u32) ((s32) (step + (step >> 0x1F)) >> 1);
         } else {
-            var_a1 = (u32) ((s32) (var_a1 + (var_a1 >> 0x1F)) >> 1);
+            step = (u32) ((s32) (step + (step >> 0x1F)) >> 1);
         }
-    } while (var_a1 != 0);
-    return var_t1;
+    } while (step != 0);
+    return count;
 }
 

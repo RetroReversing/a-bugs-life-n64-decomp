@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800305E4(s32);                             /* extern */
+s32 updateDialogueActive(s32);                             /* extern */
 extern s16 D_80099324;
 extern s32 D_801C4698;
 
-void func_80019954(void) {
-    if ((D_801C4698 != 0) && (func_800305E4(D_801C4698 + 4) == 0)) {
+/* Once the pending dialogue's handle at D_801C4698 has finished (callee returns 0), clears the pending slot and D_80099324. */ void func_80019954(void) {
+    if ((D_801C4698 != 0) && (updateDialogueActive(D_801C4698 + 4) == 0)) {
         D_80099324 = 0;
         D_801C4698 = 0;
     }

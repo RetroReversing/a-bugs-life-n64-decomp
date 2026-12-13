@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,20 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800304B8();
+void resetSoundVoices();
 extern s32 D_80092BC4;
 
+/* Zeroes the 256-word sound table that ends at D_80092BC4, then resets the sound voices. */
 void func_8001785C(void) {
-    char *var_v0;
-    s32 var_v1;
+    char *entry;
+    s32 remaining;
 
-    var_v1 = 0xFF;
-    var_v0 = &D_80092BC4;
+    remaining = 0xFF;
+    entry = &D_80092BC4;
     do {
-        *(s32 *)var_v0 = 0;
-        var_v1 -= 1;
-        var_v0 -= 4;
-    } while (var_v1 >= 0);
-    func_800304B8();
+        *(s32 *)entry = 0;
+        remaining -= 1;
+        entry -= 4;
+    } while (remaining >= 0);
+    resetSoundVoices();
 }
 

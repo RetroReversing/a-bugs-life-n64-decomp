@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_800378DC in CyberTiger (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osScRemoveClient in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
@@ -13,41 +13,41 @@
 /* identical to osScRemoveClient in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80059640 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
-s32 func_80073D40(s32);
-void osScRemoveClient(void *arg0, s32 arg1)
+s32 osSetIntMask(s32);
+/* Unlinks client from the scheduler's client list at sched+0x260, with interrupts masked during the update. */ void osScRemoveClient(void *sched, s32 client)
 {
-  s32 *var_s0;
-  s32 *var_s1;
-  s32 temp_a0;
-  var_s0 = *((s32 **) (((char *) arg0) + 0x260));
-  var_s1 = NULL;
-  temp_a0 = func_80073D40(1);
-  if (var_s0 != NULL)
+  s32 *cur;
+  s32 *prev;
+  s32 savedMask;
+  cur = *((s32 **) (((char *) sched) + 0x260));
+  prev = NULL;
+  savedMask = osSetIntMask(1);
+  if (cur != NULL)
   {
     loop_1:
-    if (!(var_s0 != arg1))
+    if (!(cur != client))
     {
-      if (NULL != var_s1)
+      if (NULL != prev)
       {
-        *var_s1 = *var_s0;
+        *prev = *cur;
       }
       else
       {
-        *((s32 **) (((char *) arg0) + 0x260)) = (s32 *) (*var_s0);
+        *((s32 **) (((char *) sched) + 0x260)) = (s32 *) (*cur);
       }
     }
     else
     {
-      var_s1 = var_s0;
-      var_s0 = *var_s0;
-      if (var_s0 != NULL)
+      prev = cur;
+      cur = *cur;
+      if (cur != NULL)
       {
         goto loop_1;
       }
     }
 
   }
-  func_80073D40(temp_a0);
+  osSetIntMask(savedMask);
 }
 
 

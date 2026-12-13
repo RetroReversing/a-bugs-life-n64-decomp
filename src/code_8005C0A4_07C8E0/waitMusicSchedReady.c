@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80091298 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in waitMusicSchedReady in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);        /* extern */
-extern s32 D_80091BA4;
+extern s32 musicSchedClientBlock;
 
-/* Waits for the music scheduler to post a message whose first word is 1, draining any extra messages along the way. */ void waitMusicSchedReady(void) {
-    s16 *msg;
+/* Waits for the music scheduler to post a message whose first word is 1, draining any extra messages along the way. */ /* Waits for the music scheduler to post a message whose first word is 1, draining any extra messages along the way. */ void waitMusicSchedReady(void) {
+    s16 *firstWord;
 
     do {
-        osRecvMesg(D_80091BA4 + 8, &msg, 1);
-        osRecvMesg(D_80091BA4 + 8, NULL, 0);
-    } while (*msg != 1);
+        osRecvMesg(musicSchedClientBlock + 8, &firstWord, 1);
+        osRecvMesg(musicSchedClientBlock + 8, NULL, 0);
+    } while (*firstWord != 1);
 }
 

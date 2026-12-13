@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80099880 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in romAddrToRam in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -19,23 +19,23 @@ typedef s32 M2C_UNK32;
 void *dmaCacheGet();                              /* extern */
 M2C_UNK osVirtualToPhysical(s32, void *);           /* extern */
 
-/* Translates a ROM address to a RAM address through the DMA cache; falls back to the raw address when the cache is off. */ void func_80081060(s32 romAddr) {
+/* Translates a ROM address to a RAM address through the DMA cache; falls back to the raw address when the cache is off. */ /* Translates a ROM address to a RAM address through the DMA cache; falls back to the raw address when the cache is off. */ void func_80081060(s32 romAddr) {
     s32 ramAddr;
     s32 addr;
-    void *block;
+    void *cache;
 
     addr = romAddr;
-    block = dmaCacheGet();
-    if (block == NULL) {
+    cache = dmaCacheGet();
+    if (cache == NULL) {
         ramAddr = addr;
     } else {
         if ((addr & 0xFF000000) == 0xFF000000) {
             addr = (addr & 0xFFFFFF); addr += 0x140000;
         }
-        ramAddr = M2C_FIELD(block, s32 *, 0x10);
+        ramAddr = M2C_FIELD(cache, s32 *, 0x10);
         ramAddr += addr;
-        ramAddr -= M2C_FIELD(block, s32 *, 0xC);
+        ramAddr -= M2C_FIELD(cache, s32 *, 0xC);
     }
-    osVirtualToPhysical(ramAddr, block);
+    osVirtualToPhysical(ramAddr, cache);
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801DCB88;
+extern s32 projectionMatrix;
 extern s32 D_801DCB8C;
 extern s32 D_801DCB90;
 extern s32 D_801DCB98;
@@ -24,8 +24,8 @@ extern s32 D_801DCBA8;
 extern s32 D_801DCBAC;
 extern s32 D_801DCBB0;
 
-void func_80016D04(void *arg0, void *arg1, void *arg2) {
-    D_801DCB88 = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 6)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 0xC))) >> 0xC) * M2C_FIELD(arg2, s16 *, 0)) >> 0xC;
+/* Multiplies two 3x3 s16 fixed-point (4.12) matrices and scales each output column by a 3-vector, storing the nine results in the global matrix projectionMatrix..D_801DCBB0. */ void func_80016D04(void *arg0, void *arg1, void *arg2) {
+    projectionMatrix = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 6)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 0xC))) >> 0xC) * M2C_FIELD(arg2, s16 *, 0)) >> 0xC;
     D_801DCB8C = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 8)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 0xE))) >> 0xC) * M2C_FIELD(arg2, s16 *, 2)) >> 0xC;
     D_801DCB90 = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 0) * M2C_FIELD(arg1, s16 *, 4)) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s16 *, 0xA)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s16 *, 0x10))) >> 0xC) * M2C_FIELD(arg2, s16 *, 4)) >> 0xC;
     D_801DCB98 = (s32) (((s32) ((M2C_FIELD(arg0, s16 *, 6) * M2C_FIELD(arg1, s16 *, 0)) + (M2C_FIELD(arg0, s16 *, 8) * M2C_FIELD(arg1, s16 *, 6)) + (M2C_FIELD(arg0, s16 *, 0xA) * M2C_FIELD(arg1, s16 *, 0xC))) >> 0xC) * M2C_FIELD(arg2, s16 *, 0)) >> 0xC;

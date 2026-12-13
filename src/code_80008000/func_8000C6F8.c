@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern char D_80092386[];
 extern char D_800923B0[];
-extern s32 D_801BE0F8;
-extern s32 D_801DDC44;
+extern s32 gClutTpageOffset;
+extern s32 gTexTable;
 
-void func_8000C6F8(s32 arg0, s32 arg1) {
-    M2C_FIELD(((arg1 * 4) + D_801DDC44), s32 *, 0x18) = (s32) M2C_FIELD(((arg0 * 4) + D_801DDC44), s32 *, 0xC0);
-    *(D_80092386 + arg1) = *(D_800923B0 + arg0);
-    M2C_FIELD(((arg1 * 2) + D_801BE0F8), u16 *, 0xC) = (u16) M2C_FIELD(((arg0 * 2) + D_801BE0F8), u16 *, 0x60);
+/* Copies one sprite info slot (two table entries and two byte/halfword arrays) from srcSlot to dstSlot. */ void func_8000C6F8(s32 srcSlot, s32 dstSlot) {
+    M2C_FIELD(((dstSlot * 4) + gTexTable), s32 *, 0x18) = (s32) M2C_FIELD(((srcSlot * 4) + gTexTable), s32 *, 0xC0);
+    *(D_80092386 + dstSlot) = *(D_800923B0 + srcSlot);
+    M2C_FIELD(((dstSlot * 2) + gClutTpageOffset), u16 *, 0xC) = (u16) M2C_FIELD(((srcSlot * 2) + gClutTpageOffset), u16 *, 0x60);
 }
 

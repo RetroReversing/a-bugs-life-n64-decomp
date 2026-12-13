@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 *D_801BE5E8;
+extern s32 *objSlotTable;
 
 typedef struct {
     s16 m0;
@@ -23,29 +22,29 @@ typedef struct {
     u16 m6;
     char pad8[0x8];
 } IndexedRow;
-extern IndexedRow D_801BE150[];
+extern IndexedRow slotScaleRows[];
 
-void func_8000C584(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *temp_t0_2;
-    s32 var_a1;
-    s32 var_a3;
-    s32 var_v1;
-    void *temp_t0;
+/* Sets the object in slot `slot` to the given fixed-point (0x1000 = 1.0) scale per axis, scaled by the slot's base scale row; all-zero scale clears the object's flag field. */
+void func_8000C584(s32 slot, s32 scaleX, s32 scaleY, s32 scaleZ) {
+    s32 *slotEntry;
+    s32 scaledX;
+    s32 scaledY;
+    s32 scaledZ;
+    void *obj;
 
-    temp_t0 = M2C_FIELD(&D_801BE5E8[arg0], void **, 4);
-    if ((temp_t0 != NULL) && (*D_801BE5E8 >= arg0)) {
-        if (((arg1 == 0) & (arg2 == 0)) && (arg3 == 0)) {
-            M2C_FIELD(temp_t0, s16 *, 0xE) = 0;
+    obj = M2C_FIELD(&objSlotTable[slot], void **, 4);
+    if ((obj != NULL) && (*objSlotTable >= slot)) {
+        if (((scaleX == 0) & (scaleY == 0)) && (scaleZ == 0)) {
+            M2C_FIELD(obj, s16 *, 0xE) = 0;
             return;
         }
-        temp_t0_2 = (s32 *) (arg0 * 4 + (s32) D_801BE5E8);
-        M2C_FIELD(M2C_FIELD(temp_t0_2, void **, 4), u16 *, 0xE) = (u16) D_801BE150[arg0].m6;
-        var_a1 = D_801BE150[arg0].m0 * arg1;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_t0_2, void **, 4), void **, 0x10), s16 *, 0x12) = (s16) (var_a1 / 0x1000);
-        var_v1 = D_801BE150[arg0].m2 * arg2;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_t0_2, void **, 4), void **, 0x10), s16 *, 0x14) = (s16) (var_v1 / 0x1000);
-        var_a3 = D_801BE150[arg0].m4 * arg3;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_t0_2, void **, 4), void **, 0x10), s16 *, 0x16) = (s16) (var_a3 / 0x1000);
+        slotEntry = (s32 *) (slot * 4 + (s32) objSlotTable);
+        M2C_FIELD(M2C_FIELD(slotEntry, void **, 4), u16 *, 0xE) = (u16) slotScaleRows[slot].m6;
+        scaledX = slotScaleRows[slot].m0 * scaleX;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(slotEntry, void **, 4), void **, 0x10), s16 *, 0x12) = (s16) (scaledX / 0x1000);
+        scaledY = slotScaleRows[slot].m2 * scaleY;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(slotEntry, void **, 4), void **, 0x10), s16 *, 0x14) = (s16) (scaledY / 0x1000);
+        scaledZ = slotScaleRows[slot].m4 * scaleZ;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(slotEntry, void **, 4), void **, 0x10), s16 *, 0x16) = (s16) (scaledZ / 0x1000);
     }
 }
-

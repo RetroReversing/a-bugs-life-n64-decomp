@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to _pullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to envMixerPullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALFilter_s {
     struct ALFilter_s *source;
     void *handler;
@@ -37,13 +37,13 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_80074FA0(void *, void *, s32);
-extern s16 _getRate(f64, f64, s32, u16 *);
+extern void siAssertStub(void *, void *, s32);
+extern s16 getRampRate(f64, f64, s32, u16 *);
 extern s16 D_8008D800[];
 extern u8 D_80083E20[];
 extern u8 D_80083E24[];
 
-Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Emits the audio RSP commands for one sub-frame of an envelope mixer: runs the upstream filter, writes the pan/volume and filter setup commands, and advances the input position and sample count. */ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     ALEnvMixer *e = (ALEnvMixer *)filter;
     ALFilter *source = e->filter.source;
@@ -53,7 +53,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return ptr;
     }
     if (!source) {
-        func_80074FA0(D_80083E20, D_80083E24, 0x16F);
+        siAssertStub(D_80083E20, D_80083E24, 0x16F);
     }
     ptr = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, ptr);
 
@@ -71,9 +71,9 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
     if (e->first) {
         e->first = 0;
         e->ltgt = (e->volume * D_8008D800[e->pan]) >> 15;
-        e->lratm = _getRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &e->lratl);
+        e->lratm = getRampRate((f64)e->cvolL, (f64)e->ltgt, e->segEnd, &e->lratl);
         e->rtgt = (e->volume * D_8008D800[128 - e->pan - 1]) >> 15;
-        e->rratm = _getRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &e->rratl);
+        e->rratm = getRampRate((f64)e->cvolR, (f64)e->rtgt, e->segEnd, &e->rratl);
         {
             Acmd *c = ptr++;
             c->w0 = 0x09060000 | (u16)e->cvolL;

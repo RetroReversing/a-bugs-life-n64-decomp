@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800994D4;
+extern M2C_UNK safePointTable;
 
-s32 func_8003598C(s32 arg0, u8 *arg1) {
-    s32 var_v0;
-    u8 temp;
+/* Returns true when the safe-point entry at index has type 1 and its Y value (at offset 2) is below -0xF3C. */ s32 func_8003598C(s32 index, u8 *record) {
+    s32 result;
+    u8 recordType;
 
-    var_v0 = 0;
-    temp = *arg1;
-    if (temp == 1)
+    result = 0;
+    recordType = *record;
+    if (recordType == 1)
     {
-    var_v0 = M2C_FIELD(*(&D_800994D4 + arg0 * 0x5), s16 *, 2) < -0xF3C;
-    return var_v0;
+    result = M2C_FIELD(*(&safePointTable + index * 0x5), s16 *, 2) < -0xF3C;
+    return result;
     }
-    return var_v0;
+    return result;
 }
 

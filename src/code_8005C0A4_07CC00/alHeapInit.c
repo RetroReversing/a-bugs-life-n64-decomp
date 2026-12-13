@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alHeapInit in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alHeapInit in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,17 +22,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
+/* Initialises a heap header at heap, aligning base up to 16 bytes and recording size. */ void alHeapInit(void *heap, s32 base, s32 size) {
+    s32 misalign;
 
-    temp_v1 = 0x10 - (arg1 & 0xF);
-    if (temp_v1 != 0x10) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);
+    misalign = 0x10 - (base & 0xF);
+    if (misalign != 0x10) {
+        M2C_FIELD(heap, s32 *, 0) = (s32) (base + misalign);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(heap, s32 *, 0) = base;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(heap, s32 *, 8) = size;
+    M2C_FIELD(heap, s32 *, 0xC) = 0;
+    M2C_FIELD(heap, s32 *, 4) = (s32) M2C_FIELD(heap, s32 *, 0);
 }
 

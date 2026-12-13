@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* Partial candidate from function #910533067886 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,40 +18,42 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80062CA0();        /* extern */
-s32 func_80062D60();            /* extern */
-M2C_UNK func_80000ACC_raw_slot_20();        /* extern */
+M2C_UNK fadeOutScreenIfActive();        /* extern */
+s32 waitForPadChoice();            /* extern */
+M2C_UNK controllerPakPromptLoop();        /* extern */
 s32 D_80003FC4(M2C_UNK);     /* extern */
-M2C_UNK func_80014440();                            /* extern */
-M2C_UNK func_80014758();                            /* extern */
-M2C_UNK func_80062D34();              /* extern */
-extern s32 D_80005EBC;
+M2C_UNK controllerPakCheckFreeBlocks();                            /* extern */
+M2C_UNK controllerPakInit();                            /* extern */
+M2C_UNK fadeToNeutralGray();              /* extern */
+extern s32 menuHighlightMask;
 extern s32 D_80005ED0;
-extern s32 D_800846CC;
-extern s32 D_801C1BB8;
-extern s32 D_801C4694;
+extern s32 controllerPakState;
+extern s32 pakChanged;
+extern s32 pakReady;
 extern s32 D_801EB9AC;
 
+/* Controller Pak manager: re-inits the pak when it is missing or changed,
+ * and runs the pak file loop until controllerPakState reports a fatal error (4). */
 void func_800024CC_raw_slot_20(void) {
 for (;;)
 {
-    if (D_801C4694 == 0) {
-        func_80014758();
-        func_80000ACC_raw_slot_20();
-        if (D_800846CC != 4) {
-            if (D_801C4694 != 0) {
-                D_801C1BB8 = 1;
+    if (pakReady == 0) {
+        controllerPakInit();
+        controllerPakPromptLoop();
+        if (controllerPakState != 4) {
+            if (pakReady != 0) {
+                pakChanged = 1;
                 goto block_6;
             }
         } else {
             goto block_14;
         }
     } else {
-        func_80014440();
+        controllerPakCheckFreeBlocks();
 block_6:
         if (D_801EB9AC == 0) {
-            if (D_801C1BB8 != 0) {
-                func_80014758();
+            if (pakChanged != 0) {
+                controllerPakInit();
             }
             if (D_801EB9AC != 0) {
                 goto block_10;
@@ -60,41 +61,41 @@ block_6:
         } else {
 block_10:
             D_801EB9AC = 0;
-            D_801C1BB8 = 0;
+            pakChanged = 0;
         }
-        if (D_801C1BB8 != 0) {
-            D_801C1BB8 = 0;
+        if (pakChanged != 0) {
+            pakChanged = 0;
             D_80005ED0 = 1;
-            D_80005EBC = D_80003FC4(0x1A);
-            func_80062D34();
-            func_80062D60();
-            func_80062CA0();
-            D_80005EBC = D_80003FC4(0x11);
-            func_80062D34();
-            if (func_80062D60() == 2) {
-                func_80062CA0();
-                D_80005EBC = D_80003FC4(0x12);
-                func_80062D34();
-                func_80062D60();
-                func_80014758();
-                func_80000ACC_raw_slot_20();
-                if (D_800846CC == 4) {
+            menuHighlightMask = D_80003FC4(0x1A);
+            fadeToNeutralGray();
+            waitForPadChoice();
+            fadeOutScreenIfActive();
+            menuHighlightMask = D_80003FC4(0x11);
+            fadeToNeutralGray();
+            if (waitForPadChoice() == 2) {
+                fadeOutScreenIfActive();
+                menuHighlightMask = D_80003FC4(0x12);
+                fadeToNeutralGray();
+                waitForPadChoice();
+                controllerPakInit();
+                controllerPakPromptLoop();
+                if (controllerPakState == 4) {
 block_14:
                     D_801EB9AC = 0;
-                    D_801C1BB8 = 0;
-                    D_801C4694 = 0;
+                    pakChanged = 0;
+                    pakReady = 0;
                     return;
                 }
-                D_801C1BB8 = 0;
+                pakChanged = 0;
                 goto block_17;
             }
-            func_80014758();
-            func_80000ACC_raw_slot_20();
+            controllerPakInit();
+            controllerPakPromptLoop();
 block_17:
-            func_80062CA0();
-            D_80005EBC = 0;
+            fadeOutScreenIfActive();
+            menuHighlightMask = 0;
             D_80005ED0 = 0;
-            if (!((D_801C1BB8 == 0) || (D_801EB9AC != 0))) {
+            if (!((pakChanged == 0) || (D_801EB9AC != 0))) {
                 continue;
             } else {
 

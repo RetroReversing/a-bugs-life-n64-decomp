@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alClose in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alClose in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007D220();                            /* extern */
-extern s32 D_8008D7E0;
+M2C_UNK clearIntAtPointer();                            /* extern */
+extern s32 synthDriverPtr;
 
-void alClose(void) {
-    if (D_8008D7E0 != 0) {
-        func_8007D220();
-        D_8008D7E0 = 0;
+/* Shuts down the audio synth driver if it is open and clears synthDriverPtr. */ void alClose(void) {
+    if (synthDriverPtr != 0) {
+        clearIntAtPointer();
+        synthDriverPtr = 0;
     }
 }
 

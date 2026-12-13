@@ -1,35 +1,35 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-extern s16 D_800846E0[];
+extern s16 atanAngleTable[];
 
-int atan2Angle16(s32 x, s32 y) {
-    u32 oct;
+/* Returns the angle of the vector (x, y) as a 16-bit circle value (0x10000 = a full turn), folding into one octant and looking the rest up in atanAngleTable. */ int atan2Angle16(s32 x, s32 y) {
+    u32 octant;
     s32 angle;
 
     if ((x == y) & (y == 0)) {
         return 0;
     }
-    oct = 0;
+    octant = 0;
     if (x < 0) {
         x = -x;
-        oct = 4;
+        octant = 4;
     }
     if (y < 0) {
         y = -y;
-        oct += 2;
+        octant += 2;
     }
     if (y >= x) {
-        s32 t = x;
+        s32 swap = x;
         x = y;
-        y = t;
-        oct += 1;
+        y = swap;
+        octant += 1;
     }
     if (y & 0xFFE00000) {
         y /= 1024;
         x /= 1024;
     }
-    angle = D_800846E0[(y << 9) / x];
-    switch (oct) {
+    angle = atanAngleTable[(y << 9) / x];
+    switch (octant) {
     case 0:
         return 0x4000 - angle;
     case 1:

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_800004B0_raw_slot_07(void);
+void resetSlotTable(void);
 extern s16 D_801DF0FE;
 extern s16 D_801DF10A;
 extern s32 D_801DF124;
@@ -9,13 +9,13 @@ extern s32 D_801DF12C;
 extern s32 D_801DF1A8;
 extern s32 D_801DF1AC;
 extern s32 D_801DF1B0;
-extern s32 D_801E1E88;
-extern s32 func_800024CC_raw_slot_20[];
+extern s32 clearObjectsOnExit;
+extern s32 controllerPakMainLoop[];
 extern s32 D_800025E8[];
 
-#define F(off) func_800024CC_raw_slot_20[(off) / 4]
+#define F(off) controllerPakMainLoop[(off) / 4]
 
-void func_80000700_raw_slot_07(void) {
+/* Writes default values into the physics state block (F(off) fields and the table at D_800025E8), then resets the related counters and the clear-objects-on-exit adjustments. */ /* Sets the default physics tuning values (gravity, friction, collision limits) in the physics state block, then resets the object tables and the level-exit flags. */ void func_80000700_raw_slot_07(void) {
     F(0xB4) = 0x320;
     F(0x134) = 0x258;
     F(0x164) = 0x78;
@@ -51,7 +51,7 @@ void func_80000700_raw_slot_07(void) {
     D_800025E8[2] = 0xFFFBB8A9;
     D_800025E8[3] = 0xFFFF1A74;
     F(0x12C) = 0x80000000;
-    func_800004B0_raw_slot_07();
+    resetSlotTable();
     F(0x140) = 0;
     F(0x144) = 0;
     D_801DF10A = 0;
@@ -59,7 +59,7 @@ void func_80000700_raw_slot_07(void) {
     D_801DF1A8 = D_801DF124;
     D_801DF1AC = D_801DF128;
     D_801DF1B0 = D_801DF12C;
-    if (D_801E1E88 != 0) {
+    if (clearObjectsOnExit != 0) {
         D_800025E8[0] = 0xFFFB10BA;
         F(0x12C) = -0x680;
         F(0x114) = -0x180;

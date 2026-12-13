@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_4e78b9b847bbedb9fb86.h"
+#include "decompdecomp_sync_900298267dd1dd75c64c.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-unsigned int func_800763C0(unsigned int value) { return __builtin_mips_exchange_fcsr(value); }
+/* Swaps in a new FPU control/status register (fcsr) value and returns the previous one. */ unsigned int func_800763C0(unsigned int newFcsr) { return __builtin_mips_exchange_fcsr(newFcsr); }
 
 

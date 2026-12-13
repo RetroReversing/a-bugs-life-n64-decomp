@@ -14,55 +14,55 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000C684(s32, M2C_UNK);                /* extern */
-M2C_UNK func_8000C68C(M2C_UNK);                     /* extern */
-M2C_UNK func_800113D4();                            /* extern */
-M2C_UNK func_8001CAEC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8001CB24();                            /* extern */
-M2C_UNK func_8002F9E8(s32);                         /* extern */
-M2C_UNK func_8003BC44(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8003BEB8();                            /* extern */
-M2C_UNK func_80064380();                            /* extern */
-extern s16 D_8009BFF0;
+M2C_UNK doNothing(s32, M2C_UNK);                /* extern */
+M2C_UNK setWaitTimer(M2C_UNK);                     /* extern */
+M2C_UNK runFrameStep();                            /* extern */
+M2C_UNK setScreenFadeTarget(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK stepFadeChannels();                            /* extern */
+M2C_UNK playRequestedTrackAlt(s32);                         /* extern */
+M2C_UNK drawHudGlyph(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK noopStepHook();                            /* extern */
+M2C_UNK resetPadAndFadeOut();                            /* extern */
+extern s16 padButtonsPrev;
 extern s16 D_801D87CA;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
 
-void func_80065364(void) {
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s3;
+/* Runs the intro countdown: 300 frames with a fade-out in the last 23 frames, skipping ahead on a button press once the countdown is below 240. */ void func_80065364(void) {
+    s32 sceneArg;
+    s32 framesLeft;
+    s32 fadeStep;
+    s32 skipFrameLimit;
 
-    func_80064380();
-    func_8000C68C(2);
-    var_s0 = 0x12C;
-    var_s1 = 0;
-    var_s3 = 0xF0;
+    resetPadAndFadeOut();
+    setWaitTimer(2);
+    framesLeft = 0x12C;
+    fadeStep = 0;
+    skipFrameLimit = 0xF0;
     if (D_801DCFE4 >= 0) {
-        var_a0 = D_801DCFE8 + 1;
-        func_8002F9E8(var_a0);
+        sceneArg = D_801DCFE8 + 1;
+        playRequestedTrackAlt(sceneArg);
     } else {
-        var_a0 = 0x11;
-        func_8002F9E8(var_a0);
+        sceneArg = 0x11;
+        playRequestedTrackAlt(sceneArg);
     }
-    if (var_s0 != 0) {
+    if (framesLeft != 0) {
         do {
-            func_800113D4();
-            func_8001CB24();
-            func_8000C684(var_s1, -8);
-            var_s1 += 1;
-            func_8003BC44(0, 0, 0x38, 0);
-            func_8003BEB8();
-            var_s0 -= var_s0 > 0;
-            do { if (var_s0 == 0x17) {
-                func_8001CAEC(0, 0, 0, 6);
+            runFrameStep();
+            stepFadeChannels();
+            doNothing(fadeStep, -8);
+            fadeStep += 1;
+            drawHudGlyph(0, 0, 0x38, 0);
+            noopStepHook();
+            framesLeft -= framesLeft > 0;
+            do { if (framesLeft == 0x17) {
+                setScreenFadeTarget(0, 0, 0, 6);
             } } while (0);
 join_0:
-            if ((D_801D87CA & 0xF000) && (!(D_8009BFF0 & 0xF000) & (var_s0 < var_s3)) && (var_s0 >= 0x18)) {
-                var_s0 = 0x18;
+            if ((D_801D87CA & 0xF000) && (!(padButtonsPrev & 0xF000) & (framesLeft < skipFrameLimit)) && (framesLeft >= 0x18)) {
+                framesLeft = 0x18;
             }
-        } while (var_s0 != 0);
+        } while (framesLeft != 0);
     }
 }
 

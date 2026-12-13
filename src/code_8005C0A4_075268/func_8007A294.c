@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008DBA8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in startSeqAndNotify in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007ACB4(s32);                         /* extern */
+M2C_UNK queueSeqStartEvent(s32);                         /* extern */
 s32 seqStartChannels();                                /* extern */
 
-/* Starts a sequence and posts its new id to the audio event queue; returns the id. */ s32 func_8007A294(void) {
+/* Starts a sequence and posts its new id to the audio event queue; returns the id. */ /* Starts a sequence and posts its new id to the audio event queue; returns the id. */ s32 func_8007A294(void) {
     s32 seqId;
 
     seqId = seqStartChannels();
-    func_8007ACB4(seqId);
+    queueSeqStartEvent(seqId);
     return seqId;
 }
 

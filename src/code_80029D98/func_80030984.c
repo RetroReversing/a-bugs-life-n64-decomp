@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* Partial candidate from function #910533067192 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,41 +19,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80030984(void *arg0, void *arg1, void *arg2) {
-    s16 temp_a2;
-    s16 temp_t2;
-    s32 temp_a0;
-    s32 temp_lo;
-    s32 var_a1;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
+/* Reflects vel off the face with the given normal (bounce, scaled by the normal dot product) and writes the result to out. */ void func_80030984(void *normal, void *vel, void *out) {
+    s16 velX;
+    s16 normalX;
+    s32 scale;
+    s32 prod;
+    s32 dot;
+    s32 deltaX;
+    s32 deltaY;
+    s32 deltaZ;
 
-    temp_a2 = M2C_FIELD(arg1, s16 *, 0);
-    temp_t2 = M2C_FIELD(arg0, s16 *, 0);
-    var_a1 = (temp_t2 * -temp_a2) + (M2C_FIELD(arg0, s16 *, 2) * -M2C_FIELD(arg1, s16 *, 2)) + (M2C_FIELD(arg0, s16 *, 4) * -M2C_FIELD(arg1, s16 *, 4));
-    if (var_a1 < 0) {
-        var_a1 += 0x7FF;
+    velX = M2C_FIELD(vel, s16 *, 0);
+    normalX = M2C_FIELD(normal, s16 *, 0);
+    dot = (normalX * -velX) + (M2C_FIELD(normal, s16 *, 2) * -M2C_FIELD(vel, s16 *, 2)) + (M2C_FIELD(normal, s16 *, 4) * -M2C_FIELD(vel, s16 *, 4));
+    if (dot < 0) {
+        dot += 0x7FF;
     }
-    temp_a0 = var_a1 >> 0xB;
-    temp_lo = temp_t2 * temp_a0;
-    var_v0 = temp_lo >> 0x11;
-    if (temp_lo < 0) {
+    scale = dot >> 0xB;
+    prod = normalX * scale;
+    deltaX = prod >> 0x11;
+    if (prod < 0) {
         s32 temp;
-        temp_lo += 0x1FFFF;
-        temp = (s32) (temp_lo) >> 0x11;
-        var_v0 = temp;
+        prod += 0x1FFFF;
+        temp = (s32) (prod) >> 0x11;
+        deltaX = temp;
     }
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (temp_a2 + var_v0);
-    var_v1 = M2C_FIELD(arg0, s16 *, 2) * temp_a0;
-    if (var_v1 < 0) {
-        var_v1 += 0x1FFFF;
+    M2C_FIELD(out, s16 *, 0) = (s16) (velX + deltaX);
+    deltaY = M2C_FIELD(normal, s16 *, 2) * scale;
+    if (deltaY < 0) {
+        deltaY += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s16 *, 2) = (s16) ((u16) M2C_FIELD(arg1, s16 *, 2) + (var_v1 >> 0x11));
-    var_v1_2 = M2C_FIELD(arg0, s16 *, 4) * temp_a0;
-    if (var_v1_2 < 0) {
-        var_v1_2 += 0x1FFFF;
+    M2C_FIELD(out, s16 *, 2) = (s16) ((u16) M2C_FIELD(vel, s16 *, 2) + (deltaY >> 0x11));
+    deltaZ = M2C_FIELD(normal, s16 *, 4) * scale;
+    if (deltaZ < 0) {
+        deltaZ += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s16 *, 4) = (s16) ((u16) M2C_FIELD(arg1, s16 *, 4) + (var_v1_2 >> 0x11));
+    M2C_FIELD(out, s16 *, 4) = (s16) ((u16) M2C_FIELD(vel, s16 *, 4) + (deltaZ >> 0x11));
 }
 

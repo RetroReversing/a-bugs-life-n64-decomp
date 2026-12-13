@@ -17,40 +17,40 @@ typedef struct {
     s16 action; char pad8A[6]; u16 unk90; char pad92[6]; u8 upg[6]; s16 unk9E; char padA0[3]; u8 timer;
 } Player;
 
-s32 func_8000C2A4(s32, s32);
-void func_8000EEE4(s32, s32);
-void func_8001902C(s32, void *);
-void func_8002B034(void *);
-void *func_8002D058(s32, s32, s32, s32, s32);
-s32 func_8002D2F0(s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_8003586C(void);
+s32 vecToAngle(s32, s32);
+void setSpriteInfoLevel(s32, s32);
+void playSoundEvent(s32, void *);
+void spawnSparkRing(void *);
+void *spawnEffect(s32, s32, s32, s32, s32);
+s32 spawnEffectSlot(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 findTrackedSlot(void);
 
 extern u8 D_80085C48[];
-extern u16 D_800881A0[];
-extern Obj *D_8009B6F0[];
-extern Item D_8009BC10[];
+extern u16 sinTable[];
+extern Obj *activeObjects[];
+extern Item animSlots[];
 extern u8 D_801BE0CE;
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern u16 D_801C4978;
 extern Obj *D_801DAB80;
-extern u8 D_801DDE90[];
-extern Player D_801E1998;
-extern u16 D_801E1E50;
+extern u8 activeObjectPool[];
+extern Player playerPosX;
+extern u16 padButtons;
 extern s16 D_801EA25E;
 extern u8 D_801EA25F;
 extern s32 D_801EA2E8;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 extern u8 D_9BC10[];
 
-#define g D_801E1998
-#define RAND() (*D_801BE0DC++)
-#define A_PRESSED() (((s16) D_801E1E50 & 0x8000) && !((s16) D_801C4978 & 0x8000))
-#define SIN(a) ((s16) D_800881A0[a] >> 4)
-#define COS(a) ((s16) D_800881A0[((a) + 0x400) & 0xFFF] >> 4)
+#define g playerPosX
+#define RAND() (*effectRandPtr++)
+#define A_PRESSED() (((s16) padButtons & 0x8000) && !((s16) D_801C4978 & 0x8000))
+#define SIN(a) ((s16) sinTable[a] >> 4)
+#define COS(a) ((s16) sinTable[((a) + 0x400) & 0xFFF] >> 4)
 #define UPG(i, id) \
     v = (g.upg[i] & 0xF) * 0x11; \
     if (v != g.upg[i]) { \
-        func_8000EEE4(id, (v & 0xF) - 1); \
+        setSpriteInfoLevel(id, (v & 0xF) - 1); \
         g.upg[i] = v; \
         changed = 1; \
     }
@@ -63,7 +63,7 @@ static inline void ClearXZ(s32 *p) {
     *p = 0;
 }
 
-void func_8001E68C(void) {
+/* Finds the nearest grabbable object or item for the player, handles grab/throw/upgrade button presses, and updates the held target and its sounds. */ void func_8001E68C(void) {
     Obj *obj;
     Item *item;
     Info *info;
@@ -76,7 +76,7 @@ void func_8001E68C(void) {
     D_801DAB80 = 0;
     best = 0x57E40;
     if (g.target <= 0) {
-        for (i = 0; (obj = D_8009B6F0[i]) != 0; i++) {
+        for (i = 0; (obj = activeObjects[i]) != 0; i++) {
             if ((obj->flags & 0x20) && obj->state != 4) {
                 s32 dist;
 
@@ -91,10 +91,10 @@ void func_8001E68C(void) {
             }
         }
     } else {
-        D_801DAB80 = (Obj *) (D_801DDE90 + g.target);
+        D_801DAB80 = (Obj *) (activeObjectPool + g.target);
     }
     if (best < 0x57E40 || g.target > 0) {
-        if ((D_801E1E50 & 0x1000) && !(D_801C4978 & 0x1000)) {
+        if ((padButtons & 0x1000) && !(D_801C4978 & 0x1000)) {
             info = D_801DAB80->info;
             info->timer = 0x10;
             if (info->next == 0) {
@@ -113,13 +113,13 @@ void func_8001E68C(void) {
                 info->cur = info->next & 0xF;
             }
         found:
-            func_8001902C(info->cur + 0x1E, 0);
-            func_8002B034(D_801DAB80);
+            playSoundEvent(info->cur + 0x1E, 0);
+            spawnSparkRing(D_801DAB80);
         }
         if (D_801BE0CE == 0 && g.target <= 0) {
             u8 *part;
 
-            part = func_8002D058(D_801DAB80->x + ((RAND() - 0x80) << 5),
+            part = spawnEffect(D_801DAB80->x + ((RAND() - 0x80) << 5),
                                  D_801DAB80->y + ((RAND() - 0x80) << 5),
                                  D_801DAB80->z + ((RAND() - 0x80) << 5),
                                  (RAND() & 3) + 0x7D, 0x15);
@@ -141,21 +141,21 @@ void func_8001E68C(void) {
             UPG(3, 0x18);
             UPG(4, 0x2F);
             if (changed) {
-                func_8001902C(-0x10, &g);
+                playSoundEvent(-0x10, &g);
             }
         }
     }
     if (g.unk82 != 0 && g.unk84 == 0 && g.timer == 0 && g.action != 0xD && g.unk7A == 0
         && (A_PRESSED() || (g.unk90 & 0x100))) {
         g.unk90 &= 0xFEFF;
-        for (i = 0; (obj = D_8009B6F0[i]) != 0; i++) {
+        for (i = 0; (obj = activeObjects[i]) != 0; i++) {
             if ((obj->flags & 0x20) && obj->hp != 0 && obj->state != 4) {
                 dx = (obj->x - g.pos.x) >> 5;
                 dy = (obj->y - g.pos.y) >> 5;
                 dz = (obj->z - g.pos.z) >> 5;
                 if (dx * dx + dy * dy + dz * dz <= 0x270FF
-                    && (({ s32 ang = (func_8000C2A4(dx, dz) & 0xFFF) + 0x200; ang - g.angle; }) & 0xFFF) < 0x400) {
-                    g.target = (u8 *) obj - D_801DDE90;
+                    && (({ s32 ang = (vecToAngle(dx, dz) & 0xFFF) + 0x200; ang - g.angle; }) & 0xFFF) < 0x400) {
+                    g.target = (u8 *) obj - activeObjectPool;
                     if (obj->state >= 3) {
                         g.timer = 0xE;
                     } else {
@@ -163,15 +163,15 @@ void func_8001E68C(void) {
                     }
                     obj->flags |= 0x40;
                     ClearXZ(&g.vel.x);
-                    func_8001902C(0x2F, 0);
+                    playSoundEvent(0x2F, 0);
                     break;
                 }
             }
         }
         if (g.timer == 0 && A_PRESSED()) {
-            skip = func_8003586C() - 1;
+            skip = findTrackedSlot() - 1;
             for (i = 0; i < 0x14; i++) {
-                item = &D_8009BC10[i];
+                item = &animSlots[i];
                 if (item->type != 0 && item->active != 0) {
                     if (((item->flags & 2) != 0) & (skip != i)) {
                         dx = (item->pos.x - g.pos.x) >> 8;
@@ -179,10 +179,10 @@ void func_8001E68C(void) {
                         dz = (item->pos.z - g.pos.z) >> 8;
                         d = dx * dx + dy * dy + dz * dz;
                         if (d < 0xA90
-                            && ((({ s32 ang = (func_8000C2A4(dx, dz) & 0xFFF) + 0x300; ang - g.angle; }) & 0xFFF) < 0x600 || d < 0x384)) {
+                            && ((({ s32 ang = (vecToAngle(dx, dz) & 0xFFF) + 0x300; ang - g.angle; }) & 0xFFF) < 0x600 || d < 0x384)) {
                             Sub *sub;
 
-                            g.target = ((u8 *) item - (u8 *) D_8009BC10) - 0x80000000;
+                            g.target = ((u8 *) item - (u8 *) animSlots) - 0x80000000;
                             g.timer = 5;
                             sub = item->sub;
                             item->flags = (item->flags & 0xFFFD) | 0x40;
@@ -194,8 +194,8 @@ void func_8001E68C(void) {
                             if (item->type == 3) {
                                 g.unk9E = 0xC;
                             }
-                            func_8001902C(0x2F, 0);
-                            func_8001902C(0x25, &item->pos);
+                            playSoundEvent(0x2F, 0);
+                            playSoundEvent(0x25, &item->pos);
                             break;
                         }
                     }
@@ -209,8 +209,8 @@ void func_8001E68C(void) {
                 g.timer++;
             }
             if (g.target >= 0) {
-                obj = (Obj *) (D_801DDE90 + g.target);
-                if ((D_801E1E50 & 0x4000) && !(D_801C4978 & 0x4000) && D_801ECDF4 != 0x11) {
+                obj = (Obj *) (activeObjectPool + g.target);
+                if ((padButtons & 0x4000) && !(D_801C4978 & 0x4000) && gameState != 0x11) {
                     info = obj->info;
                     v = g.upg[info->cur];
                     if ((v & 7) >= 2) {
@@ -219,8 +219,8 @@ void func_8001E68C(void) {
                             v = (v & 7) + 0x10;
                         }
                         g.upg[info->cur] = v;
-                        func_8000EEE4(D_80085C48[info->cur], (v >> 4) - 1);
-                        func_8001902C(-0x10, &g);
+                        setSpriteInfoLevel(D_80085C48[info->cur], (v >> 4) - 1);
+                        playSoundEvent(-0x10, &g);
                         D_801EA2E8 = 0xF0;
                     }
                 }
@@ -244,7 +244,7 @@ void func_8001E68C(void) {
                     g.vel.x = 0;
                     g.vel.z = 0;
                     g.timer = 0xD;
-                    func_8001902C(0x23, 0);
+                    playSoundEvent(0x23, 0);
                 }
             } else if (A_PRESSED()) {
                 item = (Item *) (D_9BC10 + g.target);
@@ -255,16 +255,16 @@ void func_8001E68C(void) {
                 g.vel.z = 0;
                 g.action = 0xE;
                 if (item->type == 0xB) {
-                    item->effect = func_8002D2F0(item->pos.x, item->pos.y - 0x2580, item->pos.z,
+                    item->effect = spawnEffectSlot(item->pos.x, item->pos.y - 0x2580, item->pos.z,
                                                  SIN(g.angle), -0x800, COS(g.angle), 0x100, 0x81);
                 } else {
-                    item->effect = func_8002D2F0(item->pos.x, item->pos.y - 0x2580, item->pos.z,
+                    item->effect = spawnEffectSlot(item->pos.x, item->pos.y - 0x2580, item->pos.z,
                                                  SIN(g.angle), -0x800, COS(g.angle), 0x100, 0x34);
                 }
                 if (g.unk9E == 0xC) {
                     g.unk9E = 0;
                 }
-                func_8001902C(0x23, 0);
+                playSoundEvent(0x23, 0);
             }
         }
     }

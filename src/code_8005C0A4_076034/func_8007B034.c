@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E948 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in handleQueuedEvent in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -16,19 +16,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007CB90(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK setMusChannelFlags(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK applyDelayFxPreset(s32);                         /* extern */
 
-/* Handles one queued audio event: type 0 and 1 set or clear the flag bit of the voice channels owned by event+4, type 2 applies the delay FX preset at event+4. */ void func_8007B034(void *event) {
-    u8 eventType;
+/* Handles one queued audio event: type 0 and 1 set or clear the flag bit of the music channels owned by event+4; type 2 applies the delay FX preset. */ /* Handles one queued audio event: type 0 and 1 set or clear the flag bit of the voice channels owned by event+4, type 2 applies the delay FX preset at event+4. */ void func_8007B034(void *event) {
+    u8 eventKind;
 
-    eventType = M2C_FIELD(event, u8 *, 0);
-    switch (eventType) {                              /* irregular */
+    eventKind = M2C_FIELD(event, u8 *, 0);
+    switch (eventKind) {                              /* irregular */
     case 0:
-        func_8007CB90(M2C_FIELD(event, s32 *, 4), -2, 1);
+        setMusChannelFlags(M2C_FIELD(event, s32 *, 4), -2, 1);
         return;
     case 1:
-        func_8007CB90(M2C_FIELD(event, s32 *, 4), -2, 0);
+        setMusChannelFlags(M2C_FIELD(event, s32 *, 4), -2, 0);
         return;
     case 2:
         applyDelayFxPreset(M2C_FIELD(event, s32 *, 4));

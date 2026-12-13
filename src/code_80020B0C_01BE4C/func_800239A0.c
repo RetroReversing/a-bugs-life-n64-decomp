@@ -47,31 +47,31 @@ typedef struct {
     s32 pad[7];
 } CamVec;
 
-extern Player D_801E1998;
+extern Player playerPosX;
 extern AnimDef D_8008619C[];
 extern u16 D_800864E8[];
 extern u16 D_800864F8[];
 extern u16 D_80086508[];
-extern u16 D_800881A0[];
+extern u16 sinTable[];
 extern s32 D_80099170;
-extern u8 *D_801BE0DC;
-extern s16 D_801C5740;
-extern s32 *D_801E1790;
-extern u16 D_801E1E50;
-extern s32 D_801ECDF4;
+extern u8 *effectRandPtr;
+extern s16 sceneExitStarted;
+extern s32 *objTypeDataTable;
+extern u16 padButtons;
+extern s32 gameState;
 
-void func_8001902C(s32, s32);
-void func_8001979C(s32, s32);
-void func_8006A7B8(s32 *, s32 *, s32 *);
-void func_80025DF4(s32, s32, s32);
-void func_8002D058(s32, s32, s32, s32, s32);
-s32 func_800305E4(Player *);
+void playSoundEvent(s32, s32);
+void triggerAmbientCue(s32, s32);
+void getCurrentRowValues(s32 *, s32 *, s32 *);
+void sampleAnimParts(s32, s32, s32);
+void spawnEffect(s32, s32, s32, s32, s32);
+s32 updateDialogueActive(Player *);
 
-#define P (D_801E1998)
+#define P (playerPosX)
 #define ABS(a) ((a) < 0 ? -(a) : (a))
-#define SIN(a) ((s16) D_800881A0[(a) & 0xFFF])
+#define SIN(a) ((s16) sinTable[(a) & 0xFFF])
 
-void func_800239A0(void) {
+/* Chooses the player's animation state from ground contact, input and timers, then advances the current animation frame and plays footstep and ambient sounds. */ void func_800239A0(void) {
     CamVec cam;
     u8 *frames;
     s32 animA;
@@ -87,12 +87,12 @@ top:
     state = P.state;
     if (P.onGround != 0) {
         if (state == 4) {
-            if (D_801ECDF4 != 8) {
-                func_8001902C(3, 0);
+            if (gameState != 8) {
+                playSoundEvent(3, 0);
             }
             P.state = 5;
         }
-        if ((P.speedA < 0x80 && ABS(P.speedB) < 0x80 && (!(D_801E1E50 & 0xF0) || (D_801E1E50 & 0x400)))
+        if ((P.speedA < 0x80 && ABS(P.speedB) < 0x80 && (!(padButtons & 0xF0) || (padButtons & 0x400)))
             || ((P.unkA3 != 0) & (P.unkA3 < 0xC))) {
             if (P.unkA3 != 0) {
                 if (P.unkA3 < 0xC) {
@@ -103,20 +103,20 @@ top:
             } else if (P.state != 5) {
                 if (D_8008619C[P.state].looping != 0) {
                     if (P.state == 0x16 && P.animFrame == 0xB0000) {
-                        if (!(*D_801BE0DC++ & 3) && !(P.flags & 4)) {
-                            switch (D_801ECDF4) {
+                        if (!(*effectRandPtr++ & 3) && !(P.flags & 4)) {
+                            switch (gameState) {
                             case 4:
                             case 5:
-                                next = D_80086508[*D_801BE0DC++ & 7];
+                                next = D_80086508[*effectRandPtr++ & 7];
                                 break;
                             case 6:
                             case 10:
                             case 11:
                             case 15:
-                                next = D_800864F8[*D_801BE0DC++ & 7];
+                                next = D_800864F8[*effectRandPtr++ & 7];
                                 break;
                             default:
-                                next = D_800864E8[*D_801BE0DC++ & 7];
+                                next = D_800864E8[*effectRandPtr++ & 7];
                                 break;
                             }
                         } else {
@@ -130,11 +130,11 @@ top:
                 if (P.unk94 == 0) {
                     P.state = 0x1F;
                 }
-                if ((D_801E1E50 & 0x400) && P.blend == 0) {
-                    if (D_801E1E50 & 0x80) {
+                if ((padButtons & 0x400) && P.blend == 0) {
+                    if (padButtons & 0x80) {
                         P.state = 0x14;
                     }
-                    if (D_801E1E50 & 0x20) {
+                    if (padButtons & 0x20) {
                         P.state = 0x15;
                     }
                 }
@@ -145,7 +145,7 @@ top:
         } else if (P.unkA3 != 0) {
             P.state = 0xB;
         } else {
-            if (D_801E1E50 & 0x300) {
+            if (padButtons & 0x300) {
                 P.state = 0x1D;
             } else {
                 P.state = 0;
@@ -188,7 +188,7 @@ top:
     if (P.unk92 >= 0x44) {
         P.state = 8;
     }
-    if (D_801C5740 == 2) {
+    if (sceneExitStarted == 2) {
         P.state = 0xF;
     }
     if (P.unkA3 == 0xE) {
@@ -203,7 +203,7 @@ top:
     if (P.timer == -0x20) {
         P.animTime = 0;
     }
-    if (D_801ECDF4 == 0xE && (P.state == 0x14 || P.state == 0x15 || D_8008619C[P.state].looping != 0)) {
+    if (gameState == 0xE && (P.state == 0x14 || P.state == 0x15 || D_8008619C[P.state].looping != 0)) {
         P.state = 0;
     }
     if (P.state != P.prevState) {
@@ -235,7 +235,7 @@ do {
         }
     }
     if (rate < 0) {
-        if (D_801ECDF4 == 0xE) {
+        if (gameState == 0xE) {
             rate = 0x10000;
         } else {
             rate = P.speedA * -rate * 2;
@@ -265,12 +265,12 @@ do {
         P.blend--;
     }
     if (P.unk8C == 0) {
-        func_80025DF4(D_801E1790[animA + 2], blendFrame, 0);
+        sampleAnimParts(objTypeDataTable[animA + 2], blendFrame, 0);
         if (animA != animB) {
-            func_80025DF4(D_801E1790[animB + 2], P.animFrame, 0);
+            sampleAnimParts(objTypeDataTable[animB + 2], P.animFrame, 0);
         }
     } else {
-        func_8006A7B8(&cam.x, &cam.y, &cam.z);
+        getCurrentRowValues(&cam.x, &cam.y, &cam.z);
         { s32 dx; s32 dz; s32 t; s32 anim; dx = (cam.x - P.x) >> 5;
         dz = (cam.z - P.z) >> 5;
         sideX = dx * (SIN(0x1000 - P.angle) >> 2);
@@ -284,9 +284,9 @@ do {
         if (cam.z >= 0x281) {
             cam.z = 0x280;
         }
-        anim = D_801E1790[0x22];
+        anim = objTypeDataTable[0x22];
         cam.z = 0x380 - cam.z;
-        func_80025DF4(anim, cam.z << 9, 0); }
+        sampleAnimParts(anim, cam.z << 9, 0); }
     }
     if (rate > 0x10000) {
         rate = 0x10000;
@@ -298,23 +298,23 @@ do {
     P.animTime += rate / 2;
     if ((P.animTime >> 16) != animA && P.groundY - P.y < 0x400 && !(P.flags & 0x80)) {
         if (code == 0x85 || code == 0x82 || code == 0x83) {
-            func_8002D058(P.x + (SIN(P.angle - 0x400) >> 4), P.y - 0x280, P.z + (SIN(P.angle) >> 4), 0x31, 3);
-            func_8001902C(0, 0);
+            spawnEffect(P.x + (SIN(P.angle - 0x400) >> 4), P.y - 0x280, P.z + (SIN(P.angle) >> 4), 0x31, 3);
+            playSoundEvent(0, 0);
         }
         if (code == 0x91 || code == 0x8A || code == 0x87) {
-            func_8002D058(P.x + (SIN(P.angle + 0x400) >> 4), P.y - 0x280, P.z + (SIN(P.angle + 0x800) >> 4), 0x31, 3);
-            func_8001902C(1, 0);
+            spawnEffect(P.x + (SIN(P.angle + 0x400) >> 4), P.y - 0x280, P.z + (SIN(P.angle + 0x800) >> 4), 0x31, 3);
+            playSoundEvent(1, 0);
         }
-        if (P.state == 0x1F && (P.animTime >> 16) == 3 && func_800305E4(&D_801E1998) == 0) {
-            func_8001902C(0x50, 0);
+        if (P.state == 0x1F && (P.animTime >> 16) == 3 && updateDialogueActive(&playerPosX) == 0) {
+            playSoundEvent(0x50, 0);
         }
     }
     if (D_80099170 > 0) {
         D_80099170--;
     }
     if (P.state == 0xD && D_80099170 == 0) {
-        D_80099170 = *D_801BE0DC++ + 0x3C;
-        func_8001979C(0x40, 0);
+        D_80099170 = *effectRandPtr++ + 0x3C;
+        triggerAmbientCue(0x40, 0);
     }
 }
 

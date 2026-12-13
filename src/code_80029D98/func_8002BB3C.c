@@ -1,33 +1,25 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 type;
+    s32 x, y, z;
+} ObjPos;
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
-M2C_UNK func_80019BFC(s32, s32, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, s32, s32);     /* extern */
+extern void *spawnEffect(s32 posX, s32 posY, s32 posZ, s32 templateId, s32 paramsId);
+extern void setLightSource(s32 x, s32 y, s32 z, s32 color, s32 radius);
+extern void playSoundEvent(s32 soundId, void *pos);
 
-void func_8002BB3C(void *arg0) {
-    s32 temp_a3;
-    s32 var_s0;
+/* Spawns 16 alternating effects around obj, lights it, and plays sound 0xD at its position. */
+void func_8002BB3C(ObjPos *obj)
+{
+    s32 i;
 
-    var_s0 = 0;
+    i = 0;
     do {
-        func_8002D058(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), ((var_s0 & 1) | 0xC), 5);
-        var_s0 += 1;
-    } while (var_s0 < 0x10);
-    func_80019BFC(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), 0x80C0, 0x1E);
-    func_8001902C(0xD, arg0 + 4);
+        spawnEffect(obj->x, obj->y, obj->z, (i & 1) | 0xC, 5);
+        i += 1;
+    } while (i < 0x10);
+    setLightSource(obj->x, obj->y, obj->z, 0x80C0, 0x1E);
+    playSoundEvent(0xD, &obj->x);
 }
 

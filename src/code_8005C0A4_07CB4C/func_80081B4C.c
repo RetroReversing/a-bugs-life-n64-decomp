@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8002F768 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090CFC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,16 +22,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80081B4C(s8 *arg0, s8 arg1, s32 arg2) {
+/* Writes value into each of size consecutive bytes starting at dest (memset-style). */ void func_80081B4C(s8 *dest, s8 value, s32 size) {
     u8 __repair_frame[8];
     s32 var_v0;
     s8 *var_a0;
 
-    var_a0 = arg0;
-    var_v0 = arg2 - 1;
-    if (arg2 != 0) {
+    var_a0 = dest;
+    var_v0 = size - 1;
+    if (size != 0) {
         do {
-            *var_a0 = arg1;
+            *var_a0 = value;
             var_v0 -= 1;
             var_a0 += 1;
         } while (var_v0 != -1);

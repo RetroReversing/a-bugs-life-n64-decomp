@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
 
-void func_80026DA4(void *arg0) {
-    s16 temp_v0;
-    void *temp_s0;
+/* Plays a sound for the object's child state: sound 0x26 at state 0 for types 0x16 and 0xA, and sound 0x1A at state 1. */ void func_80026DA4(void *obj) {
+    s16 objType;
+    void *child;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 4);
-    if (M2C_FIELD(temp_s0, s32 *, 0x44) == 0) {
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0);
-        if (((temp_v0 == 0x16) | (temp_v0 == 0xA)) != 0) {
-            func_8001902C(0x26, temp_s0 + 4);
+    child = M2C_FIELD(obj, void **, 4);
+    if (M2C_FIELD(child, s32 *, 0x44) == 0) {
+        objType = M2C_FIELD(obj, s16 *, 0);
+        if (((objType == 0x16) | (objType == 0xA)) != 0) {
+            playSoundEvent(0x26, child + 4);
         }
     }
-    if (M2C_FIELD(temp_s0, s32 *, 0x44) == 1) {
-        func_8001902C(0x1A, temp_s0 + 4);
+    if (M2C_FIELD(child, s32 *, 0x44) == 1) {
+        playSoundEvent(0x1A, child + 4);
     }
 }
 

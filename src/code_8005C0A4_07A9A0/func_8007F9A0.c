@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alFxFillDecay in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800452A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018C8F0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007F9A0 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initLowPassFilter in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C5270 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A4A0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800890D0 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -4182,12 +4182,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7503,26 +7503,27 @@ void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
 
-void func_8007F9A0 (ALLowPass *lp)
+void func_8007F9A0(ALLowPass *lowPass)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
+    /* Sets the filter gain and the 16-entry fixed-point coefficient vector from the cutoff frequency. */
+    s32 i, fcScaled;
+    s16 fcFixed;
+    f64 fcFloat, coef;
 
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    fcScaled = lowPass->fc * 16384;
+    fcFixed = fcScaled >> 15;
+    lowPass->fgain = 16384 - fcFixed;
 
-    lp->first = 1;
-    for (i=0; i<8; i++)
-	lp->fcvec.fccoef[i] = 0;
+    lowPass->first = 1;
+    for (i = 0; i < 8; i++)
+        lowPass->fcvec.fccoef[i] = 0;
 
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
+    lowPass->fcvec.fccoef[i++] = fcFixed;
+    coef = fcFloat = (f64) fcFixed / 16384;
 
-    for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+    for (; i < 16; i++) {
+        coef *= fcFloat;
+        lowPass->fcvec.fccoef[i] = (s16) (coef * 16384);
     }
 }
 

@@ -1,20 +1,20 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
 typedef struct { s16 x, y, w, h; u8 pad8[2]; u8 r, g, b, flag; u8 padE[2]; s16 sx, sy; } P;
-extern s32 D_8009BBD4;
-extern P *D_801E1E28;
+extern s32 gSpriteParticleCount;
+extern P *spriteParticlePool;
 
-void func_8003BC80(s16 x, s16 y, s16 w, s16 h, u8 r, u8 g, u8 b) {
-    D_801E1E28[D_8009BBD4].x = x;
-    D_801E1E28[D_8009BBD4].y = y;
-    D_801E1E28[D_8009BBD4].w = w;
-    D_801E1E28[D_8009BBD4].h = h;
-    D_801E1E28[D_8009BBD4].flag = 1;
-    D_801E1E28[D_8009BBD4].r = r;
-    D_801E1E28[D_8009BBD4].g = g;
-    D_801E1E28[D_8009BBD4].b = b;
-    D_801E1E28[D_8009BBD4].sx = 0x1000;
-    D_801E1E28[D_8009BBD4].sy = 0x1000;
-    D_8009BBD4++;
+/* Fills the next free slot in spriteParticlePool with a visible, unscaled (1.0) particle at the given rectangle and colour, then advances the particle count. */ void func_8003BC80(s16 x, s16 y, s16 w, s16 h, u8 r, u8 g, u8 b) {
+    spriteParticlePool[gSpriteParticleCount].x = x;
+    spriteParticlePool[gSpriteParticleCount].y = y;
+    spriteParticlePool[gSpriteParticleCount].w = w;
+    spriteParticlePool[gSpriteParticleCount].h = h;
+    spriteParticlePool[gSpriteParticleCount].flag = 1;
+    spriteParticlePool[gSpriteParticleCount].r = r;
+    spriteParticlePool[gSpriteParticleCount].g = g;
+    spriteParticlePool[gSpriteParticleCount].b = b;
+    spriteParticlePool[gSpriteParticleCount].sx = 0x1000;
+    spriteParticlePool[gSpriteParticleCount].sy = 0x1000;
+    gSpriteParticleCount++;
 }
 

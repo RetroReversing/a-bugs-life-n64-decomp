@@ -17,12 +17,12 @@ typedef struct {
     s16 unk2A;
     s16 unk2C;
     u16 unk2E;
-} Slot;
+} AnimSlot;
 typedef struct {
     u8 pad0[0xE];
     u8 world;
     u8 level;
-} Info;
+} ObjInfo;
 typedef struct {
     s32 unk0;
     s32 x;
@@ -33,69 +33,69 @@ typedef struct {
     u8 pad44[0x1E];
     s16 unk62;
     u8 pad64[0x1C];
-    Info *info;
-} Obj;
-extern s32 *D_80088050[];
-extern u16 D_8008808C[];
-extern u16 D_8008808E[];
-extern s32 D_8009B6C0;
-extern Slot D_8009BC10[];
-extern Obj D_801DDF14;
-extern s16 D_801DDF76;
-extern u8 D_801E1A30[];
-extern u16 D_801EA6B4;
-extern s32 D_801ECDF4;
+    ObjInfo *info;
+} GameObj;
+extern s32 *animScriptTable[];
+extern u16 animIds[];
+extern u16 animFlags[];
+extern s32 animSlotNext;
+extern AnimSlot animSlots[];
+extern GameObj playerObj;
+extern s16 playerAnimReset;
+extern u8 worldLevelBits[];
+extern u16 lastAnimId;
+extern s32 gameState;
 
-void func_8002E2F0(Obj *obj) {
-    Slot *s;
+/* Starts an animation script for obj in the next free slot of the pool, placing it above the object, then advances the slot cursor past busy slots. */
+void func_8002E2F0(GameObj *obj) {
+    AnimSlot *slot;
     u8 level;
     s32 idx;
-    s32 off;
+    s32 yOffset;
     u16 id;
     s32 unused[2];
 
-    if (D_801ECDF4 == 0x11 && obj == &D_801DDF14) {
-        D_801DDF76 = 0;
+    if (gameState == 0x11 && obj == &playerObj) {
+        playerAnimReset = 0;
         return;
     }
     level = obj->info->level;
     if (level == 0) {
-        idx = (obj->info->world * 4 + (D_801E1A30[obj->info->world] >> 4) - 1) * 2;
+        idx = (obj->info->world * 4 + (worldLevelBits[obj->info->world] >> 4) - 1) * 2;
     } else {
         idx = ((level & 0xF) * 4 + (level >> 4)) * 2;
     }
-    off = 0x800;
+    yOffset = 0x800;
     if (obj->unk40 < 3) {
-        off = 0x1000;
+        yOffset = 0x1000;
     }
-    s = &D_8009BC10[D_8009B6C0];
-    id = D_8008808C[idx];
-    s->anim = id;
-    s->x = obj->x;
-    off -= 0x5000;
-    s->y = obj->y + off;
-    s->z = obj->z;
-    s->unk14 = 0;
-    D_801EA6B4 = id;
-    s->script = D_80088050[s->anim];
-    s->unk26 = *s->script++ * 2;
-    s->frame = (u8 *) *s->script++;
-    s->delay = *s->script++;
-    s->unk24 = 0;
-    s->unk4 = *s->frame << 16;
-    s->owner = obj;
-    s->unk2E = D_8008808E[idx];
-    s->unk28 = 0;
-    s->unk2A = 0;
-    s->unk2C = 0;
+    slot = &animSlots[animSlotNext];
+    id = animIds[idx];
+    slot->anim = id;
+    slot->x = obj->x;
+    yOffset -= 0x5000;
+    slot->y = obj->y + yOffset;
+    slot->z = obj->z;
+    slot->unk14 = 0;
+    lastAnimId = id;
+    slot->script = animScriptTable[slot->anim];
+    slot->unk26 = *slot->script++ * 2;
+    slot->frame = (u8 *) *slot->script++;
+    slot->delay = *slot->script++;
+    slot->unk24 = 0;
+    slot->unk4 = *slot->frame << 16;
+    slot->owner = obj;
+    slot->unk2E = animFlags[idx];
+    slot->unk28 = 0;
+    slot->unk2A = 0;
+    slot->unk2C = 0;
     if (obj->unk62 != 0) {
         obj->unk62 = 0x4E20;
     }
     do {
-        D_8009B6C0++;
-        if (D_8009B6C0 >= 0x14) {
-            D_8009B6C0 = 0;
+        animSlotNext++;
+        if (animSlotNext >= 0x14) {
+            animSlotNext = 0;
         }
-    } while (D_8009BC10[D_8009B6C0].anim != 0);
+    } while (animSlots[animSlotNext].anim != 0);
 }
-

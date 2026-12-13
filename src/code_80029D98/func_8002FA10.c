@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80017EDC();
+s32 playSoundClip();
 
-void func_8002FA10(s32 arg0, s32 arg1, s32 arg2) {
-    if (arg0 < 0x1F) {
-        func_80017EDC(arg0, arg2, arg2, 0, 0, arg1);
+/* Plays clip clipIndex at the same left and right volume, if the index is below 0x1F. */ void func_8002FA10(s32 clipIndex, s32 volumeLevel, s32 volume) {
+    if (clipIndex < 0x1F) {
+        playSoundClip(clipIndex, volume, volume, 0, 0, volumeLevel);
     }
 }
 

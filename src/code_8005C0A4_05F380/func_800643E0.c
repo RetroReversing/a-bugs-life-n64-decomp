@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct {
     s16 x;
@@ -14,26 +14,26 @@ typedef struct {
     s16 screenY;
 } Settings;
 
-void func_80009074();
-void func_8000C1F0();
-void func_800113D4();
-void func_80017D18();
-void func_800193AC();
-void func_8001CAEC();
-void func_8001CB24();
-void func_8002F9C8();
-void func_8002FA10();
-void func_8003BB0C();
-void func_8003BC44();
-void func_8003BEB8();
-void func_8003BFD4();
-void func_80063F80();
-void func_8006419C();
-void func_80064380();
+void noopDefaultHook();
+void setEffectFlags();
+void runFrameStep();
+void stopAllVoiceHandles();
+void applyTablePairEntry();
+void setScreenFadeTarget();
+void stepFadeChannels();
+void playMenuTrack();
+void playSoundClipCentered();
+void addSpriteParticleRect();
+void drawHudGlyph();
+void noopStepHook();
+void setSpriteFrame();
+void initTextureInfoTable();
+void resetSpriteSlotsFromData();
+void resetPadAndFadeOut();
 
-extern s32 D_8008415C;
-extern s32 D_80084160;
-extern s16 D_8008B1B0[];
+extern s32 screenPosOffsetX;
+extern s32 screenPosOffsetY;
+extern s16 menuRowY[];
 extern s16 D_8008B1BC[];
 extern s16 D_8008B1D0[];
 extern s16 D_8008B1E4[];
@@ -45,16 +45,16 @@ extern s16 D_8008B258[];
 extern s16 D_8008B25C[];
 extern s16 D_8008B278[];
 extern MenuPos D_8008B284[];
-extern u16 D_8009BFF0;
+extern u16 padButtonsPrev;
 extern s32 D_801D1A78;
 extern u16 D_801D87CA;
-extern Settings D_801DCBC8;
+extern Settings saveSectorBuffer;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
-extern s32 D_801DD000;
-extern s32 D_801EA24C;
+extern s32 waitState;
+extern s32 transitionFrames;
 
-void func_800643E0(void) {
+/* Runs the sound options screen: row cursor, volume and stereo/mono sliders, and fade-out on exit. */ void func_800643E0(void) {
     s32 cursor;
     s32 inSub;
     s32 digit;
@@ -103,22 +103,22 @@ void func_800643E0(void) {
     frameB = 0;
     D_801D1A78 = 0x3C;
     blink = 0;
-    func_8006419C();
+    resetSpriteSlotsFromData();
     yOfs = -8;
-    func_80064380();
-    settings = &D_801DCBC8;
-#define D_801DCBC8 (*settings)
+    resetPadAndFadeOut();
+    settings = &saveSectorBuffer;
+#define saveSectorBuffer (*settings)
     if (D_801DCFE4 >= 0) {
-        func_8002F9C8(D_801DCFE8 + 4);
+        playMenuTrack(D_801DCFE8 + 4);
     } else {
-        func_8002F9C8(0x14);
+        playMenuTrack(0x14);
     }
 
-    while (D_801DD000 == 0 || D_801EA24C != 0) {
-        func_800113D4();
-        func_8001CB24();
-        if (D_801EA24C > 0) {
-            D_801EA24C--;
+    while (waitState == 0 || transitionFrames != 0) {
+        runFrameStep();
+        stepFadeChannels();
+        if (transitionFrames > 0) {
+            transitionFrames--;
         }
         toggle++;
         toggle &= 1;
@@ -126,7 +126,7 @@ void func_800643E0(void) {
         third++;
         third &= -(third < 3);
         blink &= -(blink < 0x28);
-        func_8000C1F0(0);
+        setEffectFlags(0);
         if (slide > 0) {
             slide++;
             slide &= -(slide < 0x20);
@@ -136,10 +136,10 @@ void func_800643E0(void) {
             slide &= -(slide >= -0x1F);
         }
         if (inSub == 0) {
-            if (pos == D_8008B1B0[cursor]) {
-                if ((D_801D87CA & 0x4000) && !(D_8009BFF0 & 0x4000) && D_801DD000 == 0) {
+            if (pos == menuRowY[cursor]) {
+                if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && waitState == 0) {
                     inSub = 1;
-                    func_8002FA10(0x10, 0xE10, 0x6E, 0x6E);
+                    playSoundClipCentered(0x10, 0xE10, 0x6E, 0x6E);
                     stereoTimer = 0;
                     musicAnim = D_8008B258;
                     musicTimer = 0;
@@ -148,86 +148,86 @@ void func_800643E0(void) {
                     if (((D_801D87CA & 0x10) != 0) & (cursor > 0)) {
                         cursor--;
                         slide = -1;
-                        func_8002FA10(0xE, 0x1400, 0x6E, 0x6E);
+                        playSoundClipCentered(0xE, 0x1400, 0x6E, 0x6E);
                     }
                     if (((D_801D87CA & 0x40) != 0) & (cursor < 4)) {
                         cursor++;
                         slide = 1;
-                        func_8002FA10(0xE, 0x1400, 0x6E, 0x6E);
+                        playSoundClipCentered(0xE, 0x1400, 0x6E, 0x6E);
                     }
                 }
             } else {
-                pos += (pos < D_8008B1B0[cursor]);
-                pos -= (D_8008B1B0[cursor] < pos);
+                pos += (pos < menuRowY[cursor]);
+                pos -= (menuRowY[cursor] < pos);
             }
         }
-        if ((D_801D87CA & 0x1000) && !(D_8009BFF0 & 0x1000) && ((D_801DD000 == 0) & (inSub == 0))) {
-            D_801DD000 = 1;
-            D_801EA24C = 0x17;
-            func_8001CAEC(0, 0, 0, 6);
-            func_8002FA10(0x19, 0xFA0, 0x6E, 0x6E);
+        if ((D_801D87CA & 0x1000) && !(padButtonsPrev & 0x1000) && ((waitState == 0) & (inSub == 0))) {
+            waitState = 1;
+            transitionFrames = 0x17;
+            setScreenFadeTarget(0, 0, 0, 6);
+            playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);
         }
-        if ((D_801D87CA & 0x1000) && (((D_8009BFF0 >> 12) ^ 1) & 1 & inSub)) {
+        if ((D_801D87CA & 0x1000) && (((padButtonsPrev >> 12) ^ 1) & 1 & inSub)) {
             inSub = 0;
-            func_8002FA10(0x19, 0xFA0, 0x6E, 0x6E);
+            playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);
         }
         if (slide >= 0) {
             s32 ya = pos + yOfs;
             s32 xa = slide / 2;
-            func_8003BC44(0x20, ya, 0x32, xa);
-            func_8003BC44(0x10B, ya, 0x32, xa);
+            drawHudGlyph(0x20, ya, 0x32, xa);
+            drawHudGlyph(0x10B, ya, 0x32, xa);
         } else {
             s32 yb = pos + yOfs;
             s32 xb = (slide + 0x1F) / 2;
-            func_8003BC44(0x20, yb, 0x32, xb);
-            func_8003BC44(0x10B, yb, 0x32, xb);
+            drawHudGlyph(0x20, yb, 0x32, xb);
+            drawHudGlyph(0x10B, yb, 0x32, xb);
         }
-        func_80009074(D_8008415C, D_80084160);
+        noopDefaultHook(screenPosOffsetX, screenPosOffsetY);
         if (inSub == 1) {
-            if (pos == D_8008B1B0[0]) {
-                if ((D_801D87CA & 0x20) && !(D_8009BFF0 & 0x20) && (D_801DCBC8.sound & 0x7F) < 0xB) {
-                    D_801DCBC8.sound++;
+            if (pos == menuRowY[0]) {
+                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && (saveSectorBuffer.sound & 0x7F) < 0xB) {
+                    saveSectorBuffer.sound++;
                 }
-                if ((D_801D87CA & 0x80) && !(D_8009BFF0 & 0x80) && (D_801DCBC8.sound & 0x7F)) {
-                    D_801DCBC8.sound--;
+                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && (saveSectorBuffer.sound & 0x7F)) {
+                    saveSectorBuffer.sound--;
                 }
-                func_8003BFD4(0x4B, 0, frameB);
-                func_8003BFD4(0x4C, 0, frameA);
-                func_8003BC44(0x78, 0x47 + yOfs, 0x4B, 0);
-                func_8003BC44(0xA0, 0x5D + yOfs, 0x4C, 0);
+                setSpriteFrame(0x4B, 0, frameB);
+                setSpriteFrame(0x4C, 0, frameA);
+                drawHudGlyph(0x78, 0x47 + yOfs, 0x4B, 0);
+                drawHudGlyph(0xA0, 0x5D + yOfs, 0x4C, 0);
                 frameA += (third == 0);
                 frameA &= -(frameA < 0x12);
                 frameB += (toggle == 0);
                 frameB &= -(frameB < 0x12);
-                func_8003BC44(0x83, 0xA7 + yOfs, (D_8008B284 + (D_801DCBC8.sound & 0x7F))->x, 0);
-                func_8003BC44(0xB1, 0xA7 + yOfs, (D_8008B284 + (D_801DCBC8.sound & 0x7F))->y, 0);
+                drawHudGlyph(0x83, 0xA7 + yOfs, (D_8008B284 + (saveSectorBuffer.sound & 0x7F))->x, 0);
+                drawHudGlyph(0xB1, 0xA7 + yOfs, (D_8008B284 + (saveSectorBuffer.sound & 0x7F))->y, 0);
                 if (blink < 0x14) {
-                    if (D_801DCBC8.sound & 0x7F) {
-                        func_8003BB0C(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.sound & 0x7F) {
+                        addSpriteParticleRect(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
                     }
-                    if ((D_801DCBC8.sound & 0x7F) < 0xB) {
-                        func_8003BB0C(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
+                    if ((saveSectorBuffer.sound & 0x7F) < 0xB) {
+                        addSpriteParticleRect(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
                     }
                 }
             }
-            if (pos == D_8008B1B0[1]) {
-                if ((D_801D87CA & 0x20) && !(D_8009BFF0 & 0x20) && D_801DCBC8.sfxVolume < 0xF) {
-                    D_801DCBC8.sfxVolume++;
+            if (pos == menuRowY[1]) {
+                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.sfxVolume < 0xF) {
+                    saveSectorBuffer.sfxVolume++;
                 }
-                if ((D_801D87CA & 0x80) && !(D_8009BFF0 & 0x80) && D_801DCBC8.sfxVolume != 0) {
-                    D_801DCBC8.sfxVolume--;
+                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.sfxVolume != 0) {
+                    saveSectorBuffer.sfxVolume--;
                 }
                 {
                     MenuPos *icon = D_8008B20C;
-                    func_8003BC44(icon[0].x, icon[0].y + yOfs, 0x37, sfxFrame);
-                    for (i = 0; i <= D_801DCBC8.sfxVolume; i++) {
+                    drawHudGlyph(icon[0].x, icon[0].y + yOfs, 0x37, sfxFrame);
+                    for (i = 0; i <= saveSectorBuffer.sfxVolume; i++) {
                         s16 *xs = &icon[3].x;
                         s16 *ys = &icon[3].y;
 
-                        func_8003BC44(xs[i * 2], ys[i * 2] + yOfs, i + 0x3B, 0);
+                        drawHudGlyph(xs[i * 2], ys[i * 2] + yOfs, i + 0x3B, 0);
                     }
                 }
-                func_8003BC44(D_8008B20C[2].x, D_8008B20C[2].y + yOfs, 0x36, 0);
+                drawHudGlyph(D_8008B20C[2].x, D_8008B20C[2].y + yOfs, 0x36, 0);
                 sfxTimer += 6;
                 if (sfxTimer >= 0x10) {
                     sfxFrame++;
@@ -235,33 +235,33 @@ void func_800643E0(void) {
                     do { sfxTimer &= 0xF; } while (0);
                 }
                 if (blink < 0x14) {
-                    if (D_801DCBC8.sfxVolume != 0) {
-                        func_8003BB0C(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.sfxVolume != 0) {
+                        addSpriteParticleRect(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
                     }
-                    if (D_801DCBC8.sfxVolume < 0xF) {
-                        func_8003BB0C(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.sfxVolume < 0xF) {
+                        addSpriteParticleRect(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
                     }
                 }
             }
-            if (pos == D_8008B1B0[2]) {
-                if ((D_801D87CA & 0x20) && !(D_8009BFF0 & 0x20) && D_801DCBC8.musicVolume < 0xF) {
-                    D_801DCBC8.musicVolume++;
+            if (pos == menuRowY[2]) {
+                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.musicVolume < 0xF) {
+                    saveSectorBuffer.musicVolume++;
                 }
-                if ((D_801D87CA & 0x80) && !(D_8009BFF0 & 0x80) && D_801DCBC8.musicVolume != 0) {
-                    D_801DCBC8.musicVolume--;
+                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.musicVolume != 0) {
+                    saveSectorBuffer.musicVolume--;
                 }
                 {
                     MenuPos *icon = &D_8008B20C[1];
-                    func_8003BC44(icon[0].x, icon[0].y + yOfs, 0x38, *musicAnim);
-                    for (i = 0; i <= D_801DCBC8.musicVolume; i++) {
+                    drawHudGlyph(icon[0].x, icon[0].y + yOfs, 0x38, *musicAnim);
+                    for (i = 0; i <= saveSectorBuffer.musicVolume; i++) {
                         s16 *xs = &icon[2].x;
                         s16 *ys = &icon[2].y;
 
-                        func_8003BC44(xs[i * 2], ys[i * 2] + yOfs, i + 0x3B, 0);
+                        drawHudGlyph(xs[i * 2], ys[i * 2] + yOfs, i + 0x3B, 0);
                     }
                 }
-                func_8003BC44((*__base_D_8008B214).x, (*__base_D_8008B214).y + yOfs, 0x36, 0);
-                if (D_801DCBC8.musicVolume == 0) {
+                drawHudGlyph((*__base_D_8008B214).x, (*__base_D_8008B214).y + yOfs, 0x36, 0);
+                if (saveSectorBuffer.musicVolume == 0) {
                     if (musicState == 1) {
                         musicAnim = D_8008B278;
                         musicState = 2;
@@ -271,7 +271,7 @@ void func_800643E0(void) {
                     musicState = 1;
                 }
                 if (*musicAnim >= 4) {
-                    musicTimer += D_801DCBC8.musicVolume;
+                    musicTimer += saveSectorBuffer.musicVolume;
                 } else {
                     musicTimer += 8;
                 }
@@ -283,50 +283,50 @@ void func_800643E0(void) {
                     musicTimer &= 0xF;
                 }
                 if (blink < 0x14) {
-                    if (D_801DCBC8.musicVolume != 0) {
-                        func_8003BB0C(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.musicVolume != 0) {
+                        addSpriteParticleRect(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
                     }
-                    if (D_801DCBC8.musicVolume < 0xF) {
-                        func_8003BB0C(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.musicVolume < 0xF) {
+                        addSpriteParticleRect(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
                     }
                 }
             }
-            if (pos == D_8008B1B0[3]) {
-                if ((D_801D87CA & 0x20) && !(D_801DCBC8.sound & 0x80)) {
-                    D_801DCBC8.sound |= 0x80;
+            if (pos == menuRowY[3]) {
+                if ((D_801D87CA & 0x20) && !(saveSectorBuffer.sound & 0x80)) {
+                    saveSectorBuffer.sound |= 0x80;
                 }
-                if ((D_801D87CA & 0x80) && (D_801DCBC8.sound & 0x80)) {
-                    D_801DCBC8.sound &= 0x7F;
+                if ((D_801D87CA & 0x80) && (saveSectorBuffer.sound & 0x80)) {
+                    saveSectorBuffer.sound &= 0x7F;
                 }
-                if (!(D_801DCBC8.sound & 0x80)) {
+                if (!(saveSectorBuffer.sound & 0x80)) {
                     stereoTimer = 0;
-                    func_8003BFD4(0x39, 0, monoFrame);
-                    func_8003BC44(0x8F, 0x5C + yOfs, 0x39, 0);
+                    setSpriteFrame(0x39, 0, monoFrame);
+                    drawHudGlyph(0x8F, 0x5C + yOfs, 0x39, 0);
                     monoFrame += (toggle != 0);
                     monoFrame &= -(monoFrame < 0xC);
                 } else {
                     if (stereoTimer < 0x708) {
                         if (stereoFrame < 3) {
-                            func_8000C1F0(0x65);
+                            setEffectFlags(0x65);
                         } else {
-                            func_8000C1F0(0x64);
+                            setEffectFlags(0x64);
                         }
                         stereoTimer++;
                     }
-                    func_8003BFD4(0x3A, 0, stereoFrame);
-                    func_8003BC44(0x80, 0x5B + yOfs, 0x3A, 0);
+                    setSpriteFrame(0x3A, 0, stereoFrame);
+                    drawHudGlyph(0x80, 0x5B + yOfs, 0x3A, 0);
                     stereoFrame += (toggle != 0);
                     stereoFrame &= -(stereoFrame < 8);
                 }
                 if (blink < 0x14) {
-                    if (D_801DCBC8.sound & 0x80) {
-                        func_8003BB0C(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
+                    if (saveSectorBuffer.sound & 0x80) {
+                        addSpriteParticleRect(0x5A, 0x7C + yOfs, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
                     } else {
-                        func_8003BB0C(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
+                        addSpriteParticleRect(0xD2, 0x7C + yOfs, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
                     }
                 }
             }
-            if (pos == D_8008B1B0[4]) {
+            if (pos == menuRowY[4]) {
                 if (anim != NULL) {
                     digit = *anim;
                     if (toggle == 0) {
@@ -342,35 +342,35 @@ void func_800643E0(void) {
                         anim = NULL;
                         break;
                     case 0x40:
-                        if (D_80084160 > 0) {
+                        if (screenPosOffsetY > 0) {
                             if (anim == NULL) {
                                 anim = D_8008B1F8;
                             }
-                            D_80084160--;
+                            screenPosOffsetY--;
                         }
                         break;
                     case 0x10:
-                        if (D_80084160 < 0x20) {
+                        if (screenPosOffsetY < 0x20) {
                             if (anim == NULL) {
                                 anim = D_8008B1E4;
                             }
-                            D_80084160++;
+                            screenPosOffsetY++;
                         }
                         break;
                     case 0x20:
-                        if (D_8008415C > 0) {
+                        if (screenPosOffsetX > 0) {
                             if (anim == NULL) {
                                 anim = D_8008B1BC;
                             }
-                            D_8008415C--;
+                            screenPosOffsetX--;
                         }
                         break;
                     case 0x80:
-                        if (D_8008415C < 0x20) {
+                        if (screenPosOffsetX < 0x20) {
                             if (anim == NULL) {
                                 anim = D_8008B1D0;
                             }
-                            D_8008415C++;
+                            screenPosOffsetX++;
                         }
                         break;
                     }
@@ -379,41 +379,41 @@ void func_800643E0(void) {
                     s32 panelX;
                     s32 panelY;
 
-                    func_8003BFD4(0x34, 0, digit - 0x34);
-                    panelX = 0x60 - D_8008415C * 0x140 / 0x100;
+                    setSpriteFrame(0x34, 0, digit - 0x34);
+                    panelX = 0x60 - screenPosOffsetX * 0x140 / 0x100;
                     {
-                        s32 panelYBase = 0x46 - D_80084160;
+                        s32 panelYBase = 0x46 - screenPosOffsetY;
 
                         panelY = panelYBase + yOfs;
                     }
-                    func_8003BC44(panelX, panelY, 0x34, 0);
+                    drawHudGlyph(panelX, panelY, 0x34, 0);
                     if (blink < 0x14) {
-                        if (D_8008415C < 0x20) {
-                            func_8003BB0C(panelX - 0x18, panelY + 0x30, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
+                        if (screenPosOffsetX < 0x20) {
+                            addSpriteParticleRect(panelX - 0x18, panelY + 0x30, 0x4D, 0, 0x80, 0x80, 0x80, 0x40);
                         }
-                        if (D_8008415C > 0) {
-                            func_8003BB0C(panelX + 0x7A, panelY + 0x30, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
+                        if (screenPosOffsetX > 0) {
+                            addSpriteParticleRect(panelX + 0x7A, panelY + 0x30, 0x4D, 1, 0x80, 0x80, 0x80, 0x40);
                         }
-                        if (D_80084160 < 0x20) {
-                            func_8003BB0C(panelX + 0x34, panelY - 0xC, 0x4D, 3, 0x80, 0x80, 0x80, 0x40);
+                        if (screenPosOffsetY < 0x20) {
+                            addSpriteParticleRect(panelX + 0x34, panelY - 0xC, 0x4D, 3, 0x80, 0x80, 0x80, 0x40);
                         }
-                        if (D_80084160 > 0) {
-                            func_8003BB0C(panelX + 0x34, panelY + 0x6C, 0x4D, 2, 0x80, 0x80, 0x80, 0x40);
+                        if (screenPosOffsetY > 0) {
+                            addSpriteParticleRect(panelX + 0x34, panelY + 0x6C, 0x4D, 2, 0x80, 0x80, 0x80, 0x40);
                         }
                     }
                 }
             }
         }
         if (inSub == 0) {
-            func_8003BC44(0x20, 0x4C + yOfs, 0x33, 0);
+            drawHudGlyph(0x20, 0x4C + yOfs, 0x33, 0);
         }
-        func_8003BEB8();
-        D_801DCBC8.screenX = D_8008415C;
-        D_801DCBC8.screenY = D_80084160;
-        func_800193AC(D_801DCBC8.sfxVolume, D_801DCBC8.musicVolume);
+        noopStepHook();
+        saveSectorBuffer.screenX = screenPosOffsetX;
+        saveSectorBuffer.screenY = screenPosOffsetY;
+        applyTablePairEntry(saveSectorBuffer.sfxVolume, saveSectorBuffer.musicVolume);
     }
-    func_80017D18();
-    func_80063F80();
+    stopAllVoiceHandles();
+    initTextureInfoTable();
     D_801D1A78 = 0;
 }
 

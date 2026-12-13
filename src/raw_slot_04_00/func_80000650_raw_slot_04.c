@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80034D30(void *, M2C_UNK *);               /* extern */
-extern s32 D_801E19EC;
-extern s32 D_801E19F0;
-extern s16 D_801E1A10;
+s32 findGroundHeightAndNormal(void *, M2C_UNK *);               /* extern */
+extern s32 gSavedPointY;
+extern s32 savedPointZ;
+extern s16 savedPointAngle;
 extern u8 D_801E1A28[];
 
-void func_80000650_raw_slot_04(void) {
+/* If flag 0x10 is set in the state word at D_801E1A28, writes a fixed probe rect below it, snaps it to ground, and saves the height as gSavedPointY. */ void func_80000650_raw_slot_04(void) {
     if (M2C_FIELD(D_801E1A28, u16 *, 0) & 0x10) {
         M2C_FIELD(D_801E1A28, s32 *, -0x40) = 0xB1B54;
-        D_801E19F0 = 0x28835;
-        D_801E1A10 = 0x800;
-        D_801E19EC = 0x7FFFFFFF;
-        D_801E19EC = func_80034D30(D_801E1A28 - 0x40, D_801E1A28) - 0x100;
+        savedPointZ = 0x28835;
+        savedPointAngle = 0x800;
+        gSavedPointY = 0x7FFFFFFF;
+        gSavedPointY = findGroundHeightAndNormal(D_801E1A28 - 0x40, D_801E1A28) - 0x100;
     }
 }
 

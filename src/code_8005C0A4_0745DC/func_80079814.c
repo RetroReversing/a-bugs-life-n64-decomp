@@ -16,15 +16,15 @@ typedef struct {
     f32 mDC;
 } Rec_arg0;
 
-void *func_80079814(void *arg0, Rec_arg1 *arg1) {
-    Rec_arg0 *a0 = arg0;
+/* Reads two phase bytes and one rate byte from the script stream into the actor; returns the position after the bytes it consumed. */
+/* Reads two phase bytes and one rate byte from the script stream into the actor; returns the position after them. */ void *func_80079814(void *actor, Rec_arg1 *src) {
+    Rec_arg0 *a0 = actor;
 
-    a0->mB6 = arg1->m0;
-    arg1 = &arg1->m1;
-    a0->mD5 = arg1->m0;
-    arg1 = &arg1->m1;
-    a0->m20 = (f32)((f64)(f32)arg1->m0 / D_80083948);
+    a0->mB6 = src->m0;
+    src = &src->m1;
+    a0->mD5 = src->m0;
+    src = &src->m1;
+    a0->m20 = (f32)((f64)(f32)src->m0 / D_80083948);
     a0->mDC = (f32)(D_80083950 / (f64)(f32)a0->mD5);
-    return (u8 *)arg1 + 1;
+    return (u8 *)src + 1;
 }
-

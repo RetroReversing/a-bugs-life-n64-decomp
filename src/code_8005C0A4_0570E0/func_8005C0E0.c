@@ -43,31 +43,31 @@ typedef struct {
     Rec5C0E0 rec[1];
 } Data5C0E0;
 
-s32 func_8005C0A4(u16 *);
-extern Entry5C0E0 D_80092E50[];
-extern s32 D_801DD024;
+s32 skipAnimPartRecords(u16 *);
+extern Entry5C0E0 animPartPool[];
+extern s32 fixupListHead;
 extern s32 D_801DD08C;
 extern Bytes8_5C0E0 D_801ECDB8;
 
 #define REC (data->rec[i])
 #define TABLE ((s32 *)((u8 *)&D_801DD08C - 0x47C))
 
-s32 func_8005C0E0(s32 arg0, u16 **arg1) {
+/* Parses a block of animation records: fills animPartPool entries for ids below 0x100 and links the id-indexed offset table for the rest. Returns the number of parts loaded. */ s32 func_8005C0E0(s32 partIndex, u16 **cursor) {
     u16 *base;
     Data5C0E0 *data;
-    u16 *p;
+    u16 *ptr;
     s32 *head;
     s32 i;
     s32 count;
     s32 id;
 
-    base = *arg1;
+    base = *cursor;
     {
         s32 n = *(s32 *)base;
-        *arg1 = base + 2;
+        *cursor = base + 2;
         head = &D_801DD08C;
         *head = 0;
-        D_801DD024 = 0;
+        fixupListHead = 0;
         data = (Data5C0E0 *)(base + n);
     }
     count = 0;
@@ -80,43 +80,43 @@ s32 func_8005C0E0(s32 arg0, u16 **arg1) {
                 s32 c = REC.unkC;
                 s32 d = *(volatile s32 *)&REC.id;
 
-                D_80092E50[arg0].unk0 = a;
-                D_80092E50[arg0].unk4 = b;
-                D_80092E50[arg0].unk8 = c;
-                D_80092E50[arg0].unkC = d;
+                animPartPool[partIndex].unk0 = a;
+                animPartPool[partIndex].unk4 = b;
+                animPartPool[partIndex].unk8 = c;
+                animPartPool[partIndex].unkC = d;
             }
-            D_80092E50[arg0].unk20 = *arg1;
-            D_80092E50[arg0].unk24 = *(u16 *)&REC.bytes.b[6];
-            D_80092E50[arg0].unk26 = REC.unk42;
-            D_80092E50[arg0].unk28 = REC.unk3A;
-            D_80092E50[arg0].unk32 = REC.id;
+            animPartPool[partIndex].unk20 = *cursor;
+            animPartPool[partIndex].unk24 = *(u16 *)&REC.bytes.b[6];
+            animPartPool[partIndex].unk26 = REC.unk42;
+            animPartPool[partIndex].unk28 = REC.unk3A;
+            animPartPool[partIndex].unk32 = REC.id;
             count++;
-            if (D_80092E50[arg0].unk32 == 9) {
+            if (animPartPool[partIndex].unk32 == 9) {
                 D_801ECDB8 = REC.bytes;
-                D_80092E50[arg0].unk32 = 0xC;
+                animPartPool[partIndex].unk32 = 0xC;
             }
             if (REC.type != 0) {
                 if (REC.type == 1) {
-                    D_80092E50[arg0].unk32 += 4;
+                    animPartPool[partIndex].unk32 += 4;
                 } else {
-                    D_80092E50[arg0].unk32 += 8;
+                    animPartPool[partIndex].unk32 += 8;
                 }
-                D_80092E50[arg0].unkC = func_8005C0A4(D_80092E50[arg0].unk20);
+                animPartPool[partIndex].unkC = skipAnimPartRecords(animPartPool[partIndex].unk20);
             }
             if (REC.flags & 0x40) {
-                D_80092E50[arg0].unk32 += 2;
+                animPartPool[partIndex].unk32 += 2;
             }
-            arg0++;
+            partIndex++;
         } else {
-            p = *arg1;
-            if (*(s32 *)p == 0x12345678) {
-                *(s32 *)p = TABLE[id];
-                TABLE[REC.id] = (s32)(*arg1 + 2);
+            ptr = *cursor;
+            if (*(s32 *)ptr == 0x12345678) {
+                *(s32 *)ptr = TABLE[id];
+                TABLE[REC.id] = (s32)(*cursor + 2);
             } else {
-                TABLE[id] = (s32)p;
+                TABLE[id] = (s32)ptr;
             }
         }
-        *arg1 += REC.size;
+        *cursor += REC.size;
     }
     return count;
 }

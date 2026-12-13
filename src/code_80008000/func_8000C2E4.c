@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-extern s16 D_8009BFD0;
+extern s16 gSpriteXform;
 extern s16 D_8009BFD2;
 extern s16 D_8009BFD4;
 extern s16 D_8009BFD6;
 extern s16 D_8009BFD8;
 extern s16 D_8009BFDA;
-extern s16 D_8009BFDC;
+extern s16 viewMatrix;
 extern s16 D_8009BFDE;
 extern s16 D_8009BFE0;
-extern s16 *D_801E1790[];
+extern s16 *objTypeDataTable[];
 int abs(int);
 
 typedef struct { s32 x, y, z, pad; } Vec4;
@@ -24,20 +24,20 @@ typedef struct {
     Vec3 *pos;
 } Obj;
 
-s32 func_8000C2E4(Vec3 *arg0, Obj *arg1) {
-    Vec4 d;
-    Vec4 r;
+/* Returns 1 if the object's bounding sphere (obj->range) lies inside the view frustum as seen from camPos, else 0. */ s32 func_8000C2E4(Vec3 *camPos, Obj *obj) {
+    Vec4 rel;
+    Vec4 viewPos;
 
-    if (*D_801E1790[arg1->id] != 0) {
-        d.x = (arg1->pos->x << 5) - arg0->x;
-        d.y = (arg1->pos->y << 5) + arg1->yoff - arg0->y;
-        d.z = (arg1->pos->z << 5) - arg0->z;
-        r.z = (d.x * D_8009BFDC + d.y * D_8009BFDE + d.z * D_8009BFE0) / 0x20000;
-        if (-arg1->range < r.z) {
-            r.x = (d.x * D_8009BFD0 + d.y * D_8009BFD2 + d.z * D_8009BFD4) / 0x20000;
-            if (abs(r.x) - arg1->range < r.z) {
-                r.y = (d.x * D_8009BFD6 + d.y * D_8009BFD8 + d.z * D_8009BFDA) / 0x20000;
-                if (abs(r.y) - arg1->range < r.z) {
+    if (*objTypeDataTable[obj->id] != 0) {
+        rel.x = (obj->pos->x << 5) - camPos->x;
+        rel.y = (obj->pos->y << 5) + obj->yoff - camPos->y;
+        rel.z = (obj->pos->z << 5) - camPos->z;
+        viewPos.z = (rel.x * viewMatrix + rel.y * D_8009BFDE + rel.z * D_8009BFE0) / 0x20000;
+        if (-obj->range < viewPos.z) {
+            viewPos.x = (rel.x * gSpriteXform + rel.y * D_8009BFD2 + rel.z * D_8009BFD4) / 0x20000;
+            if (abs(viewPos.x) - obj->range < viewPos.z) {
+                viewPos.y = (rel.x * D_8009BFD6 + rel.y * D_8009BFD8 + rel.z * D_8009BFDA) / 0x20000;
+                if (abs(viewPos.y) - obj->range < viewPos.z) {
                     return 1;
                 }
             }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,31 +14,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80018FE0(M2C_UNK *);                   /* extern */
-M2C_UNK func_8001902C(M2C_UNK, s32 *);              /* extern */
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
+M2C_UNK clampTurnRate(M2C_UNK *);                   /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, s32 *);              /* extern */
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
 extern s32 D_801E19E0;
 extern u8 D_801E1A38;
-extern s32 D_801E1E88;
+extern s32 clearObjectsOnExit;
 extern M2C_UNK D_801EA250;
 extern M2C_UNK D_801ECE00;
 
-void func_8001A0A8(void *arg0) {
-    s32 *__base_D_801E1998;
-    if (D_801E1E88 == 0) {
-        __base_D_801E1998 = &D_801E1998;
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (*__base_D_801E1998);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) D_801E199C;
-        M2C_FIELD(arg0, s32 *, 8) = (s32) D_801E19A0;
-        M2C_FIELD(arg0, s32 *, 0xC) = (s32) D_801E19E0;
-        M2C_FIELD(arg0, s32 *, 0x10) = 0x400;
-        func_8001902C(-0xB, __base_D_801E1998);
-        if ((arg0 == &D_801ECE00) && ((u8) D_801E1A38 < 9U)) {
+/* Copies the player position and state into obj; for the special object D_801ECE00 it also plays a sound and bumps a counter (up to 9) with a turn-rate clamp. */ void func_8001A0A8(void *obj) {
+    s32 *playerPos;
+    if (clearObjectsOnExit == 0) {
+        playerPos = &playerPosX;
+        M2C_FIELD(obj, s32 *, 0) = (s32) (*playerPos);
+        M2C_FIELD(obj, s32 *, 4) = (s32) playerPosY;
+        M2C_FIELD(obj, s32 *, 8) = (s32) playerPosZ;
+        M2C_FIELD(obj, s32 *, 0xC) = (s32) D_801E19E0;
+        M2C_FIELD(obj, s32 *, 0x10) = 0x400;
+        playSoundEvent(-0xB, playerPos);
+        if ((obj == &D_801ECE00) && ((u8) D_801E1A38 < 9U)) {
             D_801E1A38 += 1;
-            func_8001902C(-8, __base_D_801E1998);
-            func_80018FE0(&D_801EA250);
+            playSoundEvent(-8, playerPos);
+            clampTurnRate(&D_801EA250);
         }
     }
 }

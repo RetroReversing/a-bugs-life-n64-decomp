@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-s32 func_8000C1F0(s32);
-s32 func_80019424();
-s32 func_8001CAEC(s32, s32, s32, s32);
-s32 func_8001CB24(void);
-extern s32 D_80006618;
+s32 setEffectFlags(s32);
+s32 updateSoundVoices();
+s32 setScreenFadeTarget(s32, s32, s32, s32);
+s32 stepFadeChannels(void);
+extern s32 sEffectNoiseTable;
 extern s32 D_80099158;
-extern s32 D_8009BBD0;
+extern s32 gFadeState;
 extern u8 D_801BE0CA;
 extern u8 D_801BE0CB;
 extern u8 D_801BE0CC;
@@ -17,16 +17,16 @@ extern u8 D_801BE0D0;
 extern u8 D_801BE0D1;
 extern u8 D_801BE0D2;
 extern u8 D_801BE0D3;
-extern u8 D_801BE0D4;
-extern u32 D_801BE0DC;
+extern u8 gEffectPhase;
+extern u32 effectRandPtr;
 extern s32 D_801BE0E0;
 extern u16 D_801C43FC;
-extern s16 D_801C5740;
+extern s16 sceneExitStarted;
 extern s16 D_801D87D0;
 extern s16 D_801D87D2;
-extern s16 D_801E0420;
+extern s16 sceneTimer;
 extern s32 D_801E0638;
-void func_8001CF74(void)
+/* Per-frame tick: advances the wrapping animation counters (D_801BE0CA..gEffectPhase), counts down the fade and timer globals, and calls the per-frame update subroutines. */ void func_8001CF74(void)
 {
   s32 var_a0;
   u8 temp_a0;
@@ -34,7 +34,7 @@ void func_8001CF74(void)
   u8 __repair_temp_v0_1;
   u8 temp_v0_3;
   unsigned char temp_v1;
-  if ((D_8009BBD0 == 0) && (D_801C5740 == 0))
+  if ((gFadeState == 0) && (sceneExitStarted == 0))
   {
     D_801E0638 += 1;
   }
@@ -89,7 +89,7 @@ void func_8001CF74(void)
     D_801BE0D3 = 0;
   }
   var_a0 = 0;
-  D_801BE0D4 = (D_801BE0D4 + 1) & 0x3F;
+  gEffectPhase = (gEffectPhase + 1) & 0x3F;
   if (D_801D87D0 > 0)
   {
     D_801D87D0 -= 1;
@@ -106,30 +106,30 @@ void func_8001CF74(void)
   }
   if (D_801BE0E0 != 1)
   {
-    func_8000C1F0(var_a0);
+    setEffectFlags(var_a0);
   }
   if (D_80099158 > 0)
   {
     D_80099158 -= 1;
   }
-  func_80019424();
-  if (((u32) (&D_80006618)) < ((u32) D_801BE0DC))
+  updateSoundVoices();
+  if (((u32) (&sEffectNoiseTable)) < ((u32) effectRandPtr))
   {
-    D_801BE0DC -= 0x5DC;
+    effectRandPtr -= 0x5DC;
   }
-  if ((D_801E0420 == 0x2E) && (D_801C5740 > 0))
+  if ((sceneTimer == 0x2E) && (sceneExitStarted > 0))
   {
-    func_8001CAEC(0, 0, 0, 3);
+    setScreenFadeTarget(0, 0, 0, 3);
   }
-  if ((D_801E0420 == 1) && (D_8009BBD0 == D_801E0420))
+  if ((sceneTimer == 1) && (gFadeState == sceneTimer))
   {
-    D_801E0420 += 1;
+    sceneTimer += 1;
   }
-  if (D_801E0420 > 0)
+  if (sceneTimer > 0)
   {
-    D_801E0420 -= 1;
+    sceneTimer -= 1;
   }
-  func_8001CB24();
+  stepFadeChannels();
 }
 
 

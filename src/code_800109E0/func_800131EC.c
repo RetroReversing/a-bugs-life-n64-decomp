@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* Partial candidate from function #910533066902 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,31 +19,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *gfx_fixup_display_list(void *, void *, M2C_UNK);       /* extern */
-extern void *D_801C33E0;
-extern s32 D_801C33E8;
-extern void *D_801D1B10;
+void *fixupDisplayList(void *, void *, M2C_UNK);       /* extern */
+extern void *displayListPtrs;
+extern s32 displayListCount;
+extern void *displayListBlock;
 
-s32 func_800131EC(s32 arg0) {
+/* Stores the block's display-list pointers in displayListPtrs (placed at ptrArrayOffset into the block), fixing each entry up against the block, and returns the pointer array size in bytes. */ /* Stores the block's display-list pointers in displayListPtrs, fixing each entry up against the block, and returns the pointer array size in bytes. */ s32 func_800131EC(s32 ptrArrayOffset) {
     volatile u64 scratch;
-    s32 temp_a0;
-    s32 var_s0;
-    void *temp_s1;
-    void *var_a2;
+    s32 count;
+    s32 i;
+    void *fixupBase;
+    void *dlPtr;
 
-    D_801C33E0 = D_801D1B10 + ((arg0 + 3) & ~3);
-    temp_a0 = M2C_FIELD(D_801D1B10, s32 *, 0);
-    var_s0 = 0;
-    var_a2 = D_801D1B10 + ((temp_a0 * 8) + 8);
-    temp_s1 = D_801D1B10 + M2C_FIELD(D_801D1B10, s32 *, 4);
-    D_801C33E8 = temp_a0;
-    if (temp_a0 > 0) {
+    displayListPtrs = displayListBlock + ((ptrArrayOffset + 3) & ~3);
+    count = M2C_FIELD(displayListBlock, s32 *, 0);
+    i = 0;
+    dlPtr = displayListBlock + ((count * 8) + 8);
+    fixupBase = displayListBlock + M2C_FIELD(displayListBlock, s32 *, 4);
+    displayListCount = count;
+    if (count > 0) {
         do {
-            *(s32 *)((var_s0 * 4) + D_801C33E0) = var_a2;
-            var_s0 += 1;
-            var_a2 = gfx_fixup_display_list(var_a2, temp_s1, 4);
-        } while (var_s0 < D_801C33E8);
+            *(s32 *)((i * 4) + displayListPtrs) = dlPtr;
+            i += 1;
+            dlPtr = fixupDisplayList(dlPtr, fixupBase, 4);
+        } while (i < displayListCount);
     }
-    return D_801C33E8 * 4;
+    return displayListCount * 4;
 }
 

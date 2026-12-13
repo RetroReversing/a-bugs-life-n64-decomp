@@ -1,27 +1,27 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800483A0(s32 arg0) {
-    s32 ret;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    s32 temp;
+/* Converts value to a 0x80-based step with 0x10000 divided by a biased value, clamped at zero, and returns 0 when the divisor is zero. */ s32 func_800483A0(s32 value) {
+    s32 result;
+    s32 quotient;
+    s32 divisor;
+    s32 adjusted;
+    s32 biased;
 
-    var_a0 = arg0;
-    if (var_a0 < 0) {
-        var_a0 += 3;
+    adjusted = value;
+    if (adjusted < 0) {
+        adjusted += 3;
     }
-    temp = (var_a0 >> 2) + 0x200;
-    temp_v1_2 = temp;
-    if (temp_v1_2 == 0) {
-        ret = 0;
+    biased = (adjusted >> 2) + 0x200;
+    divisor = biased;
+    if (divisor == 0) {
+        result = 0;
     } else {
-    int temp2;
-    temp_v1 = 0x80 - (0x10000 / temp_v1_2);
-    temp2 = -(temp_v1 > 0);
-        ret = temp_v1 & temp2;
+    int positiveMask;
+    quotient = 0x80 - (0x10000 / divisor);
+    positiveMask = -(quotient > 0);
+        result = quotient & positiveMask;
     }
-    return ret;
+    return result;
 }
 

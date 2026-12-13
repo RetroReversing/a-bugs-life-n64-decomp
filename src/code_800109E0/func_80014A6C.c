@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,23 +14,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800145B8();                            /* extern */
-M2C_UNK func_80014650();                            /* extern */
+M2C_UNK pollPakQuery();                            /* extern */
+M2C_UNK startPakReadData();                            /* extern */
 s32 osPfsDeleteFile(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_800846B8;
-extern M2C_UNK D_800846C8;
-extern M2C_UNK D_8008F2C8;
-extern s32 D_801C1BB8;
+extern M2C_UNK saveFileName;
+extern M2C_UNK saveFileExt;
+extern M2C_UNK pakFileSystem;
+extern s32 pakChanged;
 
-s32 func_80014A6C(void) {
-    s32 temp_v0;
+/* Polls the pak, deletes the save file, marks pakChanged if the delete returns 2, and restarts the pak read; returns the delete status. */ s32 func_80014A6C(void) {
+    s32 status;
 
-    func_800145B8();
-    temp_v0 = osPfsDeleteFile(&D_8008F2C8, 0x3532, 0x4E425945, &D_800846B8, &D_800846C8);
-    if (temp_v0 == 2) {
-        D_801C1BB8 = 1;
+    pollPakQuery();
+    status = osPfsDeleteFile(&pakFileSystem, 0x3532, 0x4E425945, &saveFileName, &saveFileExt);
+    if (status == 2) {
+        pakChanged = 1;
     }
-    func_80014650();
-    return temp_v0;
+    startPakReadData();
+    return status;
 }
 

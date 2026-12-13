@@ -20,16 +20,16 @@ typedef struct
   s32 z;
   s32 pad;
 } Vec_A104;
-extern Obj_A104 *D_8009B6F0[];
-extern s16 *D_801E1790[];
-extern s16 D_8009BFDC[];
+extern Obj_A104 *activeObjects[];
+extern s16 *objTypeDataTable[];
+extern s16 viewMatrix[];
 int abs(int);
-void func_8000A104(Vec_A104 *pos)
+/* Flags each active object whose bounding sphere lies in front of the camera and inside the view cone (flags bit 0 set when visible). */ void func_8000A104(Vec_A104 *camPos)
 {
-  Vec_A104 delta;
-  Vec_A104 view;
+  Vec_A104 rel;
+  Vec_A104 viewPos;
   Obj_A104 *obj;
   s32 i;
- do { do { for (i = 0; D_8009B6F0[i] != 0; i++) { obj = D_8009B6F0[i]; obj->flags &= ~1; if ((*D_801E1790[obj->type]) != 0) { delta.x = (obj->x - pos->x) / 32; delta.y = ((obj->y + obj->yOffset) - pos->y) / 32; delta.z = (obj->z - pos->z) / 32; view.z = (((delta.x * D_8009BFDC[0]) + (delta.y * D_8009BFDC[1])) + (delta.z * D_8009BFDC[2])) / 4096; if ((-obj->radius) < view.z) { view.x = (((delta.x * D_8009BFDC[-6]) + (delta.y * D_8009BFDC[-5])) + (delta.z * D_8009BFDC[-4])) / 4096; if ((abs(view.x) - obj->radius) < view.z) { view.y = (((delta.x * D_8009BFDC[-3]) + (delta.y * D_8009BFDC[-2])) + (delta.z * D_8009BFDC[-1])) / 4096; if ((abs(view.y) - obj->radius) < view.z) { obj->flags++; } } } } } } while (0); } while (0);
+ do { do { for (i = 0; activeObjects[i] != 0; i++) { obj = activeObjects[i]; obj->flags &= ~1; if ((*objTypeDataTable[obj->type]) != 0) { rel.x = (obj->x - camPos->x) / 32; rel.y = ((obj->y + obj->yOffset) - camPos->y) / 32; rel.z = (obj->z - camPos->z) / 32; viewPos.z = (((rel.x * viewMatrix[0]) + (rel.y * viewMatrix[1])) + (rel.z * viewMatrix[2])) / 4096; if ((-obj->radius) < viewPos.z) { viewPos.x = (((rel.x * viewMatrix[-6]) + (rel.y * viewMatrix[-5])) + (rel.z * viewMatrix[-4])) / 4096; if ((abs(viewPos.x) - obj->radius) < viewPos.z) { viewPos.y = (((rel.x * viewMatrix[-3]) + (rel.y * viewMatrix[-2])) + (rel.z * viewMatrix[-1])) / 4096; if ((abs(viewPos.y) - obj->radius) < viewPos.z) { obj->flags++; } } } } } } while (0); } while (0);
 }
 

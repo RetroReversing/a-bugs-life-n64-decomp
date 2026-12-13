@@ -1,30 +1,30 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8000C68C(s32);
-void func_800113D4(void);
-void func_8001CAEC(s8, s8, s8, s8);
-void func_80064380(void);
-void func_8001CB24(void);
+void setWaitTimer(s32);
+void runFrameStep(void);
+void setScreenFadeTarget(s8, s8, s8, s8);
+void resetPadAndFadeOut(void);
+void stepFadeChannels(void);
 extern s16 D_801D87CA;
 
-void func_800652B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_80064380();
-    func_8000C68C(arg0);
-    if (arg1 != 0) {
-        arg2 = arg1 - arg2;
+/* Runs a timed scene: resets pad input and fades out, counts durationFrames down while stepping the fade, fades back in near the end, and clamps the countdown when a button is held. */ void func_800652B0(s32 sceneId, s32 durationFrames, s32 skipFrames) {
+    resetPadAndFadeOut();
+    setWaitTimer(sceneId);
+    if (durationFrames != 0) {
+        skipFrames = durationFrames - skipFrames;
         do {
-            func_800113D4();
-            func_8001CB24();
-            if (arg1 > 0) {
-                arg1--;
+            runFrameStep();
+            stepFadeChannels();
+            if (durationFrames > 0) {
+                durationFrames--;
             }
-            if (arg1 == 0x17) {
-                func_8001CAEC(0, 0, 0, 6);
+            if (durationFrames == 0x17) {
+                setScreenFadeTarget(0, 0, 0, 6);
             }
-            if ((D_801D87CA & 0xF000) && (arg1 < arg2) && (arg1 >= 0x18)) {
-                arg1 = 0x18;
+            if ((D_801D87CA & 0xF000) && (durationFrames < skipFrames) && (durationFrames >= 0x18)) {
+                durationFrames = 0x18;
             }
-        } while (arg1 != 0);
+        } while (durationFrames != 0);
     }
 }
 

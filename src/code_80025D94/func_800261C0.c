@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct {
     u16 unk0;
@@ -22,9 +22,10 @@ typedef struct {
     char pad38[0x1C];
 } Part25DF4;
 
-s16 func_80025D94(s16 *, s16 *);
-extern Part25DF4 D_80092E50[];
+s16 angleDiff(s16 *, s16 *);
+extern Part25DF4 animPartPool[];
 
+/* Blends two sampled animation keyframes by frac (16.16) and writes the result into animPartPool, starting at part. */
 void func_800261C0(void *arg0, s32 timeA, Anim25DF4 *b, s32 timeB, s32 frac, s16 part) {
     Anim25DF4 *a = arg0;
     s16 *indicesA = a->indices;
@@ -63,13 +64,13 @@ void func_800261C0(void *arg0, s32 timeA, Anim25DF4 *b, s32 timeB, s32 frac, s16
             default:
                 cur = dataA + indicesA[i];
                 next = dataB + indicesB[i];
-                p = &D_80092E50[part];
+                p = &animPartPool[part];
                 p->x = cur[0] + (((next[0] - cur[0]) * frac) >> 16);
                 p->y = cur[1] + (((next[1] - cur[1]) * frac) >> 16);
                 p->z = cur[2] + (((next[2] - cur[2]) * frac) >> 16);
-                p->rx = cur[3] + ((func_80025D94(&cur[3], &next[3]) * frac) >> 16);
-                p->ry = cur[4] + ((func_80025D94(&cur[4], &next[4]) * frac) >> 16);
-                p->rz = cur[5] + ((func_80025D94(&cur[5], &next[5]) * frac) >> 16);
+                p->rx = cur[3] + ((angleDiff(&cur[3], &next[3]) * frac) >> 16);
+                p->ry = cur[4] + ((angleDiff(&cur[4], &next[4]) * frac) >> 16);
+                p->rz = cur[5] + ((angleDiff(&cur[5], &next[5]) * frac) >> 16);
                 if ((bits[i / 8] >> (i % 8)) & 1) {
                     p->sx = cur[6] + (((next[6] - cur[6]) * frac) >> 16);
                     p->sy = cur[7] + (((next[7] - cur[7]) * frac) >> 16);
@@ -84,4 +85,3 @@ void func_800261C0(void *arg0, s32 timeA, Anim25DF4 *b, s32 timeB, s32 frac, s16
         }
     }
 }
-

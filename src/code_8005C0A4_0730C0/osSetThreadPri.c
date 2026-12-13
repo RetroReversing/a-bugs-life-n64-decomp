@@ -1,46 +1,42 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to osSetThreadPri in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osSetThreadPri in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-s32 func_800731C4();
+s32 __osEnqueueAndYield();
 s32 __osEnqueueThread();
-s32 func_8006ED80();
-s32 func_8006EDA0();
+s32 __osDisableInt();
+s32 __osRestoreInt();
 s32 __osDequeueThread();
-extern void *D_8008C808;
-extern void *D_8008C810;
-static inline s32 *inline_fn(int arg0)
+extern void *__osRunQueue;
+extern void *__osRunningThread;
+static inline s32 *runQueueField(int offset)
 {
-  return (s32 *) (((char *) D_8008C808) + arg0);
+  return (s32 *) (((char *) __osRunQueue) + offset);
 }
 
-void osSetThreadPri(void *arg0, s32 arg1)
+/* Sets a thread's priority. Requeues the thread if it is ready, and yields when the running thread is no longer the highest priority. */
+void osSetThreadPri(void *thread, s32 priority)
 {
-  int new_var;
-  s32 temp_s2;
-  arg0 = arg0;
-  temp_s2 = func_8006ED80();
-  if (arg0 == NULL)
+  int isOtherThread;
+  s32 savedInt;
+  thread = thread;
+  savedInt = __osDisableInt();
+  if (thread == NULL)
   {
-    arg0 = D_8008C810;
+    thread = __osRunningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if ((*((s32 *) (((char *) thread) + 4))) != priority)
   {
-    new_var = arg0 != D_8008C810;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
-    if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
+    isOtherThread = thread != __osRunningThread;
+    *((s32 *) (((char *) thread) + 4)) = priority;
+    if (isOtherThread && ((*((u16 *) (((char *) thread) + 0x10))) != 1))
     {
-      __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
-      __osEnqueueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
+      __osDequeueThread(*((s32 *) (((char *) thread) + 8)), thread);
+      __osEnqueueThread(*((s32 *) (((char *) thread) + 8)), thread);
     }
-    if ((*((s32 *) (((char *) D_8008C810) + 4))) < (*inline_fn(4)))
+    if ((*((s32 *) (((char *) __osRunningThread) + 4))) < (*runQueueField(4)))
     {
-      *((s16 *) (((char *) D_8008C810) + 0x10)) = 2;
-      func_800731C4(&D_8008C808);
+      *((s16 *) (((char *) __osRunningThread) + 0x10)) = 2;
+      __osEnqueueAndYield(&__osRunQueue);
     }
   }
-  func_8006EDA0(temp_s2);
+  __osRestoreInt(savedInt);
 }
-

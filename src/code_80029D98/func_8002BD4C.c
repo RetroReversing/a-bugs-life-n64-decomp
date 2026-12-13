@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
-M2C_UNK func_80019BFC(s32, s32, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
+M2C_UNK setLightSource(s32, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK spawnEffect(s32, s32, s32, M2C_UNK, s32); /* extern */
 
-void func_8002BD4C(void *arg0) {
-    s32 var_s1;
+/* Spawns five effects at pos (x, y, z at offsets 0, 4, 8), adds a white light there and plays sound 5. */ void func_8002BD4C(void *pos) {
+    s32 i;
 
-    var_s1 = 0;
-    for (; var_s1 < 5; var_s1++) {
-        func_8002D058(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0x4F, 5);
+    i = 0;
+    for (; i < 5; i++) {
+        spawnEffect(M2C_FIELD(pos, s32 *, 0), M2C_FIELD(pos, s32 *, 4), M2C_FIELD(pos, s32 *, 8), 0x4F, 5);
     }
-    func_80019BFC(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0xFFFFFF, 0x1E);
-    func_8001902C(5, arg0);
+    setLightSource(M2C_FIELD(pos, s32 *, 0), M2C_FIELD(pos, s32 *, 4), M2C_FIELD(pos, s32 *, 8), 0xFFFFFF, 0x1E);
+    playSoundEvent(5, pos);
 }
 

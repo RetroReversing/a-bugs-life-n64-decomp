@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80067504 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E5C0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -56,17 +56,17 @@ typedef struct Unk8008C864 {
     f32 u128[4];
 } Unk8008C864;
 
-u8 *func_80079A5C(Unk8008C864 *arg0, u8 *arg1) {
-    u8 i = arg0->uDB;
-    arg0->u120[i] = *arg1++;
-    (&arg0->uE0[0])[i] = arg1;
-    (&arg0->uF0[0])[i] = arg0->u38;
-    (&arg0->u100[0])[i] = arg0->u34;
-    arg0->u124[i] = arg0->uBC;
-    (&arg0->u128[0])[i] = arg0->u70;
-    (&arg0->u110[0])[i] = arg0->uA2;
-    (&arg0->u118[0])[i] = arg0->uA4;
-    arg0->uDB++;
-    return arg1;
+/* Copies the next data pointer and the track's current values into slot uDB of the track arrays, then advances the slot count and returns the advanced data pointer. */ u8 *func_80079A5C(Unk8008C864 *track, u8 *data) {
+    u8 slot = track->uDB;
+    track->u120[slot] = *data++;
+    (&track->uE0[0])[slot] = data;
+    (&track->uF0[0])[slot] = track->u38;
+    (&track->u100[0])[slot] = track->u34;
+    track->u124[slot] = track->uBC;
+    (&track->u128[0])[slot] = track->u70;
+    (&track->u110[0])[slot] = track->uA2;
+    (&track->u118[0])[slot] = track->uA4;
+    track->uDB++;
+    return data;
 }
 

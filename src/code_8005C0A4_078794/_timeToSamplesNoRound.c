@@ -1,10 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to _timeToSamplesNoRound in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800451B4 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _timeToSamplesNoRound in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,10 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f64 D_80083DC0;
-extern f64 D_80083DC8;
+extern f64 microsPerSecond;
+extern f64 roundingBias;
 
-s32 _timeToSamplesNoRound(void *arg0, s32 arg1) {
-    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80083DC0) + D_80083DC8);
+/* Converts a time in microseconds to a sample count, using the sample rate in the object's field at 0x44; adds a half-sample bias so the result rounds to nearest. */
+s32 _timeToSamplesNoRound(void *obj, s32 time) {
+    return (s32) (f32) (((f64) ((f32) time * (f32) M2C_FIELD(obj, s32 *, 0x44)) / microsPerSecond) + roundingBias);
 }
 

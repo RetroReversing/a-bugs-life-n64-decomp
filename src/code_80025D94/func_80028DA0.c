@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80086F3C;
+extern M2C_UNK gObjectAnimTable;
 
-void func_80028DA0(void *arg0, s32 arg1, s32 arg2) {
-    u8 *temp_v0;
+/* Starts animation animIndex on obj: sets its script pointer from gObjectAnimTable, resets the frame counter (0x40) to the first script byte, and stores the time value at 0x44. */ void func_80028DA0(void *obj, s32 timeFrac, s32 animIndex) {
+    u8 *script;
 
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    temp_v0 = *(&D_80086F3C + arg2);
-    M2C_FIELD(arg0, u8 **, 0x4C) = temp_v0;
-    M2C_FIELD(arg0, s32 *, 0x40) = (s32) (*temp_v0 << 0x10);
+    M2C_FIELD(obj, s32 *, 0x44) = timeFrac;
+    script = *(&gObjectAnimTable + animIndex);
+    M2C_FIELD(obj, u8 **, 0x4C) = script;
+    M2C_FIELD(obj, s32 *, 0x40) = (s32) (*script << 0x10);
 }
 

@@ -19,10 +19,10 @@ extern f32 m2c_fbits;
 #endif
 
 u32 alHeapDBAlloc(s32, s32, s32 *, s32, s32); /* matched callee */
-void func_800801E0(void *, s32, s32, s32); /* matched callee */
-s32 func_80082458(void); /* matched callee */
-s32 func_8008249C(void); /* matched callee */
-M2C_UNK func_8008215C(s32);                         /* extern */
+void alFilterInit(void *, s32, s32, s32); /* matched callee */
+s32 findMaxDelayFxPresetValue(void); /* matched callee */
+s32 findMaxDelayFxPresetParam(void); /* matched callee */
+M2C_UNK loadDelayFxParams(s32);                         /* extern */
 extern M2C_UNK alFxPull;
 extern u32 D_801E1A60;
 extern u32 D_801E1A64;
@@ -31,17 +31,17 @@ extern u32 D_801E1A6C;
 extern u32 D_801E1A70;
 extern u32 D_801E1A74;
 extern M2C_UNK alFxParamHdl;
-extern M2C_UNK func_8007EEB0;
+extern M2C_UNK alFxDefaultSetParam;
 
-void initDelayFx(void *arg0, void *arg1, s32 *arg2) {
-    func_800801E0(arg0, 0, (s32) &func_8007EEB0, 5);
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &alFxPull;
-    M2C_FIELD(arg0, M2C_UNK **, 0x28) = &alFxParamHdl;
-    D_801E1A60 = alHeapDBAlloc(0, 0, arg2, func_80082458(), 0x28);
-    D_801E1A64 = alHeapDBAlloc(0, 0, arg2, func_8008249C(), 2);
-    D_801E1A68 = alHeapDBAlloc(0, 0, arg2, 1, 0x34);
-    D_801E1A6C = alHeapDBAlloc(0, 0, arg2, 1, 0x20);
-    D_801E1A70 = alHeapDBAlloc(0, 0, arg2, 1, 0x30);
-    D_801E1A74 = alHeapDBAlloc(0, 0, arg2, 1, 8);
-    func_8008215C(M2C_FIELD(arg1, s32 *, 0x20));
+/* Sets up a delay effect: installs its filter and pull/param handles, allocates its six heap blocks from the synth heap, and loads its parameters. */ void initDelayFx(void *fx, void *synthParams, s32 *heap) {
+    alFilterInit(fx, 0, (s32) &alFxDefaultSetParam, 5);
+    M2C_FIELD(fx, M2C_UNK **, 4) = &alFxPull;
+    M2C_FIELD(fx, M2C_UNK **, 0x28) = &alFxParamHdl;
+    D_801E1A60 = alHeapDBAlloc(0, 0, heap, findMaxDelayFxPresetValue(), 0x28);
+    D_801E1A64 = alHeapDBAlloc(0, 0, heap, findMaxDelayFxPresetParam(), 2);
+    D_801E1A68 = alHeapDBAlloc(0, 0, heap, 1, 0x34);
+    D_801E1A6C = alHeapDBAlloc(0, 0, heap, 1, 0x20);
+    D_801E1A70 = alHeapDBAlloc(0, 0, heap, 1, 0x30);
+    D_801E1A74 = alHeapDBAlloc(0, 0, heap, 1, 8);
+    loadDelayFxParams(M2C_FIELD(synthParams, s32 *, 0x20));
 }

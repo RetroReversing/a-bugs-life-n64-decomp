@@ -1,38 +1,40 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8000C204();
-void func_8000C248();
-s32 func_800131EC();
-void func_800132A4();
-s32 func_8005D560();
+void strcpy();
+void strcat();
+s32 relocateDisplayListBlock();
+void relocateDisplayListTable();
+s32 loadFontFile();
 extern u8 D_80063C00[];
 extern u8 D_80082894[];
 extern s32 D_800845AC[];
 extern s32 D_80092354;
 extern u8 D_80092380[];
 extern s32 D_80092510;
-extern u32 *D_80092518[];
+extern u32 *spriteImages[];
 extern s32 D_80092720;
 extern s32 D_80092CE0;
 extern s32 D_8009930C;
-extern s16 *D_801BE0F8;
-extern s32 D_801BE130;
+extern s16 *gClutTpageOffset;
+extern s32 sharedWorkBuffer;
 extern s16 D_801BE148;
-extern s32 D_801C22E4;
+extern s32 fixedDisplayListCount;
 extern u8 *D_801C22E8;
-extern s32 D_801C4A8C;
+extern s32 fillColorB;
 extern s32 D_801C4A94;
-extern s32 D_801C53A0;
-extern u32 *D_801C55AC;
-extern s32 D_801D1A74;
-extern u32 *D_801D1B10;
-extern u32 * volatile D_801DDC40;
-extern u32 **D_801DDC44;
-extern u32 *D_801DDC88[];
+extern s32 fillColorG;
+extern u32 *paletteImage;
+extern s32 fillColorR;
+extern u32 *displayListBlock;
+extern u32 * volatile displayListTable;
+extern u32 **gTexTable;
+extern u32 *gHudImages[];
 extern u32 *D_801EA374;
-extern s32 D_801EA594;
+extern s32 menuScrollMode;
 
-s32 func_80012A80(s32 arg0, s32 arg1) {
+/* Loads one level's asset bundle (textures, palette, display lists) from the
+ * level's file list into the scratch buffer. Returns the bytes used. */
+s32 func_80012A80(s32 levelId, s32 variant) {
     char sp10[0x10];
     char sp20[0x10];
     char sp30[0x40];
@@ -48,14 +50,14 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
     u32 *dest;
     u32 *other;
     u32 *saved;
-    s32 variant;
+    s32 variant2;
     u32 **p;
     u8 *str;
     u8 *name;
     u8 c;
     s32 type;
 
-    variant = arg1;
+    variant2 = variant;
     count = 0;
     first = 0;
     state = 0;
@@ -64,25 +66,25 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
     D_80092CE0 = 0;
     D_80092720 = 0;
     D_80092510 = 0;
-    D_801D1A74 = 0;
-    D_801C53A0 = 0;
-    D_801C4A8C = 0;
-    D_801C22E4 = 0;
+    fillColorR = 0;
+    fillColorG = 0;
+    fillColorB = 0;
+    fixedDisplayListCount = 0;
     D_801BE148 = 0;
     D_80092354 = 0;
-    other = (u32 *)((D_801BE130 + 0x3F) & ~0x3F);
+    other = (u32 *)((sharedWorkBuffer + 0x3F) & ~0x3F);
     dest = (u32 *)(D_801C22E8 + 0x300);
-    D_801DDC44 = (u32 **)D_801C22E8;
-    D_801BE0F8 = (s16 *)(D_801C22E8 + 0x200);
+    gTexTable = (u32 **)D_801C22E8;
+    gClutTpageOffset = (s16 *)(D_801C22E8 + 0x200);
     for (i = 0; i < 0x80; i++) {
-        D_801DDC44[i] = 0;
-        D_801BE0F8[i] = -1;
+        gTexTable[i] = 0;
+        gClutTpageOffset[i] = -1;
         D_80092380[i] = 0;
-        D_80092518[i] = 0;
+        spriteImages[i] = 0;
     }
     i = 0;
     while (D_800845AC[i] != -1) {
-        if (D_800845AC[i] == arg0) {
+        if (D_800845AC[i] == levelId) {
             break;
         }
         i += 2;
@@ -90,17 +92,17 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
     if (D_800845AC[i] == -1) {
         return 0;
     }
-    arg1 *= 2;
+    variant *= 2;
     {
-        s32 t = arg1 + 1;
-        arg1 = t + i;
+        s32 t = variant + 1;
+        variant = t + i;
     }
     do {
         switch (state) {
         case 0:
-            str = (u8 *)D_800845AC[arg1];
-            state = -((arg0 == 0) & (variant == 0)) | 1;
-            if (arg0 >= 0x60) {
+            str = (u8 *)D_800845AC[variant];
+            state = -((levelId == 0) & (variant2 == 0)) | 1;
+            if (levelId >= 0x60) {
                 state = -1;
             }
             break;
@@ -109,7 +111,7 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
             state = -1;
             break;
         }
-        func_8000C204(sp10, str);
+        strcpy(sp10, str);
         for (; *str != 0; str++) {
         }
         str++;
@@ -132,7 +134,7 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
                 }
             } else if (c == 0xFF) {
                 str++;
-                func_8000C204(sp10, str);
+                strcpy(sp10, str);
                 while (*str++ != 0) {
                 }
             } else {
@@ -140,14 +142,14 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
                     str++;
                     name = str;
                 } else {
-                    func_8000C204(sp20, str);
-                    func_8000C204(sp30, sp10);
-                    func_8000C248(sp30, D_80082894);
-                    func_8000C248(sp30, sp20);
+                    strcpy(sp20, str);
+                    strcpy(sp30, sp10);
+                    strcat(sp30, D_80082894);
+                    strcat(sp30, sp20);
                     name = (u8 *)sp30;
                 }
                 do {
-                    len = func_8005D560(name, dest);
+                    len = loadFontFile(name, dest);
                 } while (0);
                 for (; *str != 0; str++) {
                 }
@@ -155,14 +157,14 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
                 type = *str++;
                 switch (type) {
                 default:
-                    D_801DDC44[type] = dest;
+                    gTexTable[type] = dest;
                     if (dest[1] >= 0x40 && dest[1] != 0xFFFFFFFF) {
                         D_80092380[type] = 0xFF;
                     } else {
                         if (first == 0) {
                             first = dest;
                         }
-                        D_801BE0F8[type] = D_80092354;
+                        gClutTpageOffset[type] = D_80092354;
                         if (type == 0xE) {
                             D_801C4A94 = D_80092354;
                             D_80092354 += 2;
@@ -200,37 +202,37 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
                     }
                     break;
                 case 0x20:
-                    D_801C55AC = dest;
+                    paletteImage = dest;
                     D_80092CE0 = ((u8 *)dest)[0x1F8] & 0xF8;
                     D_80092720 = (((u8 *)dest)[0x1F8] & 7) << 5;
                     D_80092720 += (((u8 *)dest)[0x1F9] & 0xC0) >> 3;
                     D_80092510 = (((u8 *)dest)[0x1F9] & 0x3E) << 2;
-                    D_801D1A74 = ((u8 *)dest)[0x1FA] & 0xF8;
-                    D_801C53A0 = (((u8 *)dest)[0x1FA] & 7) << 5;
-                    D_801C53A0 += (((u8 *)dest)[0x1FB] & 0xC0) >> 3;
-                    D_801C4A8C = (((u8 *)dest)[0x1FB] & 0x3E) << 2;
+                    fillColorR = ((u8 *)dest)[0x1FA] & 0xF8;
+                    fillColorG = (((u8 *)dest)[0x1FA] & 7) << 5;
+                    fillColorG += (((u8 *)dest)[0x1FB] & 0xC0) >> 3;
+                    fillColorB = (((u8 *)dest)[0x1FB] & 0x3E) << 2;
                     D_801BE148 = 1;
                     break;
                 case 0xFC:
-                    D_80092518[*str] = dest;
+                    spriteImages[*str] = dest;
                     str++;
                     break;
                 case 0xFD:
-                    D_801D1B10 = dest;
-                    len += func_800131EC(len);
-                    if (D_801EA594 == -1) {
+                    displayListBlock = dest;
+                    len += relocateDisplayListBlock(len);
+                    if (menuScrollMode == -1) {
                         len = 0;
                     } else {
-                        D_801EA594 = 1;
+                        menuScrollMode = 1;
                     }
                     break;
                 case 0xFE:
-                    D_801DDC88[count] = dest;
+                    gHudImages[count] = dest;
                     count++;
                     break;
                 case 0xFF:
-                    D_801DDC40 = dest;
-                    func_800132A4();
+                    displayListTable = dest;
+                    relocateDisplayListTable();
                     break;
                 }
                 len += 0x3F;
@@ -239,7 +241,7 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
             }
         } while (*str != 0);
     } while (state != -1);
-    p = D_801DDC44;
+    p = gTexTable;
     for (i = 0; i < 0x80; i++) {
         if (*p == 0) {
             *p = first;
@@ -250,13 +252,12 @@ s32 func_80012A80(s32 arg0, s32 arg1) {
         other = dest;
         dest = saved;
     }
-    if (arg0 == 0x11) {
-        D_801DDC44[0x14] = D_801DDC44[0x11];
+    if (levelId == 0x11) {
+        gTexTable[0x14] = gTexTable[0x11];
         D_80092380[0x14] = D_80092380[0x11];
-        D_801BE0F8[0x14] = D_801BE0F8[0x11];
+        gClutTpageOffset[0x14] = gClutTpageOffset[0x11];
     }
-    len = (s32)other - D_801BE130;
+    len = (s32)other - sharedWorkBuffer;
     D_8009930C = (u8 *)dest - D_801C22E8;
     return len;
 }
-

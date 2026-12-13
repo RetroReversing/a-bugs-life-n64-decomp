@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80067570 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E670 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -42,43 +42,43 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80079AC8(void *arg0, s32 arg1) {
-    s32 var_a1;
-    u8 temp_a3;
-    u8 temp_v0;
-    s32 var_a2;
-    void *temp_t0;
-    void *temp_v0_2;
-    void *temp_v1;
+/* Steps the actor's current segment timer; when a segment finishes, moves back to the previous segment and loads its per-segment values, otherwise returns defaultValue. */ s32 func_80079AC8(void *actor, s32 defaultValue) {
+    s32 result;
+    u8 segTimer;
+    u8 nextTimer;
+    s32 segIndex;
+    void *segSlot;
+    void *segEntry16;
+    void *segEntry;
     int temp;
-    s32 temp2;
+    s32 segIndexS32;
 
-    var_a1 = arg1;
-    var_a2 = (*(u8 *)((s8 *)arg0 + 0xDB)) - 1;
-    temp_t0 = arg0 + var_a2;
-    temp_a3 = (*(u8 *)((s8 *)temp_t0 + 0x120));
-    if ((temp_a3 & 0xFF) != 0xFF) {
+    result = defaultValue;
+    segIndex = (*(u8 *)((s8 *)actor + 0xDB)) - 1;
+    segSlot = actor + segIndex;
+    segTimer = (*(u8 *)((s8 *)segSlot + 0x120));
+    if ((segTimer & 0xFF) != 0xFF) {
         
-        temp_v0 = (temp_a3 - 1);
-        (*(u8 *)((s8 *)temp_t0 + 0x120)) = temp_v0;
-        if (!(temp_v0 & 0xFF)) {
-            (*(u8 *)((s8 *)arg0 + 0xDB)) = var_a2;
-            var_a2 = -1U;
+        nextTimer = (segTimer - 1);
+        (*(u8 *)((s8 *)segSlot + 0x120)) = nextTimer;
+        if (!(nextTimer & 0xFF)) {
+            (*(u8 *)((s8 *)actor + 0xDB)) = segIndex;
+            segIndex = -1U;
         }
     }
-    temp2 = (s32) var_a2;
-    if (temp2 >= 0) {
-        temp_v1 = (void *)((var_a2 * 4)); temp_v1 = (void *)((char *)temp_v1 + (s32)(arg0));
-        var_a1 = (*(s32 *)((s8 *)temp_v1 + 0xE0));
-        (*(s32 *)((s8 *)arg0 + 0x38)) = (s32) (*(s32 *)((s8 *)temp_v1 + 0xF0));
-        (*(s32 *)((s8 *)arg0 + 0x34)) = (s32) (*(s32 *)((s8 *)temp_v1 + 0x100));
-        (*(u8 *)((s8 *)arg0 + 0xBC)) = (u8) (*(u8 *)((s8 *)(arg0 + var_a2) + 0x124));
-        (*(f32 *)((s8 *)arg0 + 0x70)) = (f32) (*(f32 *)((s8 *)temp_v1 + 0x128));
-        temp_v0_2 = (void *)((var_a2 * 2)); temp_v0_2 = (void *)((char *)temp_v0_2 + (s32)(arg0));
-        (*(u16 *)((s8 *)arg0 + 0xA2)) = (u16) (*(u16 *)((s8 *)temp_v0_2 + 0x110));
-        (*(u16 *)((s8 *)arg0 + 0xA4)) = (u16) (*(u16 *)((s8 *)temp_v0_2 + 0x118));
-        (*(f32 *)((s8 *)arg0 + 0x24)) = (f32) ((*(f32 *)((s8 *)arg0 + 0x70)) * (*(f32 *)((s8 *)arg0 + 0x6C)));
+    segIndexS32 = (s32) segIndex;
+    if (segIndexS32 >= 0) {
+        segEntry = (void *)((segIndex * 4)); segEntry = (void *)((char *)segEntry + (s32)(actor));
+        result = (*(s32 *)((s8 *)segEntry + 0xE0));
+        (*(s32 *)((s8 *)actor + 0x38)) = (s32) (*(s32 *)((s8 *)segEntry + 0xF0));
+        (*(s32 *)((s8 *)actor + 0x34)) = (s32) (*(s32 *)((s8 *)segEntry + 0x100));
+        (*(u8 *)((s8 *)actor + 0xBC)) = (u8) (*(u8 *)((s8 *)(actor + segIndex) + 0x124));
+        (*(f32 *)((s8 *)actor + 0x70)) = (f32) (*(f32 *)((s8 *)segEntry + 0x128));
+        segEntry16 = (void *)((segIndex * 2)); segEntry16 = (void *)((char *)segEntry16 + (s32)(actor));
+        (*(u16 *)((s8 *)actor + 0xA2)) = (u16) (*(u16 *)((s8 *)segEntry16 + 0x110));
+        (*(u16 *)((s8 *)actor + 0xA4)) = (u16) (*(u16 *)((s8 *)segEntry16 + 0x118));
+        (*(f32 *)((s8 *)actor + 0x24)) = (f32) ((*(f32 *)((s8 *)actor + 0x70)) * (*(f32 *)((s8 *)actor + 0x6C)));
     }
-    return var_a1;
+    return result;
 }
 

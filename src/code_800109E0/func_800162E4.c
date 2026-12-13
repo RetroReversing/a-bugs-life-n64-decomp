@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80008FF4(s32);                             /* extern */
+s32 intSqrt(s32);                             /* extern */
 
-void func_800162E4(void *arg0, void *arg1) {
-    s16 temp_a0;
-    s16 temp_a0_2;
-    s16 temp_v0;
-    s16 temp_v0_3;
-    s16 temp_v0_4;
-    s16 temp_v1;
-    s32 temp_a1;
-    s32 temp_v0_2;
+/* Writes the unit direction of the s16 vector src (x, y, z) to dst in 4.12 fixed point, scaling each component by 4096 over the vector length; a zero component gives 0. */ void func_800162E4(void *src, void *dst) {
+    s16 z;
+    s16 xAgain;
+    s16 y;
+    s16 yAgain;
+    s16 zAgain;
+    s16 x;
+    s32 safeLen;
+    s32 len;
 
-    temp_v1 = (*(s16 *)((s8 *)arg0 + 0));
-    temp_v0 = (*(s16 *)((s8 *)arg0 + 2));
-    temp_a0 = (*(s16 *)((s8 *)arg0 + 4));
-    temp_v0_2 = func_80008FF4((temp_v1 * temp_v1) + (temp_v0 * temp_v0) + (temp_a0 * temp_a0));
-    temp_a0_2 = (*(s16 *)((s8 *)arg0 + 0));
-    temp_a1 = (temp_v0_2 == 0) + temp_v0_2;
-    if (temp_a0_2 != 0) {
-        (*(s16 *)((s8 *)arg1 + 0)) = (s16) ((s32) (temp_a0_2 << 0xC) / temp_a1);
+    x = (*(s16 *)((s8 *)src + 0));
+    y = (*(s16 *)((s8 *)src + 2));
+    z = (*(s16 *)((s8 *)src + 4));
+    len = intSqrt((x * x) + (y * y) + (z * z));
+    xAgain = (*(s16 *)((s8 *)src + 0));
+    safeLen = (len == 0) + len;
+    if (xAgain != 0) {
+        (*(s16 *)((s8 *)dst + 0)) = (s16) ((s32) (xAgain << 0xC) / safeLen);
     } else {
-        (*(s16 *)((s8 *)arg1 + 0)) = 0;
+        (*(s16 *)((s8 *)dst + 0)) = 0;
     }
-    do { temp_v0_3 = (*(s16 *)((s8 *)arg0 + 2));
-    if (temp_v0_3 != 0) {
-        (*(s16 *)((s8 *)arg1 + 2)) = (s16) ((s32) (temp_v0_3 << 0xC) / temp_a1);
+    do { yAgain = (*(s16 *)((s8 *)src + 2));
+    if (yAgain != 0) {
+        (*(s16 *)((s8 *)dst + 2)) = (s16) ((s32) (yAgain << 0xC) / safeLen);
     } else {
-        (*(s16 *)((s8 *)arg1 + 2)) = 0;
+        (*(s16 *)((s8 *)dst + 2)) = 0;
     }
-    temp_v0_4 = (*(s16 *)((s8 *)arg0 + 4)); } while (0);
-    if (temp_v0_4 != 0) {
-        (*(s16 *)((s8 *)arg1 + 4)) = (s16) ((s32) (temp_v0_4 << 0xC) / temp_a1);
+    zAgain = (*(s16 *)((s8 *)src + 4)); } while (0);
+    if (zAgain != 0) {
+        (*(s16 *)((s8 *)dst + 4)) = (s16) ((s32) (zAgain << 0xC) / safeLen);
         return;
     }
-    (*(s16 *)((s8 *)arg1 + 4)) = 0;
+    (*(s16 *)((s8 *)dst + 4)) = 0;
 }
 

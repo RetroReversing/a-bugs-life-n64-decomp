@@ -9,35 +9,36 @@ typedef union {
     struct { u8 b0, b1, b2, b; } b;
 } Reg;
 
-void func_800189D8();
-extern Reg D_801BE104;
+void consumeFontBits();
+extern Reg fontSrcPtr;
 extern Reg D_801BE10C;
 extern Reg D_801BE11C;
-extern Reg D_801BE120;
+extern Reg fontBitCount;
 extern Reg D_801BE134;
 extern Reg D_801BE554;
 extern Reg D_801BE560;
 extern Reg D_801BE564;
 extern Reg D_801BE910;
-extern Reg D_801BE914;
+extern Reg fontBitBuf;
 extern Reg D_801BEB1C;
 
-#define A0r D_801BE104
+#define A0r fontSrcPtr
 #define A1r D_801BE10C
 #define BITS D_801BE11C
-#define LEN D_801BE120
+#define LEN fontBitCount
 #define CODE D_801BE134
 #define CNT D_801BE554
 #define IDX D_801BE560
 #define SP D_801BE564
 #define D0 D_801BE910
-#define D1 D_801BE914
+#define D1 fontBitBuf
 #define TMP D_801BEB1C
 
+/* Builds the Huffman decode table: reads the code lengths through consumeFontBits, assigns canonical codes by length, and writes each entry through the output pointer A0r. */
 void huffman_build_table(void) {
     BITS.l = 0x1F;
     LEN.l = 5;
-    func_800189D8();
+    consumeFontBits();
     BITS.w.w = BITS.w.w - 1;
     if ((s16)BITS.w.w >= 0) {
         CODE.w.w = BITS.w.w;
@@ -47,7 +48,7 @@ void huffman_build_table(void) {
     loop_read:
         BITS.l = 0xF;
         LEN.l = 4;
-        func_800189D8();
+        consumeFontBits();
         *A1r.p++ = BITS.b.b;
         if ((s16)--CODE.w.w != -1) goto loop_read;
         BITS.l = 0x80000000;
@@ -96,4 +97,3 @@ void huffman_build_table(void) {
         SP.p += 0x10;
     }
 }
-

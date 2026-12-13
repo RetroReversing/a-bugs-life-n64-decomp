@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001902C(s32, s32);                /* extern */
-s32 func_8002D058(s32, s32, s32, s32, s32); /* extern */
+s32 playSoundEvent(s32, s32);                /* extern */
+s32 spawnEffect(s32, s32, s32, s32, s32); /* extern */
 extern u8 D_801BE0CA[];
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 
 int abs(int);
 typedef struct {
@@ -48,14 +48,14 @@ typedef struct {
     u8 m1;
 } Rec_func_80026C10_temp_v1;
 
-s32 func_80026C10(void *arg0) {
+/* Updates an actor's lean from its horizontal and vertical velocity and eases it back toward level; on first use it seeds the position from a table and spawns a random puff effect. */ /* Updates an actor's lean from its horizontal and vertical velocity, eases the lean back toward level, and spawns a dust effect on the first frame of a landing. */ s32 func_80026C10(void *arg0) {
   int __repair_call_argument;
-    s16 temp_a0;
-    s32 var_v0;
-    s32 var_v1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
+    s16 velX;
+    s32 absVelY;
+    s32 absVelX;
+    s32 lean;
+    s32 leanStep;
+    s32 leanDecay;
     s32 temp_v1_2;
     s32 temp_v1_3;
     void *temp_s0;
@@ -65,7 +65,7 @@ s32 func_80026C10(void *arg0) {
     temp = (((Rec_func_80026C10_arg0 *) arg0)->m4);
     temp_s0 = temp;
     if ((((Rec_func_80026C10_arg0 *) arg0)->m0) == 0) {
-        func_8001902C(7, temp_s0 + 4);
+        playSoundEvent(7, temp_s0 + 4);
     }
     if ((((Rec_func_80026C10_temp_s0 *) temp_s0)->m48) == 0) {
         (((Rec_func_80026C10_temp_s0 *) temp_s0)->m4) = (s32) ((*(s32 *)((s8 *)(((Rec_func_80026C10_temp_s0 *) temp_s0)->m80) + 0)) << 5);
@@ -73,21 +73,21 @@ s32 func_80026C10(void *arg0) {
         (((Rec_func_80026C10_temp_s0 *) temp_s0)->mC) = (s32) ((*(s32 *)((s8 *)(((Rec_func_80026C10_temp_s0 *) temp_s0)->m80) + 8)) << 5);
         if (D_801BE0CA[0] == 0) {
             {
-                u8 a = *D_801BE0DC++;
-                u8 b = *D_801BE0DC++;
-                func_8002D058((((Rec_func_80026C10_temp_s0 *) temp_s0)->m4) + ((a - 0x80) << 6), (((Rec_func_80026C10_temp_s0 *) temp_s0)->m8) - 0x3200, (((Rec_func_80026C10_temp_s0 *) temp_s0)->mC) + ((b - 0x80) << 6), 0x59, 1);
+                u8 a = *effectRandPtr++;
+                u8 b = *effectRandPtr++;
+                spawnEffect((((Rec_func_80026C10_temp_s0 *) temp_s0)->m4) + ((a - 0x80) << 6), (((Rec_func_80026C10_temp_s0 *) temp_s0)->m8) - 0x3200, (((Rec_func_80026C10_temp_s0 *) temp_s0)->mC) + ((b - 0x80) << 6), 0x59, 1);
             }
         }
     }
-    temp_a0 = (((Rec_func_80026C10_arg0 *) arg0)->m8);
-    var_v0 = (((Rec_func_80026C10_arg0 *) arg0)->mA);
-    var_v1 = abs(temp_a0);
-    __repair_call_argument = var_v0;
+    velX = (((Rec_func_80026C10_arg0 *) arg0)->m8);
+    absVelY = (((Rec_func_80026C10_arg0 *) arg0)->mA);
+    absVelX = abs(velX);
+    __repair_call_argument = absVelY;
     do {
-      var_v0 = abs(__repair_call_argument);
+      absVelY = abs(__repair_call_argument);
     } while (0);
-    if (var_v0 < var_v1) {
-        if (temp_a0 <= 0) {
+    if (absVelY < absVelX) {
+        if (velX <= 0) {
             temp_v1_2 = (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18);
             if (temp_v1_2 < 0x80) {
                 (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = (s32) (temp_v1_2 + 8);
@@ -103,20 +103,20 @@ block_14:
             }
         }
     } else {
-        temp_v0 = (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18);
-        if (temp_v0 < 0) {
-            temp_v0_2 = temp_v0 + 0x10;
-            (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = temp_v0_2;
-            if (temp_v0_2 > 0) {
+        lean = (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18);
+        if (lean < 0) {
+            leanStep = lean + 0x10;
+            (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = leanStep;
+            if (leanStep > 0) {
                 (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = 0;
                 goto block_19;
             }
         } else {
 block_19:
             if ((((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) > 0) {
-                temp_v0_3 = (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) - 0x10;
-                (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = temp_v0_3;
-                if (temp_v0_3 < 0) {
+                leanDecay = (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) - 0x10;
+                (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = leanDecay;
+                if (leanDecay < 0) {
                     (((Rec_func_80026C10_temp_s0 *) temp_s0)->m18) = 0;
                 }
             }

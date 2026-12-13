@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guMtxCatF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatF in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -3431,16 +3431,16 @@ extern float	__libm_qnan_f;
 
 void guMtxXFMF(float mf[4][4], float x, float y, float z, float *ox, float *oy, float *oz);
 
-void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
+/* Multiplies two 4x4 float matrices (result = lhs * rhs), accumulating in a temporary so result may alias an input. */ void guMtxCatF(float lhs[4][4], float rhs[4][4], float result[4][4])
 {
-    int	i, j, k;
-    float	temp[4][4];
+    int i, j, k;
+    float product[4][4];
 
     for (i=0; i<4; i++) {
         for (j=0; j<4; j++) {
-        temp[i][j] = 0.0;
+        product[i][j] = 0.0;
         for (k=0; k<4; k++) {
-            temp[i][j] += mf[i][k] * nf[k][j];
+            product[i][j] += lhs[i][k] * rhs[k][j];
         }
         }
     }
@@ -3448,7 +3448,7 @@ void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
      
     for (i=0; i<4; i++) {
         for (j=0; j<4; j++) {
-        res[i][j] = temp[i][j];
+        result[i][j] = product[i][j];
         }
     }
 }

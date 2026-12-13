@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8003FAF8 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B226C in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __allocParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocParam in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,19 +17,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8008D7E0;
+extern void *synthDriverPtr;
 
-M2C_UNK *__allocParam(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+/* Pops the first entry off the synth driver's free parameter list (at +0x2C) and returns it, or NULL if the list is empty. */ M2C_UNK *__allocParam(void) {
+    M2C_UNK *freeHead;
+    M2C_UNK *param;
 
-    temp_v0 = M2C_FIELD(D_8008D7E0, M2C_UNK **, 0x2C);
-    var_v1 = NULL;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0;
-        M2C_FIELD(D_8008D7E0, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;
-        *var_v1 = NULL;
+    freeHead = M2C_FIELD(synthDriverPtr, M2C_UNK **, 0x2C);
+    param = NULL;
+    if (freeHead != NULL) {
+        param = freeHead;
+        M2C_FIELD(synthDriverPtr, M2C_UNK **, 0x2C) = (M2C_UNK *) *param;
+        *param = NULL;
     }
-    return var_v1;
+    return param;
 }
 

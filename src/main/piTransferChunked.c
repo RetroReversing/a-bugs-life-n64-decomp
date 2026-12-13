@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80070018 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in piTransferChunked in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -21,47 +21,47 @@ M2C_UNK osRestoreInt(s32);                         /* extern */
 M2C_UNK piCopyBuffer(M2C_UNK, s32, u32);           /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
-/* Sends size bytes from src through the PI buffer to device in chunks of at most 0x8000 bytes; returns the total bytes the device accepted. Saves a state word from osDisableInt and restores it at the end. */ /* Sends size bytes from src through the PI buffer to device in chunks of at most 0x8000 bytes, with interrupts saved and restored around the transfer; returns the total bytes transferred. */ s32 piTransferChunked(s32 device, s32 src, u32 size) {
-    s32 savedState;
-    s32 transferred;
-    s32 total;
-    s32 cursor;
-    u32 chunk;
-    u32 remaining;
+/* Sends size bytes from src to device through the PI buffer in chunks of at most 0x8000 bytes, with interrupts disabled around the transfer; returns the total bytes sent. */ /* Sends size bytes from src through the PI buffer to device in chunks of at most 0x8000 bytes; returns the total bytes the device accepted. Saves a state word from osDisableInt and restores it at the end. */ /* Sends size bytes from src through the PI buffer to device in chunks of at most 0x8000 bytes, with interrupts saved and restored around the transfer; returns the total bytes transferred. */ s32 piTransferChunked(s32 device, s32 src, u32 size) {
+    s32 savedInt;
+    s32 sent;
+    s32 totalSent;
+    s32 srcPtr;
+    u32 chunkSize;
+    u32 bytesLeft;
 
-    cursor = src;
-    remaining = size;
+    srcPtr = src;
+    bytesLeft = size;
     
-    savedState = osDisableInt(); total = 0;
-    if (remaining != 0) {
+    savedInt = osDisableInt(); totalSent = 0;
+    if (bytesLeft != 0) {
         for (;;) {
-            chunk = remaining;
-            if (remaining > 0x8000U) {
-                do { chunk = 0x8000; } while (0);
+            chunkSize = bytesLeft;
+            if (bytesLeft > 0x8000U) {
+                do { chunkSize = 0x8000; } while (0);
             }
-            piCopyBuffer(0xB1FF0000, cursor, chunk);
-            do { do { transferred = issueDiskCommand(0x606, device, chunk, 0); } while (0); } while (0);
-            if (transferred == 0) {
+            piCopyBuffer(0xB1FF0000, srcPtr, chunkSize);
+            do { do { sent = issueDiskCommand(0x606, device, chunkSize, 0); } while (0); } while (0);
+            if (sent == 0) {
                 break;
             }
             loop_goto_1:
             {
- cursor += transferred;
+ srcPtr += sent;
             }
             if (0)
             {
                 goto loop_goto_1;
             }
-            do { remaining -= transferred; } while (0);
-            do { total += transferred; } while (0);
-            if (remaining == 0) {
+            do { bytesLeft -= sent; } while (0);
+            do { totalSent += sent; } while (0);
+            if (bytesLeft == 0) {
                 goto block_6;
             }
         }
     } else {
 block_6:
-        osRestoreInt(savedState);
+        osRestoreInt(savedInt);
     }
-    return total;
+    return totalSent;
 }
 

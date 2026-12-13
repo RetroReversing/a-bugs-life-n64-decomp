@@ -16,55 +16,55 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* Draft from identical target func_80000400_raw_slot_14, retargeted and judged independently. */
+/* Draft from identical target resetSpriteSlotTable3, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8000ECEC();
-extern void *D_801C46A0;
+s32 finishTextureSlots();
+extern void *spriteInfoTable;
 extern s32 D_801C489C;
 extern char D_80000B94[];
 
-void func_80000400_raw_slot_06(void) {
-    char *var_v0;
-    s32 var_a1;
-    void **var_a0;
-    void **var_a3;
-    void *temp_t0;
-    void *temp_v1;
-    void *var_a2;
+/* Clears the 128-entry slot table, copies one sprite table row into spriteInfoTable, and resets the flag fields of every sprite info entry. */ void func_80000400_raw_slot_06(void) {
+    char *clearPtr;
+    s32 count;
+    void **slot;
+    void **dstRow;
+    void *srcRowEnd;
+    void *spriteInfo;
+    void *srcRow;
 
-    /*__repair_loop_weight*/do { var_a1 = 0x7F; } while (0);
-    var_v0 = &D_801C489C;
+    /*__repair_loop_weight*/do { count = 0x7F; } while (0);
+    clearPtr = &D_801C489C;
     do {
-        *(s32 *)var_v0 = 0;
-        do { var_a1 -= 1; } while (0);
-        var_v0 -= 4;
-    } while (var_a1 >= 0);
-    var_a3 = &D_801C46A0;
-    var_a2 = ((s8 *)D_80000B94 + 0x1AC);
-    temp_t0 = var_a2 + 0xC0;
+        *(s32 *)clearPtr = 0;
+        do { count -= 1; } while (0);
+        clearPtr -= 4;
+    } while (count >= 0);
+    dstRow = &spriteInfoTable;
+    srcRow = ((s8 *)D_80000B94 + 0x1AC);
+    srcRowEnd = srcRow + 0xC0;
     __repair_rows: {
-        M2C_FIELD(var_a3, s32 **, 0) = M2C_FIELD(var_a2, s32 **, 0);
-        M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, const s32 *, 4);
-        M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2, const s32 *, 8);
-        M2C_FIELD(var_a3, s32 *, 0xC) = (s32) M2C_FIELD(var_a2, const s32 *, 0xC);
-        do { var_a2 += 0x10; } while (0);
-        do { var_a3 += 4; } while (0);
+        M2C_FIELD(dstRow, s32 **, 0) = M2C_FIELD(srcRow, s32 **, 0);
+        M2C_FIELD(dstRow, s32 *, 4) = (s32) M2C_FIELD(srcRow, const s32 *, 4);
+        M2C_FIELD(dstRow, s32 *, 8) = (s32) M2C_FIELD(srcRow, const s32 *, 8);
+        M2C_FIELD(dstRow, s32 *, 0xC) = (s32) M2C_FIELD(srcRow, const s32 *, 0xC);
+        do { srcRow += 0x10; } while (0);
+        do { dstRow += 4; } while (0);
     }
-if (var_a2 != temp_t0) goto __repair_rows;
-    M2C_FIELD(var_a3, s32 **, 0) = M2C_FIELD(var_a2, s32 **, 0);
-    M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, const s32 *, 4);
-    do { var_a1 = 0; } while (0);
-    var_a0 = &D_801C46A0;
+if (srcRow != srcRowEnd) goto __repair_rows;
+    M2C_FIELD(dstRow, s32 **, 0) = M2C_FIELD(srcRow, s32 **, 0);
+    M2C_FIELD(dstRow, s32 *, 4) = (s32) M2C_FIELD(srcRow, const s32 *, 4);
+    do { count = 0; } while (0);
+    slot = &spriteInfoTable;
     do {
-        temp_v1 = *var_a0;
-        do { var_a1 += 1; } while (0);
-        if (temp_v1 != NULL) {
-            M2C_FIELD(temp_v1, u16 *, 4) = (u16) M2C_FIELD(temp_v1, const u16 *, 0);
-            M2C_FIELD(*var_a0, s16 *, 6) = 0;
+        spriteInfo = *slot;
+        do { count += 1; } while (0);
+        if (spriteInfo != NULL) {
+            M2C_FIELD(spriteInfo, u16 *, 4) = (u16) M2C_FIELD(spriteInfo, const u16 *, 0);
+            M2C_FIELD(*slot, s16 *, 6) = 0;
         }
-        do { var_a0 += 1; } while (0);
-    } while (var_a1 < 0x80);
-    func_8000ECEC(var_a0, var_a1, var_a2, var_a3);
+        do { slot += 1; } while (0);
+    } while (count < 0x80);
+    finishTextureSlots(slot, count, srcRow, dstRow);
 }
 

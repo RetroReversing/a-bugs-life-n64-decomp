@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80068CBC in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008EC08 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -35,16 +35,16 @@
 /* identical to func_8005FB8C in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006DD6C in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090D28 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-void func_80081B78(u8 *arg0, u8 *arg1, s32 arg2) {
-    if (arg1 < arg0) {
-        arg0 += arg2;
-        arg1 += arg2;
-        while (--arg2 != -1) {
-            *--arg0 = *--arg1;
+/* Copies size bytes from src to dst, going backwards when the regions overlap with dst after src. */ void func_80081B78(u8 *dst, u8 *src, s32 size) {
+    if (src < dst) {
+        dst += size;
+        src += size;
+        while (--size != -1) {
+            *--dst = *--src;
         }
     } else {
-        while (--arg2 != -1) {
-            *arg0++ = *arg1++;
+        while (--size != -1) {
+            *dst++ = *src++;
         }
     }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80091080 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in dmaCacheGet in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -28,19 +28,19 @@ typedef struct DmaBlock {
 } DmaBlock;
 
 extern u32 D_801D8780;
-extern DmaBlock *D_80091980;
-extern DmaBlock *D_80091984;
-extern OSIoMesg *D_8009198C;
-extern u32 D_80091994;
-extern s32 D_80091998;
-extern OSMesgQueue D_8009199C;
+extern DmaBlock *dmaCacheListHead;
+extern DmaBlock *dmaFreeBlockList;
+extern OSIoMesg *dmaBufPool;
+extern u32 dmaBufSize;
+extern s32 dmaPendingCount;
+extern OSMesgQueue dmaDoneMesgQueue;
 extern OSPiHandle *D_800919B4;
 extern OSPiHandle *D_801EA584;
 
 /* Returns the cache block that holds the ROM range starting at addr. If the
  * range is not cached, takes a free block, queues a DMA for it and returns it.
  * Addresses in the 0xFF000000 range come from the 64DD device. */
-DmaBlock *dmaCacheGet(u32 addr, s32 len) {
+/* Returns the cache block that holds the ROM range starting at addr. If the range is not cached, takes a free block, queues a DMA for it and returns it. Addresses in the 0xFF000000 range come from the 64DD device. */ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
     OSPiHandle *handle;
     DmaBlock *n;
     DmaBlock *prev;
@@ -60,20 +60,20 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
     }
     end = addr + len;
     prev = 0;
-    for (n = D_80091980; n != 0; n = n->next) {
+    for (n = dmaCacheListHead; n != 0; n = n->next) {
         if (addr < n->addr) {
             break;
         }
-        if (n->addr + D_80091994 >= end) {
+        if (n->addr + dmaBufSize >= end) {
             return n;
         }
         prev = n;
     }
-    freeBlock = D_80091984;
+    freeBlock = dmaFreeBlockList;
     if (freeBlock == 0) {
-        return D_80091980;
+        return dmaCacheListHead;
     }
-    D_80091984 = freeBlock->next;
+    dmaFreeBlockList = freeBlock->next;
     if (prev != 0) {
         freeBlock->next = prev->next;
         if (freeBlock->next != 0) {
@@ -83,20 +83,20 @@ DmaBlock *dmaCacheGet(u32 addr, s32 len) {
         prev->next = freeBlock;
     } else {
         freeBlock->prev = 0;
-        freeBlock->next = D_80091980;
-        if (D_80091980 != 0) {
-            D_80091980->prev = freeBlock;
+        freeBlock->next = dmaCacheListHead;
+        if (dmaCacheListHead != 0) {
+            dmaCacheListHead->prev = freeBlock;
         }
-        D_80091980 = freeBlock;
+        dmaCacheListHead = freeBlock;
     }
     freeBlock->addr = addr & ~1;
     freeBlock->state = 2;
-    msg = &D_8009198C[D_80091998++];
+    msg = &dmaBufPool[dmaPendingCount++];
     msg->hdr.pri = 0;
-    msg->hdr.retQueue = &D_8009199C;
+    msg->hdr.retQueue = &dmaDoneMesgQueue;
     msg->dramAddr = freeBlock->buf;
     msg->devAddr = freeBlock->addr;
-    msg->size = D_80091994;
+    msg->size = dmaBufSize;
     osEPiStartDma(handle, msg, 0);
     return freeBlock;
 }

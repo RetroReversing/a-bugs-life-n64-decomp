@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,20 +19,20 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { u16 f0; u8 pad[14]; } Slot_801BE156;
-extern Slot_801BE156 D_801BE156[];
-extern s32 *D_801BE5E8;
+extern Slot_801BE156 slotBaseRows[];
+extern s32 *objSlotTable;
 
-void func_800482D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *temp_v1;
-    void *temp_t1;
+/* Copies the base row value and three parameters into the slot object for slotIndex, if that slot is loaded. */ void func_800482D0(s32 slotIndex, s32 slotPtr, s32 param2, s32 param3) {
+    s32 *slotEntry;
+    void *slotObj;
 
-    temp_v1 = (s32 *) (arg0 * 4 + (s32) D_801BE5E8);
-    temp_t1 = M2C_FIELD(temp_v1, M2C_UNK **, 4);
-    if ((temp_t1 != NULL) && (*D_801BE5E8 >= arg0)) {
-        M2C_FIELD(temp_t1, u16 *, 0xE) = (u16) D_801BE156[arg0].f0;
-        *M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 4), s32 **, 0x10) = arg1;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 4), s32 **, 0x10), s32 *, 4) = arg2;
-        M2C_FIELD(M2C_FIELD(M2C_FIELD(temp_v1, M2C_UNK **, 4), s32 **, 0x10), s32 *, 8) = arg3;
+    slotEntry = (s32 *) (slotIndex * 4 + (s32) objSlotTable);
+    slotObj = M2C_FIELD(slotEntry, M2C_UNK **, 4);
+    if ((slotObj != NULL) && (*objSlotTable >= slotIndex)) {
+        M2C_FIELD(slotObj, u16 *, 0xE) = (u16) slotBaseRows[slotIndex].f0;
+        *M2C_FIELD(M2C_FIELD(slotEntry, M2C_UNK **, 4), s32 **, 0x10) = slotPtr;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(slotEntry, M2C_UNK **, 4), s32 **, 0x10), s32 *, 4) = param2;
+        M2C_FIELD(M2C_FIELD(M2C_FIELD(slotEntry, M2C_UNK **, 4), s32 **, 0x10), s32 *, 8) = param3;
     }
 }
 

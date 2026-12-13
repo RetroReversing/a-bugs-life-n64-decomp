@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -11,18 +11,18 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
+extern Gfx *gfxDlCursor;
 
-void func_8000B4FC(void) {
+/* Appends the default RDP setup commands (other-mode words and the combiner mux) to the display list at gfxDlCursor. */ void func_8000B4FC(void) {
     void *temp_v0;
 
-    gRawWords(D_801BE558++, 0xB7000000, 0x207);
-    gRawWords(D_801BE558++, 0xBC000404, 2);
-    gRawWords(D_801BE558++, 0xBC000C04, 2);
-    gRawWords(D_801BE558++, 0xBC001404, 0xFFFE);
-    gRawWords(D_801BE558++, 0xBC001C04, 0xFFFE);
-    gRawWords(D_801BE558++, 0xB9000002, 1);
-    gRawWords(D_801BE558++, 0xB900031D, 0x0F0A7038);
-    gDPSetCombine(D_801BE558++, 0x127e24, -0xC07);
+    gRawWords(gfxDlCursor++, 0xB7000000, 0x207);
+    gRawWords(gfxDlCursor++, 0xBC000404, 2);
+    gRawWords(gfxDlCursor++, 0xBC000C04, 2);
+    gRawWords(gfxDlCursor++, 0xBC001404, 0xFFFE);
+    gRawWords(gfxDlCursor++, 0xBC001C04, 0xFFFE);
+    gRawWords(gfxDlCursor++, 0xB9000002, 1);
+    gRawWords(gfxDlCursor++, 0xB900031D, 0x0F0A7038);
+    gDPSetCombine(gfxDlCursor++, 0x127e24, -0xC07);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_800901B0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FEE78 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -20,26 +20,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8008DD14;
+extern void *delayFxPresetList;
 
-s32 func_80082458(void) {
-    void **__base_D_80083A54;
-    s32 temp_v1;
-    s32 var_a1;
-    void **var_a0;
+/* Returns the largest first word among the NULL-terminated delay-effect presets in delayFxPresetList. */ s32 func_80082458(void) {
+    void **table;
+    s32 value;
+    s32 maxValue;
+    void **entry;
 
-    var_a1 = 0;
-    __base_D_80083A54 = &D_8008DD14;
-    if ((*__base_D_80083A54) != NULL) {
-        var_a0 = __base_D_80083A54;
+    maxValue = 0;
+    table = &delayFxPresetList;
+    if ((*table) != NULL) {
+        entry = table;
         do {
-            temp_v1 = M2C_FIELD(*var_a0, s32 *, 0);
-            if (var_a1 < temp_v1) {
-                var_a1 = temp_v1;
+            value = M2C_FIELD(*entry, s32 *, 0);
+            if (maxValue < value) {
+                maxValue = value;
             }
-            var_a0 += 1;
-        } while (*var_a0 != NULL);
+            entry += 1;
+        } while (*entry != NULL);
     }
-    return var_a1;
+    return maxValue;
 }
 

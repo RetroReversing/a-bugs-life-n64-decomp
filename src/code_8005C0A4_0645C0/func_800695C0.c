@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_801D2374[];
-extern struct { s16 value; } D_801E1A24;
+extern struct { s16 value; } currentRowIndex;
 
-void func_800695C0(void) {
-    if (D_801E1A24.value != 0) {
+/* If a row is tracked (1-based index), sets the first s16 of its 0x344-byte record to -60 and clears the tracked index. */ void func_800695C0(void) {
+    if (currentRowIndex.value != 0) {
         s16 *temp;
-        temp = (s16 *)(D_801D2374 + ((D_801E1A24.value - 1) * 0x344));
+        temp = (s16 *)(D_801D2374 + ((currentRowIndex.value - 1) * 0x344));
         *temp = -0x3C;
-        D_801E1A24.value = 0;
+        currentRowIndex.value = 0;
     }
 }
 

@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800695C0();
-extern char D_801DDE90[];
+s32 clearTrackedRow();
+extern char activeObjectPool[];
 extern struct { s32 value; } D_801E19F4;
 extern s16 D_801E1A12;
 extern s8 D_801E1A3B;
 
-void func_8001E0E0(void) {
-    void *temp_v0;
-    char *temp;
+/* If a tracked object is set, clears its 0x1C/0x20/0x24 fields and flag bit 0x40 at 0x5C, then calls clearTrackedRow and resets the tracking globals. */ void func_8001E0E0(void) {
+    void *obj;
+    char *objPtr;
 
     loop_goto_1:
     {
  if (D_801E19F4.value > 0) {
-        temp = D_801E19F4.value + D_801DDE90;
-        temp_v0 = temp;
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x24) = 0;
-        M2C_FIELD(temp_v0, u16 *, 0x5C) &= 0xFFBF;
+        objPtr = D_801E19F4.value + activeObjectPool;
+        obj = objPtr;
+        M2C_FIELD(obj, s32 *, 0x1C) = 0;
+        M2C_FIELD(obj, s32 *, 0x20) = 0;
+        M2C_FIELD(obj, s32 *, 0x24) = 0;
+        M2C_FIELD(obj, u16 *, 0x5C) &= 0xFFBF;
     }
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    func_800695C0();
+    clearTrackedRow();
     D_801E1A12 = 0;
     D_801E19F4.value = 0;
     D_801E1A3B = 0;

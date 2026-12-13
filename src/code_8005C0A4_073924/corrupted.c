@@ -1,12 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to func_8003D1D4 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800555B8 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to pfsCountInodePageCopies in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
 	int		status;
 	void	*queue;
@@ -46,10 +39,10 @@ typedef struct
 
 s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
-/* Looks up fpage (an inode page reference) in the inode cache of the pack. Loads
-   the bank's inode table into the cache when needed, counts how many inode entries
-   in the cached banks point at fpage, and returns 2 once it has found two copies. */
-/* Looks up an inode page in the pack's inode cache, loading banks as needed, and returns 2 once it finds two copies. */ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Looks up an inode page reference in the pack's inode cache, loading banks as
+ * needed. Counts the inode entries that point at fpage and returns 2 once two
+ * copies are found. */
+s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache) {
     int inode_index;
     int map_index;
     int hits;

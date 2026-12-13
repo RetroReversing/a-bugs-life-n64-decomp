@@ -1,56 +1,56 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-s32 func_8002D058(s32, s32, s32, s32, s32);
-s32 func_8003801C(s32, s32, s32, s32, s32, s32, s32, s32);
-extern s16 D_800881A0[];
-extern s32 D_8009916C;
+s32 spawnEffect(s32, s32, s32, s32, s32);
+s32 queueSpriteQuadWhite(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s16 sinTable[];
+extern s32 animFrameStep;
 extern u8 D_801BE0CE;
-extern u8 *D_801BE0DC;
-extern s32 D_801D8B68;
+extern u8 *effectRandPtr;
+extern s32 playerPos;
 extern s32 D_801D8B6C;
 extern s32 D_801D8B70;
 extern s32 D_801DCFD8;
-extern s16 D_801EA590;
+extern s16 gGroundShadowCount;
 typedef struct { s32 x, y, z, w; } Ent_A170;
-extern Ent_A170 D_801EB5A0[];
+extern Ent_A170 gGroundShadows[];
 typedef struct { s32 x, y, z, w, angle; } Obj_A170;
 
-void func_8001A170(Obj_A170 *obj, s32 arg1, s32 arg2) {
+/* Updates a rising smoke/effect object: while the playerPosX is within range it spawns sparks and drifts upward, otherwise it deactivates the object by setting x to 0x80000000. */ void func_8001A170(Obj_A170 *obj, s32 spriteType, s32 fadeAmount) {
     s32 dx, dy, dz;
     s32 b0, b1, b2;
-    s16 d;
-    s32 i;
+    s16 riseStep;
+    s32 listIdx;
 
-    dx = (D_801D8B68 - obj->x) >> 8;
+    dx = (playerPos - obj->x) >> 8;
     dy = (D_801D8B6C - obj->y) >> 8;
     dz = (D_801D8B70 - obj->z) >> 8;
     if (dx * dx + dy * dy + dz * dz < 0x4C900) {
-        if (arg2 != 0) {
-            arg2 = 0x60;
+        if (fadeAmount != 0) {
+            fadeAmount = 0x60;
         }
-        if (D_801DCFD8 == D_8009916C - 1) {
-            func_8003801C(obj->x, obj->y - 0x1A00, obj->z, 0xC0, 0xC0, arg1, 0x60 - arg2, 0);
-            if (D_801EA590 < 0x2F) {
-                i = D_801EA590;
-                D_801EB5A0[i].x = obj->x;
-                D_801EB5A0[i].y = obj->w;
-                D_801EB5A0[i].z = obj->z;
-                D_801EB5A0[i].w = 0xBD;
-                D_801EA590++;
+        if (D_801DCFD8 == animFrameStep - 1) {
+            queueSpriteQuadWhite(obj->x, obj->y - 0x1A00, obj->z, 0xC0, 0xC0, spriteType, 0x60 - fadeAmount, 0);
+            if (gGroundShadowCount < 0x2F) {
+                listIdx = gGroundShadowCount;
+                gGroundShadows[listIdx].x = obj->x;
+                gGroundShadows[listIdx].y = obj->w;
+                gGroundShadows[listIdx].z = obj->z;
+                gGroundShadows[listIdx].w = 0xBD;
+                gGroundShadowCount++;
             }
         }
         if (D_801BE0CE == 0) {
-            b0 = obj->x + ((*D_801BE0DC++ - 0x80) << 5);
-            b1 = obj->y + ((*D_801BE0DC++ - 0x80) << 5) - 0x1A00;
-            b2 = obj->z + ((*D_801BE0DC++ - 0x80) << 5);
-            func_8002D058(b0, b1, b2, 0x37, 0xE);
+            b0 = obj->x + ((*effectRandPtr++ - 0x80) << 5);
+            b1 = obj->y + ((*effectRandPtr++ - 0x80) << 5) - 0x1A00;
+            b2 = obj->z + ((*effectRandPtr++ - 0x80) << 5);
+            spawnEffect(b0, b1, b2, 0x37, 0xE);
         }
         if ((u32) (obj->angle - 0x800) > 0x800) {
-            d = D_800881A0[obj->angle & 0xFFF] >> 3;
-            obj->y -= d / 2;
+            riseStep = sinTable[obj->angle & 0xFFF] >> 3;
+            obj->y -= riseStep / 2;
         } else {
-            d = D_800881A0[obj->angle & 0xFFF] >> 5;
-            obj->y -= d / 2;
+            riseStep = sinTable[obj->angle & 0xFFF] >> 5;
+            obj->y -= riseStep / 2;
         }
         if (obj->angle < 0x1400) {
             obj->angle += 0x20;

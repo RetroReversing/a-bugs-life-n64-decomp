@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, s32, s32);     /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
+M2C_UNK spawnEffect(s32, s32, s32, s32, s32);     /* extern */
 
-void func_8002BCD8(void *arg0) {
-    s32 temp_a3;
-    s32 var_s0;
+/* Spawns five effects at the object's position, alternating templates 0x2E and 0x2F, then plays sound 5. */ void func_8002BCD8(void *obj) {
+    s32 templateOffset;
+    s32 i;
 
-    var_s0 = 0;
+    i = 0;
     do {
-        temp_a3 = var_s0 & 1;
-        var_s0 += 1;
-        func_8002D058(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), temp_a3 | 0x2E, 2);
-    } while (var_s0 < 5);
-    func_8001902C(5, arg0);
+        templateOffset = i & 1;
+        i += 1;
+        spawnEffect(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8), templateOffset | 0x2E, 2);
+    } while (i < 5);
+    playSoundEvent(5, obj);
 }
 

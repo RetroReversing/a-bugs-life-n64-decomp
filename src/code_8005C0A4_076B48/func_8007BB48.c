@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8008CEC0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003CF80 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -45,24 +45,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007BB48(void *arg0) {
-    u16 temp_v1;
+/* Sets the channel target value from its base and bend (or a clamped fallback when 0x9A is 0x7FFF), marks it dirty, and copies two channel bytes into the output slots. */ void func_8007BB48(void *chan) {
+    u16 bend;
 
-    if ((*(u16 *)((s8 *)arg0 + 0x9A)) != 0x7FFF) {
-        temp_v1 = (*(u16 *)((s8 *)arg0 + 0xB2));
-        if (temp_v1 != 0) {
-            s32 var_v0_a1;
-            var_v0_a1 = (((*(s32 *)((s8 *)arg0 + 0x40)))) + (((temp_v1 << 8)));
-            (*(s32 *)((s8 *)arg0 + 0x54)) = var_v0_a1; goto block_5;
+    if ((*(u16 *)((s8 *)chan + 0x9A)) != 0x7FFF) {
+        bend = (*(u16 *)((s8 *)chan + 0xB2));
+        if (bend != 0) {
+            s32 target;
+            target = (((*(s32 *)((s8 *)chan + 0x40)))) + (((bend << 8)));
+            (*(s32 *)((s8 *)chan + 0x54)) = target; goto block_5;
         }
-        (*(s32 *)((s8 *)arg0 + 0x54)) = (s32) ((*(s32 *)((s8 *)arg0 + 0x3C)) - ((*(u16 *)((s8 *)arg0 + 0xB4)) << 8));
+        (*(s32 *)((s8 *)chan + 0x54)) = (s32) ((*(s32 *)((s8 *)chan + 0x3C)) - ((*(u16 *)((s8 *)chan + 0xB4)) << 8));
     } else {
-        s32 var_v0_a2;
-        var_v0_a2 = (*(s32 *)((s8 *)arg0 + 0x40)) + 0x7FFFFFFF;
-(*(s32 *)((s8 *)arg0 + 0x54)) = var_v0_a2;
+        s32 fallbackTarget;
+        fallbackTarget = (*(s32 *)((s8 *)chan + 0x40)) + 0x7FFFFFFF;
+(*(s32 *)((s8 *)chan + 0x54)) = fallbackTarget;
 block_5: ;
     }
-    (*(s8 *)((s8 *)arg0 + 0xC3)) = 1;
-    (*(u8 *)((s8 *)arg0 + 0xC4)) = (u8) (*(u8 *)((s8 *)arg0 + 0xC0));
-    (*(u8 *)((s8 *)arg0 + 0xC5)) = (u8) (*(u8 *)((s8 *)arg0 + 0xBF));
+    (*(s8 *)((s8 *)chan + 0xC3)) = 1;
+    (*(u8 *)((s8 *)chan + 0xC4)) = (u8) (*(u8 *)((s8 *)chan + 0xC0));
+    (*(u8 *)((s8 *)chan + 0xC5)) = (u8) (*(u8 *)((s8 *)chan + 0xBF));
 }

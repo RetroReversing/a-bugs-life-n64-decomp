@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guMtxF2L in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -3411,22 +3411,23 @@ extern float	__libm_qnan_f;
 void guMtxL2F(float mf[4][4], Mtx *m);
 void guMtxIdentF(float mf[4][4]);
 void guMtxIdent(Mtx *m);
-void guMtxF2L(float mf[4][4], Mtx *m)
+void guMtxF2L(float src[4][4], Mtx *dst)
 {
-	int	i, j;
-	int	e1,e2;
-	int	*ai,*af;
+	int	row, pair;
+	int	fixedEven, fixedOdd;
+	int	*intHalf, *fracHalf;
 
 
-	ai=(int *) &m->m[0][0];
-	af=(int *) &m->m[2][0];
+	intHalf = (int *) &dst->m[0][0];
+	fracHalf = (int *) &dst->m[2][0];
 
-	for (i=0; i<4; i++)
-	for (j=0; j<2; j++) {
-		e1= (long)(( mf[i][j*2] ) * (float)0x00010000) ;
-		e2= (long)(( mf[i][j*2+1] ) * (float)0x00010000) ;
-		*(ai++) = ( e1 & 0xffff0000 ) | ((e2 >> 16)&0xffff);
-		*(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
+	/* Converts a float 4x4 matrix to the N64 fixed-point Mtx layout: integer words in the first half, fractions in the second. */
+	for (row = 0; row < 4; row++)
+	for (pair = 0; pair < 2; pair++) {
+		fixedEven = (long)(( src[row][pair*2] ) * (float)0x00010000) ;
+		fixedOdd = (long)(( src[row][pair*2+1] ) * (float)0x00010000) ;
+		*(intHalf++) = ( fixedEven & 0xffff0000 ) | ((fixedOdd >> 16)&0xffff);
+		*(fracHalf++) = ((fixedEven << 16) & 0xffff0000) | (fixedOdd & 0xffff);
 	}
 }
 

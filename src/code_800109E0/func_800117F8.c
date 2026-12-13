@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 *D_801C4A7C[];
+extern u16 *pageSpecTable[];
 
-void func_800117F8(void) {
+/* Walks the page spec entries (8 bytes each) and invalidates those whose first byte is not 0x14, by writing a marker word before the entry and clearing its first byte. */ void func_800117F8(void) {
     u8 __repair_frame[8];
-    s32 var_a0;
-    u16 *var_v1;
-    s32 temp;
-    s32 temp2;
-    s32 lim;
-    s32 hi;
+    s32 index;
+    u16 *entry;
+    s32 count;
+    s32 firstCount;
+    s32 validKind;
+    s32 invalidMarker;
 
-    { long long phantom_wide = var_a0; }
+    { long long phantom_wide = index; }
     {
-    var_a0 = 0;
-    temp2 = (s32) *D_801C4A7C[0];
-    temp = temp2;
-    var_v1 = (void *)((s8 *) D_801C4A7C[0]);
+    index = 0;
+    firstCount = (s32) *pageSpecTable[0];
+    count = firstCount;
+    entry = (void *)((s8 *) pageSpecTable[0]);
     }
-    if (temp > 0) {
-        lim = 0x14;
-        hi = 0x80000000;
-        var_v1 += 8;
+    if (count > 0) {
+        validKind = 0x14;
+        invalidMarker = 0x80000000;
+        entry += 8;
         do {
-            if (M2C_FIELD(var_v1, u8 *, 0) != lim) {
-                M2C_FIELD(var_v1, s32 *, -8) = hi;
-                M2C_FIELD(var_v1, u8 *, 0) = 0U;
+            if (M2C_FIELD(entry, u8 *, 0) != validKind) {
+                M2C_FIELD(entry, s32 *, -8) = invalidMarker;
+                M2C_FIELD(entry, u8 *, 0) = 0U;
             }
-            var_a0 += 1;
-            var_v1 += 8;
-        } while (var_a0 < (s32) *D_801C4A7C[0]);
+            index += 1;
+            entry += 8;
+        } while (index < (s32) *pageSpecTable[0]);
     }
 }
 

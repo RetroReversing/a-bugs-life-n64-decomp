@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,52 +18,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000C204(u8 *, u8 *); /* matched callee */
-M2C_UNK func_8000C248(u8 *, s8 *);                  /* extern */
-M2C_UNK func_8005D560(u8 *, s32);                   /* extern */
-extern u8 D_800828E4;
-extern s8 D_800828F0;
-extern u8 D_80084674[];
-extern s32 D_80085EC0;
+void strcpy(u8 *, u8 *); /* matched callee */
+M2C_UNK strcat(u8 *, s8 *);                  /* extern */
+M2C_UNK loadFontFile(u8 *, s32);                   /* extern */
+extern u8 levelPicPathPrefix;
+extern s8 picSuffix;
+extern u8 levelPicCount[];
+extern s32 levelIdTable;
 
-void func_8001413C(s32 arg0, s32 arg1, s32 arg2) {
-    char sp10[0x40];
-    s8 sp50[4];
-    s32 *var_v1;
-    s32 var_s0;
-    s32 var_s1;
+/* Builds the level picture path (level prefix, two-digit level index, letter for picIndex, -1 = last picture) and loads that file into dest. */ void func_8001413C(s32 dest, s32 levelId, s32 picIndex) {
+    char path[0x40];
+    s8 picCode[4];
+    s32 *idCursor;
+    s32 levelIndex;
+    s32 pic;
     s32 var_v0;
 
-    var_s1 = arg2;
-    if (arg1 >= 0x10) {
-        var_s0 = arg1;
+    pic = picIndex;
+    if (levelId >= 0x10) {
+        levelIndex = levelId;
     } else {
-        var_v1 = &D_80085EC0; __repair_rows: { }
+        idCursor = &levelIdTable; __repair_rows: { }
 if (0) goto __repair_rows;
-        var_s0 = 0;
-        while (*var_v1 != arg1) {
-            if (*var_v1 == -1) {
+        levelIndex = 0;
+        while (*idCursor != levelId) {
+            if (*idCursor == -1) {
                 goto block_7;
             }
-            var_v1++;
-            var_s0++;
+            idCursor++;
+            levelIndex++;
         }
 block_6:
-        if ((&D_80085EC0)[var_s0] == -1) {
+        if ((&levelIdTable)[levelIndex] == -1) {
 block_7:
-            var_s0 = 1;
+            levelIndex = 1;
         }
     }
-    if (var_s1 == -1) {
-        var_s1 = D_80084674[var_s0] - 1;
+    if (pic == -1) {
+        pic = levelPicCount[levelIndex] - 1;
     }
-    func_8000C204(sp10, &D_800828E4);
-    sp50[2] = var_s1 + 0x41;
-    sp50[3] = 0;
-    sp50[0] = (var_s0 / 10) + 0x30;
-    sp50[1] = (var_s0 % 10) + 0x30;
-    func_8000C248(sp10, sp50);
-    func_8000C248(sp10, &D_800828F0);
-    func_8005D560(sp10, arg0);
+    strcpy(path, &levelPicPathPrefix);
+    picCode[2] = pic + 0x41;
+    picCode[3] = 0;
+    picCode[0] = (levelIndex / 10) + 0x30;
+    picCode[1] = (levelIndex % 10) + 0x30;
+    strcat(path, picCode);
+    strcat(path, &picSuffix);
+    loadFontFile(path, dest);
 }
 

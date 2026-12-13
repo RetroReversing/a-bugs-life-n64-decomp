@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80092E82[];
-extern void *volatile D_801E17F4;
+extern char slotTable[];
+extern void *volatile slotCtrl;
 
-void func_800004B0_raw_slot_07(void) {
+/* Clears the 0x54-byte records of slots 1, 2, 0x13 and 0x14 in slotTable, sets slot 0x15 to 1, and marks the slot currently selected by slotCtrl as 1. */ void func_800004B0_raw_slot_07(void) {
 #define STORE(IDX, VAL) do { \
-        s32 off = (M2C_FIELD(D_801E17F4, s16 *, 4) + (IDX)) * 0x54; \
-        *(s16 *)(D_80092E82 + off) = (VAL); \
+        s32 off = (M2C_FIELD(slotCtrl, s16 *, 4) + (IDX)) * 0x54; \
+        *(s16 *)(slotTable + off) = (VAL); \
     } while (0)
     STORE(0x14, 0);
     STORE(1, 0);
     STORE(0x13, 0);
     STORE(2, 0);
     STORE(0x15, 1);
-    { s32 off = M2C_FIELD(D_801E17F4, s16 *, 4) * 0x54; *(volatile s16 *)(D_80092E82 + off) = 1; }
+    { s32 off = M2C_FIELD(slotCtrl, s16 *, 4) * 0x54; *(volatile s16 *)(slotTable + off) = 1; }
 #undef STORE
     return;
 }

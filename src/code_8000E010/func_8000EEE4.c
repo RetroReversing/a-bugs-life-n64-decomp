@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80011B3C in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,19 +19,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_801C46A0[];
+extern char spriteInfoTable[];
 
-void func_8000EEE4(s32 arg0, s32 arg1) {
-    s32 var_a2;
-    u8 temp_v1;
-    void *temp_v0;
+/* Sets the level in bits 6-7 of byte 8 for six sprite-info records (stride 2) of the table at tableIndex. */ void func_8000EEE4(s32 tableIndex, s32 level) {
+    s32 off;
+    u8 flags;
+    void *info;
 
-    var_a2 = 0;
+    off = 0;
     do {
-        temp_v0 = *(s32 *)((arg0 * 4) + D_801C46A0) + var_a2;
-        temp_v1 = M2C_FIELD(temp_v0, u8 *, 8);
-        var_a2 += 2;
-        M2C_FIELD(temp_v0, s8 *, 8) = (s8) ((temp_v1 & 0x3F) + (arg1 << 6));
-    } while (var_a2 < 0xC);
+        info = *(s32 *)((tableIndex * 4) + spriteInfoTable) + off;
+        flags = M2C_FIELD(info, u8 *, 8);
+        off += 2;
+        M2C_FIELD(info, s8 *, 8) = (s8) ((flags & 0x3F) + (level << 6));
+    } while (off < 0xC);
 }
 

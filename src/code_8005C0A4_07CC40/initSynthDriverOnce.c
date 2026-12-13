@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,16 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK synthDriverInit(s32, M2C_UNK);                /* extern */
-M2C_UNK func_80082440(M2C_UNK);                     /* extern */
-extern s32 D_8008D7E0;
-extern s32 D_801E1A50;
+M2C_UNK initSynthNode(M2C_UNK);                     /* extern */
+extern s32 synthDriverPtr;
+extern s32 delayFxStatePtr;
 
-void initSynthDriverOnce(s32 arg0, M2C_UNK arg1) {
-    if (D_8008D7E0 == 0) {
-        D_8008D7E0 = arg0;
-        func_80082440(arg1);
-        D_801E1A50 = D_8008D7E0;
-        synthDriverInit(D_8008D7E0, arg1);
+/* Installs the synth driver once: the first call stores driver and runs its setup. */
+void initSynthDriverOnce(s32 driver, M2C_UNK config) {
+    if (synthDriverPtr == 0) {
+        synthDriverPtr = driver;
+        initSynthNode(config);
+        delayFxStatePtr = synthDriverPtr;
+        synthDriverInit(synthDriverPtr, config);
     }
 }
 

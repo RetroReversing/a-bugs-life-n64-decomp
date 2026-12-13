@@ -18,51 +18,51 @@ typedef struct {
     s32 addr;
     s32 len;
 } AudBuf;
-void func_80081600(s32, s32);
+void audioDmaStart(s32, s32);
 Acmd *alAudioFrame(Acmd *, s32 *, s32, s32);
 void dmaCacheSweep(void);
-s32 func_80081894(u32);
-u32 func_800815E0(void);
-s32 func_800816C0(void);
+s32 calcAudioFillBytes(u32);
+u32 getAudioDmaRemaining(void);
+s32 readAiStatus(void);
 s32 osVirtualToPhysical(s32);
 extern u8 D_8006A960[];
 extern u8 D_8008B400[];
-extern AudFuncs *D_8008DB0C;
+extern AudFuncs *voiceFadeCurve;
 extern AudBuf *D_8008DAC0;
-extern AudBuf *D_80091B74;
+extern AudBuf *audioBufferPools;
 extern Acmd *D_80091B78;
 
 /* Audio thread main loop: waits for each retrace, builds one audio frame of ALIST commands into a rotating buffer, DMAs the previous buffer and sends the new command list to the RSP. */
-void audioThreadLoop(void) {
+/* Audio thread main loop: waits for each retrace, builds one audio frame of ALIST commands into a rotating buffer, DMAs the previous buffer and sends the new command list to the RSP. */ void audioThreadLoop(void) {
     AudMsg audMsg;
     s32 cmdBytes;
     u32 bufIndex;
-    s32 audStatus;
-    u32 frameLen;
+    s32 waitStatus;
+    u32 frameBytes;
     AudBuf *frameBuf;
-    Acmd *cmdEnd;
+    Acmd *cmdListEnd;
 
     audMsg.list = D_80091B78;
     audMsg.a = D_8006A960;
     audMsg.b = D_8008B400;
     bufIndex = 0;
-    D_8008DB0C->init();
+    voiceFadeCurve->init();
     for (;;) {
         do {
-            D_8008DB0C->wait();
-            audStatus = func_800816C0();
-            frameLen = func_800815E0() >> 2;
-        } while (audStatus & 0x80000000);
+            voiceFadeCurve->wait();
+            waitStatus = readAiStatus();
+            frameBytes = getAudioDmaRemaining() >> 2;
+        } while (waitStatus & 0x80000000);
         dmaCacheSweep();
         if (D_8008DAC0 != NULL && cmdBytes != 0) {
-            func_80081600(D_8008DAC0->addr, D_8008DAC0->len << 2);
+            audioDmaStart(D_8008DAC0->addr, D_8008DAC0->len << 2);
         }
-        frameBuf = &D_80091B74[bufIndex];
-        frameBuf->len = func_80081894(frameLen);
-        cmdEnd = alAudioFrame(D_80091B78, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
+        frameBuf = &audioBufferPools[bufIndex];
+        frameBuf->len = calcAudioFillBytes(frameBytes);
+        cmdListEnd = alAudioFrame(D_80091B78, &cmdBytes, osVirtualToPhysical(frameBuf->addr), frameBuf->len);
         if (cmdBytes != 0) {
-            audMsg.size = (cmdEnd - D_80091B78) * sizeof(Acmd);
-            D_8008DB0C->rdbSend(&audMsg);
+            audMsg.size = (cmdListEnd - D_80091B78) * sizeof(Acmd);
+            voiceFadeCurve->rdbSend(&audMsg);
             D_8008DAC0 = frameBuf;
         }
         bufIndex = (bufIndex + 1) % 3;

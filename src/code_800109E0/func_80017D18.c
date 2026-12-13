@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800304B8();
+s32 resetSoundVoices();
 s32 setVoiceChannelsForOwner();
-extern s32 D_800927C8;
+extern s32 voiceHandles;
 
-void func_80017D18(void) {
-    char *var_s0;
-    s32 temp_a0;
-    s32 var_s1;
+/* Releases every nonzero entry in voiceHandles by stopping its voice channels, clears the slot, then calls resetSoundVoices. */ void func_80017D18(void) {
+    char *handleSlot;
+    s32 handle;
+    s32 index;
 
-    var_s1 = 0;
-    var_s0 = &D_800927C8;
+    index = 0;
+    handleSlot = &voiceHandles;
     do {
-        temp_a0 = *(s32 *)var_s0;
-        if (temp_a0 != 0) {
-            setVoiceChannelsForOwner(temp_a0, 3);
-            *(s32 *)var_s0 = 0;
+        handle = *(s32 *)handleSlot;
+        if (handle != 0) {
+            setVoiceChannelsForOwner(handle, 3);
+            *(s32 *)handleSlot = 0;
         }
-        var_s1 += 1;
-        var_s0 += 4;
-    } while (var_s1 < 0x13C);
-    func_800304B8();
+        index += 1;
+        handleSlot += 4;
+    } while (index < 0x13C);
+    resetSoundVoices();
 }
 

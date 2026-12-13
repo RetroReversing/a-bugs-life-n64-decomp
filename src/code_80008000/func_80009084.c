@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80009084(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x37) = 0x2C;
-    if ((M2C_FIELD(arg0, u8 *, 0x33) & 0x60) != 0x60) {
-        M2C_FIELD(arg0, s8 *, 0x37) = 0x2E;
+/* Sets the effect's draw type byte (+0x37): 0x2C by default, 0x2E unless both bits of mask 0x60 are set in flags at +0x33. */ void func_80009084(void *effect) {
+    M2C_FIELD(effect, s8 *, 0x37) = 0x2C;
+    if ((M2C_FIELD(effect, u8 *, 0x33) & 0x60) != 0x60) {
+        M2C_FIELD(effect, s8 *, 0x37) = 0x2E;
     }
 }
 

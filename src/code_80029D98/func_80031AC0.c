@@ -1,47 +1,47 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
 int abs(int);
-s32 func_80031AC0(s32 x, s32 y, s32 x1, s32 y1, s32 x2, s32 y2) {
-    if (y1 == y2) {
-        if (x2 >= x1) {
-            if (y1 + 5 < y) return 0;
+/* Returns 1 if point (px,py) lies within a 5-unit tolerance of the edge a-b, measured on the axis that is less steep, else 0. */ s32 func_80031AC0(s32 px, s32 py, s32 ax, s32 ay, s32 bx, s32 by) {
+    if (ay == by) {
+        if (bx >= ax) {
+            if (ay + 5 < py) return 0;
         } else {
-            if (y < y1 - 5) return 0;
+            if (py < ay - 5) return 0;
         }
-    } else if (x1 == x2) {
-        if (y2 >= y1) {
-            if (x < x1 - 5) return 0;
+    } else if (ax == bx) {
+        if (by >= ay) {
+            if (px < ax - 5) return 0;
         } else {
-            if (x1 + 5 < x) return 0;
+            if (ax + 5 < px) return 0;
         }
     } else {
-        if (abs(y1 - y2) > abs(x1 - x2)) {
-            if (y1 < y2) {
-                y -= y1;
-                x2 -= x1;
-                y2 -= y1;
-                x -= x1;
-                if (x + 5 < x2 * y / y2) return 0;
+        if (abs(ay - by) > abs(ax - bx)) {
+            if (ay < by) {
+                py -= ay;
+                bx -= ax;
+                by -= ay;
+                px -= ax;
+                if (px + 5 < bx * py / by) return 0;
             } else {
-                y -= y2;
-                x -= x2;
-                x1 -= x2;
-                y1 -= y2;
-                if (x1 * y / y1 < x - 5) return 0;
+                py -= by;
+                px -= bx;
+                ax -= bx;
+                ay -= by;
+                if (ax * py / ay < px - 5) return 0;
             }
         } else {
-            if (x1 < x2) {
-                x -= x1;
-                y2 -= y1;
-                x2 -= x1;
-                y -= y1;
-                if (y2 * x / x2 < y - 5) return 0;
+            if (ax < bx) {
+                px -= ax;
+                by -= ay;
+                bx -= ax;
+                py -= ay;
+                if (by * px / bx < py - 5) return 0;
             } else {
-                x -= x2;
-                y -= y2;
-                x1 -= x2;
-                y1 -= y2;
-                if (y + 5 < y1 * x / x1) return 0;
+                px -= bx;
+                py -= by;
+                ax -= bx;
+                ay -= by;
+                if (py + 5 < ay * px / ax) return 0;
             }
         }
     }

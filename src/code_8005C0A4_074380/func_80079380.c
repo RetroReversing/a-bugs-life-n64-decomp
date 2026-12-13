@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __cosf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079380 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079380 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079380 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079380 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079380 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to cosf in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosf in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosf in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3299,7 +3299,7 @@ extern int guRandom(void);
 
 
 extern float sinf(float angle);
-extern float cosf(float angle);
+extern float func_80079380(float angle);
 extern signed short sins (unsigned short angle);
 extern signed short coss (unsigned short angle);
 extern float sqrtf(float value);
@@ -3442,28 +3442,28 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
+/* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ /* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
 func_80079380 ( float angle )
 {
 float	absAngle;
 double	reduced;
 double	reducedSq;
 double	poly;
-double	quadrantFloat;
+double	quadrantF;
 int	quadrant;
 double	cosValue;
-int	bits;
-int	expBits;
+int	angleBits;
+int	exponentBits;
 
 
-	bits = *(int *)&angle;
-	expBits = (bits >> 22);
-	expBits &= 0x1ff;
+	angleBits = *(int *)&angle;
+	exponentBits = (angleBits >> 22);
+	exponentBits &= 0x1ff;
 
 	 
 
 
-	if ( expBits < 0x136 )
+	if ( exponentBits < 0x136 )
 	{
 		 
 
@@ -3475,14 +3475,14 @@ int	expBits;
 
 		reduced = absAngle;
 
-		quadrantFloat = reduced*rpi.d + 0.5;
-		quadrant = (int)((( quadrantFloat ) >= 0.0) ? (( quadrantFloat ) + 0.5) : (( quadrantFloat ) - 0.5)) ;
-		quadrantFloat = quadrant;
+		quadrantF = reduced*rpi.d + 0.5;
+		quadrant = (int)((( quadrantF ) >= 0.0) ? (( quadrantF ) + 0.5) : (( quadrantF ) - 0.5)) ;
+		quadrantF = quadrant;
 
-		quadrantFloat -= 0.5;
+		quadrantF -= 0.5;
 
-		reduced = reduced - quadrantFloat*pihi.d;
-		reduced = reduced - quadrantFloat*pilo.d;	 
+		reduced = reduced - quadrantF*pihi.d;
+		reduced = reduced - quadrantF*pilo.d;	 
 
 		reducedSq = reduced*reduced;
 

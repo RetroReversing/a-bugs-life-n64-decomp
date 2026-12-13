@@ -20,45 +20,45 @@ typedef struct {
     /* 0x80 */ UnkAnim *anim;
 } UnkObj;
 
-extern UnkObj D_801DDE90[];
-extern u8 D_80092728;
+extern UnkObj activeObjectPool[];
+extern u8 collectedPickupSlots;
 extern u8 D_80092729;
 extern u8 D_8009272A;
 extern u8 D_8009272B;
 extern u8 D_8009272C;
-extern s32 D_8009B6C0;
-extern u8 D_8009BC10[];
+extern s32 animSlotNext;
+extern u8 animSlots[];
 extern s32 D_801D1B14;
 extern s32 D_801DDC38;
-void func_80008FC8(void *, s32, s32);
-void func_8002E2F0(UnkObj *);
+void fillBytes(void *, s32, s32);
+void spawnAnimSlot(UnkObj *);
 
-void func_8002E180(void) {
-    s32 i;
+/* Clears the anim slot table and, for each active type-0xB object with flags 0x120, bumps its position, spawns an anim slot and trims the anim's unk10 counter into unkF. */ void func_8002E180(void) {
+    s32 objIdx;
     UnkAnim *anim;
 
-    func_80008FC8(D_8009BC10, 0, 0x3C0);
-    D_80092728 = 0xFF;
+    fillBytes(animSlots, 0, 0x3C0);
+    collectedPickupSlots = 0xFF;
     D_80092729 = 0xFF;
     D_8009272A = 0xFF;
     D_8009272B = 0xFF;
     D_8009272C = 0xFF;
-    D_8009B6C0 = 0;
+    animSlotNext = 0;
     D_801D1B14 = 0;
     D_801DDC38 = 0x71;
-    for (i = 0; i < 0x40; i++) {
-        if (D_801DDE90[i].type == 0xB && (D_801DDE90[i].flags & 0x120) == 0x120) {
-            if (D_801DDE90[i].unk40 < 3) {
-                D_801DDE90[i].unk8 += 0xE00;
+    for (objIdx = 0; objIdx < 0x40; objIdx++) {
+        if (activeObjectPool[objIdx].type == 0xB && (activeObjectPool[objIdx].flags & 0x120) == 0x120) {
+            if (activeObjectPool[objIdx].unk40 < 3) {
+                activeObjectPool[objIdx].unk8 += 0xE00;
             } else {
-                D_801DDE90[i].unk8 += 0x1600;
+                activeObjectPool[objIdx].unk8 += 0x1600;
             }
-            func_8002E2F0(&D_801DDE90[i]);
-            anim = D_801DDE90[i].anim;
+            spawnAnimSlot(&activeObjectPool[objIdx]);
+            anim = activeObjectPool[objIdx].anim;
             if (anim->unk10 >= 10) {
                 anim->unkF = anim->unk10 - 10;
             }
-            D_801DDE90[i].unk6E = 0;
+            activeObjectPool[objIdx].unk6E = 0;
         }
     }
 }

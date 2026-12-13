@@ -1,119 +1,74 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+extern s8 pageIdTable;
+extern u16 *pageSpecTable[];
+extern s8 activeObjectPool[];
 
-extern s8 D_80088090;
-extern u16 *D_801C4A7C[];
-extern void *D_801DDE90;
+#define EMIT_STREAM_ID(stream) \
+    do { *out = *(s16 *)(stream); (stream) += 4; out++; } while (0)
 
-typedef struct {
-    void *m0;
-} Rec_func_8001A88C___fence_var_a1;
-typedef struct {
-    char pad0[0xC];
-    u8 mC;
-} Rec_func_8001A88C_var_a1_2;
+/* Writes the page id list for the current object list into ids[]: ids[0] is 5,
+ * then one id per type-0xB object whose flags match, then ids streamed from
+ * pageIdTable by the page specs, terminated by -1. */
+void func_8001A88C(s32 *ids) {
+    s32 *out;
+    s8 *obj;
+    s8 *target;
+    s32 i;
+    s32 kind;
+    s32 lo;
+    u8 packed;
+    u16 *spec;
+    s8 *stream41;
+    s8 *stream42;
+    s8 *stream43;
+    s8 *stream44;
+    s8 *stream45;
 
-void func_8001A88C(s32 *arg0) {
-int __repair_literal;
+    stream41 = &pageIdTable;
+    stream42 = &pageIdTable + 0xC;
+    stream43 = &pageIdTable + 0x1C;
+    stream44 = &pageIdTable + 0x2C;
+    stream45 = &pageIdTable + 0x3C;
+    obj = activeObjectPool;
 
-    s16 *var_t0;
-    s16 *var_t1;
-    s16 *var_t2;
-    s16 *var_t3;
-    s16 *var_t4;
-    s32 var_v0;
-    s32 *var_a0;
-    s32 temp_v0;
-    s32 var_a3;
-    
-    u16 *var_a1_2;
-    u8 temp_v0_2;
-    u8 temp_v1;
-    void **var_a1;
-    void **var_a2;
-    s8 *temp;
-    s32 temp2;
-
-    var_t0 = &D_80088090;
-    temp = &D_80088090 + 0xC;
-    var_t4 = temp;
-    var_t3 = &D_80088090 + 0x1C;
-    var_t2 = &D_80088090 + 0x2C;
-    var_t1 = &D_80088090 + 0x3C;
-    var_a2 = &D_801DDE90;
-    *arg0 = 5;
-    var_a0 = (s32 *) ((s8 *) arg0 + 4);
-    var_a3 = 0;
-    var_a1 = (void **)((u8 *)&D_801DDE90 + 0x80);
-    do {
-        if ((*var_a2 == (void *)0xB) && ((temp_v0 = M2C_FIELD(var_a1, s32 *, -0x40), (((temp_v0 == 1) | (temp_v0 == 4)) != 0)) || (M2C_FIELD(var_a1, u16 *, -0x24) & 0x100))) {
-            { void **__fence_var_a1; do { __fence_var_a1 = var_a1; } while (0); temp_v1 = M2C_FIELD((((Rec_func_8001A88C___fence_var_a1 *) __fence_var_a1)->m0), u8 *, 0xF); }
-__repair_literal = 4;
-
-            *var_a0 = (s32) *(s16 *)(((((temp_v1 & 0xF) * __repair_literal) + (temp_v1 >> 4)) * 4) + (&D_80088090 - 4));
-            /*__repair_update_run*/do { (s8 *)var_a0 += 4;
-        var_a1 += 33; } while (0); } else { var_a1 += 33; }
-        var_a3 += 1;
-        var_a2 += 33;
-    } while (var_a3 < 0x40);
-    var_a3 = 0;
-    var_a1_2 = D_801C4A7C[0] + 2;
-    if (var_a3 < *D_801C4A7C[0]) {
-        do {
-            temp_v0_2 = (((Rec_func_8001A88C_var_a1_2 *) var_a1_2)->mC);
-            switch (temp_v0_2) {
-            case 41:
-                var_v0 = *var_t0;
-                (s8 *)var_t0 += 4;
-                *var_a0 = (s32) var_v0;
-                (s8 *)var_a0 += 4;
-                break;
-            case 42:
-                var_v0 = *var_t4;
-                (s8 *)var_t4 += 4;
-                *var_a0 = (s32) var_v0;
-                (s8 *)var_a0 += 4;
-                break;
-            case 43:
-                var_v0 = *var_t3;
-                (s8 *)var_t3 += 4;
-                *var_a0 = (s32) var_v0;
-                (s8 *)var_a0 += 4;
-                break;
-            case 44:
-                var_v0 = *var_t2;
-                (s8 *)var_t2 += 4;
-                *var_a0 = (s32) var_v0;
-                (s8 *)var_a0 += 4;
-                break;
-            case 45:
-                var_v0 = *var_t1;
-                (s8 *)var_t1 += 4;
-                *var_a0 = (s32) var_v0;
-                (s8 *)var_a0 += 4;
-                break;
+    ids[0] = 5;
+    out = ids + 1;
+    for (i = 0; i < 64; i++) {
+        if (*(s32 *)obj == 0xB) {
+            kind = *(s32 *)(obj + 0x40);
+            if (kind == 1 || kind == 4 || (*(u16 *)(obj + 0x5C) & 0x100)) {
+                target = *(s8 **)(obj + 0x80);
+                packed = target[0xF];
+                do { lo = (packed & 0xF) * 4; } while (0);
+                *out = *(s16 *)((s8 *)&pageIdTable + (lo + (packed >> 4)) * 4 - 4);
+                out++;
             }
-            var_a3 += 1;
-            var_a1_2 += 8;
-        } while (var_a3 < (s32) *D_801C4A7C[0]);
+        }
+        obj += 0x84;
     }
-    *var_a0 = -1;
+
+    spec = pageSpecTable[0] + 2;
+    for (i = 0; i < *pageSpecTable[0]; i++) {
+        switch (((u8 *)spec)[0xC]) {
+        case 41:
+            EMIT_STREAM_ID(stream41);
+            break;
+        case 42:
+            EMIT_STREAM_ID(stream42);
+            break;
+        case 43:
+            EMIT_STREAM_ID(stream43);
+            break;
+        case 44:
+            EMIT_STREAM_ID(stream44);
+            break;
+        case 45:
+            EMIT_STREAM_ID(stream45);
+            break;
+        }
+        spec += 8;
+    }
+    *out = -1;
 }
 

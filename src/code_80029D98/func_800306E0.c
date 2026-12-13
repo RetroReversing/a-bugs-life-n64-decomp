@@ -1,7 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* Partial candidate from function #910533067189 in project #212; rechecked locally. */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,24 +17,25 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800306E0(void *arg0, void *arg1, void *arg2) {
-    s16 temp_t2;
+/* Moves the s32 point pos along the s16 direction dir, using the dot product of dir with -pos for the step, and writes the result to out. out may alias pos. */
+void func_800306E0(void *dir, void *pos, void *out) {
+    s16 dirX;
     s32 temp_a3;
     s32 temp_lo;
     s32 temp_t3;
-    s32 var_a0;
+    s32 var_v0;
     s32 var_a1;
     s32 var_a1_2;
-    s32 var_v0;
+    s32 var_a0;
 
-    temp_t3 = M2C_FIELD(arg1, s32 *, 0);
-    temp_t2 = M2C_FIELD(arg0, s16 *, 0);
-    var_a1 = (temp_t2 * -temp_t3) + (M2C_FIELD(arg0, s16 *, 2) * -M2C_FIELD(arg1, s32 *, 4)) + (M2C_FIELD(arg0, s16 *, 4) * -M2C_FIELD(arg1, s32 *, 8));
+    temp_t3 = M2C_FIELD(pos, s32 *, 0);
+    dirX = M2C_FIELD(dir, s16 *, 0);
+    var_a1 = (dirX * -temp_t3) + (M2C_FIELD(dir, s16 *, 2) * -M2C_FIELD(pos, s32 *, 4)) + (M2C_FIELD(dir, s16 *, 4) * -M2C_FIELD(pos, s32 *, 8));
     if (var_a1 < 0) {
         var_a1 += 0x3FF;
     }
     temp_a3 = var_a1 >> 0xA;
-    temp_lo = temp_t2 * temp_a3;
+    temp_lo = dirX * temp_a3;
     var_v0 = temp_lo >> 0x11;
     if (temp_lo < 0) {
         s32 temp;
@@ -44,16 +43,15 @@ void func_800306E0(void *arg0, void *arg1, void *arg2) {
         temp = (s32) (temp_lo) >> 0x11;
         var_v0 = temp;
     }
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (var_v0 + temp_t3);
-    var_a0 = M2C_FIELD(arg0, s16 *, 2) * temp_a3;
+    M2C_FIELD(out, s32 *, 0) = (s32) (var_v0 + temp_t3);
+    var_a0 = M2C_FIELD(dir, s16 *, 2) * temp_a3;
     if (var_a0 < 0) {
         var_a0 += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s32 *, 4) = (s32) ((var_a0 >> 0x11) + M2C_FIELD(arg1, s32 *, 4));
-    var_a1_2 = M2C_FIELD(arg0, s16 *, 4) * temp_a3;
+    M2C_FIELD(out, s32 *, 4) = (s32) ((var_a0 >> 0x11) + M2C_FIELD(pos, s32 *, 4));
+    var_a1_2 = M2C_FIELD(dir, s16 *, 4) * temp_a3;
     if (var_a1_2 < 0) {
         var_a1_2 += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s32 *, 8) = (s32) ((var_a1_2 >> 0x11) + M2C_FIELD(arg1, s32 *, 8));
+    M2C_FIELD(out, s32 *, 8) = (s32) ((var_a1_2 >> 0x11) + M2C_FIELD(pos, s32 *, 8));
 }
-

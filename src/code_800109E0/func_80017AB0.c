@@ -6,66 +6,66 @@ extern char D_80082984[];
 extern char D_80082998[];
 extern char D_800829A8[];
 extern char D_800829B8[];
-extern int D_80084B20, D_80084B30, D_80084B34, D_80084B38, D_80084B3C, D_80084B40;
-extern int D_801BEB2C, D_801C22F0, D_801DD410;
-extern void func_8001782C(void);
-extern void func_80017A10(void);
-extern int func_8007A294(int);
+extern int musFadeSeqId, D_80084B30, D_80084B34, D_80084B38, nextTrackNum, trackChangeDelay;
+extern int musFadeLevel, gMusFadeStep, D_801DD410;
+extern void applyMusicVolume(void);
+extern void releaseTrackVoices(void);
+extern int startSeqAndQueueEvent(int);
 extern int setVoiceParamByOwner(int, int);
 extern int setVoiceChannelsByOwner(int, int);
-extern void func_8005D560(char *, int);
+extern void loadFontFile(char *, int);
 extern int setVoiceChannelVolume(int, int);
 
 struct B { char c[17]; };
 
-void func_80017AB0(int n) {
-    struct B buf = *(struct B *)D_80082960;
-    char *p;
-    int a;
-    if (n < 0x17) {
-        if (D_80084B40 != 0) {
-            D_80084B3C = n;
+/* Chooses the tune file for a track number (two-digit names for 0-15, fixed files for 16-21), loads it, and restarts playback unless music is paused or suspended */ void func_80017AB0(int trackNum) {
+    struct B trackPath = *(struct B *)D_80082960;
+    char *trackFile;
+    int bankIdx;
+    if (trackNum < 0x17) {
+        if (trackChangeDelay != 0) {
+            nextTrackNum = trackNum;
             return;
         }
-        if (D_80084B20 != 0) {
-            func_80017A10();
-            D_80084B3C = n;
+        if (musFadeSeqId != 0) {
+            releaseTrackVoices();
+            nextTrackNum = trackNum;
             return;
         }
-        if (n > 0) {
-            n = n - (n >= 0x10);
+        if (trackNum > 0) {
+            trackNum = trackNum - (trackNum >= 0x10);
         } else {
-            n = -n;
+            trackNum = -trackNum;
         }
-        switch (n) {
+        switch (trackNum) {
         default:
-            if ((unsigned)(n - 1) >= 0xF) goto done;
-            p = buf.c;
-            a = D_801DD410;
-            buf.c[10] = n / 10 + 0x30;
-            buf.c[11] = n % 10 + 0x30;
+            if ((unsigned)(trackNum - 1) >= 0xF) goto done;
+            trackFile = trackPath.c;
+            bankIdx = D_801DD410;
+            trackPath.c[10] = trackNum / 10 + 0x30;
+            trackPath.c[11] = trackNum % 10 + 0x30;
             goto call;
-        case 16: a = D_801DD410; p = D_80082974; goto call;
-        case 17: a = D_801DD410; p = D_80082984; goto call;
-        case 18: a = D_801DD410; p = D_80082998; goto call;
-        case 19: a = D_801DD410; p = D_800829A8; goto call;
+        case 16: bankIdx = D_801DD410; trackFile = D_80082974; goto call;
+        case 17: bankIdx = D_801DD410; trackFile = D_80082984; goto call;
+        case 18: bankIdx = D_801DD410; trackFile = D_80082998; goto call;
+        case 19: bankIdx = D_801DD410; trackFile = D_800829A8; goto call;
         case 20:
-        case 21: a = D_801DD410; p = D_800829B8;
+        case 21: bankIdx = D_801DD410; trackFile = D_800829B8;
         }
     call:
-        func_8005D560(p, a);
+        loadFontFile(trackFile, bankIdx);
     done:
-        D_80084B20 = func_8007A294(D_801DD410);
-        D_801BEB2C = 0x80;
-        D_801C22F0 = 0;
-        func_8001782C();
-        if (D_80084B20 != 0) {
-            setVoiceParamByOwner(D_80084B20, D_801BEB2C);
-            setVoiceChannelVolume(D_80084B20, D_80084B30);
-            setVoiceChannelsByOwner(D_80084B20, D_80084B34);
+        musFadeSeqId = startSeqAndQueueEvent(D_801DD410);
+        musFadeLevel = 0x80;
+        gMusFadeStep = 0;
+        applyMusicVolume();
+        if (musFadeSeqId != 0) {
+            setVoiceParamByOwner(musFadeSeqId, musFadeLevel);
+            setVoiceChannelVolume(musFadeSeqId, D_80084B30);
+            setVoiceChannelsByOwner(musFadeSeqId, D_80084B34);
         }
-        D_80084B38 = n;
-        D_80084B3C = 0;
+        D_80084B38 = trackNum;
+        nextTrackNum = 0;
     }
 }
 

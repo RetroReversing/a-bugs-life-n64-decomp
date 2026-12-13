@@ -1,14 +1,15 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-extern s32 func_8002D2F0();
-extern u16 D_800881A0[];
+extern s32 spawnEffectSlot();
+extern u16 sinTable[];
 
-void func_8002B240(s32 *arg0) {
-    s32 i;
-    for (i = 0; i < 0x1000; i += 0x200) {
-        func_8002D2F0(arg0[0], arg0[1], arg0[2],
-                      (s16)D_800881A0[i] >> 6, -0x400,
-                      (s16)D_800881A0[(i + 0x400) & 0xFFF] >> 6, 0x40, 0x2C);
+/* Spawns eight effects in a ring around pos: horizontal velocities come from sinTable at each angle and its quarter-turn partner. */
+void func_8002B240(s32 *pos) {
+    s32 angle;
+    for (angle = 0; angle < 0x1000; angle += 0x200) {
+        spawnEffectSlot(pos[0], pos[1], pos[2],
+                      (s16)sinTable[angle] >> 6, -0x400,
+                      (s16)sinTable[(angle + 0x400) & 0xFFF] >> 6, 0x40, 0x2C);
     }
 }
 

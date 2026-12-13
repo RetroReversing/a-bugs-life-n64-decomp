@@ -1,140 +1,124 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_64a8a2c51a69e839b4fe.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_80031AC0();    /* extern */
-
 int abs(int);
-s32 func_80031FE8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, void *arg9) {
-    s16 temp_a1;
-    s16 temp_a1_2;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    s16 var_v0_2;
-    s32 var_v0_3;
-    s16 var_v0_4;
-    s32 var_v0_5;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    s32 var_a3_b;
-    s32 var_v0;
+s32 pointWithinEdge(s32 x, s32 y, s32 x1, s32 y1, s32 x2, s32 y2);
 
-    temp_a1 = M2C_FIELD(arg9, s16 *, 2);
-    var_v0_2 = M2C_FIELD(arg9, s16 *, 0);
-    var_a0_2 = abs(temp_a1);
-    if (abs(var_v0_2) < var_a0_2) {
-        var_v0_3 = abs(M2C_FIELD(arg9, s16 *, 4));
-        if (var_v0_3 < var_a0_2) {
-            if (temp_a1 < 0) {
-                var_v0 = func_80031AC0(arg0, arg2, 0, 0, arg3, arg5) << 0x10;
-                if (var_v0 != 0) {
-                    var_v0 = func_80031AC0(arg0, arg2, arg6, arg8, 0, 0) << 0x10;
-                    do { var_a0 = arg0;
-                    if (var_v0 != 0) {
-                        var_a1 = arg2;
-                        var_a2 = arg3;
-                        var_a3 = arg5;
-                        return (func_80031AC0(var_a0, var_a1, var_a2, var_a3, arg6, arg8) << 0x10) != 0;
-                    } } while (0);
+/* Tests whether a point lies inside a collision triangle. The point (px, py, pz) is relative to the
+ * face's reference vertex. The triangle is projected along the normal's largest axis and checked
+ * against its three edges. Returns nonzero if inside. */
+s32 func_80031FE8(s32 px, s32 py, s32 pz, s32 v1x, s32 v1y, s32 v1z, s32 v2x, s32 v2y, s32 v2z, CollisionFace *face) {
+    s16 nx;
+    s16 ny;
+    s32 absNx;
+    s32 absNy;
+    s32 absNz;
+    s32 hit;
+    s32 pa;
+    s32 pb;
+    s32 pc;
+    s32 pd;
+    s32 pe;
+
+    ny = face->ny;
+    nx = face->nx;
+    absNy = abs(ny);
+    if (abs(nx) < absNy) {
+        absNz = abs(face->nz);
+        if (absNz < absNy) {
+            /* Y is the dominant axis: project onto the xz plane. */
+            if (ny < 0) {
+                hit = pointWithinEdge(px, pz, 0, 0, v1x, v1z) << 0x10;
+                if (hit != 0) {
+                    hit = pointWithinEdge(px, pz, v2x, v2z, 0, 0) << 0x10;
+                    do {
+                        pa = px;
+                        if (hit != 0) {
+                            pb = pz;
+                            pc = v1x;
+                            pd = v1z;
+                            return (pointWithinEdge(pa, pb, pc, pd, v2x, v2z) << 0x10) != 0;
+                        }
+                    } while (0);
                 }
-                /* Duplicate return node #38. Try simplifying control flow for better match */
-                return var_v0;
+                return hit;
             }
-            var_v0 = func_80031AC0(arg0, arg2, arg3, arg5, 0, 0) << 0x10;
-            if (var_v0 != 0) {
-                var_v0 = func_80031AC0(arg0, arg2, 0, 0, arg6, arg8) << 0x10;
-                var_a0 = arg0;
-                if (var_v0 != 0) {
-                    var_a2 = arg6;
-                    var_a1 = arg2;
-                    do { var_a3 = arg8; } while (0);
-                    return (func_80031AC0(var_a0, var_a1, var_a2, var_a3, arg3, arg5) << 0x10) != 0;
+            hit = pointWithinEdge(px, pz, v1x, v1z, 0, 0) << 0x10;
+            if (hit != 0) {
+                hit = pointWithinEdge(px, pz, 0, 0, v2x, v2z) << 0x10;
+                pa = px;
+                if (hit != 0) {
+                    pc = v2x;
+                    pb = pz;
+                    do { pd = v2z; } while (0);
+                    return (pointWithinEdge(pa, pb, pc, pd, v1x, v1z) << 0x10) != 0;
                 }
             }
-            /* Duplicate return node #38. Try simplifying control flow for better match */
-            return var_v0;
+            return hit;
         }
-        goto block_15;
+        goto checkXAxis;
     }
-block_15:
-    temp_a1_2 = M2C_FIELD(arg9, s16 *, 0);
-    var_v0_4 = M2C_FIELD(arg9, s16 *, 2);
-    var_a0_3 = abs(temp_a1_2);
-    if (abs(var_v0_4) < var_a0_3) {
-        if (abs(M2C_FIELD(arg9, s16 *, 4)) < var_a0_3) {
-            if (temp_a1_2 < 0) {
-                var_v0 = func_80031AC0(arg1, arg2, arg4, arg5, 0, 0) << 0x10;
-                if (var_v0 != 0) {
-                    do { var_v0 = func_80031AC0(arg1, arg2, 0, 0, arg7, arg8) << 0x10; } while (0);
-                    do { var_a0 = arg1;
-                    if (var_v0 != 0) {
-                        var_a2 = arg7;
-                        var_a1 = arg2;
-                        do { var_a3 = arg8; } while (0);
-                        return (func_80031AC0(var_a0, var_a1, var_a2, var_a3, arg4, arg5) << 0x10) != 0;
-                    } } while (0);
+checkXAxis:
+    nx = face->nx;
+    ny = face->ny;
+    absNx = abs(nx);
+    if (abs(ny) < absNx) {
+        if (abs(face->nz) < absNx) {
+            /* X is the dominant axis: project onto the yz plane. */
+            if (nx < 0) {
+                hit = pointWithinEdge(py, pz, v1y, v1z, 0, 0) << 0x10;
+                if (hit != 0) {
+                    do { hit = pointWithinEdge(py, pz, 0, 0, v2y, v2z) << 0x10; } while (0);
+                    do {
+                        pa = py;
+                        if (hit != 0) {
+                            pc = v2y;
+                            pb = pz;
+                            do { pd = v2z; } while (0);
+                            return (pointWithinEdge(pa, pb, pc, pd, v1y, v1z) << 0x10) != 0;
+                        }
+                    } while (0);
                 }
-                /* Duplicate return node #38. Try simplifying control flow for better match */
-                return var_v0;
+                return hit;
             }
-            var_v0 = func_80031AC0(arg1, arg2, 0, 0, arg4, arg5) << 0x10;
-            if (var_v0 != 0) {
-                do { var_v0 = func_80031AC0(arg1, arg2, arg7, arg8, 0, 0) << 0x10; } while (0);
-                var_a0 = arg1;
-                if (var_v0 != 0) {
-                    var_a1 = arg2;
-                    var_a2 = arg4;
-                    var_a3 = arg5;
-                    return (func_80031AC0(var_a0, var_a1, var_a2, var_a3, arg7, arg8) << 0x10) != 0;
+            hit = pointWithinEdge(py, pz, 0, 0, v1y, v1z) << 0x10;
+            if (hit != 0) {
+                do { hit = pointWithinEdge(py, pz, v2y, v2z, 0, 0) << 0x10; } while (0);
+                pa = py;
+                if (hit != 0) {
+                    pb = pz;
+                    pc = v1y;
+                    pd = v1z;
+                    return (pointWithinEdge(pa, pb, pc, pd, v2y, v2z) << 0x10) != 0;
                 }
             }
-            /* Duplicate return node #38. Try simplifying control flow for better match */
-            return var_v0;
+            return hit;
         }
-        goto block_30;
+        goto checkZAxis;
     }
-block_30:
-    if (M2C_FIELD(arg9, s16 *, 4) < 0) {
-        var_v0 = func_80031AC0(arg1, arg0, 0, 0, arg4, arg3) << 0x10;
-        if (var_v0 != 0) {
-            do { var_v0 = func_80031AC0(arg1, arg0, arg7, arg6, 0, 0) << 0x10; } while (0);
-            var_a0 = arg1;
-            if (var_v0 != 0) {
-                var_a1 = arg0;
-                var_a2 = arg4;
-                var_a3_b = arg3;
-                return (func_80031AC0(var_a0, var_a1, var_a2, var_a3_b, arg7, arg6) << 0x10) != 0;
+checkZAxis:
+    /* Z is the dominant axis (or the fallback): project onto the xy plane. */
+    if (face->nz < 0) {
+        hit = pointWithinEdge(py, px, 0, 0, v1y, v1x) << 0x10;
+        if (hit != 0) {
+            do { hit = pointWithinEdge(py, px, v2y, v2x, 0, 0) << 0x10; } while (0);
+            pa = py;
+            if (hit != 0) {
+                pb = px;
+                pc = v1y;
+                pe = v1x;
+                return (pointWithinEdge(pa, pb, pc, pe, v2y, v2x) << 0x10) != 0;
             }
         }
-        /* Duplicate return node #38. Try simplifying control flow for better match */
-        return var_v0;
+        return hit;
     }
-    var_v0 = func_80031AC0(arg1, arg0, arg4, arg3, 0, 0) << 0x10;
-    do { if (var_v0 != 0) {
-        do { var_v0 = func_80031AC0(arg1, arg0, 0, 0, arg7, arg6) << 0x10; } while (0);
-        if (var_v0 != 0) {
-            do { var_v0 = (func_80031AC0(arg1, arg0, arg7, arg6, arg4, arg3) << 0x10) != 0; } while (0);
+    hit = pointWithinEdge(py, px, v1y, v1x, 0, 0) << 0x10;
+    do {
+        if (hit != 0) {
+            do { hit = pointWithinEdge(py, px, 0, 0, v2y, v2x) << 0x10; } while (0);
+            if (hit != 0) {
+                do { hit = (pointWithinEdge(py, px, v2y, v2x, v1y, v1x) << 0x10) != 0; } while (0);
+            }
         }
-    } } while (0);
-    return var_v0;
+    } while (0);
+    return hit;
 }
-
-

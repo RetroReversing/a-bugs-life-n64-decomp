@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E854 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initEventQueue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -17,23 +17,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 audioHeapAlloc(s32);                             /* extern */
-extern s32 D_80091958;
-extern s32 D_8009195C;
-extern s32 D_80091960;
-extern s32 D_80091964;
+extern s32 eventReadIndex;
+extern s32 eventWriteIndex;
+extern s32 eventQueueSize;
+extern s32 eventQueueBase;
 
-/* Clamps the requested capacity to 64..1024 entries, allocates the 8-byte-per-entry buffer from the audio heap and resets the read and write indices. */ void initEventQueue(s32 requestedSize) {
+/* Clamps the requested capacity to 64..1024 entries, allocates the 8-byte-per-entry buffer from the audio heap and resets the read and write indices. */ /* Clamps the requested capacity to 64..1024 entries, allocates the 8-byte-per-entry buffer from the audio heap and resets the read and write indices. */ void initEventQueue(s32 requestedCapacity) {
     s32 size;
 
-    size = requestedSize;
+    size = requestedCapacity;
     if (size < 0x40) {
         size = 0x40;
     } else if (size >= 0x401) {
         size = 0x400;
     }
-    D_80091964 = audioHeapAlloc(size * 8);
-    D_80091960 = size;
-    D_8009195C = 0;
-    D_80091958 = 0;
+    eventQueueBase = audioHeapAlloc(size * 8);
+    eventQueueSize = size;
+    eventWriteIndex = 0;
+    eventReadIndex = 0;
 }
 

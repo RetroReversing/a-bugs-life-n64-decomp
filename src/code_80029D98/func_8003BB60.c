@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,8 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009BBD4;
-extern s32 D_801E1E28;
+extern s32 gSpriteParticleCount;
+extern s32 spriteParticlePool;
 
 typedef struct {
     s16 m0;
@@ -35,22 +35,22 @@ typedef struct {
     s16 m12;
 } Rec_func_8003BB60_temp_v0_2;
 
-void func_8003BB60(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Appends one sprite particle at (x, y, z) to the pool: grey 0xC0 colour, unit scale (0x1000). */ void func_8003BB60(s16 x, s16 y, s16 z, s16 w) {
+    void *p;
+    void *q;
 
-    temp_v0 = (D_8009BBD4 * 0x14) + D_801E1E28;
-    (((Rec_func_8003BB60_temp_v0 *) temp_v0)->mD) = 0;
-    (((Rec_func_8003BB60_temp_v0 *) temp_v0)->m0) = arg0;
-    (((Rec_func_8003BB60_temp_v0 *) temp_v0)->m2) = arg1;
-    (((Rec_func_8003BB60_temp_v0 *) temp_v0)->m4) = arg2;
-    (((Rec_func_8003BB60_temp_v0 *) temp_v0)->m6) = arg3;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xA) = 0xC0;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xB) = 0xC0;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xC) = 0xC0;
-    temp_v0_2 = (D_8009BBD4 * 0x14) + D_801E1E28;
-    (((Rec_func_8003BB60_temp_v0_2 *) temp_v0_2)->m10) = 0x1000;
-    (((Rec_func_8003BB60_temp_v0_2 *) temp_v0_2)->m12) = 0x1000;
-    D_8009BBD4 += 1;
+    p = (gSpriteParticleCount * 0x14) + spriteParticlePool;
+    (((Rec_func_8003BB60_temp_v0 *) p)->mD) = 0;
+    (((Rec_func_8003BB60_temp_v0 *) p)->m0) = x;
+    (((Rec_func_8003BB60_temp_v0 *) p)->m2) = y;
+    (((Rec_func_8003BB60_temp_v0 *) p)->m4) = z;
+    (((Rec_func_8003BB60_temp_v0 *) p)->m6) = w;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xA) = 0xC0;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xB) = 0xC0;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xC) = 0xC0;
+    q = (gSpriteParticleCount * 0x14) + spriteParticlePool;
+    (((Rec_func_8003BB60_temp_v0_2 *) q)->m10) = 0x1000;
+    (((Rec_func_8003BB60_temp_v0_2 *) q)->m12) = 0x1000;
+    gSpriteParticleCount += 1;
 }
 

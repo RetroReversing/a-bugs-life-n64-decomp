@@ -20,17 +20,17 @@ typedef s32 M2C_UNK32;
 typedef struct L8C774 { u8 pad0[0x30]; f32 f30; u8 pad34[0x5C]; f32 f90; } L8C774;
 extern f64 D_80083968;
 
-/* Reads one signed byte from src, scales it to a delta (value / 100), and adds it to state->f30, remembering the delta in state->f90; returns the advanced source pointer. */ u8 *func_80079968(L8C774 *state, u8 *src) {
-    s32 raw;
-    f32 delta;
+/* Reads one signed 8-bit delta from the stream, scales it by 1/100 and adds it to the predictor's current value, remembering the last delta; returns the advanced stream pointer. */ /* Reads one signed byte from src, scales it to a delta (value / 100), and adds it to state->f30, remembering the delta in state->f90; returns the advanced source pointer. */ u8 *func_80079968(L8C774 *predictor, u8 *srcPtr) {
+    s32 sample;
+    f32 sampleDelta;
 
-    raw = *src++;
-    if (raw & 0x80) {
-        raw |= ~0xFF;
+    sample = *srcPtr++;
+    if (sample & 0x80) {
+        sample |= ~0xFF;
     }
-    delta = (f32)raw / D_80083968;
-    state->f30 = state->f30 - state->f90 + delta;
-    state->f90 = delta;
-    return src;
+    sampleDelta = (f32)sample / D_80083968;
+    predictor->f30 = predictor->f30 - predictor->f90 + sampleDelta;
+    predictor->f90 = sampleDelta;
+    return srcPtr;
 }
 

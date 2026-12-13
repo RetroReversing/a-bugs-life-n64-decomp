@@ -1,72 +1,72 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_800113D4(void);
-void func_8001CAEC(s32, s32, s32, s32);
-void func_800138D4(s32, s32);
-void func_8001902C(s32, s32);
-void func_8001CB24(void);
-void func_8003BEB8(void);
+void runFrameStep(void);
+void setScreenFadeTarget(s32, s32, s32, s32);
+void initLevelIntroMessages(s32, s32);
+void playSoundEvent(s32, s32);
+void stepFadeChannels(void);
+void noopStepHook(void);
 extern s32 D_8009B80C;
-extern u16 D_8009BFF0;
+extern u16 padButtonsPrev;
 extern u16 D_801D87CA;
 extern s32 D_801DCFE4;
-extern s32 D_801E0634;
+extern s32 menuDirtyFlags;
 
-s32 func_8002A5A8(s32 arg0, s32 arg1) {
-    s32 done;
-    s32 blink;
-    s32 timeout;
-    s32 count;
-    s32 fade;
-    s32 result;
+/* Runs the title-style wait screen until Start is pressed (fade out, return 0) or the timeout expires (fade out, return 1); blinks a prompt meanwhile. */ s32 func_8002A5A8(s32 screenId, s32 skip) {
+    s32 finished;
+    s32 blinkPhase;
+    s32 framesLeft;
+    s32 remaining;
+    s32 screenFadeLevel;
+    s32 timedOut;
 
-    D_801E0634 = 0;
-    result = 0;
-    if (arg1 != 0) {
+    menuDirtyFlags = 0;
+    timedOut = 0;
+    if (skip != 0) {
         return 0;
     }
-    func_800138D4(arg0, 1);
-    timeout = -1;
+    initLevelIntroMessages(screenId, 1);
+    framesLeft = -1;
     if (D_801DCFE4 >= 0) {
-        timeout = D_801DCFE4 * 2;
+        framesLeft = D_801DCFE4 * 2;
     }
-    done = 0;
-    fade = 0;
-    blink = 0;
-    count = 0x18;
+    finished = 0;
+    screenFadeLevel = 0;
+    blinkPhase = 0;
+    remaining = 0x18;
     do {
-        count -= done;
-        if (timeout > 0) {
-            timeout--;
-            if (timeout == 0) {
+        remaining -= finished;
+        if (framesLeft > 0) {
+            framesLeft--;
+            if (framesLeft == 0) {
                 D_801D87CA |= 1;
             }
         }
-        if ((D_801D87CA & 0x4000) && !(D_8009BFF0 & 0x4000) && !done) {
-            func_8001CAEC(0, 0, 0, 6);
-            done = 1;
-            func_8001902C(0x34, 0);
+        if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && !finished) {
+            setScreenFadeTarget(0, 0, 0, 6);
+            finished = 1;
+            playSoundEvent(0x34, 0);
         }
-        if ((D_801D87CA & 1) && !done && D_801DCFE4 >= 0) {
-            func_8001CAEC(0, 0, 0, 6);
-            result = 1;
-            done = 1;
+        if ((D_801D87CA & 1) && !finished && D_801DCFE4 >= 0) {
+            setScreenFadeTarget(0, 0, 0, 6);
+            timedOut = 1;
+            finished = 1;
         }
-        D_801E0634 |= D_8009B80C;
-        blink++;
-        blink &= 0x3F;
-        func_800113D4();
-        func_8001CB24();
-        if (blink >= 0x1F) {
-            D_801E0634 |= 0x04000000;
+        menuDirtyFlags |= D_8009B80C;
+        blinkPhase++;
+        blinkPhase &= 0x3F;
+        runFrameStep();
+        stepFadeChannels();
+        if (blinkPhase >= 0x1F) {
+            menuDirtyFlags |= 0x04000000;
         }
-        if (fade < 0x400) {
-            fade += 0x20;
+        if (screenFadeLevel < 0x400) {
+            screenFadeLevel += 0x20;
         }
-        func_8003BEB8();
-    } while (count != 0);
+        noopStepHook();
+    } while (remaining != 0);
     D_8009B80C = 0;
-    D_801E0634 = 0;
-    return result;
+    menuDirtyFlags = 0;
+    return timedOut;
 }
 

@@ -1,42 +1,42 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_80011400(void);
+void loadDefaultLevel(void);
 s32 func_80001778(s32);
-s32 func_80003EBC_raw_slot_20(s32);
-s32 func_8000866C(s32, s32);
-s32 func_8000A390(s32);
+s32 runSceneTransition(s32);
+s32 pollFrameInput(s32, s32);
+s32 loadLevel(s32);
 extern s32 D_801D1A78;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-s32 func_80011490(s32 arg0) {
+/* Runs a level transition for the level select menu: mode -1 loads level 0x61 and returns, mode 2 loads level 0x61 then returns to level 0, and modes 0, 1 and 3 run the exit hook and return to level 0. */ s32 func_80011490(s32 transitionMode) {
     s32 result;
 
-    switch (arg0) {
+    switch (transitionMode) {
     case -1:
-        func_8000866C(1, 1);
-        D_801ECDF4 = 0x61;
+        pollFrameInput(1, 1);
+        gameState = 0x61;
         D_801D1A78 = 0xC3C;
-        func_8000A390(0x61);
-        func_80001778(arg0);
-        func_8000866C(1, 1);
+        loadLevel(0x61);
+        func_80001778(transitionMode);
+        pollFrameInput(1, 1);
         return 0;
     case 0:
     case 1:
     case 3:
-        func_80011400();
-        result = func_80003EBC_raw_slot_20(arg0);
+        loadDefaultLevel();
+        result = runSceneTransition(transitionMode);
         D_801D1A78 = 0x3C;
-        func_8000A390(0);
-        D_801ECDF4 = 0;
+        loadLevel(0);
+        gameState = 0;
         return result;
     case 2:
-        D_801ECDF4 = 0x61;
+        gameState = 0x61;
         D_801D1A78 = 0xC3C;
-        func_8000A390(0x61);
-        result = func_80001778(arg0);
+        loadLevel(0x61);
+        result = func_80001778(transitionMode);
         D_801D1A78 = 0x3C;
-        func_8000A390(0);
-        D_801ECDF4 = 0;
+        loadLevel(0);
+        gameState = 0;
         return result;
     }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80074F7C in Extreme G 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006F2EC in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern volatile s32 D_8008DD40;
+extern volatile s32 spinCounter;
 
-/* Busy-waits by counting D_8008DD40 up to count, used to pause between PI mailbox polls. */ void func_8000691C(s32 count) {
-    D_8008DD40 = 0;
-    while (D_8008DD40 < count) {
-        ++D_8008DD40;
+/* Busy-waits by counting spinCounter up to count; used to pause between PI mailbox polls. */ /* Busy-waits by counting spinCounter up to count, used to pause between PI mailbox polls. */ void func_8000691C(s32 count) {
+    spinCounter = 0;
+    while (spinCounter < count) {
+        ++spinCounter;
     }
 }
 

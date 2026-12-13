@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,24 +18,24 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80000524_raw_slot_11(void); /* extern */
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
-extern s32 D_801E19E8;
-extern s32 D_801E19EC;
-extern s32 D_801E19F0;
-extern s16 D_801E1A10;
+M2C_UNK initRunMenuState(void); /* extern */
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
+extern s32 savedPointX;
+extern s32 gSavedPointY;
+extern s32 savedPointZ;
+extern s16 savedPointAngle;
 
-void func_800004B8_raw_slot_08(void) {
+/* Sets the player position and saved point to the default spawn values, then initialises the run menu. */ void func_800004B8_raw_slot_08(void) {
     {
-    D_801E19E8 = 0xFFFD980E;
-    D_801E19EC = 0x1670;
-    D_801E19F0 = -0x322D;
-    D_801E1A10 = 0x160;
-    D_801E1998 = 0xFFFD980E;
-    do { D_801E199C = 0x1670; D_801E19A0 = -0x322D; } while (0);
+    savedPointX = 0xFFFD980E;
+    gSavedPointY = 0x1670;
+    savedPointZ = -0x322D;
+    savedPointAngle = 0x160;
+    playerPosX = 0xFFFD980E;
+    do { playerPosY = 0x1670; playerPosZ = -0x322D; } while (0);
     }
-    func_80000524_raw_slot_11();
+    initRunMenuState();
 }
 

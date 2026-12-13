@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,51 +17,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8009BBD4;
-extern s32 D_801E1E28;
+extern s32 gSpriteParticleCount;
+extern s32 spriteParticlePool;
 
 typedef struct {
-    s16 m0;
-    s16 m2;
-    s16 m4;
-    s16 m6;
-    char pad8[0x5];
-    s8 mD;
-} Rec_func_8003BDC4_temp_v0;
-typedef struct {
-    char pad0[0x10];
-    s16 m10;
-    s16 m12;
-} Rec_func_8003BDC4_temp_v0_2;
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 size;
+    char pad8[2];
+    u8 r;
+    u8 g;
+    u8 b;
+    s8 active;
+    char padE[2];
+    s16 unk10;
+    s16 unk12;
+} SpriteParticle;
 
-void func_8003BDC4(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, f32 unused_parameter, s32 arg8, s32 arg9) {
+/* Claims the next free slot in the sprite particle pool (20 bytes each), stores its position, size, colour and two params, and marks it active. */
+void func_8003BDC4(s16 x, s16 y, s16 z, s16 size, u8 r, u8 g, u8 b, f32 unused_parameter, s32 unk10, s32 unk12) {
 s32 __repair_operand;
 
-    void *temp_v0;
-    void *temp_v0_2;
+    void *particle;
     s32 temp;
 
     loop_goto_1:
     {
- __repair_operand = D_801E1E28;
- temp = (D_8009BBD4 * 0x14) + __repair_operand;
+ __repair_operand = spriteParticlePool;
+ temp = (gSpriteParticleCount * 0x14) + __repair_operand;
     }
     if (0)
     {
         goto loop_goto_1;
     }
-    temp_v0 = temp;
-    (((Rec_func_8003BDC4_temp_v0 *) temp_v0)->mD) = 1;
-    (((Rec_func_8003BDC4_temp_v0 *) temp_v0)->m0) = arg0;
-    (((Rec_func_8003BDC4_temp_v0 *) temp_v0)->m2) = arg1;
-    (((Rec_func_8003BDC4_temp_v0 *) temp_v0)->m4) = arg2;
-    (((Rec_func_8003BDC4_temp_v0 *) temp_v0)->m6) = arg3;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xA) = arg4;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xB) = arg5;
-    M2C_FIELD(((D_8009BBD4 * 0x14) + D_801E1E28), u8 *, 0xC) = arg6;
-    temp_v0_2 = (D_8009BBD4 * 0x14) + D_801E1E28;
-    (((Rec_func_8003BDC4_temp_v0_2 *) temp_v0_2)->m10) = (s16) arg8;
-    (((Rec_func_8003BDC4_temp_v0_2 *) temp_v0_2)->m12) = (s16) arg9;
-    D_8009BBD4 += 1;
+    particle = temp;
+    (((SpriteParticle *) particle)->active) = 1;
+    (((SpriteParticle *) particle)->x) = x;
+    (((SpriteParticle *) particle)->y) = y;
+    (((SpriteParticle *) particle)->z) = z;
+    (((SpriteParticle *) particle)->size) = size;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xA) = r;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xB) = g;
+    M2C_FIELD(((gSpriteParticleCount * 0x14) + spriteParticlePool), u8 *, 0xC) = b;
+    particle = (gSpriteParticleCount * 0x14) + spriteParticlePool;
+    (((SpriteParticle *) particle)->unk10) = (s16) unk10;
+    (((SpriteParticle *) particle)->unk12) = (s16) unk12;
+    gSpriteParticleCount += 1;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003BFD4(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern s8 D_801E1A3E;
-extern s8 D_801E1A3F;
+M2C_UNK setSpriteFrame(M2C_UNK, M2C_UNK, s32);       /* extern */
+extern s8 hudMode;
+extern s8 hudModeTimer;
 
-void func_80024784(s8 arg0, s32 arg1) {
-    D_801E1A3F = arg1 * 2;
-    D_801E1A3E = arg0;
-    func_8003BFD4(0x7D, 0, arg0 & 0xFF);
+/* Stores the HUD mode and a timer of twice the frame count, then sets HUD sprite 0x7D to the mode's frame. */ void func_80024784(s8 mode, s32 frames) {
+    hudModeTimer = frames * 2;
+    hudMode = mode;
+    setSpriteFrame(0x7D, 0, mode & 0xFF);
 }
 

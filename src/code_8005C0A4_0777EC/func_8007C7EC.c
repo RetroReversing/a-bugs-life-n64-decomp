@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8002F794 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F5A0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,23 +22,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8007C7EC(s32 *arg0, s32 arg1, s32 arg2) {
+/* Adds base to every non-zero word in the first count words of words; zero entries are left alone (null pointers stay null). */ void func_8007C7EC(s32 *words, s32 base, s32 count) {
     u8 __repair_frame[8];
-    char *var_a0;
-    s32 temp_v0;
-    s32 var_v1;
+    char *cursor;
+    s32 word;
+    s32 i;
 
-    var_a0 = arg0;
-    var_v1 = 0;
-    if (arg2 > 0) {
+    cursor = words;
+    i = 0;
+    if (count > 0) {
         do {
-            temp_v0 = *(s32 *)var_a0;
-            var_v1 += 1;
-            if (temp_v0 != 0) {
-                *(s32 *)var_a0 = temp_v0 + arg1;
+            word = *(s32 *)cursor;
+            i += 1;
+            if (word != 0) {
+                *(s32 *)cursor = word + base;
             }
-            var_a0 += 4;
-        } while (var_v1 < arg2);
+            cursor += 4;
+        } while (i < count);
     }
 }
 

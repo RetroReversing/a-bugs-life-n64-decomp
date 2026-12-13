@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,39 +13,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007A268();           /* extern */
-extern s32 D_80084B24;
-extern s32 D_80084B28;
-extern s32 D_80084B2C;
+M2C_UNK setMasterVolume();
+extern s32 volumeOut0;
+extern s32 volumeFadeStep;
+extern s32 volumeOutRight;
 
-void func_80017740(s32 arg0, s32 arg1) {
-    s32 temp_a2;
-    s32 temp_v1;
-    
-    s32 var_v0;
-    s32 var_v1;
+/* Scales the left and right volumes by 0x435, applies the fade level (its absolute value, below 16) to both, and sends them to the master volume. */
+void func_80017740(s32 leftVol, s32 rightVol) {
+    s32 scaledLeft;
+    s32 scaledRight;
+    s32 fade;
+    s32 fadedLeft;
+    s32 fadedRight;
 
-    temp_a2 = arg0 * 0x435;
-    temp_v1 = arg1 * 0x435;
-    arg0 = D_80084B28;
-    D_80084B24 = temp_a2;
-    do { D_80084B2C = temp_v1; } while (0);
-    if (arg0 < 0x10) {
-        if (arg0 < 0) {
-            arg0 = -arg0;
+    scaledLeft = leftVol * 0x435;
+    scaledRight = rightVol * 0x435;
+    fade = volumeFadeStep;
+    volumeOut0 = scaledLeft;
+    do { volumeOutRight = scaledRight; } while (0);
+    if (fade < 0x10) {
+        if (fade < 0) {
+            fade = -fade;
         }
-        var_v0 = temp_a2 * arg0;
-        D_80084B24 = var_v0;
-        if (var_v0 < 0) {
-            var_v0 += 0xF;
+        fadedLeft = scaledLeft * fade;
+        volumeOut0 = fadedLeft;
+        if (fadedLeft < 0) {
+            fadedLeft += 0xF;
         }
-         var_v1 = temp_v1 * arg0; 
-        D_80084B24 = var_v0 >> 4;
-        D_80084B2C = var_v1;
-        D_80084B2C = var_v1 / 0x10;
+        fadedRight = scaledRight * fade;
+        volumeOut0 = fadedLeft >> 4;
+        volumeOutRight = fadedRight;
+        volumeOutRight = fadedRight / 0x10;
     }
-    func_8007A268(2, D_80084B24, temp_a2);
-    func_8007A268(1, D_80084B2C);
+    setMasterVolume(2, volumeOut0, scaledLeft);
+    setMasterVolume(1, volumeOutRight);
 }
-
-

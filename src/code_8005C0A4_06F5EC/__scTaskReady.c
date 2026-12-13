@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __scTaskReady in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scTaskReady in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,15 +18,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80078E20();                                /* extern */
-s32 func_80075280();                                /* extern */
+s32 getViNextAtomic();                                /* extern */
+s32 getViCurrSecondWord();                                /* extern */
 
-s32 __scTaskReady(s32 arg0) {
-    s32 temp_s0;
+/* Returns task if it is non-NULL and both queue-state getters agree on the same value; otherwise returns 0. */ s32 __scTaskReady(s32 task) {
+    s32 current;
 
-    if (arg0 != 0) {
-        temp_s0 = func_80078E20();
-        return arg0 & -(temp_s0 == func_80075280());
+    if (task != 0) {
+        current = getViNextAtomic();
+        return task & -(current == getViCurrSecondWord());
     }
     return 0;
 }

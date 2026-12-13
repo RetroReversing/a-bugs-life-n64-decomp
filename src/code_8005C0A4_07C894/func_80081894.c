@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80068DA8 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F66C in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -27,22 +27,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80091B80;
-extern u32 D_80091B84;
-extern s32 D_80091B8C;
+extern s32 audioBufferBytes;
+extern u32 audioBufferBytesMinusHeader;
+extern s32 audioPercentBytes;
 
-u32 func_80081894(s32 arg0) {
+/* Returns how many bytes to fill in the audio buffer from readPos, aligned to 16 bytes and never below the minimum. */ u32 func_80081894(s32 readPos) {
     u32 temp_a1;
-    u32 var_v0;
-    s32 temp;
-    s32 temp2;
+    u32 minBytes;
+    s32 alignedBytes;
+    s32 adjustedPos;
 
-    var_v0 = D_80091B84;
-    temp2 = arg0 - 0x10;
-    temp = ((D_80091B80 + D_80091B8C) - temp2) & ~0xF;
-    temp_a1 = temp;
-    if (temp_a1 < var_v0) {
-        return var_v0;
+    minBytes = audioBufferBytesMinusHeader;
+    adjustedPos = readPos - 0x10;
+    alignedBytes = ((audioBufferBytes + audioPercentBytes) - adjustedPos) & ~0xF;
+    temp_a1 = alignedBytes;
+    if (temp_a1 < minBytes) {
+        return minBytes;
     }
     
     return (temp_a1);

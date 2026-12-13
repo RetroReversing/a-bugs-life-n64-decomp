@@ -20,48 +20,48 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osPfsFreeBlocks(void *, s32 *); /* matched callee */
-M2C_UNK func_800145B8();                            /* extern */
-M2C_UNK func_80014650();                            /* extern */
-s32 func_800148EC();                                /* extern */
+M2C_UNK pollPakQuery();                            /* extern */
+M2C_UNK startPakReadData();                            /* extern */
+s32 findSaveFileOnPak();                                /* extern */
 s32 osPfsInitPak(M2C_UNK *, M2C_UNK *, M2C_UNK);   /* extern */
 M2C_UNK osPfsNumFiles(M2C_UNK *, s32 *, s32 *);     /* extern */
-extern s32 D_800846D0;
-extern M2C_UNK D_8008F2C8;
-extern s32 D_801C1BB8;
-extern M2C_UNK D_801EA2C0;
+extern s32 lastPakFreeBlocksStatus;
+extern M2C_UNK pakFileSystem;
+extern s32 pakChanged;
+extern M2C_UNK pakMesgQueue;
 
-s32 func_80014498(void) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_v0;
+/* Checks controller pak free space: returns 0 when at least 12 pages are free and a file slot is available, otherwise -2; always starts the pak read. */ /* Checks controller pak free space: returns 0 when there are at least 12 free pages and a file slot is available, otherwise -2 (or 0 with no pak change flagged). */ s32 func_80014498(void) {
+    s32 freeBlocks;
+    s32 maxFiles;
+    s32 filesUsed;
+    s32 status;
+    s32 freePages;
+    s32 result;
+    s32 rounded;
 
-    func_800145B8();
-    var_s0 = -1;
-    if (osPfsInitPak(&D_801EA2C0, &D_8008F2C8, 0) == 0) {
-        temp_v0 = osPfsFreeBlocks(&D_8008F2C8, &sp10);
-        D_800846D0 = temp_v0;
-        if (temp_v0 == 2) {
-            D_801C1BB8 = 1;
+    pollPakQuery();
+    result = -1;
+    if (osPfsInitPak(&pakMesgQueue, &pakFileSystem, 0) == 0) {
+        status = osPfsFreeBlocks(&pakFileSystem, &freeBlocks);
+        lastPakFreeBlocksStatus = status;
+        if (status == 2) {
+            pakChanged = 1;
         }
-        if (temp_v0 == 0) {
-            osPfsNumFiles(&D_8008F2C8, &sp14, &sp18);
-            var_v0 = sp10 + 0xFF;
-            if (var_v0 < 0) {
-                var_v0 = sp10 + 0x1FE;
+        if (status == 0) {
+            osPfsNumFiles(&pakFileSystem, &maxFiles, &filesUsed);
+            rounded = freeBlocks + 0xFF;
+            if (rounded < 0) {
+                rounded = freeBlocks + 0x1FE;
             }
-            temp_v0_2 = var_v0 >> 8;
-            sp10 = temp_v0_2;
-            if ((temp_v0_2 < 0xC) || (var_s0 = 0, ((sp18 < sp14) == 0))) {
-                var_s0 = ~1;
-                var_s0 &= -(func_800148EC() != 0);
+            freePages = rounded >> 8;
+            freeBlocks = freePages;
+            if ((freePages < 0xC) || (result = 0, ((filesUsed < maxFiles) == 0))) {
+                result = ~1;
+                result &= -(findSaveFileOnPak() != 0);
             }
         }
     }
-    func_80014650();
-    return var_s0;
+    startPakReadData();
+    return result;
 }
 

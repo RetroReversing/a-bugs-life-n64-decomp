@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80012860 in CAL SPEED (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -28,7 +28,7 @@
 /* identical to __osSiRawStartDma in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSiRawStartDma in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8029C638 in South Park (local match library) (matched), with its names changed by decompdecomp */
-s32 func_800753C0(void) ;
+s32 siDeviceBusy(void) ;
                                                   
  
 
@@ -41,29 +41,29 @@ void func_8029C610(void) ;
 
 extern s32 D_80083C40;
 extern s32 D_80083C44;
-s32 func_80074FA0(void *, void *, s32);
+s32 siAssertStub(void *, void *, s32);
 s32 osVirtualToPhysical(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
-s32 __osSiRawStartDma(s32 arg0, s32 arg1) {
-    if (arg1 & 3) {
-        func_80074FA0(&D_80083C40, &D_80083C44, 0x37);
+/* Starts a 64-byte SI DMA between ramBuf and the PIF: direction 0 reads into RAM, 1 writes from RAM; returns -1 if the SI bus is busy. */ s32 __osSiRawStartDma(s32 direction, s32 ramBuf) {
+    if (ramBuf & 3) {
+        siAssertStub(&D_80083C40, &D_80083C44, 0x37);
     }
-    if (func_800753C0() != 0) {
+    if (siDeviceBusy() != 0) {
         return -1;
     }
-    if (arg0 == 1) {
-        osWritebackDCache(arg1, 0x40);
+    if (direction == 1) {
+        osWritebackDCache(ramBuf, 0x40);
     }
-    *(volatile s32 *)0xA4800000 = osVirtualToPhysical(arg1);
-    if (arg0 == 0) {
+    *(volatile s32 *)0xA4800000 = osVirtualToPhysical(ramBuf);
+    if (direction == 0) {
         *(volatile s32 *)0xA4800004 = 0x1FC007C0;
     } else {
         *(volatile s32 *)0xA4800010 = 0x1FC007C0;
     }
-    if (arg0 == 0) {
-        osInvalDCache(arg1, 0x40);
+    if (direction == 0) {
+        osInvalDCache(ramBuf, 0x40);
     }
     return 0;
 }

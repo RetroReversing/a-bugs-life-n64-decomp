@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,22 +17,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80092E50;
-extern s32 D_801E1790;
+extern s32 animPartPool;
+extern s32 objTypeDataTable;
 
-void func_80000510_raw_slot_09(s32 *arg0) {
-    s32 var_a0;
-    s32 lit_1;
-    void *var_v0;
+/* Sets the run flag (offset 0x32) of 22 consecutive anim part entries, starting at the entry for this object type: the first 21 get 1 and the last gets 0. */
+void func_80000510_raw_slot_09(s32 *typeIndex) {
+    s32 remaining;
+    s32 activeFlag;
+    void *entry;
 
-    lit_1 = 1;
-    var_a0 = 0x14;
-    var_v0 = ((*(s16 *)((s8 *)(*(&D_801E1790 + *arg0)) + 4)) * 0x54) + (u8 *)&D_80092E50;
+    activeFlag = 1;
+    remaining = 0x14;
+    entry = ((*(s16 *)((s8 *)(*(&objTypeDataTable + *typeIndex)) + 4)) * 0x54) + (u8 *)&animPartPool;
     do {
-        (*(s16 *)((s8 *)var_v0 + 0x32)) = lit_1;
-        var_a0 -= 1;
-        var_v0 += 0x54;
-    } while (var_a0 >= 0);
-    (*(s16 *)((s8 *)var_v0 + 0x32)) = 0;
+        (*(s16 *)((s8 *)entry + 0x32)) = activeFlag;
+        remaining -= 1;
+        entry += 0x54;
+    } while (remaining >= 0);
+    (*(s16 *)((s8 *)entry + 0x32)) = 0;
 }
-

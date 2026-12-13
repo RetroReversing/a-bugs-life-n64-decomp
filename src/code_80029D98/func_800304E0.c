@@ -1,49 +1,49 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-s32 func_800181F0();
+s32 musicTick();
 s32 setVoiceChannelsForOwner(s32, s32);
-extern s32 D_800927C8;
-extern s16 D_801E0430;
+extern s32 voiceHandles;
+extern s16 soundVoices;
 extern s32 D_801E043C;
 
-void func_800304E0(void) {
-    s16 *__base_D_801E0430;
-    s16 *var_s0;
-    s16 *var_s1;
-    s16 *var_s3;
-    s16 temp_v0;
-    s32 var_s2;
-    s32 neg_1;
-    s32 *__base_D_800927C8;
+/* Ticks down each active sound voice's timer; when it runs out, releases the voice's channels, clears its handle and its per-voice state. */ void func_800304E0(void) {
+    s16 *voiceBase;
+    s16 *voice;
+    s16 *timer;
+    s16 *rec;
+    s16 timerVal;
+    s32 recOffset;
+    s32 noVoice;
+    s32 *handleTable;
 
-    neg_1 = -1;
-    __base_D_800927C8 = &D_800927C8;
+    noVoice = -1;
+    handleTable = &voiceHandles;
 
-    func_800181F0();
+    musicTick();
     do {
-    __base_D_801E0430 = &D_801E0430;
-    var_s0 = __base_D_801E0430;
-    var_s1 = __base_D_801E0430 + 0x1;
-    var_s3 = __base_D_801E0430;
-    var_s2 = 0;
+    voiceBase = &soundVoices;
+    voice = voiceBase;
+    timer = voiceBase + 0x1;
+    rec = voiceBase;
+    recOffset = 0;
     } while (0);
     do {
-        if (*var_s0 != neg_1) {
-            temp_v0 = *var_s1;
-            if (temp_v0 != neg_1) {
-                (*(s16 *)((s8 *)var_s3 + 2)) = (s16) (temp_v0 - 1);
-                if (*var_s1 <= 0) {
-                    setVoiceChannelsForOwner(*(s32 *)((*var_s0 * 4) + (u8 *)__base_D_800927C8), 1);
-                    *(s32 *)((*var_s0 * 4) + (u8 *)__base_D_800927C8) = neg_1;
-                    *var_s0 = neg_1;
-                    *(s32 *)((u8 *)&D_801E043C + var_s2) = 0;
+        if (*voice != noVoice) {
+            timerVal = *timer;
+            if (timerVal != noVoice) {
+                (*(s16 *)((s8 *)rec + 2)) = (s16) (timerVal - 1);
+                if (*timer <= 0) {
+                    setVoiceChannelsForOwner(*(s32 *)((*voice * 4) + (u8 *)handleTable), 1);
+                    *(s32 *)((*voice * 4) + (u8 *)handleTable) = noVoice;
+                    *voice = noVoice;
+                    *(s32 *)((u8 *)&D_801E043C + recOffset) = 0;
                 }
             }
         }
-        var_s0 += 8;
-        var_s1 += 8;
-        var_s3 += 8;
-        var_s2 += 0x10;
-    } while ((s32) var_s0 < (s32) (__base_D_801E0430 + 0x100));
+        voice += 8;
+        timer += 8;
+        rec += 8;
+        recOffset += 0x10;
+    } while ((s32) voice < (s32) (voiceBase + 0x100));
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8005C0A4(void *arg0) {
-    s32 temp_v1;
-    u8 var_v1;
-    void *var_a0;
+/* Walks animation part records from start until a record with zero flags, advancing by each record's size from its kind bits, and returns the position after it. */ /* Walks animation part records from start, advancing by each record's size from its kind bits, and returns the position 4 bytes past the first record. */ void *func_8005C0A4(void *start) {
+    s32 kind;
+    u8 flags;
+    void *cursor;
 
-    var_a0 = arg0;
-    var_v1 = M2C_FIELD(var_a0, u8 *, 3);
-    if (var_v1 != 0) {
+    cursor = start;
+    flags = M2C_FIELD(cursor, u8 *, 3);
+    if (flags != 0) {
         do {
-            temp_v1 = var_v1 & 0x7C;
-            switch (temp_v1) {                      /* irregular */
+            kind = flags & 0x7C;
+            switch (kind) {                      /* irregular */
             case 0x34:
-                var_a0 += 0x24;
+                cursor += 0x24;
                 break;
             case 0x3C:
-                var_a0 += 0x30;
+                cursor += 0x30;
                 break;
             }
-            var_v1 = M2C_FIELD(var_a0, u8 *, 3);
-        } while (var_v1 != 0);
+            flags = M2C_FIELD(cursor, u8 *, 3);
+        } while (flags != 0);
     }
-    return var_a0 + 4;
+    return cursor + 4;
 }
 

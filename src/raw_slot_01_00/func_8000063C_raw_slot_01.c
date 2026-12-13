@@ -14,113 +14,113 @@ typedef struct {
     V63C *unk80;
 } Obj63C;
 
-void func_8001983C();
-void *func_8002D058();
-s32 func_8000C2E4();
-s32 func_80019B40();
+void triggerObjectDialogue();
+void *spawnEffect();
+s32 isObjectInView();
+s32 noopTableHook();
 extern u8 D_801BE0D0;
 extern u8 D_801BE0D1;
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern s8 D_801BE0E9;
 extern s8 D_801BE0EA;
-extern Path63C *D_801C4984;
-extern s32 D_801C4A90;
-extern s16 D_801C5740;
-extern s32 D_801D8B68;
+extern Path63C *waypointTable;
+extern s32 sceneExitMode;
+extern s16 sceneExitStarted;
+extern s32 playerPos;
 extern Obj63C D_801DEB74;
-extern s16 D_801E0420;
-extern s32 D_801E1998;
-extern s32 D_801E19A0;
-extern s16 D_801E1A26;
+extern s16 sceneTimer;
+extern s32 playerPosX;
+extern s32 playerPosZ;
+extern s16 runMenuTimer;
 extern u8 D_801E1A2F;
-extern u8 D_801E1A39;
+extern u8 sceneFrameCounter;
 extern u8 D_801E1A3A;
-extern s32 D_801E1E88;
-extern s32 D_801E1E8C;
-extern s32 func_80000E0C_raw_slot_20[];
+extern s32 clearObjectsOnExit;
+extern s32 sceneExitRequested;
+extern s32 buildHiScoreScreen[];
 
-void func_8000063C_raw_slot_01(void) {
-    Obj63C *p;
-    Path63C *path;
+/* Per-frame update for the path-following object: fires the level's trigger events, then snaps the follower to its nearest path node. */ void func_8000063C_raw_slot_01(void) {
+    Obj63C *follower;
+    Path63C *pathData;
     s32 sx, sy, sz;
     s32 i, best, bestDist, dx, dz, d;
 
-    if (D_801E1E88 != 0 && D_801C4A90 == 1 && D_801E1A39 >= 0x14 && D_801C5740 == 0) {
-        D_801E0420 = 0x78;
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 1 && sceneFrameCounter >= 0x14 && sceneExitStarted == 0) {
+        sceneTimer = 0x78;
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 2 && D_801E1A26 == 0 && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 2 && runMenuTimer == 0 && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 3 && D_801E1A3A == 0xF && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 3 && D_801E1A3A == 0xF && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 5 && D_801E1A2F == 3 && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 5 && D_801E1A2F == 3 && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 == 0) {
-        func_80019B40(&func_80000E0C_raw_slot_20[0x17], 0, 4);
-        if (func_80000E0C_raw_slot_20[0x1D] > 0) {
-            func_80000E0C_raw_slot_20[0x1D]--;
+    if (clearObjectsOnExit == 0) {
+        noopTableHook(&buildHiScoreScreen[0x17], 0, 4);
+        if (buildHiScoreScreen[0x1D] > 0) {
+            buildHiScoreScreen[0x1D]--;
         }
-        p = &D_801DEB74;
-        if (D_801BE0D0 == 0 && (p->flags & 0x4001) == 0x4001) {
-            func_8002D058(p->x + ((*D_801BE0DC++ - 0x80) * 0x10),
-                          p->y + ((*D_801BE0DC++ - 0x80) * 0x10) - 0x800,
-                          p->z + ((*D_801BE0DC++ - 0x80) * 0x10),
+        follower = &D_801DEB74;
+        if (D_801BE0D0 == 0 && (follower->flags & 0x4001) == 0x4001) {
+            spawnEffect(follower->x + ((*effectRandPtr++ - 0x80) * 0x10),
+                          follower->y + ((*effectRandPtr++ - 0x80) * 0x10) - 0x800,
+                          follower->z + ((*effectRandPtr++ - 0x80) * 0x10),
                           0x37, 1);
-            if (func_80000E0C_raw_slot_20[0x1D] == 0) {
-                sx = *D_801BE0DC++ & 3;
+            if (buildHiScoreScreen[0x1D] == 0) {
+                sx = *effectRandPtr++ & 3;
                 if (sx == 3) {
                     sx = 0;
                 }
-                func_8001983C(sx + 0x52, p);
-                func_80000E0C_raw_slot_20[0x1D] = *D_801BE0DC++ + 0xC8;
+                triggerObjectDialogue(sx + 0x52, follower);
+                buildHiScoreScreen[0x1D] = *effectRandPtr++ + 0xC8;
             }
         }
-        path = D_801C4984;
-        if (path->count - 6 < p->node) {
-            p->node = path->count - 6;
+        pathData = waypointTable;
+        if (pathData->count - 6 < follower->node) {
+            follower->node = pathData->count - 6;
         }
-        if (!(p->flags & 0x4000) && D_801BE0D1 == 0) {
+        if (!(follower->flags & 0x4000) && D_801BE0D1 == 0) {
             bestDist = 0x7FFFFFFF;
-            for (i = 0; i < path->count - 6; i++) {
-                dx = ((D_801E1998 >> 5) - path->pts[i].x) >> 3;
-                dz = ((D_801E19A0 >> 5) - path->pts[i].z) >> 3;
+            for (i = 0; i < pathData->count - 6; i++) {
+                dx = ((playerPosX >> 5) - pathData->pts[i].x) >> 3;
+                dz = ((playerPosZ >> 5) - pathData->pts[i].z) >> 3;
                 d = dx * dx + dz * dz;
                 if (d < bestDist) {
                     bestDist = d;
                     best = i;
                 }
             }
-            sx = p->unk80->x;
-            sy = p->unk80->y;
-            sz = p->unk80->z;
-            p->unk80->x = path->pts[best].x;
-            p->unk80->y = path->pts[best].y;
-            p->unk80->z = path->pts[best].z;
-            if (func_8000C2E4(&D_801D8B68, p) == 0) {
-                p->node = best;
-                p->x = path->pts[best].x << 5;
-                p->y = path->pts[best].y << 5;
-                p->z = path->pts[best].z << 5;
-                p->unk28 = p->x;
-                p->unk2C = p->y;
-                p->unk30 = p->z;
-                p->unk34 = p->x;
-                p->unk38 = p->y;
-                p->unk3C = p->z;
+            sx = follower->unk80->x;
+            sy = follower->unk80->y;
+            sz = follower->unk80->z;
+            follower->unk80->x = pathData->pts[best].x;
+            follower->unk80->y = pathData->pts[best].y;
+            follower->unk80->z = pathData->pts[best].z;
+            if (isObjectInView(&playerPos, follower) == 0) {
+                follower->node = best;
+                follower->x = pathData->pts[best].x << 5;
+                follower->y = pathData->pts[best].y << 5;
+                follower->z = pathData->pts[best].z << 5;
+                follower->unk28 = follower->x;
+                follower->unk2C = follower->y;
+                follower->unk30 = follower->z;
+                follower->unk34 = follower->x;
+                follower->unk38 = follower->y;
+                follower->unk3C = follower->z;
             }
-            p->unk80->x = sx;
-            p->unk80->y = sy;
-            p->unk80->z = sz;
+            follower->unk80->x = sx;
+            follower->unk80->y = sy;
+            follower->unk80->z = sz;
         }
         if (D_801E1A2F == 3) {
             D_801BE0E9 = 1;

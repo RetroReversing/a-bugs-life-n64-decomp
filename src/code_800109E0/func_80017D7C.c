@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-extern f32 D_800829E0;
-extern s16 D_80084BC0[];
+extern f32 volumeCurveGainDivisor;
+extern s16 volumeCurve[];
 
-f32 func_80017D7C(s32 arg0) {
+/* Maps an attenuation (128 units per curve step) to a linear gain by interpolating volumeCurve, clamped to its 30 entries. */ f32 func_80017D7C(s32 attenuation) {
     s32 pad[1];
-    s32 i;
-    s32 m;
-    s32 a;
-    s32 b;
+    s32 index;
+    s32 signMask;
+    s32 lower;
+    s32 upper;
 
-    i = arg0 / 128 - 15;
-    m = -(i > 0);
-    i &= m;
-    if (i >= 0x1E) {
-        i = 0x1D;
+    index = attenuation / 128 - 15;
+    signMask = -(index > 0);
+    index &= signMask;
+    if (index >= 0x1E) {
+        index = 0x1D;
     }
-    a = D_80084BC0[i];
-    b = D_80084BC0[i + 1];
-    i = arg0 & 0x7F;
-    i = a + (b - a) * i / 128;
-    return (f32)i / D_800829E0;
+    lower = volumeCurve[index];
+    upper = volumeCurve[index + 1];
+    index = attenuation & 0x7F;
+    index = lower + (upper - lower) * index / 128;
+    return (f32)index / volumeCurveGainDivisor;
 }
 

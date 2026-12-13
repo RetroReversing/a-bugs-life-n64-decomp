@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80018FE0(s16 *arg0) {
-    s16 temp_a1;
-    s16 var_v0;
+/* Clamps a turn rate (0x1000 is one full turn) to at most 0x400, folding values from the top quarter of the range, and sets a zero rate to 0x40 so it never stalls. */ void func_80018FE0(s16 *turnRate) {
+    s16 rate;
+    s16 clamped;
 
-    temp_a1 = *arg0;
-    if (temp_a1 >= 0xC00) {
-        var_v0 = 0x1000 - temp_a1;
+    rate = *turnRate;
+    if (rate >= 0xC00) {
+        clamped = 0x1000 - rate;
         goto block_3;
     }
-    if (temp_a1 >= 0x401) {
-var_v0 = 0x400;
+    if (rate >= 0x401) {
+clamped = 0x400;
 block_3:
-        *arg0 = var_v0;
+        *turnRate = clamped;
     }
-    if (*arg0 == 0) {
-        *arg0 = 0x40;
+    if (*turnRate == 0) {
+        *turnRate = 0x40;
     }
 }
 

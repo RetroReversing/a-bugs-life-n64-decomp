@@ -1,25 +1,26 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-typedef struct { int a,b,c,d,e,f,g,h; } E;
-extern int func_800145B8(void);
-extern int func_80014650();
+typedef struct { int a,b,c,d,e,f,g,h; } HiScoreEntry;
+extern int pollPakQuery(void);
+extern int startPakReadData();
 extern int osPfsDeleteFile(void *, unsigned short, int, void *, void *);
-extern int D_8008F2C8;
-extern E D_801BE0A8;
-extern int D_801BE0AC;
-extern unsigned short D_801BE0B0;
-extern int D_801C1BB8;
-extern E D_801D2160[];
+extern int pakFileSystem;
+extern HiScoreEntry hiScoreEntry;
+extern int pakGameCode;
+extern unsigned short pakCompanyCode;
+extern int pakChanged;
+extern HiScoreEntry hiScores[];
 
-int func_80014AE0(int arg0) {
-    int r;
-    D_801BE0A8 = D_801D2160[arg0];
-    func_800145B8();
-    r = osPfsDeleteFile(&D_8008F2C8, D_801BE0B0, D_801BE0AC, (char *)&D_801BE0A8 + 0xE, (char *)&D_801BE0A8 + 0xA);
-    if (r == 2) {
-        D_801C1BB8 = 1;
+/* Copies one saved hi-score entry out and deletes its file from the controller pak; sets pakChanged if the pak was modified. */
+int func_80014AE0(int index) {
+    int result;
+    hiScoreEntry = hiScores[index];
+    pollPakQuery();
+    result = osPfsDeleteFile(&pakFileSystem, pakCompanyCode, pakGameCode, (char *)&hiScoreEntry + 0xE, (char *)&hiScoreEntry + 0xA);
+    if (result == 2) {
+        pakChanged = 1;
     }
-    func_80014650();
-    return r;
+    startPakReadData();
+    return result;
 }
 

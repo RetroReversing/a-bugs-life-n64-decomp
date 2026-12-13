@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8008A620;
-extern s32 D_8008A624;
-extern s32 D_8008A62C;
+extern s32 requestedDialogue;
+extern s32 activeDialogue;
 
-void Letterbox_Init(void) {
+/* Clears the dialogue request and active-dialogue state, and the flag at D_8008A620. */ void Letterbox_Init(void) {
     D_8008A620 = 0;
-    D_8008A62C = 0;
-    D_8008A624 = 0;
+    activeDialogue = 0;
+    requestedDialogue = 0;
 }
 

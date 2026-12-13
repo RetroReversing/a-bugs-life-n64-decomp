@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alResampleNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045944 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,20 +18,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800801E0();
+s32 alFilterInit();
 s32 alHeapDBAlloc();
 extern s32 alResamplePull;
 extern s32 alResampleParam;
 
-void alResampleNew(void *arg0, s32 arg1) {
-    func_800801E0(arg0, &alResamplePull, &alResampleParam, 1);
-    M2C_FIELD(arg0, s32 *, 0x14) = alHeapDBAlloc(0, 0, arg1, 1, 0x20);
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 1;
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x18) = 1.0f;
+/* Initialises a resampler: sets up its filter, allocates a 0x20-byte-element block from the heap, and resets its state with a unity ratio. */ void alResampleNew(void *resample, s32 heap) {
+    alFilterInit(resample, &alResamplePull, &alResampleParam, 1);
+    M2C_FIELD(resample, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x20);
+    M2C_FIELD(resample, s32 *, 0x20) = 0;
+    M2C_FIELD(resample, s32 *, 0x24) = 1;
+    M2C_FIELD(resample, s32 *, 0x30) = 0;
+    M2C_FIELD(resample, s32 *, 0x1C) = 0;
+    M2C_FIELD(resample, s32 *, 0x28) = 0;
+    M2C_FIELD(resample, s32 *, 0x2C) = 0;
+    M2C_FIELD(resample, f32 *, 0x18) = 1.0f;
 }
 

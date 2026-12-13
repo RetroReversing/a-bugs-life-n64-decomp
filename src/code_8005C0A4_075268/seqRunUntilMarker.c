@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80095970 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqRunUntilMarker in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -31,49 +31,49 @@ typedef struct Chan {
 } Chan;
 
 extern u8 *(*D_8008D720[])(Chan *, u8 *);
-void func_8007ACB4(s32);
-void func_8007BF2C(Chan *);
-void func_8007BFF0(Chan *);
+void queueSeqStartEvent(s32);
+void seqRunTrackTicks(Chan *);
+void advanceVoiceSequence(Chan *);
 s32 seqStartChannels(void);
-extern s32 D_80091914;
-extern Chan *D_8009191C;
+extern s32 musChannelCount;
+extern Chan *musChannels;
 
 /* Runs the bytecode of every channel with this id and the current handle until the stop marker opcode (0xAB, arg marker) or the end of data, then releases the handle. */
-s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
+/* Runs every sequence channel with this id and the current handle until the stop-marker opcode (0xAB with stopMarker) or end of data, then releases the handle. */ s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
 {
     s32 handle;
     Chan *chan;
     s32 i;
-    u8 *cur;
-    u8 opcode;
-    u8 ctrl;
-    u8 lenByte;
+    u8 *dataPtr;
+    u8 cmd;
+    u8 gateByte;
+    u8 durByte;
     u8 *nextPtr;
-    s32 len;
+    s32 durLen;
     u8 *afterLen;
 
     handle = seqStartChannels();
-    chan = D_8009191C;
-    for (i = 0; i < D_80091914; i++, chan++) {
+    chan = musChannels;
+    for (i = 0; i < musChannelCount; i++, chan++) {
         if (chan->handle != handle || chan->id != seqId || chan->pdata == NULL) {
             continue;
         }
     next:
-            cur = chan->pdata;
-            opcode = *cur;
-            if (opcode >= 0x80) {
-                if (opcode == 0xAB && cur[1] == stopMarker) {
+            dataPtr = chan->pdata;
+            cmd = *dataPtr;
+            if (cmd >= 0x80) {
+                if (cmd == 0xAB && dataPtr[1] == stopMarker) {
                     goto done;
                 }
-                chan->pdata = D_8008D720[opcode & 0x7F](chan, cur + 1);
+                chan->pdata = D_8008D720[cmd & 0x7F](chan, dataPtr + 1);
             } else {
-                chan->pdata = cur + 1;
+                chan->pdata = dataPtr + 1;
                 if (chan->xD2 != 0) {
-                    chan->pdata = cur + 2;
-                    ctrl = cur[1];
-                    chan->xBB = ctrl;
-                    if (ctrl >= 0x80) {
-                        chan->xBB = ctrl & 0x7F;
+                    chan->pdata = dataPtr + 2;
+                    gateByte = dataPtr[1];
+                    chan->xBB = gateByte;
+                    if (gateByte >= 0x80) {
+                        chan->xBB = gateByte & 0x7F;
                         chan->xD2 = 0;
                         chan->xD3 = chan->xBB;
                     }
@@ -84,12 +84,12 @@ s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
                     nextPtr = chan->pdata;
                     chan->xB7 = 0;
                     chan->pdata = nextPtr + 1;
-                    lenByte = nextPtr[0];
-                    if (lenByte < 0x80) {
-                        chan->x9A = lenByte;
+                    durByte = nextPtr[0];
+                    if (durByte < 0x80) {
+                        chan->x9A = durByte;
                     } else {
                         chan->pdata = nextPtr + 2;
-                        chan->x9A = nextPtr[1] + ((lenByte & 0x7F) << 8);
+                        chan->x9A = nextPtr[1] + ((durByte & 0x7F) << 8);
                     }
                 } else {
                     chan->x9A = chan->xAC;
@@ -103,27 +103,27 @@ s32 seqRunUntilMarker(s32 seqId, s32 stopMarker)
         chan->x3C = chan->time;
         if (chan->pdata != NULL) {
             nextPtr = chan->pdata;
-            len = nextPtr[2];
+            durLen = nextPtr[2];
             afterLen = nextPtr + 3;
-            if (len >= 0x80) {
-                len &= 0x7F;
-                len <<= 8;
-                len |= nextPtr[3];
+            if (durLen >= 0x80) {
+                durLen &= 0x7F;
+                durLen <<= 8;
+                durLen |= nextPtr[3];
                 afterLen = nextPtr + 4;
             }
             chan->xAA = 0;
-            chan->x9A = len;
+            chan->x9A = durLen;
             chan->pdata = afterLen;
-            chan->time -= len << 8;
+            chan->time -= durLen << 8;
         }
         chan->x40 = chan->time;
         if (chan->x38 != 0) {
-            func_8007BF2C(chan);
+            seqRunTrackTicks(chan);
         }
         if (chan->x34 != 0) {
-            func_8007BFF0(chan);
+            advanceVoiceSequence(chan);
         }
     }
-    func_8007ACB4(handle);
+    queueSeqStartEvent(handle);
     return handle;
 }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,8 +13,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001902C();
-s32 func_8006156C();
+s32 playSoundEvent();
+s32 requestDialogueMessage();
 extern u8 D_80085830[];
 extern char D_80085831[];
 extern char D_8008583C[];
@@ -25,97 +24,97 @@ extern char D_80085861[];
 extern char D_8008586C[];
 extern char D_80092CC8[];
 extern char D_8009BAC4[];
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern s32 D_801BEB18;
-extern s16 D_801C5740;
-extern s32 D_801DDC50;
-extern s32 D_801ECDF4;
+extern s16 sceneExitStarted;
+extern s32 gDialogueState;
+extern s32 gameState;
 
-void func_80019534(s32 arg0) {
-    s16 *temp_v1_4;
-    s32 *temp_s1;
-    s32 temp_a0;
-    
-    
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 var_s0;
-    s32 var_s2;
-    u8 *temp_a0_4;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
-    u8 *temp_v1_3;
+/* Plays voice line lineId. Negative ids are random variants of a slot in the history table (~id);
+ * positive ids are gated by the current voice state and skip lines already flagged as played. */
+void func_80019534(s32 lineId) {
+    s16 *flagPtr;
+    s32 *lastPlayed;
+    s32 variantIdx;
+    s32 slotIndex;
+    s32 prevLine;
+    s32 variant;
+    s32 id;
+    u8 *noisePtr;
+    u8 *variantPtr;
+    u8 *noiseNext;
+    u8 *noise2;
     void *temp_v0;
     u8 *cursor_next;
 u8 *__repair_phase_cursor_next;
 
-    var_s0 = arg0;
-    var_s2 = 0;
-    if (var_s0 < 0) {
-        temp_s3 = ~var_s0;
-        { u8 *bp = D_80092CC8; temp_s1 = bp + temp_s3 * 4; }
-        temp_s4 = *temp_s1;
-        switch (var_s0) {                           /* irregular */
+    id = lineId;
+    variant = 0;
+    if (id < 0) {
+        slotIndex = ~id;
+        { u8 *bp = D_80092CC8; lastPlayed = bp + slotIndex * 4; }
+        prevLine = *lastPlayed;
+        switch (id) {                           /* irregular */
         case -1:
-            func_8001902C(0xC, 0);
-            temp_v1 = D_801BE0DC;
-            D_801BE0DC = temp_v1 + 1;
-            temp_a0 = M2C_FIELD(temp_v1, u8 *, 0) & 7;
-            var_s0 = (s32) *(D_80085830 + temp_a0);
-            *temp_s1 = (s32) *((D_80085830 + 0x1) + temp_a0);
+            playSoundEvent(0xC, 0);
+            noisePtr = effectRandPtr;
+            effectRandPtr = noisePtr + 1;
+            variantIdx = M2C_FIELD(noisePtr, u8 *, 0) & 7;
+            id = (s32) *(D_80085830 + variantIdx);
+            *lastPlayed = (s32) *((D_80085830 + 0x1) + variantIdx);
         default: goto block_12;
         case -2:
-            temp_v1_2 = D_801BE0DC;
-            cursor_next = temp_v1_2 + 1;
-            D_801BE0DC = cursor_next;
-            temp_a0 = M2C_FIELD(temp_v1_2, u8 *, 0) & 7;
-            var_s0 = (s32) *((D_80085830 + 0xc) + temp_a0);
-            { s32 t = (s32) *((D_80085830 + 0xd) + temp_a0);
-            D_801BE0DC = temp_v1_2 + 2;
-            *temp_s1 = t; }
-            var_s2 = M2C_FIELD(temp_v1_2, u8 *, 1) & 3;
+            variantPtr = effectRandPtr;
+            cursor_next = variantPtr + 1;
+            effectRandPtr = cursor_next;
+            variantIdx = M2C_FIELD(variantPtr, u8 *, 0) & 7;
+            id = (s32) *((D_80085830 + 0xc) + variantIdx);
+            { s32 t = (s32) *((D_80085830 + 0xd) + variantIdx);
+            effectRandPtr = variantPtr + 2;
+            *lastPlayed = t; }
+            variant = M2C_FIELD(variantPtr, u8 *, 1) & 3;
             goto block_12;
         case -3:
-            if (D_801ECDF4 != 0x11) {
-                temp_v1_3 = D_801BE0DC;
-                D_801BE0DC = temp_v1_3 + 1;
-                temp_a0 = M2C_FIELD(temp_v1_3, u8 *, 0) & 7;
-                var_s0 = (s32) *((D_80085830 + 0x30) + temp_a0);
-                *temp_s1 = (s32) *((D_80085830 + 0x31) + temp_a0);
+            if (gameState != 0x11) {
+                noise2 = effectRandPtr;
+                effectRandPtr = noise2 + 1;
+                variantIdx = M2C_FIELD(noise2, u8 *, 0) & 7;
+                id = (s32) *((D_80085830 + 0x30) + variantIdx);
+                *lastPlayed = (s32) *((D_80085830 + 0x31) + variantIdx);
                 goto block_12;
             }
             break;
         case -4:
-            temp_a0_4 = D_801BE0DC;
-            D_801BE0DC = temp_a0_4 + 1;
-            temp_a0 = (M2C_FIELD(temp_a0_4, u8 *, 0) & 7); temp_v0 = *(u32 *)(D_8008586C + (D_801ECDF4 * 4)) + temp_a0;
-            { void *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); var_s0 = (s32) M2C_FIELD(__fence_temp_v0, u8 *, 0); }
-            *temp_s1 = (s32) M2C_FIELD(temp_v0, u8 *, 1);
+            noiseNext = effectRandPtr;
+            effectRandPtr = noiseNext + 1;
+            variantIdx = (M2C_FIELD(noiseNext, u8 *, 0) & 7); temp_v0 = *(u32 *)(D_8008586C + (gameState * 4)) + variantIdx;
+            { void *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); id = (s32) M2C_FIELD(__fence_temp_v0, u8 *, 0); }
+            *lastPlayed = (s32) M2C_FIELD(temp_v0, u8 *, 1);
             goto block_12;
         }
         goto after_switch_tail;
         block_12:
-            if (var_s2 == 0) {
-                if (var_s0 == D_801BEB18) {
-                    var_s0 = temp_s4;
-                    *(s32 *)(D_80092CC8 + (temp_s3 * 4)) = D_801BEB18;
+            if (variant == 0) {
+                if (id == D_801BEB18) {
+                    id = prevLine;
+                    *(s32 *)(D_80092CC8 + (slotIndex * 4)) = D_801BEB18;
                 }
                 goto block_15;
             }
         after_switch_tail: ;
     } else {
 block_15:
-        if ((var_s2 == 0) && (((D_801C5740 != 2) | (var_s0 == 0x49)) != 0) && (((D_801DDC50 == 0) | (var_s0 >= 0x74)) != 0)) {
-            if ((u32) (var_s0 - 0x52) < 0x14U) {
-                { u8 *bp = D_8009BAC4; temp_v1_4 = bp + var_s0 * 2; }
-                if (*temp_v1_4 == 0) {
-                    *temp_v1_4 = 0x708;
+        if ((variant == 0) && (((sceneExitStarted != 2) | (id == 0x49)) != 0) && (((gDialogueState == 0) | (id >= 0x74)) != 0)) {
+            if ((u32) (id - 0x52) < 0x14U) {
+                { u8 *bp = D_8009BAC4; flagPtr = bp + id * 2; }
+                if (*flagPtr == 0) {
+                    *flagPtr = 0x708;
                     goto block_21;
                 }
             } else {
 block_21:
-                func_8006156C(var_s0 - 0x10);
-                D_801BEB18 = var_s0;
+                requestDialogueMessage(id - 0x10);
+                D_801BEB18 = id;
             }
         }
     }

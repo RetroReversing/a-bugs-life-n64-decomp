@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80095EA4 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceChannelsForOwner in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -12,38 +12,38 @@ typedef struct E8D618 {
     s32 f44;
     u8 pad48[0x13C - 0x48];
 } E8D618;
-extern s32 D_80091914;
-extern E8D618 *D_8009191C;
+extern s32 musChannelCount;
+extern E8D618 *musChannels;
 
 /* Walks the voice channels. For each one owned by owner (f44) that is idle
  * (f10 == -1): if it has the flag bit 1 set it is stopped and cleared, else it
  * is given the level v (arg1, or 1 when arg1 is 0). Returns the number of
  * channels touched. A zero owner matches nothing. */
-s32 setVoiceChannelsForOwner(s32 owner, s32 arg1) {
-    E8D618 *channel;
-    s32 i;
+/* Stops or sets the volume of idle voice channels owned by owner; returns how many were touched. */ s32 setVoiceChannelsForOwner(s32 owner, s32 requestedLevel) {
+    E8D618 *ch;
+    s32 idx;
     s32 count;
-    s32 level;
+    s32 volume;
 
     if (owner == 0) {
         return 0;
     }
-    level = arg1;
-    if (arg1 == 0) {
-        level = 1;
+    volume = requestedLevel;
+    if (requestedLevel == 0) {
+        volume = 1;
     }
-    i = 0;
+    idx = 0;
     count = 0;
-    channel = D_8009191C;
-    for (; i < D_80091914; i++, channel++) {
-        if (channel->f44 == owner && channel->f10 == -1) {
-            if (channel->flags & 1) {
-                channel->f1C = 1;
-                channel->f10 = 0;
-                channel->flags &= ~1;
+    ch = musChannels;
+    for (; idx < musChannelCount; idx++, ch++) {
+        if (ch->f44 == owner && ch->f10 == -1) {
+            if (ch->flags & 1) {
+                ch->f1C = 1;
+                ch->f10 = 0;
+                ch->flags &= ~1;
             } else {
-                channel->f1C = level;
-                channel->f10 = arg1;
+                ch->f1C = volume;
+                ch->f10 = requestedLevel;
             }
             count++;
         }

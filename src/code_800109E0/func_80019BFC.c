@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,41 +14,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801DDC60;
-extern s32 D_801DDC64;
-extern s32 D_801DDC68;
-extern struct { s32 value; } D_801DDC6C;
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
-extern s32 D_801EB8A0;
-extern s32 D_801EB9A4;
+extern s32 lightPosX;
+extern s32 lightPosY;
+extern s32 lightPosZ;
+extern struct { s32 value; } lightColor;
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
+extern s32 lightDuration;
+extern s32 lightFade;
 
-void func_80019BFC(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4) {
+/* Sets the light at (x, y, z) if it is closer to the player than the current light, or none is set; then records the colour and duration and flips lightFade negative to fade it. */ void func_80019BFC(s32 x, s32 y, s32 z, s32 colour, s32 duration) {
     s32 __repair_arg1_in_local;
-    s32 arg1;
-    s32 temp_t1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
+    s32 yCopy;
+    s32 distSq;
+    s32 dx;
+    s32 dy;
+    s32 dz;
     
     
-    temp_t1 = arg0;
-    arg1 = arg1_in;
+    distSq = x;
+    yCopy = y;
     __repair_arg1_in_local = 0;
 
-    temp_v0 = (s32) (D_801E1998 - temp_t1) >> 8;
-    temp_v0_2 = (s32) (D_801E199C - arg1) >> 8;
-    temp_v0_3 = (s32) (D_801E19A0 - arg2) >> 8;
-    temp_t1 = (temp_v0 * temp_v0) + (temp_v0_2 * temp_v0_2) + (temp_v0_3 * temp_v0_3);
-    if ((temp_t1 <= 0xFE00) && ((D_801DDC6C.value == 0) || (temp_v0_3 = (s32) (D_801E1998 - (D_801DDC60 << 5)) >> 8, temp_v0_2 = (s32) (D_801E199C - (D_801DDC64 << 5)) >> 8, temp_v0 = (s32) (D_801E19A0 - (D_801DDC68 << 5)) >> 8, ((((temp_v0_3 * temp_v0_3) + (temp_v0_2 * temp_v0_2) + (temp_v0 * temp_v0)) < temp_t1) == 0)))) {
-        D_801DDC60 = arg0 >> 5;
-        D_801DDC64 = arg1 >> 5;
-        D_801DDC68 = arg2 >> 5;
-        D_801DDC6C.value = arg3;
-        D_801EB8A0 = arg4;
-        if (D_801EB9A4 > 0) {
-            D_801EB9A4 = -D_801EB9A4;
+    dx = (s32) (playerPosX - distSq) >> 8;
+    dy = (s32) (playerPosY - yCopy) >> 8;
+    dz = (s32) (playerPosZ - z) >> 8;
+    distSq = (dx * dx) + (dy * dy) + (dz * dz);
+    if ((distSq <= 0xFE00) && ((lightColor.value == 0) || (dz = (s32) (playerPosX - (lightPosX << 5)) >> 8, dy = (s32) (playerPosY - (lightPosY << 5)) >> 8, dx = (s32) (playerPosZ - (lightPosZ << 5)) >> 8, ((((dz * dz) + (dy * dy) + (dx * dx)) < distSq) == 0)))) {
+        lightPosX = x >> 5;
+        lightPosY = yCopy >> 5;
+        lightPosZ = z >> 5;
+        lightColor.value = colour;
+        lightDuration = duration;
+        if (lightFade > 0) {
+            lightFade = -lightFade;
         }
     }
 }

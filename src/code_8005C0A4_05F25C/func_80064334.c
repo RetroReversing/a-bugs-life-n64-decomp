@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060384(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-extern s32 D_801DDC88[];
-extern s32 D_801E0424;
+M2C_UNK drawHudImage(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+extern s32 gHudImages[];
+extern s32 gMenuHudImage;
 
-void func_80064334(void) {
-    D_801E0424 = D_801DDC88[0];
-    func_80060384(D_801DDC88[0], 0, 0, 0x808080FF, -1);
+/* Remembers the first menu HUD image as the current one, then draws it at the top-left HUD position. */ void func_80064334(void) {
+    gMenuHudImage = gHudImages[0];
+    drawHudImage(gHudImages[0], 0, 0, 0x808080FF, -1);
 }
 

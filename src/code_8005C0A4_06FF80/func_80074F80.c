@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80077D60 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CF00 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -30,7 +30,7 @@
 /* identical to func_80037720 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80052630 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80074F80(s32 arg0) {
-    *(volatile s32 *)0xA4040010 = arg0;
+/* Writes the RSP status register (SP_STATUS_REG at 0xA4040010) with the given control bits. */ void func_80074F80(s32 status) {
+    *(volatile s32 *)0xA4040010 = status;
 }
 

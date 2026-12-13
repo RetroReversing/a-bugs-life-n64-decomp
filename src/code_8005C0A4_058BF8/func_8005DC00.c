@@ -17,52 +17,52 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_80063CD2;
-extern s32 D_80084B04;
-extern s32 D_80092CC4;
-extern s32 D_8009BFFC;
-extern s32 D_801C48B8[];
+extern u8 dialogueTextBlob;
+extern s32 dialogueHeaderCount;
+extern s32 localDialogueCount;
+extern s32 dialogueControlCodeMask;
+extern s32 localDialogueTable[];
 
-void func_8005DC00(void) {
+/* Skips the dialogue header entries, then records the start of each dialogue string in localDialogueTable and ORs the control-code flags (0x10-0x1F) into dialogueControlCodeMask. */ void func_8005DC00(void) {
     u8 __repair_frame[8];
-    s32 var_v1;
-    u8 *var_a0;
-    u8 temp_a1;
+    s32 headerIndex;
+    u8 *cursor;
+    u8 ch;
 
-    var_a0 = &D_80063CD2;
-    if (D_80084B04 != 0) {
-        var_v1 = 0;
-        if (D_80084B04 > 0) {
+    cursor = &dialogueTextBlob;
+    if (dialogueHeaderCount != 0) {
+        headerIndex = 0;
+        if (dialogueHeaderCount > 0) {
             do {
 loop_3:
-                var_a0 += 1;
-                if (M2C_FIELD(var_a0, u8 *, 0) != 0) {
-                    if (M2C_FIELD(var_a0, u8 *, 1) != 0) {
+                cursor += 1;
+                if (M2C_FIELD(cursor, u8 *, 0) != 0) {
+                    if (M2C_FIELD(cursor, u8 *, 1) != 0) {
                         goto loop_3;
                     }
                 }
-                var_v1 += 1;
-                var_a0 += 2;
-            } while (var_v1 < D_80084B04);
+                headerIndex += 1;
+                cursor += 2;
+            } while (headerIndex < dialogueHeaderCount);
         }
     }
-    D_80092CC4 = 0;
-    D_8009BFFC = 0;
-    if (*var_a0 != 0) {
+    localDialogueCount = 0;
+    dialogueControlCodeMask = 0;
+    if (*cursor != 0) {
         do {
-            D_801C48B8[D_80092CC4] = var_a0;
-            D_80092CC4 += 1;
+            localDialogueTable[localDialogueCount] = cursor;
+            localDialogueCount += 1;
 loop_9:
-            temp_a1 = *var_a0;
-            var_a0 += 1;
-            if (temp_a1 >= 0x10 && temp_a1 <= 0x1F) {
-                D_8009BFFC |= 1 << (temp_a1 - 0x10);
+            ch = *cursor;
+            cursor += 1;
+            if (ch >= 0x10 && ch <= 0x1F) {
+                dialogueControlCodeMask |= 1 << (ch - 0x10);
             }
-            if (*var_a0 != 0) {
+            if (*cursor != 0) {
                 goto loop_9;
             }
-            var_a0 += 1;
-        } while (*var_a0 != 0);
+            cursor += 1;
+        } while (*cursor != 0);
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -35,21 +35,21 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
-extern s32 D_801C55AC;
+extern Gfx *gfxDlCursor;
+extern s32 paletteImage;
 
-void func_8000B358(void) {
+/* Appends display list commands that set the combiner, load the palette image as a TLUT into tile 7, and sync the RDP. */ void func_8000B358(void) {
     void *temp_v0;
 
-    gRawWords(D_801BE558++, 0xB6000000, 0x800000);
-    gRawWords(D_801BE558++, 0xB900031D, 0x0F0A7008);
-    gDPSetCombine(D_801BE558++, 0xffffff, 0xFFFCF279);
-    gDPPipeSync(D_801BE558++);
-    gDPSetTextureImage(D_801BE558++, 0, 2, 1, D_801C55AC);
-    gDPTileSync(D_801BE558++);
-    gDPSetTile(D_801BE558++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
-    gDPLoadSync(D_801BE558++);
-    gDPLoadTLUTCmd(D_801BE558++, 7, 0xff);
-    gDPPipeSync(D_801BE558++);
+    gRawWords(gfxDlCursor++, 0xB6000000, 0x800000);
+    gRawWords(gfxDlCursor++, 0xB900031D, 0x0F0A7008);
+    gDPSetCombine(gfxDlCursor++, 0xffffff, 0xFFFCF279);
+    gDPPipeSync(gfxDlCursor++);
+    gDPSetTextureImage(gfxDlCursor++, 0, 2, 1, paletteImage);
+    gDPTileSync(gfxDlCursor++);
+    gDPSetTile(gfxDlCursor++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
+    gDPLoadSync(gfxDlCursor++);
+    gDPLoadTLUTCmd(gfxDlCursor++, 7, 0xff);
+    gDPPipeSync(gfxDlCursor++);
 }
 

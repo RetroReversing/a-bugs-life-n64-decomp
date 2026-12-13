@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80020E4C(s32, s32, s32, s32, s32, s32, u16); /* matched callee */
-M2C_UNK func_80019534(s32, M2C_UNK);                /* extern */
-extern s32 D_8009BBF0;
+void startCameraTrail(s32, s32, s32, s32, s32, s32, u16); /* matched callee */
+M2C_UNK playVoiceLine(s32, M2C_UNK);                /* extern */
+extern s32 orbitX;
 extern s32 D_8009BBF4;
-extern s32 D_8009BBF8;
-extern s16 D_8009BC04;
-extern u8 *D_801BE0DC;
+extern s32 orbitY;
+extern s16 gTransitionState;
+extern u8 *effectRandPtr;
 extern s32 D_801C49A8[];
-extern s16 D_801C4A84;
-extern s16 D_801C5740;
+extern s16 screenFadeLevel;
+extern s16 sceneExitStarted;
 extern s32 D_801D1A88;
 extern s32 D_801D2360;
 extern s16 D_801D87CA;
@@ -36,7 +36,7 @@ extern s32 D_801DCFE4;
 extern s32 D_801E19C4;
 extern s32 D_801E19CC;
 extern s32 D_801EA6B8;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
 typedef struct {
     char pad0[0x4];
@@ -60,7 +60,7 @@ typedef struct {
     s32 mC;
 } Rec_func_80020B20_temp_v0;
 
-void func_80020B20(void) {
+/* Advances the intro timer D_801EA6B8 each frame: plays cue sounds, eases the camera offsets toward the keyframe in entry, and restarts the countdown. */ void func_80020B20(void) {
     s32 temp_a1_2;
     s32 temp_a2;
     s32 temp_a2_2;
@@ -68,68 +68,68 @@ void func_80020B20(void) {
     s32 temp_t0;
     s32 temp_v1;
     s32 temp_v1_3;
-    s32 var_a0;
+    s32 sfxId;
     u8 *temp_v1_2;
     void *temp_a1;
-    void *temp_s0;
+    void *entry;
     void *temp_v0;
 
-    temp_s0 = D_801C49A8[D_801D1A88];
+    entry = D_801C49A8[D_801D1A88];
     if ((D_801EA6B8 != 0) & (D_801EA6B8 >= -0x13)) {
         (&D_801E19CC)[-2] = 0;
         D_801E19CC = 0;
     }
     if (D_801EA6B8 == -1) {
-        func_80020E4C((((Rec_func_80020B20_temp_s0 *) temp_s0)->m10) << 5, (((Rec_func_80020B20_temp_s0 *) temp_s0)->m14) << 5, (((Rec_func_80020B20_temp_s0 *) temp_s0)->m18) << 5, (((Rec_func_80020B20_temp_s0 *) temp_s0)->m4) << 5, (((Rec_func_80020B20_temp_s0 *) temp_s0)->m8) << 5, (((Rec_func_80020B20_temp_s0 *) temp_s0)->mC) << 5, 2U);
+        startCameraTrail((((Rec_func_80020B20_temp_s0 *) entry)->m10) << 5, (((Rec_func_80020B20_temp_s0 *) entry)->m14) << 5, (((Rec_func_80020B20_temp_s0 *) entry)->m18) << 5, (((Rec_func_80020B20_temp_s0 *) entry)->m4) << 5, (((Rec_func_80020B20_temp_s0 *) entry)->m8) << 5, (((Rec_func_80020B20_temp_s0 *) entry)->mC) << 5, 2U);
         D_801EA6B8 = -2;
     }
-    if (D_801C4A84 == 0) {
+    if (screenFadeLevel == 0) {
         if (D_801EA6B8 == -2) {
             D_801EA6B8 = 0x1F8;
         }
     }
     if (D_801EA6B8 == 0x19) {
-        (*(u16 *)&D_8009BC04) = 4;
+        (*(u16 *)&gTransitionState) = 4;
     }
     if (D_801EA6B8 >= 0x39) {
         temp_a2 = 0x10C - ((s32) D_801EA6B8 / 2);
         temp_v1 = temp_a2 >> 4;
-        temp_a1 = temp_s0 + (temp_v1 * 0xC);
+        temp_a1 = entry + (temp_v1 * 0xC);
         temp_t0 = (((Rec_func_80020B20_temp_a1 *) temp_a1)->m4);
-        temp_v0 = temp_s0 + ((temp_v1 + 1) * 0xC);
+        temp_v0 = entry + ((temp_v1 + 1) * 0xC);
         temp_a2_2 = temp_a2 & 0xF;
         temp_a3 = (((Rec_func_80020B20_temp_a1 *) temp_a1)->m8);
         temp_a1_2 = (((Rec_func_80020B20_temp_a1 *) temp_a1)->mC);
         temp_t0 += ((((Rec_func_80020B20_temp_v0 *) temp_v0)->m4 - temp_t0) * temp_a2_2) >> 4;
         temp_a3 += ((((Rec_func_80020B20_temp_v0 *) temp_v0)->m8 - temp_a3) * temp_a2_2) >> 4;
         temp_a1_2 += ((((Rec_func_80020B20_temp_v0 *) temp_v0)->mC - temp_a1_2) * temp_a2_2) >> 4;
-        D_8009BBF0 = temp_t0 << 5;
+        orbitX = temp_t0 << 5;
         D_8009BBF4 = temp_a3 << 5;
-        D_8009BBF8 = temp_a1_2 << 5;
+        orbitY = temp_a1_2 << 5;
         if ((D_801DCFE4 >= 0) && (D_801DCFE0 == 0)) {
             D_801D2360 = D_801DCFE4;
         }
     }
     if (D_801EA6B8 == 0xC0) {
-        if (D_801ECDF4 == 5) {
-            var_a0 = 0x5B;
-          func_80019534(var_a0, 0);
-        } else if ((D_801ECDF4 != 0xF) && (var_a0 = 0x47, (D_801D1A88 == 1))) {
+        if (gameState == 5) {
+            sfxId = 0x5B;
+          playVoiceLine(sfxId, 0);
+        } else if ((gameState != 0xF) && (sfxId = 0x47, (D_801D1A88 == 1))) {
 
-          func_80019534(var_a0, 0);
+          playVoiceLine(sfxId, 0);
         } else {
-            temp_v1_2 = D_801BE0DC;
-            D_801BE0DC = temp_v1_2 + 1;
-            var_a0 = ((*temp_v1_2 & 1) * 2);
-            var_a0 |= 0x48;
-          func_80019534(var_a0, 0);
+            temp_v1_2 = effectRandPtr;
+            effectRandPtr = temp_v1_2 + 1;
+            sfxId = ((*temp_v1_2 & 1) * 2);
+            sfxId |= 0x48;
+          playVoiceLine(sfxId, 0);
         }
     }
     if (D_801EA6B8 > 0) {
         if (((u32) (D_801EA6B8 - 0x1B) < 0x19DU) && (D_801D87CA & 0xF000)) {
             D_801EA6B8 = 0x1A;
         }
-        if (D_801C5740 == 0) {
+        if (sceneExitStarted == 0) {
             D_801EA6B8 -= 1;
         }
         if (D_801EA6B8 == 0) {

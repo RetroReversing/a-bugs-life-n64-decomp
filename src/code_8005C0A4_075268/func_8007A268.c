@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to MusSetMasterVolume in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AD17C in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_8009192C;
-extern s16 D_80091930;
+extern s16 gMasterVolume0;
+extern s16 gMasterVolume1;
 
-void func_8007A268(s32 arg0, s16 arg1) {
-    if (arg0 & 1) {
-        D_8009192C = arg1;
+/* Sets the master volume for each channel whose bit is set in channelMask (bit 0 -> gMasterVolume0, bit 1 -> gMasterVolume1). */ void func_8007A268(s32 channelMask, s16 volume) {
+    if (channelMask & 1) {
+        gMasterVolume0 = volume;
     }
-    if (arg0 & 2) {
-        D_80091930 = arg1;
+    if (channelMask & 2) {
+        gMasterVolume1 = volume;
     }
 }
 

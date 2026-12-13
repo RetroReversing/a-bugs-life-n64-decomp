@@ -14,40 +14,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80008FF4(s32);                             /* extern */
+s32 intSqrt(s32);                             /* extern */
 
-void func_800161A8(void *arg0, void *arg1) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v1;
+/* Writes the unit direction of src (x, y, z) to dst in 4.12 fixed point: each component is scaled by 4096 divided by the vector length, or 0 when it is zero. */ void func_800161A8(void *src, void *dst) {
+    s32 z;
+    s32 xAgain;
+    s32 safeLen;
+    s32 y;
+    s32 len;
+    s32 yAgain;
+    s32 zAgain;
+    s32 x;
 
-    temp_v1 = (*(s32 *)((s8 *)arg0 + 0));
-    temp_v0 = (*(s32 *)((s8 *)arg0 + 4));
-    temp_a0 = (*(s32 *)((s8 *)arg0 + 8));
-    temp_v0_2 = func_80008FF4((temp_v1 * temp_v1) + (temp_v0 * temp_v0) + (temp_a0 * temp_a0));
-    do { temp_a0_2 = (*(s32 *)((s8 *)arg0 + 0)); } while (0);
-    temp_a1 = (temp_v0_2 == 0) + temp_v0_2;
-    if (temp_a0_2 != 0) {
-        (*(s32 *)((s8 *)arg1 + 0)) = (s32) ((s32) (temp_a0_2 << 0xC) / temp_a1);
+    x = (*(s32 *)((s8 *)src + 0));
+    y = (*(s32 *)((s8 *)src + 4));
+    z = (*(s32 *)((s8 *)src + 8));
+    len = intSqrt((x * x) + (y * y) + (z * z));
+    do { xAgain = (*(s32 *)((s8 *)src + 0)); } while (0);
+    safeLen = (len == 0) + len;
+    if (xAgain != 0) {
+        (*(s32 *)((s8 *)dst + 0)) = (s32) ((s32) (xAgain << 0xC) / safeLen);
     } else {
-        (*(s32 *)((s8 *)arg1 + 0)) = 0;
+        (*(s32 *)((s8 *)dst + 0)) = 0;
     }
-    temp_v0_3 = (*(s32 *)((s8 *)arg0 + 4));
-    if (temp_v0_3 != 0) {
-        (*(s32 *)((s8 *)arg1 + 4)) = (s32) ((s32) (temp_v0_3 << 0xC) / temp_a1);
+    yAgain = (*(s32 *)((s8 *)src + 4));
+    if (yAgain != 0) {
+        (*(s32 *)((s8 *)dst + 4)) = (s32) ((s32) (yAgain << 0xC) / safeLen);
     } else {
-        (*(s32 *)((s8 *)arg1 + 4)) = 0;
+        (*(s32 *)((s8 *)dst + 4)) = 0;
     }
-    temp_v0_4 = (*(s32 *)((s8 *)arg0 + 8));
-    if (temp_v0_4 != 0) {
-        (*(s32 *)((s8 *)arg1 + 8)) = (s32) ((s32) (temp_v0_4 << 0xC) / temp_a1);
+    zAgain = (*(s32 *)((s8 *)src + 8));
+    if (zAgain != 0) {
+        (*(s32 *)((s8 *)dst + 8)) = (s32) ((s32) (zAgain << 0xC) / safeLen);
         return;
     }
-    (*(s32 *)((s8 *)arg1 + 8)) = 0;
+    (*(s32 *)((s8 *)dst + 8)) = 0;
 }
 

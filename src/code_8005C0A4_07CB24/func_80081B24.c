@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80090314 in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800914F4 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,10 +18,10 @@
 /* identical to func_8002711C in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002DA5C in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_80091BC0;
-extern s32 D_80091BC4;
+extern s32 audioHeap;
+extern s32 audioHeapEnd;
 
-s32 func_80081B24(void) {
-    return D_80091BC4 - D_80091BC0;
+/* Returns the number of bytes left between the audio heap pointer and the end of the audio heap. */ s32 func_80081B24(void) {
+    return audioHeapEnd - audioHeap;
 }
 

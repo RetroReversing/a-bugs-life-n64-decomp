@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,35 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800304B8();
+s32 resetSoundVoices();
 s32 setVoiceChannelsForOwner();
-extern s32 D_80084B20;
-extern s32 D_80084B40;
-extern s32 D_800927C8;
-extern s32 D_801C22F0;
+extern s32 musFadeSeqId;
+extern s32 trackChangeDelay;
+extern s32 voiceHandles;
+extern s32 gMusFadeStep;
 
-void func_80017A10(void) {
-    char *var_s0;
-    s32 temp_a0;
-    s32 var_s1;
+/* Once the track-change delay has run out, releases every music voice handle and starts the fade-out of the fading owner. */ /* When no track change is pending, releases every music voice handle and starts the fade-out of the fading owner. */ void func_80017A10(void) {
+    char *handlePtr;
+    s32 handle;
+    s32 i;
 
-    if (D_80084B40 == 0) {
-        var_s1 = 0;
-        var_s0 = &D_800927C8;
+    if (trackChangeDelay == 0) {
+        i = 0;
+        handlePtr = &voiceHandles;
         do {
-            temp_a0 = *(s32 *)var_s0;
-            if (temp_a0 != 0) {
-                setVoiceChannelsForOwner(temp_a0, 3);
-                *(s32 *)var_s0 = 0;
+            handle = *(s32 *)handlePtr;
+            if (handle != 0) {
+                setVoiceChannelsForOwner(handle, 3);
+                *(s32 *)handlePtr = 0;
             }
-            var_s1 += 1;
-            var_s0 += 4;
-        } while (var_s1 < 0x13C);
-        func_800304B8();
-        if (D_80084B20 != 0) {
-            setVoiceChannelsForOwner(D_80084B20, 3);
-            D_801C22F0 = -0x20;
-            D_80084B40 = 0x10;
+            i += 1;
+            handlePtr += 4;
+        } while (i < 0x13C);
+        resetSoundVoices();
+        if (musFadeSeqId != 0) {
+            setVoiceChannelsForOwner(musFadeSeqId, 3);
+            gMusFadeStep = -0x20;
+            trackChangeDelay = 0x10;
         }
     }
 }

@@ -30,18 +30,19 @@ typedef struct {
     s32 x, y, z;
 } Vec2BF08;
 
-extern Item2BF08 D_801EA6C0[];
-extern Player2BF08 D_801E1998;
+extern Item2BF08 itemList[];
+extern Player2BF08 playerPosX;
 extern u8 D_80092D08[][5];
 extern s16 D_801EA258;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-void func_80018FE0();
-void func_8001CEA8();
-void func_8001902C();
-void func_80019534();
-void func_80027428();
+void clampTurnRate();
+void tickAmbientEffects();
+void playSoundEvent();
+void playVoiceLine();
+void updatePlayerInput();
 
+/* Checks the playerPosX against active items each frame: applies pickup effects (weapons, timers, count) and sets item animations. */
 void func_8002BF08(void) {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
@@ -64,11 +65,11 @@ void func_8002BF08(void) {
     Item2BF08 *target;
     Item2BF08 *item;
 
-    oldWeapon = D_801E1998.weapon;
-    item = D_801EA6C0;
-    px = D_801E1998.x;
-    py = D_801E1998.y - 0x1CC0;
-    pz = D_801E1998.z;
+    oldWeapon = playerPosX.weapon;
+    item = itemList;
+    px = playerPosX.x;
+    py = playerPosX.y - 0x1CC0;
+    pz = playerPosX.z;
     xScale = 0x300;
     yScale = 0x100;
     zScale = 0x300;
@@ -92,7 +93,7 @@ void func_8002BF08(void) {
                 case 0:
                     found = 1;
                     target = item;
-                    anim = (D_801ECDF4 == 0xF) ? 0x15 : 0x14;
+                    anim = (gameState == 0xF) ? 0x15 : 0x14;
                     break;
                 case 6:
                     found = 1;
@@ -101,10 +102,10 @@ void func_8002BF08(void) {
                     break;
                 case 7:
                     anim = 7;
-                    func_80018FE0(&D_801EA258);
+                    clampTurnRate(&D_801EA258);
                     sfx = -4;
-                    D_801E1998.count++;
-                    func_80019534(0x3E);
+                    playerPosX.count++;
+                    playVoiceLine(0x3E);
                     break;
                 case 0x31:
                     found = 1;
@@ -113,57 +114,57 @@ void func_8002BF08(void) {
                     target = item;
                     break;
                 case 0xA:
-                    if (D_801E1998.timer <= 0) {
-                        func_80019534(0x41);
+                    if (playerPosX.timer <= 0) {
+                        playVoiceLine(0x41);
                     }
-                    D_801E1998.timer = 0x320;
+                    playerPosX.timer = 0x320;
                     anim = 7;
                     sfx = -0xC;
                     break;
                 case 0xD:
-                    func_80019534(0x4B);
-                    D_801E1998.flags |= 0x20;
+                    playVoiceLine(0x4B);
+                    playerPosX.flags |= 0x20;
                     anim = 7;
                     sfx = -7;
                     break;
                 case 0x1E:
-                    func_80019534(0x5D);
-                    D_801E1998.weapon = 0;
+                    playVoiceLine(0x5D);
+                    playerPosX.weapon = 0;
                     anim = 7;
                     sfx = -5;
                     break;
                 case 0x1F:
-                    D_801E1998.weapon = 2;
-                    func_80019534(0x36);
+                    playerPosX.weapon = 2;
+                    playVoiceLine(0x36);
                     anim = 7;
                     sfx = -5;
                     break;
                 case 0x20:
-                    D_801E1998.weapon = 3;
-                    func_80019534(0x38);
+                    playerPosX.weapon = 3;
+                    playVoiceLine(0x38);
                     anim = 7;
                     sfx = -5;
                     break;
                 case 0x21:
-                    D_801E1998.weapon = 1;
-                    func_80019534(0x35);
+                    playerPosX.weapon = 1;
+                    playVoiceLine(0x35);
                     anim = 7;
                     sfx = -5;
                     break;
                 case 0x22:
-                    D_801E1998.weapon = 4;
-                    func_80019534(0x37);
+                    playerPosX.weapon = 4;
+                    playVoiceLine(0x37);
                     anim = 7;
                     sfx = -5;
                     break;
                 case 0x2C:
-                    func_80019534(-3);
-                    D_801E1998.timer = -3;
+                    playVoiceLine(-3);
+                    playerPosX.timer = -3;
                     anim = 7;
                     sfx = -0xC;
                     break;
                 case 0x12:
-                    func_8001CEA8();
+                    tickAmbientEffects();
                     anim = 0x10;
                     sfx = -1;
                     break;
@@ -185,7 +186,7 @@ void func_8002BF08(void) {
                     item->state = 1;
                 }
                 if (sfx != 0) {
-                    func_8001902C(sfx, item);
+                    playSoundEvent(sfx, item);
                 }
             }
         }
@@ -196,14 +197,13 @@ void func_8002BF08(void) {
     }
     if (found == 1) {
         vec.y = 0;
-        func_80027428(target->x - D_801E1998.x, target->z - D_801E1998.z, &vec, 0);
+        updatePlayerInput(target->x - playerPosX.x, target->z - playerPosX.z, &vec, 0);
     }
-    if (oldWeapon != D_801E1998.weapon) {
-        if (((u8 *)D_80092D08)[D_801E1998.weapon] == 0xFF) {
+    if (oldWeapon != playerPosX.weapon) {
+        if (((u8 *)D_80092D08)[playerPosX.weapon] == 0xFF) {
             for (i = 0; i < 0x40; i++) {
-                ((u8 *)D_80092D08)[i * 5 + D_801E1998.weapon] = ((u8 *)D_80092D08)[i * 5 + oldWeapon];
+                ((u8 *)D_80092D08)[i * 5 + playerPosX.weapon] = ((u8 *)D_80092D08)[i * 5 + oldWeapon];
             }
         }
     }
 }
-

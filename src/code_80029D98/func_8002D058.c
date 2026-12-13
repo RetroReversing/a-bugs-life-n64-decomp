@@ -1,112 +1,100 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_4af6dacfc3eb0445daba.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-void func_80009084();
-s32 func_8002CB8C();
-extern char D_8008706C[];
-extern char D_80087A80[];
-extern u8 *D_801BE0DC;
-extern s32 D_801C1BB0;
-extern char D_801EA6C0[];
-extern char D_801EA6E2[];
+void setEffectDrawType();
+s32 randomJitter();
+extern char effectTemplateTable[];
+extern char effectDecodeParams[];
+extern u8 *effectRandPtr;
+extern s32 effectCursor;
+extern char itemList[];
 extern u8 D_801EA6F3[];
+extern char D_801EA6E2[];
 
-void *func_8002D058(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    s16 temp_a0;
-    s16 temp_v0_5;
-    s32 temp_v0;
-    s32 temp_v0_6;
-    s32 temp_v1;
-    s8 temp_v1_3;
-    u32 temp_v0_2;
-    u32 temp_v0_3;
-    u32 temp_v0_4;
-    u8 *temp_v1_2;
-    void *temp_s0;
-    void *temp_s1;
-    void *temp_s2;
+/* Takes the next free EffectSlot from itemList (round-robin, skipping live ones), fills it from
+ * effectTemplateTable[templateId] and effectDecodeParams[paramsId] at (posX, posY, posZ), and returns it. */
+void *func_8002D058(s32 posX, s32 posY, s32 posZ, s32 templateId, s32 paramsId) {
+    s16 frames;
+    s16 rate;
+    s32 cursor;
+    s32 slotOffset;
+    s32 rateValue;
+    u32 velX;
+    u32 velY;
+    u32 velZ;
+    u32 spin;
+    s8 dirMode;
+    u8 *noise;
+    EffectDecodeParams *params;
+    EffectTemplate *tpl;
+    EffectSlot *slot;
 
 loop_1:
-    temp_v0 = D_801C1BB0 + 1;
-    D_801C1BB0 = temp_v0;
-    if (temp_v0 >= 0x40) {
-        D_801C1BB0 = 0;
+    cursor = effectCursor + 1;
+    effectCursor = cursor;
+    if (cursor >= 0x40) {
+        effectCursor = 0;
     }
-    temp_v1 = D_801C1BB0 * 0x38;
-    if ((*(D_801EA6F3 + temp_v1) & 0x80) && (*(s16 *)(D_801EA6E2 + temp_v1) != 0)) {
+    slotOffset = effectCursor * 0x38;
+    if ((D_801EA6F3[slotOffset] & 0x80) && (*(s16 *) (D_801EA6E2 + slotOffset) != 0)) {
         goto loop_1;
     }
-    temp_s1 = temp_v1 + D_801EA6C0;
-    temp_s0 = (arg4 * 0x14) + D_80087A80;
-    M2C_FIELD(temp_s1, s32 *, 0) = arg0;
-    M2C_FIELD(temp_s1, s32 *, 4) = arg1;
-    M2C_FIELD(temp_s1, s32 *, 8) = arg2;
-    temp_s2 = (arg3 * 0x14) + D_8008706C;
-    temp_v0_2 = func_8002CB8C((u32) (M2C_FIELD(temp_s0, s32 *, 0) & 0xF000) >> 0xC, M2C_FIELD(temp_s0, s32 *, 4));
-    M2C_FIELD(temp_s1, s32 *, 0xC) = (s32) ((s32) ((temp_v0_2 >> 0x1F) + temp_v0_2) >> 1);
-    temp_v0_3 = func_8002CB8C((u32) (M2C_FIELD(temp_s0, s32 *, 0) & 0xF00) >> 8, M2C_FIELD(temp_s0, s32 *, 8));
-    M2C_FIELD(temp_s1, s32 *, 0x10) = (s32) ((s32) ((temp_v0_3 >> 0x1F) + temp_v0_3) >> 1);
-    temp_v0_4 = func_8002CB8C((u32) (M2C_FIELD(temp_s0, s32 *, 0) & 0xF0) >> 4, M2C_FIELD(temp_s0, s32 *, 0xC));
-    M2C_FIELD(temp_s1, s32 *, 0x14) = (s32) ((s32) ((temp_v0_4 >> 0x1F) + temp_v0_4) >> 1);
-    M2C_FIELD(temp_s1, s32 *, 0x18) = (s32) (func_8002CB8C(M2C_FIELD(temp_s0, s32 *, 0) & 0xF, M2C_FIELD(temp_s0, s32 *, 0x10)) / 4);
-    M2C_FIELD(temp_s1, s32 *, 0x1C) = -1;
-    M2C_FIELD(temp_s1, s8 *, 0x32) = 0x20;
-    M2C_FIELD(temp_s1, u8 *, 0x33) = (u8) M2C_FIELD(temp_s2, u8 *, 0x10);
-    M2C_FIELD(temp_s1, u16 *, 0x20) = (u16) M2C_FIELD(temp_s2, u16 *, 0);
-    temp_a0 = M2C_FIELD(temp_s2, s16 *, 2);
-    if (temp_a0 < 3) {
-        M2C_FIELD(temp_s1, s16 *, 0x22) = temp_a0;
+    slot = (EffectSlot *) (itemList + slotOffset);
+    params = (EffectDecodeParams *) (effectDecodeParams + paramsId * 0x14);
+    slot->posX = posX;
+    slot->posY = posY;
+    slot->posZ = posZ;
+    tpl = (EffectTemplate *) (effectTemplateTable + templateId * 0x14);
+
+    velX = randomJitter((u32) (params->modes & 0xF000) >> 0xC, params->valueA);
+    slot->velX = (s32) ((s32) ((velX >> 0x1F) + velX) >> 1);
+    velY = randomJitter((u32) (params->modes & 0xF00) >> 8, params->valueB);
+    slot->velY = (s32) ((s32) ((velY >> 0x1F) + velY) >> 1);
+    velZ = randomJitter((u32) (params->modes & 0xF0) >> 4, params->valueC);
+    slot->velZ = (s32) ((s32) ((velZ >> 0x1F) + velZ) >> 1);
+    slot->spin = randomJitter(params->modes & 0xF, params->valueD) / 4;
+    slot->owner = -1;
+    slot->f32 = 0x20;
+    slot->flags = tpl->flags;
+    slot->colorA = tpl->colorA;
+
+    frames = tpl->frames;
+    if (frames < 3) {
+        slot->frames = frames;
     } else {
-        M2C_FIELD(temp_s1, s16 *, 0x22) = (s16) (temp_a0 * 2);
+        slot->frames = (s16) (frames * 2);
     }
-    M2C_FIELD(temp_s1, u8 *, 0x30) = (u8) M2C_FIELD(temp_s2, u8 *, 7);
-    M2C_FIELD(temp_s1, u8 *, 0x31) = (u8) M2C_FIELD(temp_s2, u8 *, 6);
-    temp_v0_5 = M2C_FIELD(temp_s2, s16 *, 4);
-    if (temp_v0_5 < 0) {
-        temp_v1_2 = D_801BE0DC;
-        D_801BE0DC = temp_v1_2 + 1;
-        temp_v0_6 = (*temp_v1_2 & 3) - M2C_FIELD(temp_s2, s16 *, 4);
-        M2C_FIELD(temp_s1, u16 *, 0x24) = (u16) (temp_v0_6 * 2);
-        M2C_FIELD(temp_s1, s16 *, 0x22) = (s16) ((s16) (temp_v0_6 * 2) * M2C_FIELD(temp_s1, u8 *, 0x30));
+    slot->f30 = tpl->f07;
+    slot->f31 = tpl->f06;
+
+    rate = tpl->rate;
+    if (rate < 0) {
+        noise = effectRandPtr;
+        effectRandPtr = noise + 1;
+        rateValue = (*noise & 3) - tpl->rate;
+        slot->rate = (u16) (rateValue * 2);
+        slot->frames = (s16) ((s16) (rateValue * 2) * slot->f30);
     } else {
-        M2C_FIELD(temp_s1, u16 *, 0x24) = (u16) (temp_v0_5 * 2);
+        slot->rate = (u16) (rate * 2);
     }
-    M2C_FIELD(temp_s1, u16 *, 0x26) = (u16) M2C_FIELD(temp_s1, u16 *, 0x24);
-    M2C_FIELD(temp_s1, u8 *, 0x34) = (u8) M2C_FIELD(temp_s2, u8 *, 0x11);
-    M2C_FIELD(temp_s1, u8 *, 0x35) = (u8) M2C_FIELD(temp_s2, u8 *, 0x12);
-    M2C_FIELD(temp_s1, u8 *, 0x36) = (u8) M2C_FIELD(temp_s2, u8 *, 0x13);
-    M2C_FIELD(temp_s1, u16 *, 0x28) = (u16) M2C_FIELD(temp_s2, u16 *, 8);
-    M2C_FIELD(temp_s1, u16 *, 0x2A) = (u16) M2C_FIELD(temp_s2, u16 *, 0xA);
-    M2C_FIELD(temp_s1, u16 *, 0x2C) = (u16) M2C_FIELD(temp_s2, u16 *, 0xC);
-    M2C_FIELD(temp_s1, u8 *, 0x2F) = (u8) M2C_FIELD(temp_s2, u8 *, 0xF);
-    temp_v1_3 = M2C_FIELD(temp_s2, s8 *, 0xE);
-    if (temp_v1_3 != 0) {
-        if (temp_v1_3 == 1) {
-            M2C_FIELD(temp_s1, s8 *, 0x2E) = arg3;
+    slot->rateCopy = slot->rate;
+    slot->f34 = tpl->f11;
+    slot->f35 = tpl->f12;
+    slot->f36 = tpl->f13;
+    slot->size0 = tpl->size0;
+    slot->size1 = tpl->size1;
+    slot->size2 = tpl->size2;
+    slot->f2F = tpl->f0F;
+    dirMode = tpl->dirMode;
+    if (dirMode != 0) {
+        if (dirMode == 1) {
+            slot->dirMode = templateId;
         } else {
-            M2C_FIELD(temp_s1, s8 *, 0x2E) = (s8) -arg3;
+            slot->dirMode = (s8) -templateId;
         }
     } else {
-        M2C_FIELD(temp_s1, s8 *, 0x2E) = 0;
+        slot->dirMode = 0;
     }
-    func_80009084(temp_s1);
-    return temp_s1;
+    setEffectDrawType(slot);
+    return slot;
 }
 

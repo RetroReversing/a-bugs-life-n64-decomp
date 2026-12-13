@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000C204(u8 *arg0, u8 *arg1) {
-    s32 var_a2;
-    u8 *var_a1;
-    u8 *var_v1;
-    u8 temp_v0;
+/* Copies the NUL-terminated string src to dst, including the terminator. */ void func_8000C204(u8 *dst, u8 *src) {
+    s32 len;
+    u8 *srcPtr;
+    u8 *dstPtr;
+    u8 ch;
 
-    var_a1 = arg1;
-    var_a2 = 0;
-    if (*var_a1 == 0) {
-        *arg0 = 0;
+    srcPtr = src;
+    len = 0;
+    if (*srcPtr == 0) {
+        *dst = 0;
         return;
     }
-    var_v1 = arg0;
+    dstPtr = dst;
     do {
-        temp_v0 = *var_a1;
-        var_a1 += 1;
-        *var_v1 = temp_v0;
-        var_a2 += 1;
-        var_v1 += 1;
-    } while (*var_a1 != 0);
-    *(arg0 + var_a2) = 0;
+        ch = *srcPtr;
+        srcPtr += 1;
+        *dstPtr = ch;
+        len += 1;
+        dstPtr += 1;
+    } while (*srcPtr != 0);
+    *(dst + len) = 0;
 }
 

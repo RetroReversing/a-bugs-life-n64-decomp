@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,37 +18,37 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-f32 func_80017D7C();
+f32 attenuationToGain();
 s32 setVoiceParamByOwner();
 s32 setVoiceChannelsByOwner();
 s32 setVoiceGroupVolume(s32, f32);                    /* extern */
-extern char D_800927C8[];
+extern char voiceHandles[];
 
-void func_80017E08(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    char *__base_D_800927C8;
-    f32 temp_fs0;
-    s32 *temp_s0;
-    s32 temp_s1;
-    s32 var_s1;
-    s32 var_s2;
-    s32 temp;
+/* Sets a voice slot's volume, pan and group gain; the louder of left/right is the volume and their difference gives the pan. */ void func_80017E08(s32 voiceSlot, s32 leftVolume, s32 rightVolume, s32 attenuation) {
+    char *voiceHandlesBase;
+    f32 gain;
+    s32 *handle;
+    s32 rawPan;
+    s32 pan;
+    s32 volume;
+    s32 slotOffset;
 
-    var_s2 = arg1;
-    if (var_s2 < arg2) {
-        var_s2 = arg2;
+    volume = leftVolume;
+    if (volume < rightVolume) {
+        volume = rightVolume;
     }
-    temp_s1 = ((s32) (arg2 - arg1) / 2) + 0x80;
-    var_s1 = temp_s1;
-    var_s1 &= (((s32) ~temp_s1 >> 0x1F));
-    if (var_s1 >= 0x100) {
-        var_s1 = 0xFF;
+    rawPan = ((s32) (rightVolume - leftVolume) / 2) + 0x80;
+    pan = rawPan;
+    pan &= (((s32) ~rawPan >> 0x1F));
+    if (pan >= 0x100) {
+        pan = 0xFF;
     }
-    temp = (((arg0 - 1) & 0xF) << 7) + 0x100;
-    temp_fs0 = func_80017D7C(arg3 - temp);
-    __base_D_800927C8 = D_800927C8;
-    temp_s0 = (arg0 * 4) + __base_D_800927C8;
-    setVoiceParamByOwner(*temp_s0, var_s2);
-    setVoiceChannelsByOwner(*temp_s0, var_s1);
-    setVoiceGroupVolume(*temp_s0, temp_fs0);
+    slotOffset = (((voiceSlot - 1) & 0xF) << 7) + 0x100;
+    gain = attenuationToGain(attenuation - slotOffset);
+    voiceHandlesBase = voiceHandles;
+    handle = (voiceSlot * 4) + voiceHandlesBase;
+    setVoiceParamByOwner(*handle, volume);
+    setVoiceChannelsByOwner(*handle, pan);
+    setVoiceGroupVolume(*handle, gain);
 }
 

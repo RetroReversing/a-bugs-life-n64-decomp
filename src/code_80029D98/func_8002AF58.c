@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80019BFC(s32, s32, s32, M2C_UNK, s32); /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, s32, s32);     /* extern */
-extern void *D_801BE0DC;
+M2C_UNK setLightSource(s32, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK spawnEffect(s32, s32, s32, s32, s32);     /* extern */
+extern void *effectRandPtr;
 
 typedef struct {
     s32 m0;
@@ -33,28 +33,28 @@ typedef struct {
     u8 m2;
 } Rec_func_8002AF58_temp_v1;
 
-void func_8002AF58(void *arg0) {
-    s32 var_s0;
-    void *temp_v1;
+/* Spawns five small effects scattered around pos using bytes from the effect random table, then sets a light source at pos. */ void func_8002AF58(void *pos) {
+    s32 i;
+    void *rnd;
 
-    var_s0 = 0;
+    i = 0;
     do {
-        temp_v1 = D_801BE0DC;
-        D_801BE0DC = temp_v1 + 1;
+        rnd = effectRandPtr;
+        effectRandPtr = rnd + 1;
         {
-            u8 b0 = ((Rec_func_8002AF58_temp_v1 *) temp_v1)->m0;
-            D_801BE0DC = temp_v1 + 2;
+            u8 offX = ((Rec_func_8002AF58_temp_v1 *) rnd)->m0;
+            effectRandPtr = rnd + 2;
             {
-                u8 b1 = ((Rec_func_8002AF58_temp_v1 *) temp_v1)->m1;
-                D_801BE0DC = temp_v1 + 3;
+                u8 offY = ((Rec_func_8002AF58_temp_v1 *) rnd)->m1;
+                effectRandPtr = rnd + 3;
                 {
-                    u8 b2 = ((Rec_func_8002AF58_temp_v1 *) temp_v1)->m2;
-                    func_8002D058(((((Rec_func_8002AF58_arg0 *) arg0)->m0) + (b0 * 0x10)) - 0x800, ((((Rec_func_8002AF58_arg0 *) arg0)->m4) + (b1 * 0x10)) - 0x800, ((((Rec_func_8002AF58_arg0 *) arg0)->m8) + (b2 + (b2 * 0xF))) - 0x800, ((var_s0 & 1) + 0x13), 3);
+                    u8 offZ = ((Rec_func_8002AF58_temp_v1 *) rnd)->m2;
+                    spawnEffect(((((Rec_func_8002AF58_arg0 *) pos)->m0) + (offX * 0x10)) - 0x800, ((((Rec_func_8002AF58_arg0 *) pos)->m4) + (offY * 0x10)) - 0x800, ((((Rec_func_8002AF58_arg0 *) pos)->m8) + (offZ + (offZ * 0xF))) - 0x800, ((i & 1) + 0x13), 3);
                 }
             }
         }
-        var_s0 += 1;
-    } while (var_s0 < 5);
-    func_80019BFC((((Rec_func_8002AF58_arg0 *) arg0)->m0), (((Rec_func_8002AF58_arg0 *) arg0)->m4), (((Rec_func_8002AF58_arg0 *) arg0)->m8), 0x4060, 0x10);
+        i += 1;
+    } while (i < 5);
+    setLightSource((((Rec_func_8002AF58_arg0 *) pos)->m0), (((Rec_func_8002AF58_arg0 *) pos)->m4), (((Rec_func_8002AF58_arg0 *) pos)->m8), 0x4060, 0x10);
 }
 

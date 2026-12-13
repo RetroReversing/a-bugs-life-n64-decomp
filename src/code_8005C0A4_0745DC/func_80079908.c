@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008C714 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[0xAC]; s16 fAC; } ObjW;
 
-u8 *func_80079908(ObjW *arg0, u8 *p) {
-    s32 v;
+/* Reads a 1- or 2-byte packed value from the stream (two bytes when the high bit of the first is set) into obj->fAC, and returns the advanced stream pointer. */ u8 *func_80079908(ObjW *obj, u8 *stream) {
+    s32 value;
 
-    v = *p++;
-    if (v >= 0x80) {
-        v &= 0x7F; v <<= 8; v |= *p++;
+    value = *stream++;
+    if (value >= 0x80) {
+        value &= 0x7F; value <<= 8; value |= *stream++;
     }
-    arg0->fAC = v;
-    return p;
+    obj->fAC = value;
+    return stream;
 }
 

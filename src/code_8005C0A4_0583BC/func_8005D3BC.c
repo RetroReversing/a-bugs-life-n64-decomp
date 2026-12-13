@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-extern u32 **D_801DDC44;
+extern u32 **gTexTable;
 
-void func_8005D3BC(u8 *src, s32 idx, s32 x, s32 y, s32 w, s32 h) {
-    s32 k = (y & 0xC0) / 16 + (x & 0xC0) / 64;
-    u32 *tbl;
-    u32 addr;
-    s32 type;
+/* Copies a rectangle of 16-bit pixels into the 64x64 block of the texture that contains (texX, texY), but only when that block uses format 7. */ void func_8005D3BC(u8 *pixels, s32 textureIndex, s32 texX, s32 texY, s32 width, s32 height) {
+    s32 blockIndex = (texY & 0xC0) / 16 + (texX & 0xC0) / 64;
+    u32 *blockTable;
+    u32 blockAddr;
+    s32 blockFormat;
     s32 row, col;
 
-    addr = (u32) D_801DDC44[idx];
-    tbl = (u32 *) addr;
-    addr = ((volatile u32 *) tbl)[k] & ~0x3F;
-    type = ((volatile u32 *) tbl)[k] & 0x3F;
-    if (type == 7) {
-        x &= 0x3F;
-        y &= 0x3F;
-        for (row = 0; row < h; row++) {
-            for (col = 0; col < w / 4; col++) {
-                u16 c = (src[row * w / 2 + col * 2] << 8) | src[row * w / 2 + col * 2 + 1];
-                ((u16 *) addr)[(row + y) * 16 + col + x / 4] = c;
+    blockAddr = (u32) gTexTable[textureIndex];
+    blockTable = (u32 *) blockAddr;
+    blockAddr = ((volatile u32 *) blockTable)[blockIndex] & ~0x3F;
+    blockFormat = ((volatile u32 *) blockTable)[blockIndex] & 0x3F;
+    if (blockFormat == 7) {
+        texX &= 0x3F;
+        texY &= 0x3F;
+        for (row = 0; row < height; row++) {
+            for (col = 0; col < width / 4; col++) {
+                u16 c = (pixels[row * width / 2 + col * 2] << 8) | pixels[row * width / 2 + col * 2 + 1];
+                ((u16 *) blockAddr)[(row + texY) * 16 + col + texX / 4] = c;
             }
         }
     }

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8003D07C in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to initPfsInodeCache in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initPfsInodeCache in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initPfsInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to initPfsInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3511,7 +3511,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
  
 extern void		__osSetGlobalIntMask(OSHWIntr);
-extern void		__osResetGlobalIntMask(OSHWIntr);
+extern void		resetGlobalIntMask(OSHWIntr);
 
 
 
@@ -5345,7 +5345,7 @@ void __osContGetInitData(u8 *pattern, OSContStatus *data);
 void __osPackRequestData(u8 cmd);
 void __osPfsRequestData(u8 cmd);
 void __osPfsGetInitData(u8* pattern, OSContStatus* data);
-u8 __osContAddressCrc(u16 addr);
+u8 contAddressCrc(u16 addr);
 u8 __osContDataCrc(u8 *data);
 s32 __osPfsGetStatus(OSMesgQueue *queue, int channel);
 
@@ -5356,7 +5356,7 @@ extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 __osMaxControllers;
+extern u8 osMaxControllers;
 
  
 
@@ -5379,16 +5379,16 @@ extern u8 __osMaxControllers;
 
 
 s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache);
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsCountInodePageCopies(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Clears the inode cache, then marks each page in the pak's inode tables that belongs to another bank so it is not reused. */ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
-    int n;
+    int mapIndex;
     int offset;
     u8 bank;
     __OSInodeUnit tpage;
@@ -5414,10 +5414,10 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
 
             if (tpage.ipage >= pfs->inode_start_page && tpage.inode_t.bank != bank) {
 
-                n = ((tpage.inode_t.page) / (128 / 32 ) ) +
+                mapIndex = ((tpage.inode_t.page) / (128 / 32 ) ) +
                     ((tpage.inode_t.bank % 8 ) * 32 );
 
-                cache->map[n] |= 1 << (bank % 8 );
+                cache->map[mapIndex] |= 1 << (bank % 8 );
             }
         }
     }

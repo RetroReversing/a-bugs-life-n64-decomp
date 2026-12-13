@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8003B840 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA6D0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8008D700;
-extern M2C_UNK D_800918E0;
-extern M2C_UNK D_801C22F8;
+extern s32 piManagerInitialized;
+extern M2C_UNK piManagerMesgBuf;
+extern M2C_UNK piManagerMesgQueue;
 
-void func_80076F40(void) {
-    D_8008D700 = 1;
-    osCreateMesgQueue(&D_801C22F8, &D_800918E0, 1);
-    osSendMesg(&D_801C22F8, 0, 0);
+/* Marks the PI manager as initialised and creates a one-slot message queue, pre-filled with one message, that serves as a lock on PI access. */ void func_80076F40(void) {
+    piManagerInitialized = 1;
+    osCreateMesgQueue(&piManagerMesgQueue, &piManagerMesgBuf, 1);
+    osSendMesg(&piManagerMesgQueue, 0, 0);
 }
 

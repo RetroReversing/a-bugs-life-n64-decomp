@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E8D0 in EARTHWORM JIM 3D (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readNoiseNoteBytesB in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -11,11 +11,11 @@
 s32 scaleByNoiseState(s32 scale);
 
 /* Reads two bytes of note data: the first is scaled by a random value and stored at arg0+0xB5, then the second is added and stored there too. Returns the data pointer past both bytes. */
-/* Reads two note bytes from src: the first is scaled by the noise register, the second is added to it, and the sum is stored at state+0xB6; returns the source pointer past both bytes. */ unsigned char *func_80079CC0(char *state, unsigned char *src) {
-    int sample = scaleByNoiseState(*src++);
-    state[185] = sample;
-    sample += *src;
-    state[185] = sample;
-    return src + 1;
+/* Decodes two bytes of noise-scaled sample data into channel+0xB9 and returns the pointer past them. */ /* Reads two note bytes from src: the first is scaled by the noise register, the second is added to it, and the sum is stored at state+0xB6; returns the source pointer past both bytes. */ unsigned char *func_80079CC0(char *channel, unsigned char *data) {
+    int value = scaleByNoiseState(*data++);
+    channel[185] = value;
+    value += *data;
+    channel[185] = value;
+    return data + 1;
 }
 

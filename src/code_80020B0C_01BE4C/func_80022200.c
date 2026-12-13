@@ -15,22 +15,22 @@ typedef struct {
     u8 fA3;
 } Player_22200;
 
-extern Player_22200 D_801E1998;
+extern Player_22200 playerPosX;
 extern s32 D_80001F0C;
 extern s32 D_8008A748;
-extern u16 D_8009272E;
-extern s32 D_8009916C;
-extern u16 D_800996BC;
-extern u16 D_8009BC06;
-extern s16 D_8009BFF0;
+extern u16 gAnimFramesPaused;
+extern s32 animFrameStep;
+extern u16 blinkTimer;
+extern u16 gTransitionFlags;
+extern s16 padButtonsPrev;
 extern s32 D_801BE0E0;
-extern u16 D_801C33F0[];
+extern u16 stageDataBuffer[];
 extern u16 D_801C4978;
-extern s16 D_801C4A84;
-extern s16 D_801C5740;
+extern s16 screenFadeLevel;
+extern s16 sceneExitStarted;
 extern s32 D_801D2360;
 extern s16 D_801D87CA;
-extern u8 D_801D8B68[];
+extern u8 playerPos[];
 extern s32 D_801DCFD8;
 extern s32 D_801DCFE0;
 extern s32 D_801DCFE4;
@@ -38,30 +38,30 @@ extern s32 D_801DD004;
 extern s32 D_801DDC58;
 extern struct { s16 a; s16 b; } D_801DDF70;
 #define D_801DDF72 D_801DDF70.b
-extern s16 D_801E0420;
-extern u16 D_801E0428;
-extern s32 D_801E1784;
-extern u16 D_801E1E50;
-extern s32 D_801EA370;
+extern s16 sceneTimer;
+extern u16 menuSubSelect;
+extern s32 rumbleStartPending;
+extern u16 padButtons;
+extern s32 menuPage;
 extern s32 D_801EA61C;
 extern s32 D_801EA624;
 extern s32 D_801EA6B8;
 extern s32 D_801EB9A8;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-void func_80022200(void) {
+/* Per-frame driver: records or replays pad input, runs the sub-frame update loop for the current animation step count, then submits the frame display list. */ void func_80022200(void) {
     s32 i;
     s32 saved;
 
-    D_801E1784 = 1;
+    rumbleStartPending = 1;
     if (D_801BE0E0 == 2) {
-        s16 pad = D_8009BFF0;
+        s16 pad = padButtonsPrev;
 
         if (D_801D87CA == pad) {
             D_801EA61C++;
         } else {
-            D_801C33F0[D_801EA624] = pad;
-            D_801C33F0[D_801EA624 + 1] = D_801EA61C;
+            stageDataBuffer[D_801EA624] = pad;
+            stageDataBuffer[D_801EA624 + 1] = D_801EA61C;
             D_801EA61C = 0;
             D_801EA624 += 2;
             if (D_801EA624 >= 0x800) {
@@ -81,109 +81,109 @@ void func_80022200(void) {
         D_801DDC58 = D_801D87CA;
         if (--D_801EA61C < 0) {
             D_801EA624 += 2;
-            D_801EA61C = (s16) D_801C33F0[D_801EA624 + 1];
+            D_801EA61C = (s16) stageDataBuffer[D_801EA624 + 1];
         }
-        D_801D87CA = D_801C33F0[D_801EA624];
+        D_801D87CA = stageDataBuffer[D_801EA624];
     }
-    D_801C4978 = D_801E1E50;
+    D_801C4978 = padButtons;
     if (D_801BE0E0 != 0) {
-        D_8009916C = 3;
-        D_801E1E50 = D_801D87CA;
+        animFrameStep = 3;
+        padButtons = D_801D87CA;
     } else {
-        func_80019B48();
+        remapPadButtons();
     }
     D_801DCFD8 = 0;
-    for (i = 0; i < D_8009916C; i++) {
+    for (i = 0; i < animFrameStep; i++) {
         D_801DCFD8 = i;
-        if ((D_801E1998.f90 & 4) || (D_801C5740 == 0 && D_801E0420 >= 0x3D)) {
-            D_801E1E50 &= 0x30F;
+        if ((playerPosX.f90 & 4) || (sceneExitStarted == 0 && sceneTimer >= 0x3D)) {
+            padButtons &= 0x30F;
         }
-        if (D_801E1998.fA3 != 0 && (D_801E1998.fA3 == 0xB || D_801E1998.fA3 == 0xE)) {
-            if (D_801E1E50 & 0x400) {
-                D_801E1E50 &= 0xDFFF;
+        if (playerPosX.fA3 != 0 && (playerPosX.fA3 == 0xB || playerPosX.fA3 == 0xE)) {
+            if (padButtons & 0x400) {
+                padButtons &= 0xDFFF;
             } else {
-                D_801E1E50 &= 0xDF0F;
+                padButtons &= 0xDF0F;
             }
         }
-        if (D_801E1998.f90 & 0x80) {
-            D_801E1E50 &= 0x4FFF;
+        if (playerPosX.f90 & 0x80) {
+            padButtons &= 0x4FFF;
         }
-        if (D_801ECDF4 == 0xE) {
-            D_801E1E50 &= 0xD7FF;
+        if (gameState == 0xE) {
+            padButtons &= 0xD7FF;
         }
-        func_8000A0EC();
-        func_8001F458(&D_801E1998);
-        func_80021FC4();
-        func_80009220(D_801D8B68);
-        func_8001A62C();
-        func_80029D98();
-        func_8002D708();
-        func_8002F1C8();
-        func_8002E4D4();
-        func_8001CCBC();
-        func_8001BF2C();
-        func_8001C9A8(D_801ECDF4);
-        func_80020B20();
-        func_8001D710();
-        func_8001A3CC();
+        resetFrameCounters();
+        updatePlayerMovement(&playerPosX);
+        updateFadeAndCameraState();
+        setCameraAndUpdateWaves(playerPos);
+        updateCameraTrail();
+        updateActiveObjects();
+        updateEffectList();
+        updateAnimSlots();
+        updateSpecialObjectSlots();
+        updateSafePoint();
+        collectNearbyPickups();
+        dispatchSlotCommand(gameState);
+        updateIntroTimer();
+        spawnPlayerEffects();
+        updateEffectSprites();
         if (D_801EA6B8 == 0 || D_801EA6B8 < -0x14) {
-            func_8002BF08();
+            checkItemPickups();
         }
-        func_8002C354();
-        if (D_801ECDF4 == 0x11 && D_80001F0C < 4) {
+        checkShotActorHits();
+        if (gameState == 0x11 && D_80001F0C < 4) {
             saved = D_801DDF72;
             D_801DDF72 = 0;
         }
-        if (D_801E1998.f7C == 0 && D_801E1998.f94 >= 0) {
-            func_800278E4();
+        if (playerPosX.f7C == 0 && playerPosX.f94 >= 0) {
+            updateNearbyObjectInteractions();
         }
-        if (D_801ECDF4 == 0x11 && D_80001F0C < 4) {
+        if (gameState == 0x11 && D_80001F0C < 4) {
             D_801DDF72 = saved;
         }
-        func_8002839C();
-        func_80019D30();
-        func_800239A0();
-        func_80024504();
-        func_8001AB1C();
-        func_800247C4();
-#define FADE(mode) { s16 m = (mode); if (D_801C5740 == 0) { D_801C5740 = m; D_801E0420 = 0x2E; func_8001CAEC(0, 0, 0, 3); } }
-        if (D_801BE0E0 == 0 && D_801DCFE4 >= 0 && (D_801D87CA & 1)) { if (D_801C5740 == 0) { D_801C5740 = 4; D_801E0420 = 0x2E; func_8001CAEC(0, 0, 0, 3); } }
-        if (D_801BE0E0 != 0 && (D_801D87CA & 8)) { if (D_801C5740 == 0) { D_801C5740 = 3; D_801E0420 = 0x2E; func_8001CAEC(0, 0, 0, 3); } }
-        if (D_801BE0E0 != 0 && D_801DDC58 != 0) { if (D_801C5740 == 0) { s32 m = 4; D_801C5740 = m; D_801E0420 = 0x2E; func_8001CAEC(0, 0, 0, 3); } }
-        func_8001CF74();
-        if (!(D_8009BC06 & 1)) {
-            func_8001AC9C(0x20);
+        pushApartCollidingObjects();
+        updateLightSource();
+        updatePlayerAnimState();
+        updateIdleChatter();
+        updateRotatingSprites();
+        updateEffectSlots();
+#define FADE(mode) { s16 m = (mode); if (sceneExitStarted == 0) { sceneExitStarted = m; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        if (D_801BE0E0 == 0 && D_801DCFE4 >= 0 && (D_801D87CA & 1)) { if (sceneExitStarted == 0) { sceneExitStarted = 4; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        if (D_801BE0E0 != 0 && (D_801D87CA & 8)) { if (sceneExitStarted == 0) { sceneExitStarted = 3; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        if (D_801BE0E0 != 0 && D_801DDC58 != 0) { if (sceneExitStarted == 0) { s32 m = 4; sceneExitStarted = m; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        tickFrameCounters();
+        if (!(gTransitionFlags & 1)) {
+            drawHudOverlay(0x20);
         } else {
             D_8008A748 = 0;
         }
-        D_801C4978 = D_801E1E50;
+        D_801C4978 = padButtons;
     }
-    if ((((D_801D87CA & 8) && !(D_8009BFF0 & 8) && D_801BE0E0 == 0) || (D_801BE0E0 == 0 && D_801DD004 == 3)) && D_801C4A84 == 0x80) {
-        func_80018338();
-        func_80017D18();
-        D_800996BC = 0;
-        D_8009272E = 1;
-        D_801E0428 = 0;
-        D_801EA370 = 0;
-        func_8001902C(0x1C, 0);
+    if ((((D_801D87CA & 8) && !(padButtonsPrev & 8) && D_801BE0E0 == 0) || (D_801BE0E0 == 0 && D_801DD004 == 3)) && screenFadeLevel == 0x80) {
+        startMusicFadeOut();
+        stopAllVoiceHandles();
+        blinkTimer = 0;
+        gAnimFramesPaused = 1;
+        menuSubSelect = 0;
+        menuPage = 0;
+        playSoundEvent(0x1C, 0);
     }
     if (D_801EB9A8 != 0 && D_801BE0E0 == 0) {
-        func_80018338();
-        func_80017D18();
-        D_800996BC = 0;
-        D_8009272E = 1;
-        D_801E0428 = 0;
-        D_801EA370 = 0;
-        func_8001902C(0x1C, 0);
+        startMusicFadeOut();
+        stopAllVoiceHandles();
+        blinkTimer = 0;
+        gAnimFramesPaused = 1;
+        menuSubSelect = 0;
+        menuPage = 0;
+        playSoundEvent(0x1C, 0);
     }
-    if (D_801E1998.f88 == 0xD) {
-        saved = D_801E1998.f20;
-        D_801E1998.f20 = 0;
-        func_8000BB50(D_801D8B68);
-        D_801E1998.f20 = saved;
+    if (playerPosX.f88 == 0xD) {
+        saved = playerPosX.f20;
+        playerPosX.f20 = 0;
+        submitFrameDisplayList(playerPos);
+        playerPosX.f20 = saved;
     } else {
-        func_8000BB50(D_801D8B68);
+        submitFrameDisplayList(playerPos);
     }
-    func_8000EF2C(0x80, 0, 0);
+    noopGameFrameHook(0x80, 0, 0);
 }
 

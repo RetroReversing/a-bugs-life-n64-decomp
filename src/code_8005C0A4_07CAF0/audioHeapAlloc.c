@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008EB80 in EARTHWORM JIM 3D (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in audioHeapAlloc in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -17,9 +17,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alHeapDBAlloc(M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK, s32); /* extern */
-extern M2C_UNK D_80091BC0;
+extern M2C_UNK audioHeap;
 
-/* Allocates a block of the given size from the global audio heap. */ void audioHeapAlloc(s32 size) {
-    alHeapDBAlloc(0, 0, &D_80091BC0, 1, size);
+/* Allocates a block of the given size from the global audio heap. */ /* Allocates a block of the given size from the global audio heap. */ void audioHeapAlloc(s32 size) {
+    alHeapDBAlloc(0, 0, &audioHeap, 1, size);
 }
 

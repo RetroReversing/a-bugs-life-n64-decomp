@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to osCreateViManager in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateViManager in PENNY RACERS (matched), with its names changed by decompdecomp */
@@ -13,13 +13,13 @@ typedef struct { s32 active; OSThread *thread; OSMesgQueue *cmdQueue; OSMesgQueu
 extern void __osTimerServicesInit(void);
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern void osSetEventMesg(u32, OSMesgQueue *, OSMesg);
-extern OSPri func_80076D60(OSThread *);
+extern OSPri osGetThreadPri(OSThread *);
 extern void osSetThreadPri(OSThread *, OSPri);
-extern u32 func_8006ED80(void);
+extern u32 __osDisableInt(void);
 extern void osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
 extern void initViManagerContexts(void);
 extern void osStartThread(OSThread *);
-extern void func_8006EDA0(u32);
+extern void __osRestoreInt(u32);
 OSDevMgr __osViDevMgr = { 0 };
 u32 __additional_scanline = 0;
 static struct { OSThread thread; unsigned char gap[8]; } viThreadStorage;
@@ -29,7 +29,7 @@ static OSMesg viEventBuf[5] __attribute__((aligned(8)));
 static OSIoMesg viRetraceMsg __attribute__((aligned(8)));
 static OSIoMesg viCounterMsg __attribute__((aligned(8)));
 static void viMgrMain(void *arg);
-void osCreateViManager(OSPri pri) {
+/* Sets up the VI (video interface) manager: creates its event queue, registers retrace and counter messages, and starts its thread at the given priority. */ void osCreateViManager(OSPri pri) {
     u32 savedMask;
     OSPri oldPri;
     OSPri myPri;
@@ -47,12 +47,12 @@ void osCreateViManager(OSPri pri) {
     osSetEventMesg(7, &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3, &viEventQueue, &viCounterMsg);
     oldPri = -1;
-    myPri = func_80076D60(0);
+    myPri = osGetThreadPri(0);
     if (myPri < pri) {
         oldPri = myPri;
         osSetThreadPri(0, pri);
     }
-    savedMask = func_8006ED80();
+    savedMask = __osDisableInt();
     __osViDevMgr.active = 1;
     __osViDevMgr.thread = &viThreadStorage.thread;
     __osViDevMgr.cmdQueue = &viEventQueue;
@@ -63,7 +63,7 @@ void osCreateViManager(OSPri pri) {
     osCreateThread(&viThreadStorage.thread, 0, viMgrMain, &__osViDevMgr, &viThreadStack[4096], pri);
     initViManagerContexts();
     osStartThread(&viThreadStorage.thread);
-    func_8006EDA0(savedMask);
+    __osRestoreInt(savedMask);
     if (oldPri != -1) {
         osSetThreadPri(0, oldPri);
     }

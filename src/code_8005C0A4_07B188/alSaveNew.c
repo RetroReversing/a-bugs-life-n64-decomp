@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alSaveNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSaveNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800801E0();
+s32 alFilterInit();
 extern s32 alSaveParam;
 extern s32 D_8007D8E0;
 
-void alSaveNew(void *arg0) {
-    func_800801E0(arg0, &D_8007D8E0, &alSaveParam, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/* Initialises a save-effect object: sets up its filter, then clears the field at 0x14 and sets 1 at 0x18. */ void alSaveNew(void *save) {
+    alFilterInit(save, &D_8007D8E0, &alSaveParam, 3);
+    M2C_FIELD(save, s32 *, 0x14) = 0;
+    M2C_FIELD(save, s32 *, 0x18) = 1;
 }
 

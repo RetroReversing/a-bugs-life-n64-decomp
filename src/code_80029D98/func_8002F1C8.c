@@ -61,27 +61,27 @@ typedef struct {
     u16 flags;
 } VelF1C8;
 
-void func_800161A8(void *arg0, void *arg1);
-void func_80018FE0(s16 *arg0);
-void func_8001902C(s32 arg0, void *arg1);
-void *func_8002D2F0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-void func_8003801C(s32, s32, s32, s32, s32, s32, s32, s32);
+void normalizeVec3Fixed(void *arg0, void *arg1);
+void clampTurnRate(s16 *arg0);
+void playSoundEvent(s32 arg0, void *arg1);
+void *spawnEffectSlot(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+void queueSpriteQuadWhite(s32, s32, s32, s32, s32, s32, s32, s32);
 
 extern s32 D_80087FA0[];
-extern s32 D_8009916C;
-extern EntF1C8 D_8009BC10[];
+extern s32 animFrameStep;
+extern EntF1C8 animSlots[];
 extern u8 D_801BE0CA;
 extern s32 D_801DCFD8;
-extern PlayerF1C8 D_801E1998;
+extern PlayerF1C8 playerPosX;
 extern s32 D_801E19C4;
 extern s32 D_801E19C8;
 extern s32 D_801E19CC;
 extern s16 D_801EA260;
-extern ObjF1C8 D_801EA6C0[];
+extern ObjF1C8 itemList[];
 
 #define ABSF(v) ((v) < 0 ? -(v) : (v))
 
-void func_8002F1C8(void) {
+/* Advances the 20 animation slots: steps their frames and scripts, handles timers and the player hit check, and follows linked items or the player while flagged. */ void func_8002F1C8(void) {
     VecF1C8 vec;
     EntF1C8 *e;
     ObjF1C8 *o;
@@ -93,12 +93,12 @@ void func_8002F1C8(void) {
     s32 vx, vy, vz;
     s32 top;
     s32 attached;
-    PlayerF1C8 *p = &D_801E1998;
-    VelF1C8 *vel = (VelF1C8 *) &D_801E1998.vx;
+    PlayerF1C8 *p = &playerPosX;
+    VelF1C8 *vel = (VelF1C8 *) &playerPosX.vx;
 
     vec.y = 0;
     for (i = 0; i < 20; i++) {
-        e = &D_8009BC10[i];
+        e = &animSlots[i];
         if (e->type != 0) {
             attached = 0;
             old = e->frame.full;
@@ -166,20 +166,20 @@ void func_8002F1C8(void) {
                     default:
                         vec.x = j + D_801BE0CA;
                         vec.z = dz;
-                        func_800161A8(&vec, &vec);
+                        normalizeVec3Fixed(&vec, &vec);
                         vel->vy = -0x400;
                         vel->vx = (-vec.x >> 3) / 2;
                         vel->vz = (-vec.z >> 3) / 2;
                         vel->flags |= 2;
                         break;
                     }
-                    D_801E1998.f82 = 0;
-                    D_801E1998.f92 = -0x28;
-                    D_801E1998.f88 = 3;
-                    D_801E1998.f80 = 5;
-                    D_801E1998.f84 = 0;
+                    playerPosX.f82 = 0;
+                    playerPosX.f92 = -0x28;
+                    playerPosX.f88 = 3;
+                    playerPosX.f80 = 5;
+                    playerPosX.f84 = 0;
                 }
-                func_8001902C(-6, &e->x);
+                playSoundEvent(-6, &e->x);
             }
             o = e->link;
             if (o != NULL) {
@@ -190,7 +190,7 @@ void func_8002F1C8(void) {
                     attached = 1;
                 } else {
                     e->link = NULL;
-                    func_8001902C(9, &e->x);
+                    playSoundEvent(9, &e->x);
                     if (e->type == 0xB) {
                         if (e->anim == 1) {
                             e->seq = D_80087FA0;
@@ -216,12 +216,12 @@ void func_8002F1C8(void) {
             if (e->flags & 0x40) {
                 vy = 0;
                 vz = 0;
-                if (D_801E1998.f5C == 0) {
+                if (playerPosX.f5C == 0) {
                     e->flags &= ~0x40;
-                    e->link = func_8002D2F0(e->x, e->y - 0x2580, e->z, 0, 0, 0, 0x100, 0x34);
+                    e->link = spawnEffectSlot(e->x, e->y - 0x2580, e->z, 0, 0, 0, 0x100, 0x34);
                 }
-                if (D_801E1998.state == 0xA && e->type == 6) {
-                    o = D_801EA6C0;
+                if (playerPosX.state == 0xA && e->type == 6) {
+                    o = itemList;
                     for (j = 0; j < 0x40; o++, j++) {
                         if (o->kind == 5 && o->timer != 0 && o->x == e->x && o->y == e->y - 0x1400 && o->z == e->z) {
                             o->f10 = -0x500;
@@ -231,9 +231,9 @@ void func_8002F1C8(void) {
                         }
                     }
                 }
-                if (D_801E1998.state == 0xB) {
+                if (playerPosX.state == 0xB) {
                     top = e->y + 0x3E80;
-                    vy = (D_801E1998.y - top) >> 2;
+                    vy = (playerPosX.y - top) >> 2;
                     if (vy > 0x800) {
                         vy = 0x800;
                     }
@@ -241,37 +241,37 @@ void func_8002F1C8(void) {
                         vy = -0x800;
                     }
                     if (ABSF(vy) < 0x800) {
-                        vx = (D_801E1998.x - e->x) >> 2;
-                        vz = (D_801E1998.z - e->z) >> 2;
+                        vx = (playerPosX.x - e->x) >> 2;
+                        vz = (playerPosX.z - e->z) >> 2;
                     } else {
                         vx = 0;
                         vz = 0;
                     }
                     if (ABSF(vx) < 0x80 && ABSF(vy) < 0x80 && ABSF(vz) < 0x80) {
-                        D_801E1998.state = 0xC;
+                        playerPosX.state = 0xC;
                     }
                 }
-                if (D_801E1998.state == 0xC) {
-                    vx = D_801E1998.x - e->x;
-                    vz = D_801E1998.z - e->z;
+                if (playerPosX.state == 0xC) {
+                    vx = playerPosX.x - e->x;
+                    vz = playerPosX.z - e->z;
                     {
                         s32 t = e->y + 0x3E80;
-                        vy = D_801E1998.y - t;
+                        vy = playerPosX.y - t;
                     }
                 }
                 e->x += vx;
                 e->y += vy;
                 e->z += vz;
-                if (D_801E1998.state >= 0xB) {
+                if (playerPosX.state >= 0xB) {
                     attached = 1;
                 }
             }
             if (attached) {
                 if (e->type == 0xB) {
-                    func_80018FE0(&D_801EA260);
+                    clampTurnRate(&D_801EA260);
                 }
-                if (D_801DCFD8 == D_8009916C - 1) {
-                    func_8003801C(e->x, e->y + 0x1000, e->z, 0xC0, 0x90, 0xB, 0x60, 0);
+                if (D_801DCFD8 == animFrameStep - 1) {
+                    queueSpriteQuadWhite(e->x, e->y + 0x1000, e->z, 0xC0, 0x90, 0xB, 0x60, 0);
                 }
             }
         }

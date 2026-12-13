@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in guScaleF in HARVESTMOON64 (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in Glover (local match library) (matched), with its names changed by decompdecomp */
@@ -20,11 +20,11 @@ typedef s32 M2C_UNK32;
 
 s32 guMtxIdentF();
 
-void guScaleF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    guMtxIdentF(arg0);
-    M2C_FIELD(arg0, f32 *, 0) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x28) = arg3;
-    M2C_FIELD(arg0, f32 *, 0x3C) = 1.0f;
+/* Builds a float scale matrix in mf: identity with the diagonal scaled by xScale, yScale and zScale. */ void guScaleF(void *mf, f32 xScale, f32 yScale, f32 zScale) {
+    guMtxIdentF(mf);
+    M2C_FIELD(mf, f32 *, 0) = xScale;
+    M2C_FIELD(mf, f32 *, 0x14) = yScale;
+    M2C_FIELD(mf, f32 *, 0x28) = zScale;
+    M2C_FIELD(mf, f32 *, 0x3C) = 1.0f;
 }
 

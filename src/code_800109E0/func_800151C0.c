@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801DCB88;
+extern s32 projectionMatrix;
 extern s32 D_801DCB8C;
 extern s32 D_801DCB90;
 extern s32 D_801DCB98;
@@ -24,15 +24,15 @@ extern s32 D_801DCBA8;
 extern s32 D_801DCBAC;
 extern s32 D_801DCBB0;
 
-void func_800151C0(void *arg0) {
-    D_801DCB88 = (s32) M2C_FIELD(arg0, s16 *, 0);
-    D_801DCB8C = (s32) M2C_FIELD(arg0, s16 *, 2);
-    D_801DCB90 = (s32) M2C_FIELD(arg0, s16 *, 4);
-    D_801DCB98 = (s32) M2C_FIELD(arg0, s16 *, 6);
-    D_801DCB9C = (s32) M2C_FIELD(arg0, s16 *, 8);
-    D_801DCBA0 = (s32) M2C_FIELD(arg0, s16 *, 0xA);
-    D_801DCBA8 = (s32) M2C_FIELD(arg0, s16 *, 0xC);
-    D_801DCBAC = (s32) M2C_FIELD(arg0, s16 *, 0xE);
-    D_801DCBB0 = (s32) M2C_FIELD(arg0, s16 *, 0x10);
+/* Copies the nine 16-bit rotation matrix values from src into the rotation matrix globals. */ void func_800151C0(void *src) {
+    projectionMatrix = (s32) M2C_FIELD(src, s16 *, 0);
+    D_801DCB8C = (s32) M2C_FIELD(src, s16 *, 2);
+    D_801DCB90 = (s32) M2C_FIELD(src, s16 *, 4);
+    D_801DCB98 = (s32) M2C_FIELD(src, s16 *, 6);
+    D_801DCB9C = (s32) M2C_FIELD(src, s16 *, 8);
+    D_801DCBA0 = (s32) M2C_FIELD(src, s16 *, 0xA);
+    D_801DCBA8 = (s32) M2C_FIELD(src, s16 *, 0xC);
+    D_801DCBAC = (s32) M2C_FIELD(src, s16 *, 0xE);
+    D_801DCBB0 = (s32) M2C_FIELD(src, s16 *, 0x10);
 }
 

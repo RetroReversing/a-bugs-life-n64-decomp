@@ -1,24 +1,25 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 D_801BE130;
-extern u8 D_801DCBC8;
+extern s32 sharedWorkBuffer;
+extern u8 saveSectorBuffer;
 
-void func_80001B54_raw_slot_20(s32 arg0) {
-    s32 var_a1;
-    u8 *var_a2;
-    u8 *var_v1;
-    u8 temp_v0;
+/* Copies the 1 KB sector buffer into save slot `slot` of sharedWorkBuffer (slot * 0x400 bytes in). */
+void func_80001B54_raw_slot_20(s32 slot) {
+    s32 i;
+    u8 *src;
+    u8 *dst;
+    u8 value;
 
-    var_a2 = &D_801DCBC8;
-    var_a1 = 0;
-    var_v1 = (void *)(D_801BE130); var_v1 = (void *)((char *)var_v1 + (s32)((arg0 << 0xA)));
+    src = &saveSectorBuffer;
+    i = 0;
+    dst = (void *)(sharedWorkBuffer); dst = (void *)((char *)dst + (s32)((slot << 0xA)));
     do {
-        temp_v0 = *var_a2;
-        var_a2 += 1;
-        var_a1 += 1;
-        *var_v1 = temp_v0;
-        var_v1 += 1;
-    } while (var_a1 < 0x400);
+        value = *src;
+        src += 1;
+        i += 1;
+        *dst = value;
+        dst += 1;
+    } while (i < 0x400);
 }
 

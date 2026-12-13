@@ -34,79 +34,79 @@ typedef struct {
     s32 x, y, z;
 } Vec29D98;
 
-extern Obj29D98 D_801DDE90[];
-extern Obj29D98 *D_8009B6F0[];
-extern Vec29D98 D_801D8B68;
+extern Obj29D98 activeObjectPool[];
+extern Obj29D98 *activeObjects[];
+extern Vec29D98 playerPos;
 extern u8 D_801BE0CC[];
 extern u8 D_801E1A1C[];
 
-s32 func_8000A104();
-s32 func_8000C2E4();
-s32 func_8001902C();
-s32 func_80019534();
-s32 func_800266A0();
-s32 func_800269F4();
-s32 func_80028608();
+s32 markObjectsInView();
+s32 isObjectInView();
+s32 playSoundEvent();
+s32 playVoiceLine();
+s32 killObject();
+s32 initActiveObject();
+s32 updateFloatingObject();
 s32 func_80028DC8();
-s32 func_8002D058();
-s32 func_8002E2F0();
+s32 spawnEffect();
+s32 spawnAnimSlot();
 
-void func_80029D98(void) {
+/* Per-frame object update: collects objects near the playerPosX into activeObjects, then runs each active object's state, timers and effects. */ void func_80029D98(void) {
     s32 i;
-    s32 n;
+    s32 activeCount;
     s32 dx, dy, dz;
     s32 r;
     u16 flags;
     Obj29D98 *obj;
 
-    n = 0;
+    activeCount = 0;
     for (i = 0; i < 0x40; i++) {
-        flags = D_801DDE90[i].flags;
-        D_801DDE90[i].flags = flags & 0xBFFF;
-        if (D_801DDE90[i].type > 0) {
-            if (D_801DDE90[i].active > 0) {
-                dx = (D_801D8B68.x - (D_801DDE90[i].x - D_801DDE90[i].ox)) >> 8;
-                dy = (D_801D8B68.y - (D_801DDE90[i].y - D_801DDE90[i].oy)) >> 8;
-                dz = (D_801D8B68.z - (D_801DDE90[i].z - D_801DDE90[i].oz)) >> 8;
-                r = ((s16) D_801DDE90[i].radius >> 3) + 600;
+        flags = activeObjectPool[i].flags;
+        activeObjectPool[i].flags = flags & 0xBFFF;
+        if (activeObjectPool[i].type > 0) {
+            if (activeObjectPool[i].active > 0) {
+                dx = (playerPos.x - (activeObjectPool[i].x - activeObjectPool[i].ox)) >> 8;
+                dy = (playerPos.y - (activeObjectPool[i].y - activeObjectPool[i].oy)) >> 8;
+                dz = (playerPos.z - (activeObjectPool[i].z - activeObjectPool[i].oz)) >> 8;
+                r = ((s16) activeObjectPool[i].radius >> 3) + 600;
                 if (dx * dx + dy * dy + dz * dz < r * r) {
-                    D_8009B6F0[n++] = &D_801DDE90[i];
-                    D_801DDE90[i].flags |= 0x4000;
+                    activeObjects[activeCount++] = &activeObjectPool[i];
+                    activeObjectPool[i].flags |= 0x4000;
                 }
-            } else if (D_801DDE90[i].delay == 0) {
-                if ((flags & 0x10) || func_8000C2E4(&D_801D8B68, &D_801DDE90[i]) == 0) {
-                    if (D_801DDE90[i].flags & 0x20) {
-                        func_8001902C(0x18, &D_801DDE90[i].x);
+            } else if (activeObjectPool[i].delay == 0) {
+                if ((flags & 0x10) || isObjectInView(&playerPos, &activeObjectPool[i]) == 0) {
+                    if (activeObjectPool[i].flags & 0x20) {
+                        playSoundEvent(0x18, &activeObjectPool[i].x);
                     }
-                    func_800269F4(&D_801DDE90[i]);
+                    initActiveObject(&activeObjectPool[i]);
                 }
-            } else if (D_801DDE90[i].delay < 10000) {
-                D_801DDE90[i].delay--;
+            } else if (activeObjectPool[i].delay < 10000) {
+                activeObjectPool[i].delay--;
             }
         }
     }
-    D_8009B6F0[n] = NULL;
-    func_8000A104(&D_801D8B68);
-    for (n = 0; (obj = D_8009B6F0[n]) != NULL; n++) {
+    activeObjects[activeCount] = NULL;
+    markObjectsInView(&playerPos);
+    for (activeCount = 0; (obj = activeObjects[activeCount]) != NULL; activeCount++) {
         if (obj->flags & 0x20) {
             if (obj->state > 0) {
                 obj->state--;
                 obj->y += 0x400;
                 if (D_801BE0CC[0] == 0) {
-                    func_8002D058(obj->x, obj->unk50, obj->z, D_801BE0CC[-1] + 0x1B, 8);
+                    spawnEffect(obj->x, obj->unk50, obj->z, D_801BE0CC[-1] + 0x1B, 8);
                 }
                 if (obj->state == 0) {
-                    func_8002E2F0(obj);
+                    spawnAnimSlot(obj);
                     if (obj->owner->unkD == 0) {
                         obj->owner->x = obj->x;
                         obj->owner->y = obj->y - 0x1600;
                         obj->owner->z = obj->z;
                     }
-                    func_800266A0(obj, 2);
-                    n--;
+                    killObject(obj, 2);
+                    activeCount--;
                 }
             } else {
-                func_80028608(obj);
+                updateFloatingObject(obj);
             }
         } else if (obj->state < 0) {
             if (obj->state < -0x1F) {
@@ -117,8 +117,8 @@ void func_80029D98(void) {
                 obj->y = *(s32 *) (D_801E1A1C - 0x80);
             }
             if (++obj->state == 0) {
-                func_800266A0(obj, 2);
-                n--;
+                killObject(obj, 2);
+                activeCount--;
             }
         } else {
             if ((obj->flags & 1) || obj->owner->unk11 != 100 || obj->type == 15) {
@@ -126,14 +126,14 @@ void func_80029D98(void) {
             }
             if (obj->timer > 0) {
                 if (--obj->timer == 0) {
-                    func_80019534(-4);
-                    func_800266A0(obj, 1);
+                    playVoiceLine(-4);
+                    killObject(obj, 1);
                 }
             }
             if (obj->timer < 0) {
                 if (++obj->timer == 0) {
-                    func_800266A0(obj, 2);
-                    n--;
+                    killObject(obj, 2);
+                    activeCount--;
                 }
             }
         }

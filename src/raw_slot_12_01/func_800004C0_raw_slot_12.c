@@ -18,45 +18,47 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800115A4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_800116A0(void);                  /* extern */
-M2C_UNK func_8006A658(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-extern s32 D_801C4A90;
-extern u16 D_801E1A26;
-extern s32 D_801E1E88;
-extern M2C_UNK func_80001674_raw_slot_20;
+M2C_UNK clearObjectsOfTypes(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK clearObjectsOutsideTypeRange(void);                  /* extern */
+M2C_UNK spawnPathObject(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+extern s32 sceneExitMode;
+extern u16 runMenuTimer;
+extern s32 clearObjectsOnExit;
+extern M2C_UNK runMenuSequence;
 
+/* Resets the run-menu sequence state, spawns seven path objects for the menu
+ * transition, counts runMenuTimer down by 7, and clears the object list on exit
+ * (the clear depends on sceneExitMode). */
 void func_800004C0_raw_slot_12(void) {
-    u16 *__g_D_801E1A26 = &D_801E1A26;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x390) = 0;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x3A8) = 0;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x3A4) = 0;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x3AC) = 0;
-    func_8006A658(0, 0x32, 0xFFFD65B3, 0xFFFCC5FD, 0x2F78, 0xC350, -0x19);
-    func_8006A658(0, 0x33, 0x2268F, 0xFFFAC249, 0xBCB3, 0x11170, -8);
-    func_8006A658(0, 0x33, 0xFFFF2A0F, 0xFFF92000, 0xFFFD9523, 0xC350, -8);
-    func_8006A658(0, 0x33, 0x8588, 0xFFF81B5E, 0x21F88, 0x11170, -8);
-    func_8006A658(0, 0x32, 0xFFFDB015, 0xFFF707F1, -0xC84, 0xC350, -0x19);
-    func_8006A658(0, 0x32, 0xFFFDD832, 0xFFF69894, 0xFFFEF318, 0xC350, -0x19);
-    func_8006A658(0, 0x32, 0x5205, 0xFFF5B164, 0xFFFD7BEF, 0xEA60, -0x19);
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x3B0) = 6;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x39C) = 0;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x398) = 0x190;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x38C) = 0;
-    M2C_FIELD(&func_80001674_raw_slot_20, s32 *, 0x3B4) = 0;
-    (*__g_D_801E1A26) -= 7;
-    if (D_801E1E88 != 0) {
-        switch (D_801C4A90) {
+    u16 *timer = &runMenuTimer;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x390) = 0;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x3A8) = 0;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x3A4) = 0;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x3AC) = 0;
+    spawnPathObject(0, 0x32, 0xFFFD65B3, 0xFFFCC5FD, 0x2F78, 0xC350, -0x19);
+    spawnPathObject(0, 0x33, 0x2268F, 0xFFFAC249, 0xBCB3, 0x11170, -8);
+    spawnPathObject(0, 0x33, 0xFFFF2A0F, 0xFFF92000, 0xFFFD9523, 0xC350, -8);
+    spawnPathObject(0, 0x33, 0x8588, 0xFFF81B5E, 0x21F88, 0x11170, -8);
+    spawnPathObject(0, 0x32, 0xFFFDB015, 0xFFF707F1, -0xC84, 0xC350, -0x19);
+    spawnPathObject(0, 0x32, 0xFFFDD832, 0xFFF69894, 0xFFFEF318, 0xC350, -0x19);
+    spawnPathObject(0, 0x32, 0x5205, 0xFFF5B164, 0xFFFD7BEF, 0xEA60, -0x19);
+    M2C_FIELD(&runMenuSequence, s32 *, 0x3B0) = 6;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x39C) = 0;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x398) = 0x190;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x38C) = 0;
+    M2C_FIELD(&runMenuSequence, s32 *, 0x3B4) = 0;
+    (*timer) -= 7;
+    if (clearObjectsOnExit != 0) {
+        switch (sceneExitMode) {
         case 0:
-            func_800115A4(0x20, 0xE, 0x20, 0xE);
+            clearObjectsOfTypes(0x20, 0xE, 0x20, 0xE);
             break;
         case 1:
-            func_800116A0();
+            clearObjectsOutsideTypeRange();
             break;
         case 2:
-            func_800116A0();
+            clearObjectsOutsideTypeRange();
             break;
         }
     }
 }
-

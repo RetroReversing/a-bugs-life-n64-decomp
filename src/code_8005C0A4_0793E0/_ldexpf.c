@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to _ldexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _ldexpf in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f64 _ldexpf(f64 arg0, s32 arg2) {
-    f64 var_fa0;
+/* Returns x scaled by 2^exp, computed as a multiply by (1 << exp). */ f64 _ldexpf(f64 x, s32 exp) {
+    f64 result;
 
-    var_fa0 = arg0;
-    if (arg2 != 0) {
-        var_fa0 *= (f64) (1 << arg2);
+    result = x;
+    if (exp != 0) {
+        result *= (f64) (1 << exp);
     }
-    return var_fa0;
+    return result;
 }
 

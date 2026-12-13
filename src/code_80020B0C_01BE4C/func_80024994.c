@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-extern u16 *D_80092338;
-extern u16 D_8009931C;
-extern s16 *D_801BE110;
-extern s16 D_801C52A0[];
+extern u16 *animScaleBitData;
+extern u16 animRefCount;
+extern s16 *animIndices;
+extern s16 animRefList[];
 
 typedef struct {
     s16 unk0;
@@ -21,28 +21,28 @@ typedef struct {
     s16 ids[1];
 } Table;
 
-void func_80024994(Header *arg0, u8 arg1) {
+/* Relocates the entry offsets of an animation header to pointers; when buildRefs is set, points animIndices and animScaleBitData into the first table and records the index of each -2 (reference) id in animRefList. */ void func_80024994(Header *header, u8 buildRefs) {
     s16 i;
-    Table *first = 0;
+    Table *firstTable = 0;
     s16 *ids;
 
-    for (i = 0; i < arg0->count; i++) {
-        if (arg0->entries[i] != 0) {
-            arg0->entries[i] += (s32)arg0;
-            if (first == 0) {
-                first = (Table *)arg0->entries[i];
+    for (i = 0; i < header->count; i++) {
+        if (header->entries[i] != 0) {
+            header->entries[i] += (s32)header;
+            if (firstTable == 0) {
+                firstTable = (Table *)header->entries[i];
             }
         }
     }
-    if (first == 0 || arg1 == 0) {
+    if (firstTable == 0 || buildRefs == 0) {
         return;
     }
-    ids = first->ids;
-    D_801BE110 = ids;
-    D_80092338 = (u16 *)&first->ids[first->count];
-    for (i = 0; i < first->count; i++) {
+    ids = firstTable->ids;
+    animIndices = ids;
+    animScaleBitData = (u16 *)&firstTable->ids[firstTable->count];
+    for (i = 0; i < firstTable->count; i++) {
         if (ids[i] == -2) {
-            D_801C52A0[(s16)D_8009931C++] = i + arg0->base;
+            animRefList[(s16)animRefCount++] = i + header->base;
         }
     }
 }

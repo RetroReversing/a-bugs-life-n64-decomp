@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800858B4;
+extern u16 padMapTable;
 extern u16 D_801D87CA;
-extern u8 D_801DCBDD;
-extern u16 D_801E1E50;
+extern u8 padMapProfile;
+extern u16 padButtons;
 
-void func_80019B48(void) {
-  s32 temp_v1;
-  u16 temp_a2;
-  temp_v1 = (D_801DCBDD & 0x7F) * 3;
-  temp_a2 = D_801D87CA & 0xFFF;
-  D_801E1E50 = temp_a2;
-  if (*(&D_800858B4 + temp_v1) & D_801D87CA)
+/* Builds padButtons from the raw pad state: keeps the low 12 bits, then sets the B, A and Start bits when the profile's alias masks are held. */ void func_80019B48(void) {
+  s32 rowOffset;
+  u16 rawButtons;
+  rowOffset = (padMapProfile & 0x7F) * 3;
+  rawButtons = D_801D87CA & 0xFFF;
+  padButtons = rawButtons;
+  if (*(&padMapTable + rowOffset) & D_801D87CA)
   {
-    D_801E1E50 = temp_a2 | 0x4000;
+    padButtons = rawButtons | 0x4000;
   }
-  if ((*(u16 *)((s8 *)(&D_800858B4 + temp_v1) + 2)) & D_801D87CA)
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 2)) & D_801D87CA)
   {
-    D_801E1E50 |= 0x8000;
+    padButtons |= 0x8000;
   }
-  if ((*(u16 *)((s8 *)(&D_800858B4 + temp_v1) + 4)) & D_801D87CA)
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 4)) & D_801D87CA)
   {
-    D_801E1E50 |= 0x1000;
+    padButtons |= 0x1000;
   }
 }
 

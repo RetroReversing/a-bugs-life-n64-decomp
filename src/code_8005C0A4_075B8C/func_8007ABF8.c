@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8008D9FC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FBB98 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -19,11 +19,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80091940;
+extern void *soundBankHandle;
 
-void func_8007ABF8(void *arg0) {
-    if ((arg0 != NULL) && (M2C_FIELD(arg0, s32 *, 0x10) < 0)) {
-        D_80091940 = arg0;
+/* Stores a sound bank handle in soundBankHandle when the bank is non-null and its flag word at offset 0x10 is negative. */ void func_8007ABF8(void *bank) {
+    if ((bank != NULL) && (M2C_FIELD(bank, s32 *, 0x10) < 0)) {
+        soundBankHandle = bank;
     }
 }
 

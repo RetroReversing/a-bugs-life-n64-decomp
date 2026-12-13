@@ -21,20 +21,20 @@ typedef struct {
     u8 color;
 } TextBox;
 
-s32 func_8005E2C8(u8 *, s32, s32);
-s32 func_8005E438(u8 *, s32, s32);
-extern s32 D_8008A628;
+s32 measureTextWidth(u8 *, s32, s32);
+s32 measureTextMaxYoff(u8 *, s32, s32);
+extern s32 dialogueScroll;
 extern s32 D_8008A644;
 extern s32 D_8008A648;
 extern s32 D_80092CF0;
-extern u8 *D_8009B6E8;
+extern u8 *lastTextStr;
 extern s32 D_801DFF90;
-extern TextBox D_801E0020[];
+extern TextBox textSlots[];
 extern Glyph *D_801E1EEC;
 extern s32 D_801EA630[];
-extern Glyph *D_801EB8B0[];
+extern Glyph *fontBuffers[];
 
-void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
+/* Word-wraps a dialogue string into a text slot's bitmap, drawing each glyph and recording line starts and the used size. */ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
     u8 *p;
     u8 *buf;
     u8 *data;
@@ -63,12 +63,12 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
         D_80092CF0 = 0;
     }
     maxX = 0;
-    D_801E1EEC = D_801EB8B0[D_8008A648];
-    buf = D_801E0020[box].buf;
+    D_801E1EEC = fontBuffers[D_8008A648];
+    buf = textSlots[box].buf;
     if (*str == 'S') {
         str += 2;
     }
-    y = func_8005E438(str, 0, width);
+    y = measureTextMaxYoff(str, 0, width);
     p = str;
     D_801EA630[0] = 0;
     c = *p++;
@@ -84,14 +84,14 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
             color = c - 0xC;
             c = *p++;
         }
-        i = D_801E0020[box].pitch * D_801E0020[box].height / 2;
+        i = textSlots[box].pitch * textSlots[box].height / 2;
         ptr = (s32 *)buf;
-        D_801E0020[box].color = color;
-        if (box != 0 || D_8009B6E8 != str) {
+        textSlots[box].color = color;
+        if (box != 0 || lastTextStr != str) {
             for (j = 0; j < i / 4; j++) {
                 *ptr++ = 0;
             }
-            D_8009B6E8 = str;
+            lastTextStr = str;
         }
         if (box == 0) {
             D_801DFF90 = 0;
@@ -109,13 +109,13 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
                 y = next + D_801E1EEC->lineH;
             }
             if (c >= 0x10 && c <= 0x1F) {
-                D_801E1EEC = D_801EB8B0[c - 0x10];
+                D_801E1EEC = fontBuffers[c - 0x10];
             }
             c -= 0x20;
             if (c > D_8008A644 - 1) {
                 c = 0;
             }
-            if (c == 0 && x + func_8005E2C8(p, x, width) >= width - 1) {
+            if (c == 0 && x + measureTextWidth(p, x, width) >= width - 1) {
                 x = 0;
                 while (*p == ' ') {
                     p++;
@@ -130,7 +130,7 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
                     D_801EA630[lines++] = y + 4;
                     D_801DFF90++;
                 }
-                j = func_8005E438(p + 1, 0, width);
+                j = measureTextMaxYoff(p + 1, 0, width);
                 next = y + 5;
                 y = next + j;
             }
@@ -146,15 +146,15 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
                 if (x & 1) {
                     for (i = top; i < top + h; i++) {
                         for (j = x; j <= x + w; j += 2) {
-                            buf[i * D_801E0020[box].pitch / 2 + j / 2] |= *data >> 4;
-                            buf[i * D_801E0020[box].pitch / 2 + j / 2 + 1] |= (*data & 0xF) << 4;
+                            buf[i * textSlots[box].pitch / 2 + j / 2] |= *data >> 4;
+                            buf[i * textSlots[box].pitch / 2 + j / 2 + 1] |= (*data & 0xF) << 4;
                             data++;
                         }
                     }
                 } else {
                     for (i = top; i < top + h; i++) {
                         for (j = x; j <= x + w; j += 2) {
-                            buf[i * D_801E0020[box].pitch / 2 + j / 2] |= *data;
+                            buf[i * textSlots[box].pitch / 2 + j / 2] |= *data;
                             data++;
                         }
                     }
@@ -169,15 +169,15 @@ void func_8005EC38(u8 *str, s32 box, s32 limit, s32 width) {
             }
             c = *p++;
             if (c == 0 && count < limit) {
-                D_8008A628 = 0x10000;
+                dialogueScroll = 0x10000;
             }
-        } while (c != 0 && y < D_801E0020[box].height);
-        D_801E0020[box].usedH = maxY;
-        D_801E0020[box].font = D_801E1EEC;
-        if (D_801E0020[box].height < (s16)maxY) {
-            D_801E0020[box].usedH = D_801E0020[box].height;
+        } while (c != 0 && y < textSlots[box].height);
+        textSlots[box].usedH = maxY;
+        textSlots[box].font = D_801E1EEC;
+        if (textSlots[box].height < (s16)maxY) {
+            textSlots[box].usedH = textSlots[box].height;
         }
-        D_801E0020[box].usedW = maxX;
+        textSlots[box].usedW = maxX;
         if (box == 0) {
             if (lines < 32) {
                 i = lines;

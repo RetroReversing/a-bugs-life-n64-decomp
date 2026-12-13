@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8008C380 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FDD20 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -20,13 +20,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80079560(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Zeroes the playback fields (offsets 0x8, 0x34, 0x38, 0x44, 0x74, 0x78) of a music channel state block. */ s32 func_80079560(void *state) {
+    M2C_FIELD(state, s32 *, 0x38) = 0;
+    M2C_FIELD(state, s32 *, 0x34) = 0;
+    M2C_FIELD(state, s32 *, 0x74) = 0;
+    M2C_FIELD(state, s32 *, 0x78) = 0;
+    M2C_FIELD(state, s32 *, 0x44) = 0;
+    M2C_FIELD(state, s32 *, 8) = 0;
     return 0;
 }
 

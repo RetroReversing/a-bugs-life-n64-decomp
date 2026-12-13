@@ -51,33 +51,33 @@ typedef struct {
     s32 value;
 } List2215C;
 
-extern Glob2215C *D_801E1A50;
+extern Glob2215C *delayFxStatePtr;
 extern Elem2215C *D_801E1A60;
 extern s16 *D_801E1A64;
 extern List2215C D_801E1A68[];
 extern f32 D_80083A40;
 extern f64 D_80083A44;
 extern f32 D_80083A54;
-void func_8007F9A0();
+void initLowPassFilter();
 
-void func_8008215C(s32 *args) {
+/* Loads a delay-effect parameter block from the argument list: sets the element count and table size, then reads each element's start/end, gain and rate values, and links the elements to the delay nodes used by initDelayFx and applyDelayFxPreset. */ void func_8008215C(s32 *args) {
     Anim2215C *anim;
     Obj2215C *obj;
     Elem2215C *elem;
     Node2215C *node;
-    u32 *countp;
-    Elem2215C **elemsp;
+    u32 *countPtr;
+    Elem2215C **elemsPtr;
     u16 i;
-    u16 cur;
+    u16 argIndex;
 
-    obj = D_801E1A50->obj;
+    obj = delayFxStatePtr->obj;
     obj->anim.numElems = args[0];
-    countp = &obj->anim.count;
-    *countp = args[1];
+    countPtr = &obj->anim.count;
+    *countPtr = args[1];
     anim = &obj->anim;
-    cur = 2;
-    elemsp = &anim->elems;
-    *elemsp = D_801E1A60;
+    argIndex = 2;
+    elemsPtr = &anim->elems;
+    *elemsPtr = D_801E1A60;
     anim->table = D_801E1A64;
     anim->table2 = D_801E1A64;
 
@@ -86,14 +86,14 @@ void func_8008215C(s32 *args) {
     }
     for (i = 0; i < anim->numElems; i++) {
         elem = &anim->elems[i];
-        elem->start = args[cur++];
-        elem->end = args[cur++];
-        elem->unkA = args[cur++];
-        elem->unk8 = args[cur++];
-        elem->unkC = args[cur++];
-        if (args[cur] != 0) {
-            elem->unk10 = 2.0 * ((f32) args[cur++] / D_80083A40) / D_801E1A50->unk44;
-            elem->unk1C = (f32) args[cur++] / D_80083A44 * (u32) (elem->end - elem->start);
+        elem->start = args[argIndex++];
+        elem->end = args[argIndex++];
+        elem->unkA = args[argIndex++];
+        elem->unk8 = args[argIndex++];
+        elem->unkC = args[argIndex++];
+        if (args[argIndex] != 0) {
+            elem->unk10 = 2.0 * ((f32) args[argIndex++] / D_80083A40) / delayFxStatePtr->unk44;
+            elem->unk1C = (f32) args[argIndex++] / D_80083A44 * (u32) (elem->end - elem->start);
             elem->unk14 = D_80083A54;
             elem->unk18 = 0;
             node = D_801E1A68[0].next;
@@ -103,17 +103,17 @@ void func_8008215C(s32 *args) {
             elem->unk24->unk24 = 1;
         } else {
             elem->unk24 = 0;
-            cur += 2;
+            argIndex += 2;
         }
-        if (args[cur] != 0) {
+        if (args[argIndex] != 0) {
             node = D_801E1A68[1].next;
             elem->unk20 = node;
             node->unk28 = D_801E1A68[1].value;
-            elem->unk20->unk0 = args[cur++];
-            func_8007F9A0(elem->unk20);
+            elem->unk20->unk0 = args[argIndex++];
+            initLowPassFilter(elem->unk20);
         } else {
             elem->unk20 = 0;
-            cur++;
+            argIndex++;
         }
     }
 }

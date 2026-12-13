@@ -30,26 +30,26 @@ typedef struct {
     s16 num;
 } Player_69EE0;
 
-void func_8001554C(void *, void *);
-void func_8006865C(s32, Vec_69EE0 *, Vec_69EE0 *, s32, s32);
+void rotMatrixFromAngles(void *, void *);
+void updateRopePhysics(s32, Vec_69EE0 *, Vec_69EE0 *, s32, s32);
 extern s16 D_8009B800;
-extern Cam_69EE0 *D_8009B808;
+extern Cam_69EE0 *gCamera;
 extern SVec_69EE0 D_801C53A8[];
-extern Obj_69EE0 D_801D2370[];
+extern Obj_69EE0 ropePool[];
 extern s32 D_801DCFFC;
-extern Player_69EE0 D_801E1998;
+extern Player_69EE0 playerPosX;
 extern s16 D_801EA2F0[];
 
 int abs(int);
 
 #define SQ(v) ((v) * (v))
 #define IS_NEAR(o, rsq) \
-    (SQ(((o).x - D_8009B808->x) / 512) \
-     + SQ(((o).z - D_8009B808->z) / 512) \
+    (SQ(((o).x - gCamera->x) / 512) \
+     + SQ(((o).z - gCamera->z) / 512) \
      - SQ((o).radius / 16) < (rsq))
 #define VIEW_RANGE (D_801DCFFC * 5 / 16)
 
-void func_80069EE0(void) {
+/* Updates the eight path objects: those near the player follow the player's rotation, and those near the camera are swept along their path segments. */ void func_80069EE0(void) {
     Vec_69EE0 zero;
     Vec_69EE0 vec;
     s32 i;
@@ -57,50 +57,50 @@ void func_80069EE0(void) {
 
     rsq = SQ(VIEW_RANGE);
     for (i = 0; i < 8; i++) {
-        if (D_801E1998.num - 1 == i) {
+        if (playerPosX.num - 1 == i) {
             s32 rsq2;
 
             rsq2 = SQ(VIEW_RANGE);
 
-            if (IS_NEAR(D_801D2370[i], rsq2)) {
-                D_801D2370[i].rx = D_801E1998.rx;
-                D_801D2370[i].ry = D_801E1998.ry;
-                D_801D2370[i].rz = D_801E1998.rz;
-                D_801D2370[i].dx = D_801E1998.x - D_801D2370[i].ox;
-                D_801D2370[i].dy = D_801E1998.y - D_801D2370[i].oy - 0x3A98;
-                D_801D2370[i].dz = D_801E1998.z - D_801D2370[i].oz;
-                vec.x = D_801D2370[i].dx;
-                vec.y = D_801D2370[i].dy;
-                vec.z = D_801D2370[i].dz;
+            if (IS_NEAR(ropePool[i], rsq2)) {
+                ropePool[i].rx = playerPosX.rx;
+                ropePool[i].ry = playerPosX.ry;
+                ropePool[i].rz = playerPosX.rz;
+                ropePool[i].dx = playerPosX.x - ropePool[i].ox;
+                ropePool[i].dy = playerPosX.y - ropePool[i].oy - 0x3A98;
+                ropePool[i].dz = playerPosX.z - ropePool[i].oz;
+                vec.x = ropePool[i].dx;
+                vec.y = ropePool[i].dy;
+                vec.z = ropePool[i].dz;
                 zero.x = 0;
                 zero.y = 0;
                 zero.z = 0;
-                func_8006865C(i, &zero, &vec, 0, D_801D2370[i].mode);
+                updateRopePhysics(i, &zero, &vec, 0, ropePool[i].mode);
             }
-        } else if (D_801D2370[i].count > 0) {
-            if (D_801D2370[i].timer < 0) {
-                D_801D2370[i].timer++;
+        } else if (ropePool[i].count > 0) {
+            if (ropePool[i].timer < 0) {
+                ropePool[i].timer++;
             }
-            if (IS_NEAR(D_801D2370[i], rsq)) {
-                vec.x = ((D_801D2370[i].x - D_8009B808->x) * D_8009B808->view[0][0]
-                    + (D_801D2370[i].y - D_8009B808->y) * D_8009B808->view[0][1]
-                    + (D_801D2370[i].z - D_8009B808->z) * D_8009B808->view[0][2]) / 0x20000;
-                vec.y = ((D_801D2370[i].x - D_8009B808->x) * D_8009B808->view[1][0]
-                    + (D_801D2370[i].y - D_8009B808->y) * D_8009B808->view[1][1]
-                    + (D_801D2370[i].z - D_8009B808->z) * D_8009B808->view[1][2]) / 0x20000;
-                vec.z = ((D_801D2370[i].x - D_8009B808->x) * D_8009B808->view[2][0]
-                    + (D_801D2370[i].y - D_8009B808->y) * D_8009B808->view[2][1]
-                    + (D_801D2370[i].z - D_8009B808->z) * D_8009B808->view[2][2]) / 0x20000;
-                if (-D_801D2370[i].radius < vec.z
-                    && abs(vec.x) - D_801D2370[i].radius < vec.z
-                    && vec.z * 120 / 160 > abs(vec.y) - D_801D2370[i].radius) {
+            if (IS_NEAR(ropePool[i], rsq)) {
+                vec.x = ((ropePool[i].x - gCamera->x) * gCamera->view[0][0]
+                    + (ropePool[i].y - gCamera->y) * gCamera->view[0][1]
+                    + (ropePool[i].z - gCamera->z) * gCamera->view[0][2]) / 0x20000;
+                vec.y = ((ropePool[i].x - gCamera->x) * gCamera->view[1][0]
+                    + (ropePool[i].y - gCamera->y) * gCamera->view[1][1]
+                    + (ropePool[i].z - gCamera->z) * gCamera->view[1][2]) / 0x20000;
+                vec.z = ((ropePool[i].x - gCamera->x) * gCamera->view[2][0]
+                    + (ropePool[i].y - gCamera->y) * gCamera->view[2][1]
+                    + (ropePool[i].z - gCamera->z) * gCamera->view[2][2]) / 0x20000;
+                if (-ropePool[i].radius < vec.z
+                    && abs(vec.x) - ropePool[i].radius < vec.z
+                    && vec.z * 120 / 160 > abs(vec.y) - ropePool[i].radius) {
                     s32 off = (i & 3) * 16;
                     s32 s;
                     s32 c;
                     s32 a;
                     Cam_69EE0 *cam;
 
-                    func_8001554C(&D_801C53A8[(D_8009B800 + off) & 0x3F], D_8009B808->mat);
+                    rotMatrixFromAngles(&D_801C53A8[(D_8009B800 + off) & 0x3F], gCamera->mat);
                     {
                         s32 s0 = D_801EA2F0[(D_8009B800 + off) & 0x3F];
                         s32 c0 = D_801EA2F0[(D_8009B800 + off - 0x30) & 0x3F];
@@ -108,7 +108,7 @@ void func_80069EE0(void) {
                         c = c0 / 16 + 0xF80;
                         s = s0 / 16 + 0xF80;
                     }
-                    cam = D_8009B808;
+                    cam = gCamera;
                     cam->mat[0][1] = c * (cam->mat[0][1] * a / 4096) / 4096;
                     {
                         s32 q = cam->mat[1][1] * a / 4096;
@@ -116,16 +116,16 @@ void func_80069EE0(void) {
                         cam->mat[1][1] = q - a;
                     }
                     cam->mat[2][1] = s * (cam->mat[2][1] * a / 4096) / 4096;
-                    vec.x = D_801D2370[i].speed * cam->mat[0][1] / 4096;
-                    vec.y = D_801D2370[i].speed * cam->mat[1][1] / 4096;
-                    vec.z = D_801D2370[i].speed * cam->mat[2][1] / 4096;
-                    D_801D2370[i].seg[D_801D2370[i].count - 1].x += vec.x >> 6;
-                    D_801D2370[i].seg[D_801D2370[i].count - 1].y += 0x10 + ((vec.y - D_801D2370[i].pts[D_801D2370[i].count - 1].y) >> 5);
-                    D_801D2370[i].seg[D_801D2370[i].count - 1].z += vec.z >> 6;
+                    vec.x = ropePool[i].speed * cam->mat[0][1] / 4096;
+                    vec.y = ropePool[i].speed * cam->mat[1][1] / 4096;
+                    vec.z = ropePool[i].speed * cam->mat[2][1] / 4096;
+                    ropePool[i].seg[ropePool[i].count - 1].x += vec.x >> 6;
+                    ropePool[i].seg[ropePool[i].count - 1].y += 0x10 + ((vec.y - ropePool[i].pts[ropePool[i].count - 1].y) >> 5);
+                    ropePool[i].seg[ropePool[i].count - 1].z += vec.z >> 6;
                     zero.x = 0;
                     zero.y = 0;
                     zero.z = 0;
-                    func_8006865C(i, &zero, &vec, 0, -1);
+                    updateRopePhysics(i, &zero, &vec, 0, -1);
                 }
             }
         }

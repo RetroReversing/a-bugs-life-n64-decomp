@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80092E82[];
-extern void *volatile D_801E17F4;
+extern char slotTable[];
+extern void *volatile slotCtrl;
 
-void func_800005D8_raw_slot_07(void) {
+/* Sets the flag word of six slot records, relative to the base slot index held in slotCtrl: slots 0x14, 1, 0x13 and 2 get 1, slots 0x15 and 0 get 0. */ void func_800005D8_raw_slot_07(void) {
 #define STORE(IDX, VAL) do { \
-        s32 off = (M2C_FIELD(D_801E17F4, s16 *, 4) + (IDX)) * 0x54; \
-        *(s16 *)(D_80092E82 + off) = (VAL); \
+        s32 off = (M2C_FIELD(slotCtrl, s16 *, 4) + (IDX)) * 0x54; \
+        *(s16 *)(slotTable + off) = (VAL); \
     } while (0)
     STORE(0x14, 1);
     STORE(1, 1);

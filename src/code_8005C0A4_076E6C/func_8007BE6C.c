@@ -18,20 +18,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8007BE6C(void *arg0) {
-    u8 temp_v0;
+/* Counts down the modulator's current segment; when it ends, toggles between the on and off levels and reloads the matching segment length. Returns the current level. */ f32 func_8007BE6C(void *modulator) {
+    u8 ticksLeft;
 
-    temp_v0 = M2C_FIELD(arg0, u8 *, 0xD0) - 1;
-    M2C_FIELD(arg0, u8 *, 0xD0) = temp_v0;
-    if (!(temp_v0 & 0xFF)) {
-        if (M2C_FIELD(arg0, s8 *, 0xD1) == 0) {
-            M2C_FIELD(arg0, s8 *, 0xD1) = (s8) M2C_FIELD(arg0, u8 *, 0xD8);
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCE);
+    ticksLeft = M2C_FIELD(modulator, u8 *, 0xD0) - 1;
+    M2C_FIELD(modulator, u8 *, 0xD0) = ticksLeft;
+    if (!(ticksLeft & 0xFF)) {
+        if (M2C_FIELD(modulator, s8 *, 0xD1) == 0) {
+            M2C_FIELD(modulator, s8 *, 0xD1) = (s8) M2C_FIELD(modulator, u8 *, 0xD8);
+            M2C_FIELD(modulator, u8 *, 0xD0) = (u8) M2C_FIELD(modulator, u8 *, 0xCE);
         } else {
-            M2C_FIELD(arg0, s8 *, 0xD1) = 0;
-            M2C_FIELD(arg0, u8 *, 0xD0) = (u8) M2C_FIELD(arg0, u8 *, 0xCF);
+            M2C_FIELD(modulator, s8 *, 0xD1) = 0;
+            M2C_FIELD(modulator, u8 *, 0xD0) = (u8) M2C_FIELD(modulator, u8 *, 0xCF);
         }
     }
-    return (f32) M2C_FIELD(arg0, s8 *, 0xD1);
+    return (f32) M2C_FIELD(modulator, s8 *, 0xD1);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801E1990;
+extern s32 effectFlags;
 
-void func_8000C1F0(s32 arg0) {
-    D_801E1990 = arg0 & 0xFE;
+/* Stores the effect flag word with bit 0 cleared. */ void func_8000C1F0(s32 flags) {
+    effectFlags = flags & 0xFE;
 }
 

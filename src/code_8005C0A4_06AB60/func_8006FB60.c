@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8003B840 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BA6D0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,13 +18,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 D_8008C700;
-extern M2C_UNK D_8008F480;
-extern M2C_UNK D_801C2340;
+extern s32 piAccessInitialized;
+extern M2C_UNK piAccessMesgBuf;
+extern M2C_UNK piAccessMesgQueue;
 
-void func_8006FB60(void) {
-    D_8008C700 = 1;
-    osCreateMesgQueue(&D_801C2340, &D_8008F480, 1);
-    osSendMesg(&D_801C2340, 0, 0);
+/* Marks PI access as initialised and creates a one-slot message queue, pre-filled with one message, that serves as a lock on PI access. */ /* Marks PI access as initialised and sets up the message queue used to wait for PI DMA completion. */ void func_8006FB60(void) {
+    piAccessInitialized = 1;
+    osCreateMesgQueue(&piAccessMesgQueue, &piAccessMesgBuf, 1);
+    osSendMesg(&piAccessMesgQueue, 0, 0);
 }
 

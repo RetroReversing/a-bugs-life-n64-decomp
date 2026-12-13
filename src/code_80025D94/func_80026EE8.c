@@ -14,20 +14,20 @@ typedef struct {
     s16 timer;
 } Obj26EE8;
 typedef struct { s32 pad; Obj26EE8 *obj; } Own26EE8;
-void func_8001902C(s32, void *);
+void playSoundEvent(s32, void *);
 
-s32 func_80026EE8(Own26EE8 *o) {
-    Obj26EE8 *e = o->obj;
+/* Plays a sound for type-1 objects and, on a flagged hit, clears the flag, sets a timer and doubles the velocity. */ s32 func_80026EE8(Own26EE8 *owner) {
+    Obj26EE8 *soundObj = owner->obj;
 
-    if (e->type == 1) {
-        func_8001902C(0x2A, e->pos);
+    if (soundObj->type == 1) {
+        playSoundEvent(0x2A, soundObj->pos);
     }
-    if (e->flags & 0x1000) {
-        e->flags &= ~0x1000;
-        if (e->type == 1) {
-            e->timer = 0x32;
-            e->vx *= 2;
-            e->vz *= 2;
+    if (soundObj->flags & 0x1000) {
+        soundObj->flags &= ~0x1000;
+        if (soundObj->type == 1) {
+            soundObj->timer = 0x32;
+            soundObj->vx *= 2;
+            soundObj->vz *= 2;
         }
     }
 }

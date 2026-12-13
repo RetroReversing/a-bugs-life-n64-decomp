@@ -11,105 +11,105 @@ typedef struct {
     RopeVec node[32];
     RopeVel vel[32];
 } Rope;
-extern Rope D_801D2370[];
+extern Rope ropePool[];
 
 #define SQ(v) ((v) * (v))
 
-void func_8006865C(s32 arg0, RopeVec *arg1, RopeVec *arg2, s32 arg3, s32 arg4) {
+/* Rope physics step: pins the two anchor nodes, applies length constraints between neighbours, then integrates and damps every node. */ void func_8006865C(s32 ropeIndex, RopeVec *startAnchor, RopeVec *endAnchor, s32 startNode, s32 endNode) {
     RopeVec *v;
     s32 dist;
     s32 i;
 
-    v = (RopeVec *) func_8000C570(0);
-    if (arg3 >= 0) {
-        *v = *arg1;
-        if (SQ(v->x - D_801D2370[arg0].node[arg3].x) + SQ(v->y - D_801D2370[arg0].node[arg3].y) + SQ(v->z - D_801D2370[arg0].node[arg3].z) > 0x1000000) {
-            v->x -= D_801D2370[arg0].node[arg3].x;
-            v->y -= D_801D2370[arg0].node[arg3].y;
-            v->z -= D_801D2370[arg0].node[arg3].z;
-            func_800161A8(v, v);
-            v->x += D_801D2370[arg0].node[arg3].x;
-            v->y += D_801D2370[arg0].node[arg3].y;
-            v->z += D_801D2370[arg0].node[arg3].z;
+    v = (RopeVec *) getScratchVecSlot(0);
+    if (startNode >= 0) {
+        *v = *startAnchor;
+        if (SQ(v->x - ropePool[ropeIndex].node[startNode].x) + SQ(v->y - ropePool[ropeIndex].node[startNode].y) + SQ(v->z - ropePool[ropeIndex].node[startNode].z) > 0x1000000) {
+            v->x -= ropePool[ropeIndex].node[startNode].x;
+            v->y -= ropePool[ropeIndex].node[startNode].y;
+            v->z -= ropePool[ropeIndex].node[startNode].z;
+            normalizeVec3Fixed(v, v);
+            v->x += ropePool[ropeIndex].node[startNode].x;
+            v->y += ropePool[ropeIndex].node[startNode].y;
+            v->z += ropePool[ropeIndex].node[startNode].z;
         }
-        D_801D2370[arg0].node[arg3].x = v->x;
-        D_801D2370[arg0].node[arg3].y = v->y;
-        D_801D2370[arg0].node[arg3].z = v->z;
-        D_801D2370[arg0].vel[arg3].x = 0;
-        D_801D2370[arg0].vel[arg3].y = 0;
-        D_801D2370[arg0].vel[arg3].z = 0;
+        ropePool[ropeIndex].node[startNode].x = v->x;
+        ropePool[ropeIndex].node[startNode].y = v->y;
+        ropePool[ropeIndex].node[startNode].z = v->z;
+        ropePool[ropeIndex].vel[startNode].x = 0;
+        ropePool[ropeIndex].vel[startNode].y = 0;
+        ropePool[ropeIndex].vel[startNode].z = 0;
     }
-    if (arg4 >= 0) {
-        *v = *arg2;
-        if (SQ(v->x - D_801D2370[arg0].node[arg4].x) + SQ(v->y - D_801D2370[arg0].node[arg4].y) + SQ(v->z - D_801D2370[arg0].node[arg4].z) > 0x1000000) {
-            v->x -= D_801D2370[arg0].node[arg4].x;
-            v->y -= D_801D2370[arg0].node[arg4].y;
-            v->z -= D_801D2370[arg0].node[arg4].z;
-            func_800161A8(v, v);
-            v->x += D_801D2370[arg0].node[arg4].x;
-            v->y += D_801D2370[arg0].node[arg4].y;
-            v->z += D_801D2370[arg0].node[arg4].z;
+    if (endNode >= 0) {
+        *v = *endAnchor;
+        if (SQ(v->x - ropePool[ropeIndex].node[endNode].x) + SQ(v->y - ropePool[ropeIndex].node[endNode].y) + SQ(v->z - ropePool[ropeIndex].node[endNode].z) > 0x1000000) {
+            v->x -= ropePool[ropeIndex].node[endNode].x;
+            v->y -= ropePool[ropeIndex].node[endNode].y;
+            v->z -= ropePool[ropeIndex].node[endNode].z;
+            normalizeVec3Fixed(v, v);
+            v->x += ropePool[ropeIndex].node[endNode].x;
+            v->y += ropePool[ropeIndex].node[endNode].y;
+            v->z += ropePool[ropeIndex].node[endNode].z;
         }
-        D_801D2370[arg0].node[arg4].x = v->x;
-        D_801D2370[arg0].node[arg4].y = v->y;
-        D_801D2370[arg0].node[arg4].z = v->z;
-        D_801D2370[arg0].vel[arg4].x = 0;
-        D_801D2370[arg0].vel[arg4].y = 0;
-        D_801D2370[arg0].vel[arg4].z = 0;
+        ropePool[ropeIndex].node[endNode].x = v->x;
+        ropePool[ropeIndex].node[endNode].y = v->y;
+        ropePool[ropeIndex].node[endNode].z = v->z;
+        ropePool[ropeIndex].vel[endNode].x = 0;
+        ropePool[ropeIndex].vel[endNode].y = 0;
+        ropePool[ropeIndex].vel[endNode].z = 0;
     }
 
-    dist = func_80008FF4(SQ(D_801D2370[arg0].node[1].x / 32 - D_801D2370[arg0].node[0].x / 32) + SQ(D_801D2370[arg0].node[1].y / 32 - D_801D2370[arg0].node[0].y / 32) + SQ(D_801D2370[arg0].node[1].z / 32 - D_801D2370[arg0].node[0].z / 32));
-    if (D_801D2370[arg0].len + 4 < dist) {
-        D_801D2370[arg0].vel[0].x += (D_801D2370[arg0].node[1].x - D_801D2370[arg0].node[0].x) * (dist - D_801D2370[arg0].len - 4) / 256;
-        D_801D2370[arg0].vel[0].y += (D_801D2370[arg0].node[1].y - D_801D2370[arg0].node[0].y) * (dist - D_801D2370[arg0].len - 4) / 256;
-        D_801D2370[arg0].vel[0].z += (D_801D2370[arg0].node[1].z - D_801D2370[arg0].node[0].z) * (dist - D_801D2370[arg0].len - 4) / 256;
-    } else if (dist < D_801D2370[arg0].len - 4) {
-        D_801D2370[arg0].vel[0].x += (D_801D2370[arg0].node[0].x - D_801D2370[arg0].node[1].x) * (D_801D2370[arg0].len - dist - 4) / 512;
-        D_801D2370[arg0].vel[0].y += (D_801D2370[arg0].node[0].y - D_801D2370[arg0].node[1].y) * (D_801D2370[arg0].len - dist - 4) / 512;
-        D_801D2370[arg0].vel[0].z += (D_801D2370[arg0].node[0].z - D_801D2370[arg0].node[1].z) * (D_801D2370[arg0].len - dist - 4) / 512;
+    dist = intSqrt(SQ(ropePool[ropeIndex].node[1].x / 32 - ropePool[ropeIndex].node[0].x / 32) + SQ(ropePool[ropeIndex].node[1].y / 32 - ropePool[ropeIndex].node[0].y / 32) + SQ(ropePool[ropeIndex].node[1].z / 32 - ropePool[ropeIndex].node[0].z / 32));
+    if (ropePool[ropeIndex].len + 4 < dist) {
+        ropePool[ropeIndex].vel[0].x += (ropePool[ropeIndex].node[1].x - ropePool[ropeIndex].node[0].x) * (dist - ropePool[ropeIndex].len - 4) / 256;
+        ropePool[ropeIndex].vel[0].y += (ropePool[ropeIndex].node[1].y - ropePool[ropeIndex].node[0].y) * (dist - ropePool[ropeIndex].len - 4) / 256;
+        ropePool[ropeIndex].vel[0].z += (ropePool[ropeIndex].node[1].z - ropePool[ropeIndex].node[0].z) * (dist - ropePool[ropeIndex].len - 4) / 256;
+    } else if (dist < ropePool[ropeIndex].len - 4) {
+        ropePool[ropeIndex].vel[0].x += (ropePool[ropeIndex].node[0].x - ropePool[ropeIndex].node[1].x) * (ropePool[ropeIndex].len - dist - 4) / 512;
+        ropePool[ropeIndex].vel[0].y += (ropePool[ropeIndex].node[0].y - ropePool[ropeIndex].node[1].y) * (ropePool[ropeIndex].len - dist - 4) / 512;
+        ropePool[ropeIndex].vel[0].z += (ropePool[ropeIndex].node[0].z - ropePool[ropeIndex].node[1].z) * (ropePool[ropeIndex].len - dist - 4) / 512;
     }
 
-    for (i = D_801D2370[arg0].count - 1; i > 0; i--) {
-        dist = func_800672C0((D_801D2370[arg0].node[i - 1].x - D_801D2370[arg0].node[i].x) / 32,
-                             (D_801D2370[arg0].node[i - 1].y - D_801D2370[arg0].node[i].y) / 32,
-                             (D_801D2370[arg0].node[i - 1].z - D_801D2370[arg0].node[i].z) / 32);
-        if (D_801D2370[arg0].len + 4 < dist) {
-            D_801D2370[arg0].vel[i].x += (D_801D2370[arg0].node[i - 1].x - D_801D2370[arg0].node[i].x) * (dist - D_801D2370[arg0].len - 4) / 256;
-            D_801D2370[arg0].vel[i - 1].x -= (D_801D2370[arg0].node[i - 1].x - D_801D2370[arg0].node[i].x) * (dist - D_801D2370[arg0].len - 4) / 256;
-            D_801D2370[arg0].vel[i].y += (D_801D2370[arg0].node[i - 1].y - D_801D2370[arg0].node[i].y) * (dist - D_801D2370[arg0].len - 4) / 256;
-            D_801D2370[arg0].vel[i - 1].y -= (D_801D2370[arg0].node[i - 1].y - D_801D2370[arg0].node[i].y) * (dist - D_801D2370[arg0].len - 4) / 256;
-            D_801D2370[arg0].vel[i].z += (D_801D2370[arg0].node[i - 1].z - D_801D2370[arg0].node[i].z) * (dist - D_801D2370[arg0].len - 4) / 256;
-            D_801D2370[arg0].vel[i - 1].z -= (D_801D2370[arg0].node[i - 1].z - D_801D2370[arg0].node[i].z) * (dist - D_801D2370[arg0].len - 4) / 256;
-        } else if (dist < D_801D2370[arg0].len - 4) {
-            D_801D2370[arg0].vel[i].x += (D_801D2370[arg0].node[i].x - D_801D2370[arg0].node[i - 1].x) * (D_801D2370[arg0].len - dist - 4) / 512;
-            D_801D2370[arg0].vel[i - 1].x -= (D_801D2370[arg0].node[i].x - D_801D2370[arg0].node[i - 1].x) * (D_801D2370[arg0].len - dist - 4) / 512;
-            D_801D2370[arg0].vel[i].y += (D_801D2370[arg0].node[i].y - D_801D2370[arg0].node[i - 1].y) * (D_801D2370[arg0].len - dist - 4) / 512;
-            D_801D2370[arg0].vel[i - 1].y -= (D_801D2370[arg0].node[i].y - D_801D2370[arg0].node[i - 1].y) * (D_801D2370[arg0].len - dist - 4) / 512;
-            D_801D2370[arg0].vel[i].z += (D_801D2370[arg0].node[i].z - D_801D2370[arg0].node[i - 1].z) * (D_801D2370[arg0].len - dist - 4) / 512;
-            D_801D2370[arg0].vel[i - 1].z -= (D_801D2370[arg0].node[i].z - D_801D2370[arg0].node[i - 1].z) * (D_801D2370[arg0].len - dist - 4) / 512;
+    for (i = ropePool[ropeIndex].count - 1; i > 0; i--) {
+        dist = vectorLength((ropePool[ropeIndex].node[i - 1].x - ropePool[ropeIndex].node[i].x) / 32,
+                             (ropePool[ropeIndex].node[i - 1].y - ropePool[ropeIndex].node[i].y) / 32,
+                             (ropePool[ropeIndex].node[i - 1].z - ropePool[ropeIndex].node[i].z) / 32);
+        if (ropePool[ropeIndex].len + 4 < dist) {
+            ropePool[ropeIndex].vel[i].x += (ropePool[ropeIndex].node[i - 1].x - ropePool[ropeIndex].node[i].x) * (dist - ropePool[ropeIndex].len - 4) / 256;
+            ropePool[ropeIndex].vel[i - 1].x -= (ropePool[ropeIndex].node[i - 1].x - ropePool[ropeIndex].node[i].x) * (dist - ropePool[ropeIndex].len - 4) / 256;
+            ropePool[ropeIndex].vel[i].y += (ropePool[ropeIndex].node[i - 1].y - ropePool[ropeIndex].node[i].y) * (dist - ropePool[ropeIndex].len - 4) / 256;
+            ropePool[ropeIndex].vel[i - 1].y -= (ropePool[ropeIndex].node[i - 1].y - ropePool[ropeIndex].node[i].y) * (dist - ropePool[ropeIndex].len - 4) / 256;
+            ropePool[ropeIndex].vel[i].z += (ropePool[ropeIndex].node[i - 1].z - ropePool[ropeIndex].node[i].z) * (dist - ropePool[ropeIndex].len - 4) / 256;
+            ropePool[ropeIndex].vel[i - 1].z -= (ropePool[ropeIndex].node[i - 1].z - ropePool[ropeIndex].node[i].z) * (dist - ropePool[ropeIndex].len - 4) / 256;
+        } else if (dist < ropePool[ropeIndex].len - 4) {
+            ropePool[ropeIndex].vel[i].x += (ropePool[ropeIndex].node[i].x - ropePool[ropeIndex].node[i - 1].x) * (ropePool[ropeIndex].len - dist - 4) / 512;
+            ropePool[ropeIndex].vel[i - 1].x -= (ropePool[ropeIndex].node[i].x - ropePool[ropeIndex].node[i - 1].x) * (ropePool[ropeIndex].len - dist - 4) / 512;
+            ropePool[ropeIndex].vel[i].y += (ropePool[ropeIndex].node[i].y - ropePool[ropeIndex].node[i - 1].y) * (ropePool[ropeIndex].len - dist - 4) / 512;
+            ropePool[ropeIndex].vel[i - 1].y -= (ropePool[ropeIndex].node[i].y - ropePool[ropeIndex].node[i - 1].y) * (ropePool[ropeIndex].len - dist - 4) / 512;
+            ropePool[ropeIndex].vel[i].z += (ropePool[ropeIndex].node[i].z - ropePool[ropeIndex].node[i - 1].z) * (ropePool[ropeIndex].len - dist - 4) / 512;
+            ropePool[ropeIndex].vel[i - 1].z -= (ropePool[ropeIndex].node[i].z - ropePool[ropeIndex].node[i - 1].z) * (ropePool[ropeIndex].len - dist - 4) / 512;
         }
     }
 
-    for (i = D_801D2370[arg0].count - 1; i >= 0; i--) {
-        D_801D2370[arg0].vel[i].y += 7;
-        if (D_801D2370[arg0].vel[i].x > 0x400) D_801D2370[arg0].vel[i].x = 0x400;
-        if (D_801D2370[arg0].vel[i].x < -0x400) D_801D2370[arg0].vel[i].x = -0x400;
-        if (D_801D2370[arg0].vel[i].y > 0x400) D_801D2370[arg0].vel[i].y = 0x400;
-        if (D_801D2370[arg0].vel[i].y < -0x400) D_801D2370[arg0].vel[i].y = -0x400;
-        if (D_801D2370[arg0].vel[i].z > 0x400) D_801D2370[arg0].vel[i].z = 0x400;
-        if (D_801D2370[arg0].vel[i].z < -0x400) D_801D2370[arg0].vel[i].z = -0x400;
-        D_801D2370[arg0].node[i].x += D_801D2370[arg0].vel[i].x;
-        D_801D2370[arg0].node[i].y += D_801D2370[arg0].vel[i].y;
-        D_801D2370[arg0].node[i].z += D_801D2370[arg0].vel[i].z;
-        if (D_801D2370[arg0].node[i].y > D_801D2370[arg0].floor) {
-            D_801D2370[arg0].node[i].y = D_801D2370[arg0].floor;
-            D_801D2370[arg0].vel[i].x = D_801D2370[arg0].vel[i].x * 13 / 16;
-            D_801D2370[arg0].vel[i].y = D_801D2370[arg0].vel[i].y * 13 / 16;
-            D_801D2370[arg0].vel[i].z = D_801D2370[arg0].vel[i].z * 13 / 16;
+    for (i = ropePool[ropeIndex].count - 1; i >= 0; i--) {
+        ropePool[ropeIndex].vel[i].y += 7;
+        if (ropePool[ropeIndex].vel[i].x > 0x400) ropePool[ropeIndex].vel[i].x = 0x400;
+        if (ropePool[ropeIndex].vel[i].x < -0x400) ropePool[ropeIndex].vel[i].x = -0x400;
+        if (ropePool[ropeIndex].vel[i].y > 0x400) ropePool[ropeIndex].vel[i].y = 0x400;
+        if (ropePool[ropeIndex].vel[i].y < -0x400) ropePool[ropeIndex].vel[i].y = -0x400;
+        if (ropePool[ropeIndex].vel[i].z > 0x400) ropePool[ropeIndex].vel[i].z = 0x400;
+        if (ropePool[ropeIndex].vel[i].z < -0x400) ropePool[ropeIndex].vel[i].z = -0x400;
+        ropePool[ropeIndex].node[i].x += ropePool[ropeIndex].vel[i].x;
+        ropePool[ropeIndex].node[i].y += ropePool[ropeIndex].vel[i].y;
+        ropePool[ropeIndex].node[i].z += ropePool[ropeIndex].vel[i].z;
+        if (ropePool[ropeIndex].node[i].y > ropePool[ropeIndex].floor) {
+            ropePool[ropeIndex].node[i].y = ropePool[ropeIndex].floor;
+            ropePool[ropeIndex].vel[i].x = ropePool[ropeIndex].vel[i].x * 13 / 16;
+            ropePool[ropeIndex].vel[i].y = ropePool[ropeIndex].vel[i].y * 13 / 16;
+            ropePool[ropeIndex].vel[i].z = ropePool[ropeIndex].vel[i].z * 13 / 16;
         } else {
-            D_801D2370[arg0].vel[i].x = D_801D2370[arg0].vel[i].x * 63 / 64;
-            D_801D2370[arg0].vel[i].y = D_801D2370[arg0].vel[i].y * 63 / 64;
-            D_801D2370[arg0].vel[i].z = D_801D2370[arg0].vel[i].z * 63 / 64;
+            ropePool[ropeIndex].vel[i].x = ropePool[ropeIndex].vel[i].x * 63 / 64;
+            ropePool[ropeIndex].vel[i].y = ropePool[ropeIndex].vel[i].y * 63 / 64;
+            ropePool[ropeIndex].vel[i].z = ropePool[ropeIndex].vel[i].z * 63 / 64;
         }
     }
 }

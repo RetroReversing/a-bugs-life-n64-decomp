@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 *volatile D_801C4A7C;
+extern u16 *volatile pageSpecTable;
 
-void func_80011724(void) {
+/* Resets every page spec entry: clears its flag byte and marks its tag word invalid (0x80000000). The table starts with a u16 entry count and entries are 16 bytes each. */ void func_80011724(void) {
     u8 __repair_frame[8];
-    s32 var_a0;
-    char *var_v1;
+    s32 i;
+    char *entry;
     s32 temp;
     s32 temp2;
-    s32 hi;
+    s32 invalidTag;
 
-    { unsigned long long phantom_wide = var_a0; }
+    { unsigned long long phantom_wide = i; }
     {
-    temp2 = (s32) *D_801C4A7C;
+    temp2 = (s32) *pageSpecTable;
     temp = temp2;
-    var_v1 = (void *)((s8 *) D_801C4A7C);
-    var_a0 = 0;
+    entry = (void *)((s8 *) pageSpecTable);
+    i = 0;
     }
     if (temp > 0) {
-        hi = 0x80000000;
-        var_v1 += 0x10;
+        invalidTag = 0x80000000;
+        entry += 0x10;
         do {
-            M2C_FIELD(var_v1, s32 *, -8) = hi;
-            M2C_FIELD(var_v1, s8 *, 0) = 0;
-            var_a0 += 1;
-            var_v1 += 0x10;
-        } while (var_a0 < (s32) *D_801C4A7C);
+            M2C_FIELD(entry, s32 *, -8) = invalidTag;
+            M2C_FIELD(entry, s8 *, 0) = 0;
+            i += 1;
+            entry += 0x10;
+        } while (i < (s32) *pageSpecTable);
     }
 }
 

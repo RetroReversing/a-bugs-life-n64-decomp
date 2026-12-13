@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,20 +16,21 @@ typedef s32 M2C_UNK32;
 
 s32 atan2Angle16();                                /* extern */
 
+/* Returns the heading from atan2Angle16 in 16-unit steps, as a signed 12-bit angle. */
 s32 func_8000C2A4(void) {
-    s32 temp_v0;
-    s32 var_v0;
-    s32 var_v1;
+    s32 angle;
+    s32 rounded;
+    s32 step;
 
-    temp_v0 = atan2Angle16();
-    var_v0 = temp_v0 + 0xF;
-    if (var_v0 < 0) {
-        var_v0 = temp_v0 + 0x1E;
+    angle = atan2Angle16();
+    rounded = angle + 0xF;
+    if (rounded < 0) {
+        rounded = angle + 0x1E;
     }
-    var_v1 = var_v0 >> 4;
-    if (var_v1 >= 0x800) {
-        var_v1 -= 0x1000;
+    step = rounded >> 4;
+    if (step >= 0x800) {
+        step -= 0x1000;
     }
-    return var_v1;
+    return step;
 }
 

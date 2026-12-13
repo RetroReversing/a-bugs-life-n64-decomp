@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,20 +17,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80092E50;
-extern s32 D_801E1790;
+extern s32 animPartPool;
+extern s32 objTypeDataTable;
 
-void func_800004B8_raw_slot_09(s32 *arg0) {
-    s32 var_a0;
-    void *var_v0;
+/* Clears the run flag of each of the 21 animation parts for an object type, then sets the last part's flag to 1. */ void func_800004B8_raw_slot_09(s32 *typeIdxPtr) {
+    s32 i;
+    void *part;
 
-    var_a0 = 0x14;
-    var_v0 = ((*(s16 *)((s8 *)(*(&D_801E1790 + *arg0)) + 4)) * 0x54) + (u8 *)&D_80092E50;
+    i = 0x14;
+    part = ((*(s16 *)((s8 *)(*(&objTypeDataTable + *typeIdxPtr)) + 4)) * 0x54) + (u8 *)&animPartPool;
     do {
-        (*(s16 *)((s8 *)var_v0 + 0x32)) = 0;
-        var_a0 -= 1;
-        var_v0 += 0x54;
-    } while (var_a0 >= 0);
-    (*(s16 *)((s8 *)var_v0 + 0x32)) = 1;
+        (*(s16 *)((s8 *)part + 0x32)) = 0;
+        i -= 1;
+        part += 0x54;
+    } while (i >= 0);
+    (*(s16 *)((s8 *)part + 0x32)) = 1;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osContStartReadData(M2C_UNK *);             /* extern */
-extern s32 D_800846B0;
-extern s32 D_800846CC;
-extern M2C_UNK D_801EA2C0;
+extern s32 pakReadBusy;
+extern s32 controllerPakState;
+extern M2C_UNK pakMesgQueue;
 
-void func_80014650(void) {
-    if ((D_800846CC != 5) && (D_800846B0 == 0)) {
-        osContStartReadData(&D_801EA2C0);
-        D_800846B0 = 1;
+/* Starts a controller pak read on the pak message queue, unless the pak is absent (state 5) or a read is already running. */ void func_80014650(void) {
+    if ((controllerPakState != 5) && (pakReadBusy == 0)) {
+        osContStartReadData(&pakMesgQueue);
+        pakReadBusy = 1;
     }
 }
 

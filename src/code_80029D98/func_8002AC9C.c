@@ -14,63 +14,63 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000C2A4();          /* extern */
-M2C_UNK func_8002D514(s32, s32, s32, M2C_UNK, void *, s32, s32, s32); /* extern */
-extern void *D_8009B6F0;
+s32 vecToAngle();          /* extern */
+M2C_UNK spawnEffectFromTemplate(s32, s32, s32, M2C_UNK, void *, s32, s32, s32); /* extern */
+extern void *activeObjects;
 
-void func_8002AC9C(void *arg0, s32 arg1, void **arg2) {
-    void **__base_D_8009B6F0;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v0;
-    s32 var_a3;
-    u16 temp_v1;
-    void **var_a2;
-    void *var_a1;
-    void *var_s1;
+/* Finds the closest live object in activeObjects to obj; spawns a mode-selected effect aimed at it, or marks obj to retry with a timer. */ void func_8002AC9C(void *obj, s32 mode, void **listCursor) {
+    void **listBase;
+    s32 dx;
+    s32 distSq;
+    s32 dz;
+    s32 bestDistSq;
+    u16 flags;
+    void **listPtr;
+    void *target;
+    void *bestTarget;
 
-    var_a2 = arg2;
-    var_s1 = NULL;
-    __base_D_8009B6F0 = &D_8009B6F0;
-    var_a1 = (*__base_D_8009B6F0);
-    var_a3 = 0x7FFFFFFF;
-    if (var_a1 != NULL) {
-        var_a2 = __base_D_8009B6F0;
+    listPtr = listCursor;
+    bestTarget = NULL;
+    listBase = &activeObjects;
+    target = (*listBase);
+    bestDistSq = 0x7FFFFFFF;
+    if (target != NULL) {
+        listPtr = listBase;
         do {
-            temp_v1 = M2C_FIELD(var_a1, u16 *, 0x5C);
-            if ((temp_v1 & 1) && !(temp_v1 & 0xA0)) {
-                temp_a0 = (s32) (M2C_FIELD(arg0, s32 *, 0) - M2C_FIELD(var_a1, s32 *, 4)) >> 5;
-                temp_v0 = (s32) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(var_a1, s32 *, 0xC)) >> 5;
-                temp_a0_2 = (temp_a0 * temp_a0) + (temp_v0 * temp_v0);
-                if (var_a3 >= temp_a0_2) {
-                    var_s1 = var_a1;
-                    var_a3 = temp_a0_2;
+            flags = M2C_FIELD(target, u16 *, 0x5C);
+            if ((flags & 1) && !(flags & 0xA0)) {
+                dx = (s32) (M2C_FIELD(obj, s32 *, 0) - M2C_FIELD(target, s32 *, 4)) >> 5;
+                dz = (s32) (M2C_FIELD(obj, s32 *, 8) - M2C_FIELD(target, s32 *, 0xC)) >> 5;
+                distSq = (dx * dx) + (dz * dz);
+                if (bestDistSq >= distSq) {
+                    bestTarget = target;
+                    bestDistSq = distSq;
                 }
             }
-            var_a2 += 1;
-            var_a1 = *var_a2;
-        } while (var_a1 != NULL);
+            listPtr += 1;
+            target = *listPtr;
+        } while (target != NULL);
     }
-    if (var_s1 != NULL) {
-        if (arg1 == 0) {
-            func_8002D514(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, var_s1, 0, func_8000C2A4(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x14), var_a2, var_a3), 0x30);
+    if (bestTarget != NULL) {
+        if (mode == 0) {
+            spawnEffectFromTemplate(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8), 0, bestTarget, 0, vecToAngle(M2C_FIELD(obj, s32 *, 0xC), M2C_FIELD(obj, s32 *, 0x14), listPtr, bestDistSq), 0x30);
         }
-        if (arg1 == 1) {
-            func_8002D514(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, var_s1, 0, func_8000C2A4(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x14)), 0x10);
+        if (mode == 1) {
+            spawnEffectFromTemplate(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8), 0, bestTarget, 0, vecToAngle(M2C_FIELD(obj, s32 *, 0xC), M2C_FIELD(obj, s32 *, 0x14)), 0x10);
         }
-        if (arg1 == 2) {
-            func_8002D514(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0, var_s1, 0, func_8000C2A4(M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x14)), 0x44);
+        if (mode == 2) {
+            spawnEffectFromTemplate(M2C_FIELD(obj, s32 *, 0), M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8), 0, bestTarget, 0, vecToAngle(M2C_FIELD(obj, s32 *, 0xC), M2C_FIELD(obj, s32 *, 0x14)), 0x44);
         }
     } else {
-        M2C_FIELD(arg0, s16 *, 0x22) = 0xA0;
-        if (arg1 == 0) {
-            M2C_FIELD(arg0, s16 *, 0x2C) = 8;
+        M2C_FIELD(obj, s16 *, 0x22) = 0xA0;
+        if (mode == 0) {
+            M2C_FIELD(obj, s16 *, 0x2C) = 8;
         }
-        if (arg1 == 1) {
-            M2C_FIELD(arg0, s16 *, 0x2C) = 3;
+        if (mode == 1) {
+            M2C_FIELD(obj, s16 *, 0x2C) = 3;
         }
-        if (arg1 == 2) {
-            M2C_FIELD(arg0, s16 *, 0x2C) = 0xF;
+        if (mode == 2) {
+            M2C_FIELD(obj, s16 *, 0x2C) = 0xF;
         }
     }
 }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8037EA68 in SUPER MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097BE0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,7 +30,7 @@
 /* identical to func_8038A018 in Turok 2: Seeds of Ev (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003A650_program_80000400 in Madden NFL 2001 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_08000AC0_72C310 in Mystical Ninja Starring Goemon (local match library) (matched), with its names changed by decompdecomp */
-void func_80048384(void)
+/* Empty hook called from drawFrameLayers; intentionally does nothing. */ void func_80048384(void)
 {
 }
 

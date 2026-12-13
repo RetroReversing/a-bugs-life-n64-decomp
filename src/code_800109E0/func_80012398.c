@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80092D00;
 
-void func_80012398(void) {
-    s32 var_a0;
-    void *var_v1;
+/* Zeroes the 256 four-byte entries at D_80092D00 (two s16 fields each). */ void func_80012398(void) {
+    s32 i;
+    void *entry;
 
-    var_a0 = 0;
-    var_v1 = D_80092D00;
+    i = 0;
+    entry = D_80092D00;
     do {
-        M2C_FIELD(var_v1, s16 *, 0) = 0;
-        M2C_FIELD(var_v1, s16 *, 2) = 0;
-        var_a0 += 1;
-        var_v1 += 4;
-    } while (var_a0 < 0x100);
+        M2C_FIELD(entry, s16 *, 0) = 0;
+        M2C_FIELD(entry, s16 *, 2) = 0;
+        i += 1;
+        entry += 4;
+    } while (i < 0x100);
 }
 

@@ -17,33 +17,33 @@ typedef struct {
     s16 end;
 } UnkRange;
 typedef struct { u8 b[8]; } Bytes8;
-extern UnkEntry D_80092E50[];
-extern UnkRange D_801BEB20;
-extern UnkRange *D_801E1790[];
+extern UnkEntry animPartPool[];
+extern UnkRange objTypeRangeBuf;
+extern UnkRange *objTypeDataTable[];
 extern Bytes8 D_801ECDB8;
-s32 func_8005C388(s32, s32);
+s32 loadObjTypeFiles(s32, s32);
 
-void func_80024CF4(s32 a0, s32 *arg1, s32 a2, s16 idx, s32 *arg4, Bytes8 *arg5) {
-    s32 i;
-    s32 n;
+/* On first use of an object type, reserves its run of anim parts (partCursor advances past them), clears them, and records the range in objTypeDataTable[typeIdx]. */ void func_80024CF4(s32 ctx, s32 *partCursor, s32 unusedArg, s16 typeIdx, s32 *outValue, Bytes8 *outBytes) {
+    s32 partIdx;
+    s32 lastPart;
 
-    if (D_801E1790[idx] == 0) {
-        UnkRange *r = &D_801BEB20;
-        D_801E1790[idx] = r;
-        r->unk0 = 1;
-        D_801BEB20.start = *arg1;
-        *arg1 += func_8005C388(a0, *arg1);
-        n = *arg1 - 1;
-        if (D_80092E50[n].unk32 == 9) {
-            *arg1 = n;
-            *arg4 = D_80092E50[n].unk20;
-            *arg5 = D_801ECDB8;
+    if (objTypeDataTable[typeIdx] == 0) {
+        UnkRange *range = &objTypeRangeBuf;
+        objTypeDataTable[typeIdx] = range;
+        range->unk0 = 1;
+        objTypeRangeBuf.start = *partCursor;
+        *partCursor += loadObjTypeFiles(ctx, *partCursor);
+        lastPart = *partCursor - 1;
+        if (animPartPool[lastPart].unk32 == 9) {
+            *partCursor = lastPart;
+            *outValue = animPartPool[lastPart].unk20;
+            *outBytes = D_801ECDB8;
         }
-        D_801BEB20.end = *arg1;
-        for (i = D_801BEB20.start; i < r->end; i++) {
-            D_80092E50[i].unk0 = 0;
-            D_80092E50[i].unk4 = 0;
-            D_80092E50[i].unk8 = 0;
+        objTypeRangeBuf.end = *partCursor;
+        for (partIdx = objTypeRangeBuf.start; partIdx < range->end; partIdx++) {
+            animPartPool[partIdx].unk0 = 0;
+            animPartPool[partIdx].unk4 = 0;
+            animPartPool[partIdx].unk8 = 0;
         }
     }
 }

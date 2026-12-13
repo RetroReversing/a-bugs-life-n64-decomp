@@ -1,32 +1,33 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-typedef struct { char pad0[0x32]; s16 unk32; char pad34[0x20]; } E;
-typedef struct { char pad0[4]; s16 idx; } O;
-extern E D_80092E50[];
-extern E D_800936D8[];
-extern O *D_801E1790[];
+typedef struct AnimPart { u8 pad0[0x32]; s16 flag; u8 pad34[0x20]; } AnimPart;
+typedef struct ObjTypeData { u8 pad0[4]; s16 animPartStart; } ObjTypeData;
+extern AnimPart animPartPool[];
+extern AnimPart animPartsAlt[];
+extern ObjTypeData *objTypeDataTable[];
 
-void func_800264F8(s32 *arg0) {
+/* Clears the animation part flags for an object type: parts from its start index (skipping two) and three entries in animPartsAlt. */
+void func_800264F8(s32 *typeIdPtr) {
     s32 i;
-    s32 idx;
-    E *e;
+    s32 partStart;
+    AnimPart *part;
 
-    idx = D_801E1790[*arg0]->idx;
+    partStart = objTypeDataTable[*typeIdPtr]->animPartStart;
     i = 0;
-    e = &D_80092E50[idx];
-    for (; i < 0x14; i++, e++) {
+    part = &animPartPool[partStart];
+    for (; i < 0x14; i++, part++) {
         if (i == 4 || i == 7) {
             i++;
-            e++;
+            part++;
         }
-        e->unk32 = 0;
+        part->flag = 0;
     }
-    idx = D_801E1790[*arg0]->idx;
-    e = D_800936D8;
+    partStart = objTypeDataTable[*typeIdPtr]->animPartStart;
+    part = animPartsAlt;
     i = 0x1A;
-    e += idx;
-    for (; i < 0x1D; i++, e++) {
-        e->unk32 = 0;
+    part += partStart;
+    for (; i < 0x1D; i++, part++) {
+        part->flag = 0;
     }
 }
 

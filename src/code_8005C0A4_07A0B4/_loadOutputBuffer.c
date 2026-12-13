@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to _loadOutputBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047D58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -4338,12 +4338,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7761,7 +7761,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
  
 extern void		__osSetGlobalIntMask(OSHWIntr);
-extern void		__osResetGlobalIntMask(OSHWIntr);
+extern void		resetGlobalIntMask(OSHWIntr);
 
 
 
@@ -8133,10 +8133,10 @@ extern ALGlobals *alGlobals;
 
 
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *loadBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
-f32  _doModFunc(ALDelay *d, s32 count);
+f32  updateModulator(ALDelay *d, s32 count);
 
 static s32 L_INC[] = { 8192 /4 /128 , 8192 /4 /128 , 8192 /2 /128  };
 
@@ -8159,14 +8159,14 @@ s32 alFxParamHdl(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *loadBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
  
 
 
 
 
 
-Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *saveBufferCmds(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
@@ -8178,11 +8178,11 @@ Acmd *_filterBuffer(ALLowPass *lp, s32 buff, s32 count, Acmd *p);
 
 
 
-f32 _doModFunc(ALDelay *d, s32 count);
+f32 updateModulator(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+/* Appends the audio-load commands for one effect pull to the command list: without resampling it copies incount samples from the input buffer; with d->rs set it loads a resampled block and emits the resample command with its state. */ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 {
     Acmd        *ptr = p;
     s32         ratio, count, rbuff = 640 ;
@@ -8197,7 +8197,7 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
     if (d->rs) {
         length = d->output - d->input;
-        delta = _doModFunc(d, incount);  
+        delta = updateModulator(d, incount);  
          
 
 
@@ -8227,7 +8227,7 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 
          
 
-        ptr = _loadBuffer(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
+        ptr = loadBufferCmds(r, out_ptr - ramalign, rbuff, count + ramalign, ptr);
 
          
         ratio = (s32)(fratio * 0x8000 );
@@ -8239,7 +8239,7 @@ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
         d->rsdelta += count - incount;  
     } else {
         out_ptr = &r->input[-d->output];
-        ptr = _loadBuffer(r, out_ptr, buff, incount, ptr);
+        ptr = loadBufferCmds(r, out_ptr, buff, incount, ptr);
     }
 
     return ptr;

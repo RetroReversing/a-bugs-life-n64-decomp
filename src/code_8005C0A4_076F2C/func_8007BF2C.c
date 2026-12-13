@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80066274 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D2C0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -34,35 +34,35 @@
 /* identical to func_8005D080 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80066E90 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008ED20 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-void func_8007BF2C(void *arg0)
+/* Advances a sequence track by one tick step, reading the next command byte when its delay expires */ void func_8007BF2C(void *arg0)
 {
-    s8 *obj = arg0;
-    u16 n;
+    s8 *track = arg0;
+    u16 delay;
     u8 *p;
-    u8 b;
-    u16 hi;
+    u8 cmd;
+    u16 delayHi;
 
     do {
-        *(s32 *)(obj + 0x14) = *(s32 *)(obj + 0x14) + 0x100;
-        n = *(u16 *)(obj + 0xA2) - 1;
-        *(u16 *)(obj + 0xA2) = n;
-        if (n == 0) {
-            b = *(*(u8 **)(obj + 0x38))++;
-            if (b >= 0x80) {
-                *(u8 *)(obj + 0xBC) = b & 0x7F;
-                b = *(*(u8 **)(obj + 0x38))++;
-                if (b >= 0x80) {
-                    hi = (b & 0x7F) << 8;
-                    *(u16 *)(obj + 0xA2) = hi;
-                    *(u16 *)(obj + 0xA2) += *(*(u8 **)(obj + 0x38))++ + 2;
+        *(s32 *)(track + 0x14) = *(s32 *)(track + 0x14) + 0x100;
+        delay = *(u16 *)(track + 0xA2) - 1;
+        *(u16 *)(track + 0xA2) = delay;
+        if (delay == 0) {
+            cmd = *(*(u8 **)(track + 0x38))++;
+            if (cmd >= 0x80) {
+                *(u8 *)(track + 0xBC) = cmd & 0x7F;
+                cmd = *(*(u8 **)(track + 0x38))++;
+                if (cmd >= 0x80) {
+                    delayHi = (cmd & 0x7F) << 8;
+                    *(u16 *)(track + 0xA2) = delayHi;
+                    *(u16 *)(track + 0xA2) += *(*(u8 **)(track + 0x38))++ + 2;
                 } else {
-                    *(u16 *)(obj + 0xA2) = b + 2;
+                    *(u16 *)(track + 0xA2) = cmd + 2;
                 }
             } else {
-                *(u8 *)(obj + 0xBC) = b;
-                *(u16 *)(obj + 0xA2) = 1;
+                *(u8 *)(track + 0xBC) = cmd;
+                *(u16 *)(track + 0xA2) = 1;
             }
         }
-    } while (*(s32 *)(obj + 0x14) - *(s32 *)(obj + 0xC) < 0);
+    } while (*(s32 *)(track + 0x14) - *(s32 *)(track + 0xC) < 0);
 }
 

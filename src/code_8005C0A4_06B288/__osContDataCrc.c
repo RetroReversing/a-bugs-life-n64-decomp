@@ -1,29 +1,25 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to __osContDataCrc in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osContDataCrc in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* Partial candidate from function #273520 in project #72; rechecked locally. */
-s32 __osContDataCrc(u8 *p)
+/* Computes the controller-pak data CRC over 33 bytes (32 data bytes plus a zero tail) with polynomial 0x85; returns the low byte. */
+s32 __osContDataCrc(u8 *data)
 {
-  u8 ret = 0;
-  s32 i, j;
-  u8 mask;
-  for (i = 0; i < 33; i++)
+  u8 crc = 0;
+  s32 byteIndex;
+  s32 bitIndex;
+  u8 polyMask;
+  for (byteIndex = 0; byteIndex < 33; byteIndex++)
   {
-    for (j = 7; j >= 0; j--)
+    for (bitIndex = 7; bitIndex >= 0; bitIndex--)
     {
-      mask = (ret & 0x80) ? 0x85 : 0;
-      ret <<= 1;
-      if (i != 32)
+      polyMask = (crc & 0x80) ? 0x85 : 0;
+      crc <<= 1;
+      if (byteIndex != 32)
       {
-        ret |= (*p >> j) & 1;
+        crc |= (*data >> bitIndex) & 1;
       }
-      ret ^= mask;
+      crc ^= polyMask;
     }
-    p++;
+    data++;
   }
-  return ret & 0xFF;
+  return crc & 0xFF;
 }
-
-

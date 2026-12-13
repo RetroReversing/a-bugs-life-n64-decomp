@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_800907DC in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in synAllocFx in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -18,18 +18,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initDelayFx(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_8007DCE0(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_8007EEB0(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK appendSynFxEntry(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK alFxDefaultSetParam(s32, M2C_UNK, s32);           /* extern */
 
-/* Initialises the FX slot at fxIndex in the synth's 0x4C-byte FX table, then returns a pointer to that slot's data. */ s32 synAllocFx(void *synth, s16 fxIndex, M2C_UNK arg2, M2C_UNK arg3) {
-    s32 fxBase;
-    s32 fxOffset;
+/* Initialises the FX slot at fxIndex in the synth's 0x4C-byte FX table, then returns a pointer to that slot's data. */ /* Initialises the FX slot at fxIndex in the synth's 0x4C-byte FX table, then returns a pointer to that slot's data. */ s32 synAllocFx(void *synth, s16 fxIndex, M2C_UNK delayA, M2C_UNK delayB) {
+    s32 fxData;
+    s32 slotOffset;
 
-    fxOffset = fxIndex * 0x4C;
-    initDelayFx(M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20, arg2, arg3);
-    fxBase = M2C_FIELD(synth, s32 *, 0x34) + fxOffset;
-    func_8007EEB0(fxBase + 0x20, 1, fxBase);
-    func_8007DCE0(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
-    return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
+    slotOffset = fxIndex * 0x4C;
+    initDelayFx(M2C_FIELD(synth, s32 *, 0x34) + slotOffset + 0x20, delayA, delayB);
+    fxData = M2C_FIELD(synth, s32 *, 0x34) + slotOffset;
+    alFxDefaultSetParam(fxData + 0x20, 1, fxData);
+    appendSynFxEntry(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + slotOffset + 0x20);
+    return M2C_FIELD(synth, s32 *, 0x34) + slotOffset + 0x20;
 }
 

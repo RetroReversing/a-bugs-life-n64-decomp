@@ -1,174 +1,174 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8005E500();
-extern u16 D_800881A0[];
+void drawDialogueMessage();
+extern u16 sinTable[];
 extern s32 D_8008A620;
-extern s32 D_8008A624;
-extern s32 D_8008A628;
-extern s32 D_8008A62C;
+extern s32 requestedDialogue;
+extern s32 dialogueScroll;
+extern s32 activeDialogue;
 extern s32 D_8008A630;
-extern s32 D_8008A634;
+extern s32 dialogueSpeed;
 extern s16 D_8008A638[];
-extern s16 D_8009272E;
-extern s32 D_80092CC4;
-extern u8 *D_801C48B8[];
-extern s32 D_801D87CC;
+extern s16 gAnimFramesPaused;
+extern s32 localDialogueCount;
+extern u8 *localDialogueTable[];
+extern s32 gMessagePointerCount;
 extern u8 D_801DCE51;
 extern u8 D_801DCE53;
-extern u16 D_801E002E;
-extern u8 D_801E0037;
+extern u16 slotY;
+extern u8 slotColor;
 extern u8 D_801E0038;
 extern u8 D_801E0039;
 extern u8 D_801E003A;
-extern u8 D_801E003B;
+extern u8 slotShadowColor;
 extern u8 D_801E003C;
 extern u8 D_801E003D;
 extern u8 D_801E003E;
-extern s32 D_801E0634;
+extern s32 menuDirtyFlags;
 extern s16 D_801EA250;
 extern s16 D_801EA25C;
 extern s32 D_801EB8A4;
-extern u8 **D_801ECDC4;
-extern s32 D_801ECDE0;
-extern s32 D_801ECDF4;
+extern u8 **messagePointerTable;
+extern s32 dialogueTimer;
+extern s32 gameState;
 
-void func_8006163C(void) {
-    u8 *str;
-    s32 id;
-    s32 a;
-    s32 b;
-    s32 t;
-    s32 old;
+/* Starts the requested dialogue when the box is closed, scrolls the box open or shut, and updates the text offsets. */ void func_8006163C(void) {
+    u8 *msgText;
+    s32 msgIndex;
+    s32 leftOffset;
+    s32 minOffset;
+    s32 screenX;
+    s32 prevOffset;
 
-    if (D_8008A62C != D_8008A624) {
-        if (D_8008A620 == 0 && (D_8008A628 == 0x10000 || D_8008A628 == 0)) {
+    if (activeDialogue != requestedDialogue) {
+        if (D_8008A620 == 0 && (dialogueScroll == 0x10000 || dialogueScroll == 0)) {
             D_8008A620 = 0;
-            id = D_8008A624;
-            if (id < 0) {
-                id = ~id;
-                if (id >= D_80092CC4) {
+            msgIndex = requestedDialogue;
+            if (msgIndex < 0) {
+                msgIndex = ~msgIndex;
+                if (msgIndex >= localDialogueCount) {
                     return;
                 }
-                id = (s32)D_801C48B8[id];
+                msgIndex = (s32)localDialogueTable[msgIndex];
             } else {
-                if (id >= D_801D87CC) {
+                if (msgIndex >= gMessagePointerCount) {
                     return;
                 }
-                id = (s32)D_801ECDC4[id];
+                msgIndex = (s32)messagePointerTable[msgIndex];
             }
-            str = (u8 *)id;
-            if (*str != 'X') {
+            msgText = (u8 *)msgIndex;
+            if (*msgText != 'X') {
                 D_8008A630 = 0;
-                if (*str == 'S') {
-                    D_8008A630 = D_8008A624;
+                if (*msgText == 'S') {
+                    D_8008A630 = requestedDialogue;
                 }
-                D_801ECDE0 = 0x163;
-                D_8008A628 = 0;
-                D_801E0037 = 0xFF;
+                dialogueTimer = 0x163;
+                dialogueScroll = 0;
+                slotColor = 0xFF;
                 D_801E0038 = 0xFF;
                 D_801E0039 = 0xFF;
-                D_801E003B = 0xFF;
+                slotShadowColor = 0xFF;
                 D_801E003C = 0xFF;
                 D_801E003D = 0xFF;
-                D_8008A62C = D_8008A624;
+                activeDialogue = requestedDialogue;
             } else {
-                D_8008A624 = 0;
+                requestedDialogue = 0;
             }
         } else {
             D_8008A620 = 1;
-            D_8008A628 = 0x10000;
+            dialogueScroll = 0x10000;
         }
     }
-    if (D_8008A62C != 0) {
-        if (D_8008A630 == 0 || D_801DCE53 != 0 || (D_801ECDF4 == 0x11 && D_8008A62C > 0)) {
-            D_801E0634 |= 1;
+    if (activeDialogue != 0) {
+        if (D_8008A630 == 0 || D_801DCE53 != 0 || (gameState == 0x11 && activeDialogue > 0)) {
+            menuDirtyFlags |= 1;
         }
-        if (D_8008A628 < 0x10000) {
-            if (D_8008A630 == 0 || D_801DCE53 != 0 || (D_801ECDF4 == 0x11 && D_8008A62C > 0)) {
-                func_8005E500(D_8008A62C, 0, -0x68, 0x40, D_8008A628 >> 8);
+        if (dialogueScroll < 0x10000) {
+            if (D_8008A630 == 0 || D_801DCE53 != 0 || (gameState == 0x11 && activeDialogue > 0)) {
+                drawDialogueMessage(activeDialogue, 0, -0x68, 0x40, dialogueScroll >> 8);
             }
             D_801EB8A4 = 0;
-            if (D_8009272E == 0) {
-                D_8008A628 += D_8008A638[D_801DCE51] * D_8008A634;
+            if (gAnimFramesPaused == 0) {
+                dialogueScroll += D_8008A638[D_801DCE51] * dialogueSpeed;
             }
-            if (D_8008A628 > 0x10000) {
-                D_8008A628 = 0x10000;
+            if (dialogueScroll > 0x10000) {
+                dialogueScroll = 0x10000;
             }
         } else {
-            D_801ECDE0 -= D_8008A634 * 3;
+            dialogueTimer -= dialogueSpeed * 3;
             if (D_8008A620 != 0) {
-                D_801ECDE0 -= D_8008A634 * 16;
+                dialogueTimer -= dialogueSpeed * 16;
             }
-            if (D_801ECDE0 < 0) {
-                D_801ECDE0 = 0;
-                D_801E0634 &= ~1;
-                if (D_8008A624 == D_8008A62C) {
-                    D_8008A624 = 0;
+            if (dialogueTimer < 0) {
+                dialogueTimer = 0;
+                menuDirtyFlags &= ~1;
+                if (requestedDialogue == activeDialogue) {
+                    requestedDialogue = 0;
                 }
-                D_8008A62C = 0;
+                activeDialogue = 0;
                 D_8008A620 = 0;
-            } else if (D_801ECDE0 < 0x100) {
-                D_801E003A = D_801ECDE0;
-                D_801E003E = D_801ECDE0;
+            } else if (dialogueTimer < 0x100) {
+                D_801E003A = dialogueTimer;
+                D_801E003E = dialogueTimer;
             }
         }
-        a = 0;
-        b = 0;
+        leftOffset = 0;
+        minOffset = 0;
         if (D_801EA250 > 0 || D_801EA25C > 0) {
             if (D_801EA250 > 0) {
-                a = D_801EA250;
-                if (a >= 0xC01) {
-                    a -= 0x800;
-                } else if (a >= 0x401) {
-                    a = 0x400;
+                leftOffset = D_801EA250;
+                if (leftOffset >= 0xC01) {
+                    leftOffset -= 0x800;
+                } else if (leftOffset >= 0x401) {
+                    leftOffset = 0x400;
                 }
-                a = ((s16)D_800881A0[a] >> 8) - 0x14;
+                leftOffset = ((s16)sinTable[leftOffset] >> 8) - 0x14;
             }
             if (D_801EA25C > 0) {
-                b = D_801EA25C;
-                if (b >= 0xC01) {
-                    b -= 0x800;
-                } else if (b >= 0x401) {
-                    b = 0x400;
+                minOffset = D_801EA25C;
+                if (minOffset >= 0xC01) {
+                    minOffset -= 0x800;
+                } else if (minOffset >= 0x401) {
+                    minOffset = 0x400;
                 }
-                t = (s16)D_800881A0[b] >> 8;
-                b = t - 0x1C;
-                if (D_801ECDF4 == 5 || D_801ECDF4 == 7 || D_801ECDF4 == 0xC) {
-                    b = t + 0xB;
-                    if (b < 0x28) {
-                        b = 0x28;
+                screenX = (s16)sinTable[minOffset] >> 8;
+                minOffset = screenX - 0x1C;
+                if (gameState == 5 || gameState == 7 || gameState == 0xC) {
+                    minOffset = screenX + 0xB;
+                    if (minOffset < 0x28) {
+                        minOffset = 0x28;
                     }
                 }
             }
         }
-        if (D_801ECDF4 == 5 || D_801ECDF4 == 7 || D_801ECDF4 == 0xC) {
-            b = D_801EA25C;
-            if (b >= 0xC01) {
-                b -= 0x800;
-            } else if (b >= 0x401) {
-                b = 0x400;
+        if (gameState == 5 || gameState == 7 || gameState == 0xC) {
+            minOffset = D_801EA25C;
+            if (minOffset >= 0xC01) {
+                minOffset -= 0x800;
+            } else if (minOffset >= 0x401) {
+                minOffset = 0x400;
             }
-            b = ((s16)D_800881A0[b] >> 8) + 0xB;
-            if (b < 0x28) {
-                b = 0x28;
-            }
-        }
-        if (D_801ECDF4 == 2 || D_801ECDF4 == 0xB || D_801ECDF4 == 0xD || D_801ECDF4 == 0xE || D_801ECDF4 == 0xF) {
-            if (b < 0x1C) {
-                b = 0x1C;
+            minOffset = ((s16)sinTable[minOffset] >> 8) + 0xB;
+            if (minOffset < 0x28) {
+                minOffset = 0x28;
             }
         }
-        if (a < b) {
-            a = b;
+        if (gameState == 2 || gameState == 0xB || gameState == 0xD || gameState == 0xE || gameState == 0xF) {
+            if (minOffset < 0x1C) {
+                minOffset = 0x1C;
+            }
+        }
+        if (leftOffset < minOffset) {
+            leftOffset = minOffset;
         }
         {
-            u16 *p = &D_801E002E;
-            old = D_801EB8A4;
-            if (a < 0) {
-                a = 0;
+            u16 *offsetPtr = &slotY;
+            prevOffset = D_801EB8A4;
+            if (leftOffset < 0) {
+                leftOffset = 0;
             }
-            D_801EB8A4 = a;
-            *p -= a - old;
+            D_801EB8A4 = leftOffset;
+            *offsetPtr -= leftOffset - prevOffset;
         }
     }
 }

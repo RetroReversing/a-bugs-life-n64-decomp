@@ -1,34 +1,35 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-extern void func_8003BC44(int, int, int, int);
+extern void drawHudGlyph(int, int, int, int);
 
-void func_8000EF3C(int arg0, int arg1, int arg2, int arg3) {
-    int d, a, c;
-    if (arg3 == 0) {
-        d = 1000000;
-        while (arg0 < d && d >= 2) {
-            d /= 10;
+/* Draws value at x,y. asClock 0: plain decimal digits. Otherwise M:SS.t, value in tenths of a second. */
+void func_8000EF3C(int value, int x, int y, int asClock) {
+    int place, digit, units;
+    if (asClock == 0) {
+        place = 1000000;
+        while (value < place && place >= 2) {
+            place /= 10;
         }
         do {
-            a = arg0 / d;
-            func_8003BC44(arg1, arg2, 30, a);
-            arg0 -= a * d;
-            d /= 10;
-            arg1 += 12;
-        } while (d > 0);
+            digit = value / place;
+            drawHudGlyph(x, y, 30, digit);
+            value -= digit * place;
+            place /= 10;
+            x += 12;
+        } while (place > 0);
     } else {
-        a = arg0 / 600;
-        func_8003BC44(arg1, arg2, 30, a);
-        arg1 += 12;
-        d = arg0 / 60;
-        d -= a * 10;
-        func_8003BC44(arg1, arg2, 30, d);
-        arg1 += 10;
-        func_8003BC44(arg1, arg2, 30, 11);
-        arg1 += 10;
-        c = arg0 / 10 - a * 60 - d * 6;
-        func_8003BC44(arg1, arg2, 30, c);
-        a = a * 600 + d * 60 + c * 10;
-        func_8003BC44(arg1 + 12, arg2, 30, arg0 - a);
+        digit = value / 600;
+        drawHudGlyph(x, y, 30, digit);
+        x += 12;
+        place = value / 60;
+        place -= digit * 10;
+        drawHudGlyph(x, y, 30, place);
+        x += 10;
+        drawHudGlyph(x, y, 30, 11);
+        x += 10;
+        units = value / 10 - digit * 60 - place * 6;
+        drawHudGlyph(x, y, 30, units);
+        digit = digit * 600 + place * 60 + units * 10;
+        drawHudGlyph(x + 12, y, 30, value - digit);
     }
 }

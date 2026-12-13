@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E5C8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in postSeqStartEvent in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -18,7 +18,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK pushEventQueue(s8 *);                        /* extern */
 
-/* Pushes a type-1 event carrying the sequence id onto the audio event queue. */ void func_8007ACB4(s32 seqId) {
+/* Queues a sequence-start event (type 1) carrying seqId for the audio driver. */ /* Pushes a type-1 event carrying the sequence id onto the audio event queue. */ void func_8007ACB4(s32 seqId) {
     struct {
         s8 f10;
         s32 f14;

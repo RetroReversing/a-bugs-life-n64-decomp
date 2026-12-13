@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80018A5C(void);        /* extern */
+M2C_UNK refillFontBitBuf(void);        /* extern */
 extern struct { u16 value; } D_801BE11E;
-extern u16 D_801BE122;
+extern u16 fontPrimeCount;
 extern u8 D_801BE123;
-extern u32 D_801BE914;
+extern u32 fontBitBuf;
 extern u16 D_801BE916;
-extern u8 D_801BEB1F;
+extern u8 fontBitsRemaining;
 
-void func_800189D8(void) {
-    s8 temp_v0;
+/* Consumes fontBitCount bits from the font bit buffer, refilling it from the stream when the bit count runs out. */ void func_800189D8(void) {
+    s8 bitsLeft;
 
     D_801BE11E.value &= D_801BE916;
 {
-u8 *held_D_801BEB1F = &D_801BEB1F;
-temp_v0 = (*held_D_801BEB1F) - D_801BE123;
-    (*held_D_801BEB1F) = temp_v0;
+u8 *bitsLeftPtr = &fontBitsRemaining;
+bitsLeft = (*bitsLeftPtr) - D_801BE123;
+    (*bitsLeftPtr) = bitsLeft;
 }
-    if (temp_v0 < 0) {
-        func_80018A5C();
+    if (bitsLeft < 0) {
+        refillFontBitBuf();
     }
-    D_801BE914 = (u32) D_801BE914 >> (D_801BE122 & 0x1F);
+    fontBitBuf = (u32) fontBitBuf >> (fontPrimeCount & 0x1F);
 }
 

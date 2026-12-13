@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E5F4 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in pushValueEvent in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -17,16 +17,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK pushEventQueue(s8 *);                        /* extern */
-extern s32 D_80091948;
+extern s32 lastAudioEventValue;
 
-/* Stores a value as the last event value and pushes a type-2 event carrying it onto the audio event queue. */ void pushValueEvent(s32 value) {
+/* Stores a value as the last event value and pushes a type-2 event carrying it onto the audio event queue. */ /* Stores a value as the last event value and pushes a type-2 event carrying it onto the audio event queue. */ void pushValueEvent(s32 value) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
     __repair_frame.f14 = value;
-    D_80091948 = value;
+    lastAudioEventValue = value;
     __repair_frame.f10 = 2;
     pushEventQueue(&__repair_frame);
 }

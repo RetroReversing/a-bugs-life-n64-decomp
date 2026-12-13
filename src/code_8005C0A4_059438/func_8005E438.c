@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct 
 {
@@ -9,12 +9,12 @@ typedef struct
 } Glyph8005E438;
 extern Glyph8005E438 *D_801E1EEC;
 extern Glyph8005E438 *D_801EB870[];
-s32 func_8005E438(u8 *str, s32 x, s32 maxX)
+/* Walks one line of text from text while x stays below maxX, and returns the largest absolute glyph y-offset, using font glyphs from char 0x20 up and font switch codes below 0x19. */ s32 func_8005E438(u8 *text, s32 x, s32 maxX)
 {
   Glyph8005E438 *font = D_801E1EEC;
-  s32 max = 0;
+  s32 maxAbsYoff = 0;
   u8 c;
-  c = *str;
+  c = *text;
   if ((c != '\n') & (c != 0))
   {
     for (;;)
@@ -27,26 +27,26 @@ s32 func_8005E438(u8 *str, s32 x, s32 maxX)
         font = D_801EB870[code];
       }
     }
-    if ((*str) > 0x20)
+    if ((*text) > 0x20)
     {
-      Glyph8005E438 *g = (Glyph8005E438 *) (((*str) * 8) + ((u32) font));
-      s32 y = g[-0x20].yoff;
-      s32 ay = abs(y);
-      if (max < ay)
+      Glyph8005E438 *glyph = (Glyph8005E438 *) (((*text) * 8) + ((u32) font));
+      s32 y = glyph[-0x20].yoff;
+      s32 absYoff = abs(y);
+      if (maxAbsYoff < absYoff)
       {
-        max = ay;
+        maxAbsYoff = absYoff;
       }
-      x += g[-0x20].width + 1;
-      str++;
+      x += glyph[-0x20].width + 1;
+      text++;
     }
     else
     {
-      str++;
+      text++;
     }
 
       if (x < maxX)
       {
-        c = *str;
+        c = *text;
         if ((c != '\n') & (c != 0))
         {
           continue;
@@ -55,6 +55,6 @@ s32 func_8005E438(u8 *str, s32 x, s32 maxX)
       break;
     }
   }
-  return max;
+  return maxAbsYoff;
 }
 

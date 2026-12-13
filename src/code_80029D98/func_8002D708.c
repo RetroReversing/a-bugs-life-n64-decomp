@@ -50,30 +50,30 @@ typedef struct { s32 x, y, z, size; } Shadow2D708;
 typedef struct { u8 r, g, b; char pad3[0x11]; } Col2D708;
 typedef struct { s32 x, y, z; } Vec2D708;
 
-extern Fx2D708 D_801EA6C0[];
-extern Vec2D708 D_801E1998;
-extern s32 D_801D8B68;
+extern Fx2D708 itemList[];
+extern Vec2D708 playerPosX;
+extern s32 playerPos;
 extern s32 D_801D8B6C;
 extern s32 D_801D8B70;
-extern u16 D_800881A0[];
+extern u16 sinTable[];
 extern u8 D_801BE0CA;
-extern u8 D_801BE0D4;
-extern u8 *D_801BE0DC;
-extern s16 D_801EA590;
-extern Shadow2D708 D_801EB5A0[];
-extern Col2D708 D_80087091[];
+extern u8 gEffectPhase;
+extern u8 *effectRandPtr;
+extern s16 gGroundShadowCount;
+extern Shadow2D708 gGroundShadows[];
+extern Col2D708 effectFadeColors[];
 
-s32 func_8000C2A4();
-void func_8002CCBC();
-u8 *func_8002D058();
-void func_8002D514();
-s32 func_800345DC();
+s32 vecToAngle();
+void updateObjectByType();
+u8 *spawnEffect();
+void spawnEffectFromTemplate();
+s32 findGroundHeightWithEffect();
 
 #define E (*e)
 
-void func_8002D708(void) {
+/* Advances every live effect in itemList: moves it, animates its frame and size per effect type, fades its colour, adds ground shadows and spawns follow-up effects. Effects that finish are passed to updateObjectByType. */ void func_8002D708(void) {
     s32 i;
-    Fx2D708 *e = D_801EA6C0;
+    Fx2D708 *e = itemList;
     s32 dx;
     s32 dz;
 
@@ -89,9 +89,9 @@ void func_8002D708(void) {
                     if (E.vy == -1) {
                         s32 top;
 
-                        diff = (func_8000C2A4(D_801E1998.x - E.x, D_801E1998.z - E.z) - E.angle) & 0xFFF;
+                        diff = (vecToAngle(playerPosX.x - E.x, playerPosX.z - E.z) - E.angle) & 0xFFF;
                         top = E.y + 0x2000;
-                        dy = (top - D_801E1998.y) >> 3;
+                        dy = (top - playerPosX.y) >> 3;
                     } else {
                         Vtx2D708 *v;
 
@@ -101,7 +101,7 @@ void func_8002D708(void) {
                         if (o->alive == 0 || (o->state & 0x880)) {
                             E.timer = 1;
                         }
-                        diff = (func_8000C2A4(o->x + v->x - E.x, o->z + v->z - E.z) - E.angle) & 0xFFF;
+                        diff = (vecToAngle(o->x + v->x - E.x, o->z + v->z - E.z) - E.angle) & 0xFFF;
                         dy = (E.y - (o->y + v->y)) >> 3;
                     }
                     if (diff >= 0x800) {
@@ -118,8 +118,8 @@ void func_8002D708(void) {
                     }
                     E.y -= dy / 2;
                 }
-                E.vx = (s16)((s16)D_800881A0[E.angle] >> 3) / 2;
-                E.vz = (s16)((s16)D_800881A0[(E.angle + 0x400) & 0xFFF] >> 3) / 2;
+                E.vx = (s16)((s16)sinTable[E.angle] >> 3) / 2;
+                E.vz = (s16)((s16)sinTable[(E.angle + 0x400) & 0xFFF] >> 3) / 2;
             } else {
                 E.y += E.vy;
                 E.vy += E.angle;
@@ -135,25 +135,25 @@ void func_8002D708(void) {
             }
             if ((E.flags2 & 1) && E.timer > 0) {
                 if (E.vx != 0 || E.vz != 0 || E.floor == -1) {
-                    E.floor = func_800345DC(&E, 0);
+                    E.floor = findGroundHeightWithEffect(&E, 0);
                 }
                 if (E.floor < E.y + (E.h << 5)) {
                     E.timer = 0;
                     if (E.y - (E.vy - E.angle) < E.floor) {
                         E.y = E.floor - (E.h << 5);
                     }
-                } else if (D_801EA590 < 0x2F) {
-                    D_801EB5A0[D_801EA590].x = E.x;
-                    D_801EB5A0[D_801EA590].y = E.floor;
-                    D_801EB5A0[D_801EA590].z = E.z;
-                    D_801EB5A0[D_801EA590].size = E.w;
-                    D_801EA590++;
+                } else if (gGroundShadowCount < 0x2F) {
+                    gGroundShadows[gGroundShadowCount].x = E.x;
+                    gGroundShadows[gGroundShadowCount].y = E.floor;
+                    gGroundShadows[gGroundShadowCount].z = E.z;
+                    gGroundShadows[gGroundShadowCount].size = E.w;
+                    gGroundShadowCount++;
                 }
             }
             {
                 s32 ddy;
 
-                dx = (D_801D8B68 - E.x) >> 8;
+                dx = (playerPos - E.x) >> 8;
                 ddy = (D_801D8B6C - E.y) >> 8;
                 dz = (D_801D8B70 - E.z) >> 8;
                 if (dx * dx + ddy * ddy + dz * dz > 0x90000) {
@@ -164,35 +164,35 @@ void func_8002D708(void) {
                 E.timer = 0;
             }
             if (E.color > 0 && E.timer < 0x20) {
-                E.r = D_80087091[E.color - 1].r * E.timer / 2 >> 4;
-                E.g = D_80087091[E.color - 1].g * E.timer / 2 >> 4;
-                E.b = D_80087091[E.color - 1].b * E.timer / 2 >> 4;
+                E.r = effectFadeColors[E.color - 1].r * E.timer / 2 >> 4;
+                E.g = effectFadeColors[E.color - 1].g * E.timer / 2 >> 4;
+                E.b = effectFadeColors[E.color - 1].b * E.timer / 2 >> 4;
             }
             if (E.color < 0 && E.timer < 0x40) {
-                E.r = D_80087091[~E.color].r * E.timer / 2 >> 5;
-                E.g = D_80087091[~E.color].g * E.timer / 2 >> 5;
-                E.b = D_80087091[~E.color].b * E.timer / 2 >> 5;
+                E.r = effectFadeColors[~E.color].r * E.timer / 2 >> 5;
+                E.g = effectFadeColors[~E.color].g * E.timer / 2 >> 5;
+                E.b = effectFadeColors[~E.color].b * E.timer / 2 >> 5;
             }
             switch (E.type) {
             case 1:
                 if ((E.timer & 0xF) == 0xF) {
-                    u8 *p = func_8002D058(E.x, E.y, E.z, 0xE, 7);
+                    u8 *p = spawnEffect(E.x, E.y, E.z, 0xE, 7);
 
-                    p[0x35] = (*D_801BE0DC++ & 0x3F) + 0x60;
+                    p[0x35] = (*effectRandPtr++ & 0x3F) + 0x60;
                 }
                 break;
             case 2:
-                if (D_801EA590 < 0x2F) {
-                    D_801EB5A0[D_801EA590].x = E.x;
-                    D_801EB5A0[D_801EA590].y = E.y + (E.h << 5);
-                    D_801EB5A0[D_801EA590].z = E.z;
-                    D_801EB5A0[D_801EA590].size = E.w;
-                    D_801EA590++;
+                if (gGroundShadowCount < 0x2F) {
+                    gGroundShadows[gGroundShadowCount].x = E.x;
+                    gGroundShadows[gGroundShadowCount].y = E.y + (E.h << 5);
+                    gGroundShadows[gGroundShadowCount].z = E.z;
+                    gGroundShadows[gGroundShadowCount].size = E.w;
+                    gGroundShadowCount++;
                 }
                 break;
             case 7:
-                dx = (s16)D_800881A0[D_801BE0D4 << 6] >> 9;
-                dz = (s16)D_800881A0[((D_801BE0D4 << 6) + 0x400) & 0xFFF] >> 10;
+                dx = (s16)sinTable[gEffectPhase << 6] >> 9;
+                dz = (s16)sinTable[((gEffectPhase << 6) + 0x400) & 0xFFF] >> 10;
 
                 if (E.timer >= 0x190) {
                     E.w = (0xE6 - E.timer / 2) * 10 + dx;
@@ -213,8 +213,8 @@ void func_8002D708(void) {
                 E.y -= 0x60;
                 break;
             case 8:
-                E.w = ((s16)D_800881A0[((E.timer / 2) << 8) & 0xF00] >> 9) + 0x96;
-                E.h = ((s16)D_800881A0[((((E.timer / 2) << 8) & 0xF00) + 0x400) & 0xFFF] >> 9) + 0xE1;
+                E.w = ((s16)sinTable[((E.timer / 2) << 8) & 0xF00] >> 9) + 0x96;
+                E.h = ((s16)sinTable[((((E.timer / 2) << 8) & 0xF00) + 0x400) & 0xFFF] >> 9) + 0xE1;
                 break;
             case 9:
                 if (E.h > 8) {
@@ -236,12 +236,12 @@ void func_8002D708(void) {
                 break;
             case 12:
                 if (E.timer > 0 && D_801BE0CA == 0) {
-                    func_8002D514(E.x, E.y, E.z, E.vx / 4, 0, E.vz / 4, 8, 0x6E);
+                    spawnEffectFromTemplate(E.x, E.y, E.z, E.vx / 4, 0, E.vz / 4, 8, 0x6E);
                 }
                 break;
             case 13:
                 if (E.timer > 0 && D_801BE0CA == 0) {
-                    func_8002D514(E.x, E.y, E.z, E.vx / 4, 0, E.vz / 4, 8, 0x6F);
+                    spawnEffectFromTemplate(E.x, E.y, E.z, E.vx / 4, 0, E.vz / 4, 8, 0x6F);
                 }
                 break;
             case 14:
@@ -256,11 +256,11 @@ void func_8002D708(void) {
             }
         }
     }
-    e = D_801EA6C0;
+    e = itemList;
     for (i = 0; i < 0x40; e++, i++) {
         if (E.timer == -1) {
             E.timer = 0;
-            func_8002CCBC(&E);
+            updateObjectByType(&E);
         }
     }
 }

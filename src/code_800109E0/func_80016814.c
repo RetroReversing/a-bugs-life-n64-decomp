@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 extern s32 D_8009BB90;
 extern s32 D_8009BB94;
@@ -13,16 +13,16 @@ extern s32 D_8009BBC0;
 extern s32 D_8009BBC4;
 extern s32 D_8009BBC8;
 
-void func_80016814(s16 *arg0, s16 *arg1, s16 *arg2) {
-    s16 x;
-    s16 y;
-    s16 z;
+/* Rotates the vector (vx, vy, vz) by the 3x3 fixed-point matrix (divided by 4096) and adds the translation, writing the result back in place. */ void func_80016814(s16 *vx, s16 *vy, s16 *vz) {
+    s16 newX;
+    s16 newY;
+    s16 newZ;
 
-    x = (D_8009BB90 * *arg0 + D_8009BB94 * *arg1 + D_8009BB98 * *arg2) / 4096 + D_8009BBC0;
-    y = (D_8009BBA0 * *arg0 + D_8009BBA4 * *arg1 + D_8009BBA8 * *arg2) / 4096 + D_8009BBC4;
-    z = (D_8009BBB0 * *arg0 + D_8009BBB4 * *arg1 + D_8009BBB8 * *arg2) / 4096 + D_8009BBC8;
-    *arg0 = x;
-    *arg1 = y;
-    *arg2 = z;
+    newX = (D_8009BB90 * *vx + D_8009BB94 * *vy + D_8009BB98 * *vz) / 4096 + D_8009BBC0;
+    newY = (D_8009BBA0 * *vx + D_8009BBA4 * *vy + D_8009BBA8 * *vz) / 4096 + D_8009BBC4;
+    newZ = (D_8009BBB0 * *vx + D_8009BBB4 * *vy + D_8009BBB8 * *vz) / 4096 + D_8009BBC8;
+    *vx = newX;
+    *vy = newY;
+    *vz = newZ;
 }
 

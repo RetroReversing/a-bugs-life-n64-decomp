@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8005E010 in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
 
@@ -407,10 +407,10 @@ extern u32 osThreadProfileReadCount(OSId);
 extern u32 osThreadProfileReadCountTh(OSThread*);
 extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
-extern u32 func_80075640(void);
+extern u32 __osGetCount(void);
 extern s32 D_80000304;
-extern void *D_80000308;
-extern s32 D_80000300;
+extern void *osRomBase;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
@@ -479,8 +479,8 @@ extern void __osSetConfig(u32);
 extern void __osSetCount(u32);
 extern u32 func_8005DCF0(void);
 extern void func_8005DEB0(u32);
-extern u32 func_8006ED80(void);
-extern void func_8006EDA0(u32);
+extern u32 __osDisableInt(void);
+extern void __osRestoreInt(u32);
 extern u32 __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 extern u32 func_8005DEA0(u32);
@@ -585,16 +585,16 @@ __OSViContext *func_80066480(void);
 void func_80062290(void);
 extern OSDevMgr D_80079990;
 
-OSTime osGetTime(void) {
-    u32 tmptime;
-    u32 elapseCount;
-    OSTime currentCount;
-    register u32 saveMask;
-    saveMask = func_8006ED80();
-    tmptime = func_80075640();
-    elapseCount = tmptime - D_80091F20;
-    currentCount = D_80092718;
-    func_8006EDA0(saveMask);
-    return currentCount + elapseCount;
+/* Returns the current time in OS ticks: the stored base time plus the CPU count elapsed since the last update. */ OSTime osGetTime(void) {
+    u32 nowCount;
+    u32 elapsedCount;
+    OSTime baseTime;
+    register u32 savedInt;
+    savedInt = __osDisableInt();
+    nowCount = __osGetCount();
+    elapsedCount = nowCount - D_80091F20;
+    baseTime = D_80092718;
+    __osRestoreInt(savedInt);
+    return baseTime + elapsedCount;
 }
 

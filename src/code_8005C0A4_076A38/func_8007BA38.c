@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
 extern int alSynSetPitch(void *, int, float);
-extern float func_8007C100(float);
+extern float exp2Approx(float);
 extern double D_80083978;
 extern double D_80083980;
 extern float D_80083988;
-extern int D_80091918;
-extern char D_801DDD08[];
+extern int musVoicePool;
+extern char gMusSynth[];
 
 typedef struct {
     char pad0[0x24];
@@ -24,33 +24,34 @@ typedef struct {
     unsigned char flag;
 } S;
 
-void func_8007BA38(S *s, int idx, float add) {
-    float v;
-    float t;
-    unsigned char c;
+/* Glides a music voice's pitch toward its target, applies the pitch delta, and sets the synth pitch for the voice slot. */
+void func_8007BA38(S *voice, int voiceIdx, float pitchDelta) {
+    float pitch;
+    float glide;
+    unsigned char count;
     int n;
-    unsigned int a;
-    c = s->cnt;
-    v = s->f2C;
+    unsigned int glideLen;
+    count = voice->cnt;
+    pitch = voice->f2C;
     n = 0xFF;
-    n &= c;
+    n &= count;
     if (n != 0) {
-        a = s->sA;
-        if (c >= a) {
-            t = s->f4C;
-            v = t + ((v - t) / (float)n) * (float)(int)a;
+        glideLen = voice->sA;
+        if (count >= glideLen) {
+            glide = voice->f4C;
+            pitch = glide + ((pitch - glide) / (float)n) * (float)(int)glideLen;
         }
-        s->f50 = v;
+        voice->f50 = pitch;
     }
-    v = v + (add + s->f24);
-    if (v != s->f28) {
-        s->f28 = v;
-        v = func_8007C100((float)((double)v * D_80083978));
-        if (D_80083980 < (double)v) {
-            v = D_80083988;
-            s->flag = 0;
+    pitch = pitch + (pitchDelta + voice->f24);
+    if (pitch != voice->f28) {
+        voice->f28 = pitch;
+        pitch = exp2Approx((float)((double)pitch * D_80083978));
+        if (D_80083980 < (double)pitch) {
+            pitch = D_80083988;
+            voice->flag = 0;
         }
-        alSynSetPitch(D_801DDD08, D_80091918 + idx * 0x1C, v);
+        alSynSetPitch(gMusSynth, musVoicePool + voiceIdx * 0x1C, pitch);
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guTranslateF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guTranslateF in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,10 +19,10 @@ typedef s32 M2C_UNK32;
 
 s32 guMtxIdentF();
 
-void guTranslateF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    guMtxIdentF(arg0);
-    M2C_FIELD(arg0, f32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x34) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x38) = arg3;
+/* Builds a float translation matrix: identity, then sets the translation terms to (x, y, z). */ void guTranslateF(void *mf, f32 x, f32 y, f32 z) {
+    guMtxIdentF(mf);
+    M2C_FIELD(mf, f32 *, 0x30) = x;
+    M2C_FIELD(mf, f32 *, 0x34) = y;
+    M2C_FIELD(mf, f32 *, 0x38) = z;
 }
 

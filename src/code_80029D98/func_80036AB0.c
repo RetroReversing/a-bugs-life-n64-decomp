@@ -18,47 +18,47 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800345DC();
-extern char D_80084C80[];
-extern u16 *D_801C4A7C[];
+s32 findGroundHeightWithEffect();
+extern char pageYOffsetTable[];
+extern u16 *pageSpecTable[];
 
-void func_80036AB0(void) {
-  s32 sp10[5];
-  s32 temp_v0;
-  s32 var_s1;
-  u16 *var_s0;
-  char *var_s2;
-  if ((D_801C4A7C[0]) != NULL)
+/* Drops each page spec entry onto the ground under it: probes down from above, stores the hit height, and rebases y for non-0x14 entries from the height offset table. */ void func_80036AB0(void) {
+  s32 probe[5];
+  s32 groundY;
+  s32 i;
+  u16 *entries;
+  char *entryBase;
+  if ((pageSpecTable[0]) != NULL)
   {
-    s32 temp;
-    temp = (s32) *D_801C4A7C[0];
-    var_s2 = (char *) &D_801C4A7C[0];
-    var_s2 = *(char **) var_s2 + 4;
-    var_s1 = 0;
-    if (temp > 0)
+    s32 count;
+    count = (s32) *pageSpecTable[0];
+    entryBase = (char *) &pageSpecTable[0];
+    entryBase = *(char **) entryBase + 4;
+    i = 0;
+    if (count > 0)
     {
-      var_s0 = (void *)(D_801C4A7C[0]);
-      var_s0 = (void *)((char *)var_s0 + (s32)(8));
+      entries = (void *)(pageSpecTable[0]);
+      entries = (void *)((char *)entries + (s32)(8));
       do
       {
-        sp10[0] = *(s32 *)var_s2 << 5;
-        sp10[2] = M2C_FIELD(var_s0, s32 *, var_s1 * 0x10 + 4) << 5;
-        if (M2C_FIELD(var_s0, u8 *, var_s1 * 0x10 + 8) == 0x14)
+        probe[0] = *(s32 *)entryBase << 5;
+        probe[2] = M2C_FIELD(entries, s32 *, i * 0x10 + 4) << 5;
+        if (M2C_FIELD(entries, u8 *, i * 0x10 + 8) == 0x14)
         {
-          sp10[1] = (M2C_FIELD(var_s0, s32 *, var_s1 * 0x10) - 0xC8) << 5;
-          M2C_FIELD(var_s0, s16 *, var_s1 * 0x10 + 0xA) = (s16) (func_800345DC(sp10, 0) >> 5);
+          probe[1] = (M2C_FIELD(entries, s32 *, i * 0x10) - 0xC8) << 5;
+          M2C_FIELD(entries, s16 *, i * 0x10 + 0xA) = (s16) (findGroundHeightWithEffect(probe, 0) >> 5);
         }
         else
         {
-          sp10[1] = 0xFE000000;
-          temp_v0 = func_800345DC(sp10, 0) >> 5;
-          M2C_FIELD(var_s0, s16 *, var_s1 * 0x10 + 0xA) = (s16) temp_v0;
-          M2C_FIELD(var_s0, s32 *, var_s1 * 0x10) = (s32) ((s16) temp_v0 - *(s32 *)(((M2C_FIELD(var_s0, s32 *, var_s1 * 0x10) / -50) * 4) + D_80084C80));
+          probe[1] = 0xFE000000;
+          groundY = findGroundHeightWithEffect(probe, 0) >> 5;
+          M2C_FIELD(entries, s16 *, i * 0x10 + 0xA) = (s16) groundY;
+          M2C_FIELD(entries, s32 *, i * 0x10) = (s32) ((s16) groundY - *(s32 *)(((M2C_FIELD(entries, s32 *, i * 0x10) / -50) * 4) + pageYOffsetTable));
         }
-        var_s1 += 1;
-        var_s2 += 0x10;
+        i += 1;
+        entryBase += 0x10;
       }
-      while (var_s1 < (s32) *D_801C4A7C[0]);
+      while (i < (s32) *pageSpecTable[0]);
     }
   }
 }

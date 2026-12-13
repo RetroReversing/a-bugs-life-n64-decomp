@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* Partial candidate from function #910533067191 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,41 +19,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800308A8(void *arg0, void *arg1, void *arg2) {
-    s16 temp_t2;
-    s32 temp_a3;
-    s32 temp_lo;
-    s32 temp_t3;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_v0;
+/* Projects point onto the plane with normal (fixed-point): out = point - (normal . point) * normal, written to out. */ void func_800308A8(void *normal, void *point, void *out) {
+    s16 nx;
+    s32 scale;
+    s32 prodX;
+    s32 px;
+    s32 prodY;
+    s32 dot;
+    s32 prodZ;
+    s32 offX;
 
-    temp_t3 = M2C_FIELD(arg1, s32 *, 0);
-    temp_t2 = M2C_FIELD(arg0, s16 *, 0);
-    var_a1 = (temp_t2 * -temp_t3) + (M2C_FIELD(arg0, s16 *, 2) * -M2C_FIELD(arg1, s32 *, 4)) + (M2C_FIELD(arg0, s16 *, 4) * -M2C_FIELD(arg1, s32 *, 8));
-    if (var_a1 < 0) {
-        var_a1 += 0x7FF;
+    px = M2C_FIELD(point, s32 *, 0);
+    nx = M2C_FIELD(normal, s16 *, 0);
+    dot = (nx * -px) + (M2C_FIELD(normal, s16 *, 2) * -M2C_FIELD(point, s32 *, 4)) + (M2C_FIELD(normal, s16 *, 4) * -M2C_FIELD(point, s32 *, 8));
+    if (dot < 0) {
+        dot += 0x7FF;
     }
-    temp_a3 = var_a1 >> 0xB;
-    temp_lo = temp_t2 * temp_a3;
-    var_v0 = temp_lo >> 0x11;
-    if (temp_lo < 0) {
+    scale = dot >> 0xB;
+    prodX = nx * scale;
+    offX = prodX >> 0x11;
+    if (prodX < 0) {
         s32 temp;
-        temp_lo += 0x1FFFF;
-        temp = (s32) (temp_lo) >> 0x11;
-        var_v0 = temp;
+        prodX += 0x1FFFF;
+        temp = (s32) (prodX) >> 0x11;
+        offX = temp;
     }
-    M2C_FIELD(arg2, s32 *, 0) = (s32) (var_v0 + temp_t3);
-    var_a0 = M2C_FIELD(arg0, s16 *, 2) * temp_a3;
-    if (var_a0 < 0) {
-        var_a0 += 0x1FFFF;
+    M2C_FIELD(out, s32 *, 0) = (s32) (offX + px);
+    prodY = M2C_FIELD(normal, s16 *, 2) * scale;
+    if (prodY < 0) {
+        prodY += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s32 *, 4) = (s32) ((var_a0 >> 0x11) + M2C_FIELD(arg1, s32 *, 4));
-    var_a1_2 = M2C_FIELD(arg0, s16 *, 4) * temp_a3;
-    if (var_a1_2 < 0) {
-        var_a1_2 += 0x1FFFF;
+    M2C_FIELD(out, s32 *, 4) = (s32) ((prodY >> 0x11) + M2C_FIELD(point, s32 *, 4));
+    prodZ = M2C_FIELD(normal, s16 *, 4) * scale;
+    if (prodZ < 0) {
+        prodZ += 0x1FFFF;
     }
-    M2C_FIELD(arg2, s32 *, 8) = (s32) ((var_a1_2 >> 0x11) + M2C_FIELD(arg1, s32 *, 8));
+    M2C_FIELD(out, s32 *, 8) = (s32) ((prodZ >> 0x11) + M2C_FIELD(point, s32 *, 8));
 }
 

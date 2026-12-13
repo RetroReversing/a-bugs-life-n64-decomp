@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z; } Pos908;
 
@@ -40,39 +40,37 @@ typedef struct {
     u16 h22;
 } GlobBBE4;
 
-void func_8001979C();
-void func_8001983C();
-void func_80019890();
-void func_80020FDC();
-void func_80028DA0();
-void *func_8002D058();
-s32 func_800305E4();
-s32 func_80000718_raw_slot_12();
-s32 func_8001902C();
-s32 func_80019534();
-s32 func_80019B40();
-s32 func_80020EF8();
-s32 func_800306C4();
-int abs(int);
-
-extern u16 D_800881A0[];
+void triggerAmbientCue();
+void triggerObjectDialogue();
+void maybeRequestDialogue();
+void updateOrbitPoint();
+void setObjectAnim();
+void *spawnEffect();
+s32 updateDialogueActive();
+s32 updateFocusMarkers();
+s32 playSoundEvent();
+s32 playVoiceLine();
+s32 noopTableHook();
+s32 setTrailSegment();
+s32 noopTailCallback();
+extern u16 sinTable[];
 extern s32 D_80092734;
-extern Obj908 *D_8009B6F0[];
-extern GlobBBE4 D_8009BBE4;
+extern Obj908 *activeObjects[];
+extern GlobBBE4 gOrbitCenterX;
 extern u8 D_801BE0D0;
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern s8 D_801BE0E9;
-extern s16 D_801C4A84;
-extern s32 D_801C4A90;
-extern s16 D_801C5740;
-extern Obj908 D_801DF5C4[];
-extern s16 D_801E0420;
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
-extern Glob1A24 D_801E1A24;
-extern s32 D_801E1E88;
-extern s32 D_801E1E8C;
+extern s16 screenFadeLevel;
+extern s32 sceneExitMode;
+extern s16 sceneExitStarted;
+extern Obj908 sceneActorTable[];
+extern s16 sceneTimer;
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
+extern Glob1A24 currentRowIndex;
+extern s32 clearObjectsOnExit;
+extern s32 sceneExitRequested;
 extern u8 D_80001880[];
 extern u8 D_80001894[];
 extern u8 D_800019B8[];
@@ -80,277 +78,275 @@ extern u8 D_800019C0[];
 extern u8 D_800019C8[];
 extern u8 D_800019D0[];
 extern u8 D_800019EC[];
-extern s32 D_80001A00;
-extern s32 D_80001A04;
-extern s32 D_80001A08;
-extern s32 D_80001A0C;
-extern s32 D_80001A10;
-extern Obj908 *D_80001A14;
-extern s32 D_80001A18;
-extern s32 D_80001A1C;
-extern s32 D_80001A20;
-extern s32 D_80001A24;
-extern s32 D_80001A28;
+extern s32 gFinaleOrbitAngle;
+extern s32 finaleMusicRequest;
+extern s32 finaleActorIndex;
+extern s32 finaleOrbitHeight;
+extern s32 orbitPhase;
+extern Obj908 *finaleActor;
+extern s32 ambientCueTimer;
+extern s32 insectCueTimer;
+extern s32 rowCueTimer;
+extern s32 finaleLineIndex;
+extern s32 finaleTimer;
+#define RND (*effectRandPtr++)
 
-#define RND (*D_801BE0DC++)
-#define OBJS D_801DF5C4
-
+/* Per-frame scene director: starts the level exit when the player reaches the exit area, runs the ambient and dialogue cue timers, updates the actor table, and plays the finale cutscene sequence. */
 void func_80000908_raw_slot_12(void) {
-    s32 i;
-    s32 count;
-    s32 distance;
-    Obj908 *o;
-    Obj908 *p;
+    s32 index;
+    s32 arrivedCount;
+    s32 delta;
+    Obj908 *actor;
+    Obj908 *finaleActorCopy;
 
-    if (D_801E1E88 != 0 && D_801C4A90 == 0 && D_801E1A24.b < 0x1C && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 0 && currentRowIndex.b < 0x1C && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 1 && D_801E1A24.fB == 3 && D_801C5740 == 0) {
-        D_801C5740 = 1;
-        D_801E1E8C = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 1 && currentRowIndex.fB == 3 && sceneExitStarted == 0) {
+        sceneExitStarted = 1;
+        sceneExitRequested = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 2) {
-        if (D_801C5740 == 0) {
-            distance = (s32)((u32)D_801E1998 - 0x21F19U);
+    if (clearObjectsOnExit != 0 && sceneExitMode == 2) {
+        if (sceneExitStarted == 0) {
+            delta = (s32)((u32)playerPosX - 0x21F19U);
 
-            if (distance < 0) {
-                distance = (s32)(0U - (u32)distance);
+            if (delta < 0) {
+                delta = (s32)(0U - (u32)delta);
             }
-            if (distance < 0x7000) {
-                s32 distanceY;
+            if (delta < 0x7000) {
+                s32 deltaY;
 
-                distance = (s32)((u32)D_801E199C + 0x9E74DU);
-                distanceY = distance >= 0 ? distance : (s32)(0U - (u32)distance);
-                if (distanceY <= 0x8FFF) {
-                    distance = (s32)((u32)D_801E19A0 + 0x100A7U);
-                    if (distance < 0) {
-                        distance = (s32)(0U - (u32)distance);
+                delta = (s32)((u32)playerPosY + 0x9E74DU);
+                deltaY = delta >= 0 ? delta : (s32)(0U - (u32)delta);
+                if (deltaY <= 0x8FFF) {
+                    delta = (s32)((u32)playerPosZ + 0x100A7U);
+                    if (delta < 0) {
+                        delta = (s32)(0U - (u32)delta);
                     }
-                    if (distance < 0x6000) {
-                        D_801E1E8C = 1;
-                        D_801C5740 = 1;
-                        D_801E0420 = 0x3C;
+                    if (delta < 0x6000) {
+                        sceneExitRequested = 1;
+                        sceneExitStarted = 1;
+                        sceneTimer = 0x3C;
                     }
                 }
             }
         }
     }
-    if (D_801C5740 == 0) {
-        func_80019B40(D_800019EC, 0, 8);
+    if (sceneExitStarted == 0) {
+        noopTableHook(D_800019EC, 0, 8);
     }
 
-    if (D_80001A1C == 0) {
-        for (i = 0; (o = D_8009B6F0[i]) != 0; i++) {
-            if (o->type == 4 && (o->flags & 1)) {
-                if (D_80001A28 == 0) {
-                    func_8001983C((RND & 3) + 0x5B, o);
+    if (insectCueTimer == 0) {
+        for (index = 0; (actor = activeObjects[index]) != 0; index++) {
+            if (actor->type == 4 && (actor->flags & 1)) {
+                if (finaleTimer == 0) {
+                    triggerObjectDialogue((RND & 3) + 0x5B, actor);
                 }
-                D_80001A1C = (RND + 0x5A) * 2;
+                insectCueTimer = (RND + 0x5A) * 2;
                 break;
             }
         }
     } else {
-        D_80001A1C--;
+        insectCueTimer--;
     }
 
-    if (D_80001A18 == 0) {
-        for (i = 0; (o = D_8009B6F0[i]) != 0; i++) {
-            if (o->type == 0x1F && (o->flags & 1)) {
-                func_8001979C(((RND & 1) << 2) | 0x52, 0);
-                D_80001A18 = (RND + 0x5A) * 2;
+    if (ambientCueTimer == 0) {
+        for (index = 0; (actor = activeObjects[index]) != 0; index++) {
+            if (actor->type == 0x1F && (actor->flags & 1)) {
+                triggerAmbientCue(((RND & 1) << 2) | 0x52, 0);
+                ambientCueTimer = (RND + 0x5A) * 2;
                 break;
             }
         }
     } else {
-        D_80001A18--;
+        ambientCueTimer--;
     }
 
-    if (D_80001A20 == 0) {
-        if (D_801E1A24.a != 0) {
+    if (rowCueTimer == 0) {
+        if (currentRowIndex.a != 0) {
             if (RND & 1) {
-                if ((u16)(D_801E1A24.a - 2) < 3) {
-                    func_8001979C(0x54, 0);
+                if ((u16)(currentRowIndex.a - 2) < 3) {
+                    triggerAmbientCue(0x54, 0);
                 } else {
-                    func_8001979C(0x55, 0);
+                    triggerAmbientCue(0x55, 0);
                 }
             }
-            D_80001A20 = (RND + 0x5A) * 2;
+            rowCueTimer = (RND + 0x5A) * 2;
         }
     } else {
-        D_80001A20--;
+        rowCueTimer--;
     }
 
-    o = OBJS;
-    for (i = 0; i < 7; o++, i++) {
-        if ((o->flags & 0x4001) == 0x4001) {
-            o->flags |= 0x1000;
+    actor = sceneActorTable;
+    for (index = 0; index < 7; actor++, index++) {
+        if ((actor->flags & 0x4001) == 0x4001) {
+            actor->flags |= 0x1000;
         }
-        if ((*(s32 *)&o->flags & 0x50000000) == 0x10000000 && o->h6E != 0) {
-            for (count = 0; D_8009B6F0[count] != (Obj908 *)-1; count++) {
-                if (D_8009B6F0[count] == o) {
-                    count = -1;
+        if ((*(s32 *)&actor->flags & 0x50000000) == 0x10000000 && actor->h6E != 0) {
+            for (arrivedCount = 0; activeObjects[arrivedCount] != (Obj908 *)-1; arrivedCount++) {
+                if (activeObjects[arrivedCount] == actor) {
+                    arrivedCount = -1;
                     break;
                 }
             }
-            if (count != -1) {
-                o->h6E = 0;
-                o->h5A = 0;
-                o->h62 = 0xA;
+            if (arrivedCount != -1) {
+                actor->h6E = 0;
+                actor->h5A = 0;
+                actor->h62 = 0xA;
             }
         }
     }
 
-    D_80001A10 = (D_80001A10 + 4) & 0xFFF;
-    count = (s16)D_800881A0[D_80001A10] >> 8;
-    OBJS[8].angle = (OBJS[8].angle + count) & 0xFFF;
-    OBJS[9].angle = OBJS[8].angle;
-    OBJS[10].angle = OBJS[8].angle;
+    orbitPhase = (orbitPhase + 4) & 0xFFF;
+    arrivedCount = (s16)sinTable[orbitPhase] >> 8;
+    sceneActorTable[8].angle = (sceneActorTable[8].angle + arrivedCount) & 0xFFF;
+    sceneActorTable[9].angle = sceneActorTable[8].angle;
+    sceneActorTable[10].angle = sceneActorTable[8].angle;
 
-    count = 0;
-    o = &OBJS[-6];
-    for (i = 0; i < 5; o++, i++) {
-        if (o->flags & 0x1000) {
-            if (o->f44 == 0 && D_80001A28 == 0 && D_801E1E88 == 0) {
-                D_80001A14 = o;
-                D_80001A28 = 0x258;
-                func_80020EF8(o->pos.x, o->pos.y, o->pos.z, 0, 0, 2);
-                D_80001A08 = i;
-                D_80001A04 = 1;
-                func_8001902C(-0xD, &o->pos);
+    arrivedCount = 0;
+    actor = &sceneActorTable[-6];
+    for (index = 0; index < 5; actor++, index++) {
+        if (actor->flags & 0x1000) {
+            if (actor->f44 == 0 && finaleTimer == 0 && clearObjectsOnExit == 0) {
+                finaleActor = actor;
+                finaleTimer = 0x258;
+                setTrailSegment(actor->pos.x, actor->pos.y, actor->pos.z, 0, 0, 2);
+                finaleActorIndex = index;
+                finaleMusicRequest = 1;
+                playSoundEvent(-0xD, &actor->pos);
             }
-            count++;
+            arrivedCount++;
         }
     }
 
-    o = &OBJS[7];
-    if (D_801BE0D0 == 0 && (o->flags & 0x4001) == 0x4001) {
-        u8 *random = D_801BE0DC;
-        s32 y = o->pos.y;
-        u8 randomX;
-        u8 randomY;
-        u8 randomZ;
-        s32 xArg;
-        s32 yArg;
-        s32 zArg;
+    actor = &sceneActorTable[7];
+    if (D_801BE0D0 == 0 && (actor->flags & 0x4001) == 0x4001) {
+        u8 *rnd = effectRandPtr;
+        s32 baseY = actor->pos.y;
+        u8 rndX;
+        u8 rndY;
+        u8 rndZ;
+        s32 fxX;
+        s32 fxY;
+        s32 fxZ;
 
-        D_801BE0DC = random + 1;
-        randomX = random[0];
-        D_801BE0DC = random + 2;
-        randomY = random[1];
-        D_801BE0DC = random + 3;
-        randomZ = random[2];
-        xArg = (s32)((u32)o->pos.x + (u32)(((s32)randomX - 0x80) * 0x10));
-        yArg = (s32)((u32)y + (u32)(((s32)randomY - 0x80) * 0x10) - 0x800U);
-        zArg = (s32)((u32)o->pos.z + (u32)(((s32)randomZ - 0x80) * 0x10));
-        func_8002D058(xArg, yArg, zArg, 0x37, 1);
+        effectRandPtr = rnd + 1;
+        rndX = rnd[0];
+        effectRandPtr = rnd + 2;
+        rndY = rnd[1];
+        effectRandPtr = rnd + 3;
+        rndZ = rnd[2];
+        fxX = (s32)((u32)actor->pos.x + (u32)(((s32)rndX - 0x80) * 0x10));
+        fxY = (s32)((u32)baseY + (u32)(((s32)rndY - 0x80) * 0x10) - 0x800U);
+        fxZ = (s32)((u32)actor->pos.z + (u32)(((s32)rndZ - 0x80) * 0x10));
+        spawnEffect(fxX, fxY, fxZ, 0x37, 1);
     }
-    if (o->flags & 0x1000) {
-        if (count == 5 && D_801C5740 == 0) {
-            D_801C5740 = 1;
-            if (D_801E1E88 != 0 && D_80092734 != 0 && D_801E1A24.b == 0 && D_801E1A24.fB == 3) {
-                D_801E1E8C = 1;
+    if (actor->flags & 0x1000) {
+        if (arrivedCount == 5 && sceneExitStarted == 0) {
+            sceneExitStarted = 1;
+            if (clearObjectsOnExit != 0 && D_80092734 != 0 && currentRowIndex.b == 0 && currentRowIndex.fB == 3) {
+                sceneExitRequested = 1;
             }
-            D_801E0420 = 0x12C;
-            func_8001983C(0x58, o);
-            D_801E1A24.flags |= 4;
-        } else if (func_800305E4(&o->pos) == 0) {
-            func_8001983C((RND & 1) + 0x59, o);
+            sceneTimer = 0x12C;
+            triggerObjectDialogue(0x58, actor);
+            currentRowIndex.flags |= 4;
+        } else if (updateDialogueActive(&actor->pos) == 0) {
+            triggerObjectDialogue((RND & 1) + 0x59, actor);
         }
-        o->flags &= 0xEFFF;
+        actor->flags &= 0xEFFF;
     }
 
-    D_80001A24 = 5 - count;
-    if (D_801C4A84 == 0 && D_80001A04 != 0) {
-        func_800306C4(D_80001A04 == 1 ? D_80001880 : D_80001894);
-        D_80001A04 = 0;
+    finaleLineIndex = 5 - arrivedCount;
+    if (screenFadeLevel == 0 && finaleMusicRequest != 0) {
+        noopTailCallback(finaleMusicRequest == 1 ? D_80001880 : D_80001894);
+        finaleMusicRequest = 0;
     }
 
-    if (D_80001A28 > 0 && D_801E1E88 == 0) {
-        D_80001A28--;
-        if (D_801C4A84 == 0) {
-            func_80000718_raw_slot_12();
+    if (finaleTimer > 0 && clearObjectsOnExit == 0) {
+        finaleTimer--;
+        if (screenFadeLevel == 0) {
+            updateFocusMarkers();
         }
-        if (D_8009BBE4.h22 & 1) {
-            if (D_80001A28 == 0x230) {
-                func_80019534(D_800019B8[D_80001A24]);
+        if (gOrbitCenterX.h22 & 1) {
+            if (finaleTimer == 0x230) {
+                playVoiceLine(D_800019B8[finaleLineIndex]);
             }
-            if (D_80001A28 == 0x192 && func_800305E4(0) != 0) {
-                D_80001A28 = 0x194;
+            if (finaleTimer == 0x192 && updateDialogueActive(0) != 0) {
+                finaleTimer = 0x194;
             }
-            if (D_80001A28 == 0x190) {
-                func_80019890(D_800019C0[D_80001A24], D_80001A14);
+            if (finaleTimer == 0x190) {
+                maybeRequestDialogue(D_800019C0[finaleLineIndex], finaleActor);
             }
-            if (D_80001A28 == 0x11A && func_800305E4(0) != 0) {
-                D_80001A28 = 0x11C;
+            if (finaleTimer == 0x11A && updateDialogueActive(0) != 0) {
+                finaleTimer = 0x11C;
             }
-            if (D_80001A28 == 0x118) {
-                func_80019890(D_800019D0[D_80001A24], &OBJS[11]);
+            if (finaleTimer == 0x118) {
+                maybeRequestDialogue(D_800019D0[finaleLineIndex], &sceneActorTable[11]);
             }
-            if (D_80001A28 == 0x7A && func_800305E4(0) != 0) {
-                D_80001A28 = 0x7C;
+            if (finaleTimer == 0x7A && updateDialogueActive(0) != 0) {
+                finaleTimer = 0x7C;
             }
-            if (D_80001A28 == 0x78) {
-                func_80019890(D_800019C8[D_80001A24], D_80001A14);
+            if (finaleTimer == 0x78) {
+                maybeRequestDialogue(D_800019C8[finaleLineIndex], finaleActor);
             }
-            if (OBJS[11].f38 < D_80001A14->pos.y && D_80001A28 >= 0x12D) {
-                OBJS[11].f38 += 0x600;
-                D_80001A0C += 6;
-                D_8009BBE4.f10 -= 0x100;
+            if (sceneActorTable[11].f38 < finaleActor->pos.y && finaleTimer >= 0x12D) {
+                sceneActorTable[11].f38 += 0x600;
+                finaleOrbitHeight += 6;
+                gOrbitCenterX.f10 -= 0x100;
             }
-            if ((u32)(D_80001A28 - 0xA1) < 0xC7) {
-                u8 *random = D_801BE0DC;
+            if ((u32)(finaleTimer - 0xA1) < 0xC7) {
+                u8 *rnd = effectRandPtr;
                 extern volatile s32 D_801DFB78;
                 extern volatile s32 D_801DFB74;
-                s32 y = D_801DFB78;
-                s32 x = D_801DFB74;
-                u8 randomX;
-                u8 randomZ;
-                s32 zArg;
+                s32 fxBaseY = D_801DFB78;
+                s32 fxBaseX = D_801DFB74;
+                u8 rndX;
+                u8 rndZ;
+                s32 fxZ;
 
-                D_801BE0DC = random + 1;
-                randomX = random[0];
-                D_801BE0DC = random + 2;
-                randomZ = random[1];
-                distance = ((s32)randomX - 0x80) * 0x40;
-                x = (s32)((u32)x + (u32)distance);
-                zArg = (s32)((u32)OBJS[11].pos.z + (u32)(((s32)randomZ - 0x80) * 0x40));
-                func_8002D058(x, y, zArg, 0x50, 0x13);
+                effectRandPtr = rnd + 1;
+                rndX = rnd[0];
+                effectRandPtr = rnd + 2;
+                rndZ = rnd[1];
+                delta = ((s32)rndX - 0x80) * 0x40;
+                fxBaseX = (s32)((u32)fxBaseX + (u32)delta);
+                fxZ = (s32)((u32)sceneActorTable[11].pos.z + (u32)(((s32)rndZ - 0x80) * 0x40));
+                spawnEffect(fxBaseX, fxBaseY, fxZ, 0x50, 0x13);
             }
-            if (D_80001A28 == 0xF0) {
-                func_80028DA0(D_80001A14, 1, 0xA);
+            if (finaleTimer == 0xF0) {
+                setObjectAnim(finaleActor, 1, 0xA);
             }
-            if (D_80001A28 < 0xF1) {
-                p = D_80001A14;
-                p->pos.x = OBJS[11].pos.x;
-                p->pos.y = OBJS[11].pos.y;
-                p->pos.z = OBJS[11].pos.z;
-                p->angle = OBJS[11].angle;
-                p->f40 = OBJS[11].f40;
+            if (finaleTimer < 0xF1) {
+                finaleActorCopy = finaleActor;
+                finaleActorCopy->pos.x = sceneActorTable[11].pos.x;
+                finaleActorCopy->pos.y = sceneActorTable[11].pos.y;
+                finaleActorCopy->pos.z = sceneActorTable[11].pos.z;
+                finaleActorCopy->angle = sceneActorTable[11].angle;
+                finaleActorCopy->f40 = sceneActorTable[11].f40;
             }
-            if (D_80001A28 < 0xC8) {
-                OBJS[11].f38 -= 0x600;
-                D_8009BBE4.f10 -= 0x200;
+            if (finaleTimer < 0xC8) {
+                sceneActorTable[11].f38 -= 0x600;
+                gOrbitCenterX.f10 -= 0x200;
             }
-            D_8009BBE4.x = OBJS[11].pos.x;
-            D_8009BBE4.y = OBJS[11].pos.y - 0x4000;
-            D_8009BBE4.z = OBJS[11].pos.z;
-            func_80020FDC(D_80001A00, D_80001A0C);
-            D_80001A00 = (D_80001A00 + 0xE) & 0xFFF;
-            if (D_80001A28 == 6) {
-                D_8009BBE4.h20 = 4;
-                D_80001A04 = 2;
+            gOrbitCenterX.x = sceneActorTable[11].pos.x;
+            gOrbitCenterX.y = sceneActorTable[11].pos.y - 0x4000;
+            gOrbitCenterX.z = sceneActorTable[11].pos.z;
+            updateOrbitPoint(gFinaleOrbitAngle, finaleOrbitHeight);
+            gFinaleOrbitAngle = (gFinaleOrbitAngle + 0xE) & 0xFFF;
+            if (finaleTimer == 6) {
+                gOrbitCenterX.h20 = 4;
+                finaleMusicRequest = 2;
             }
-            if (D_80001A28 == 0) {
-                OBJS[11].f38 = 0xFFD23940;
-                D_80001A14->f38 = 0xFFD23940;
+            if (finaleTimer == 0) {
+                sceneActorTable[11].f38 = 0xFFD23940;
+                finaleActor->f38 = 0xFFD23940;
             }
         }
     }
-    if (D_801E1A24.fB == 3) {
+    if (currentRowIndex.fB == 3) {
         D_801BE0E9 = 1;
     }
 }
-

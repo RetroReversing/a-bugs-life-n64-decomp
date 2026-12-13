@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8009A630 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F070 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
@@ -411,8 +411,8 @@ extern OSTime osThreadProfileReadTime(OSId);
 extern OSTime osThreadProfileReadTimeTh(OSThread*);
 extern u32 func_80066340(void);
 extern s32 D_80000304;
-extern void *D_80000308;
-extern s32 D_80000300;
+extern void *osRomBase;
+extern s32 osTvType;
 extern s32 D_8000030C;
 extern s32 D_80000310;
 extern s32 D_80000314;
@@ -559,18 +559,18 @@ extern u32 D_800BF1B4;
 extern __OSEventState D_80156B18[];
 extern void func_8005E5D0(void);
 extern s32 func_80061F20(void);
-extern int func_80075060(void);
+extern int osDpIsDmaBusy(void);
 extern void* __printfunc;
 #ident "$Revision: 1.17 $"
-s32 osDpSetNextBuffer(void* bufPtr, u64 size) {
-    register u32 stat;
-    if (func_80075060()) {
+/* Queues a DMA buffer on the RDP: waits for the DMA engine to be idle, then sets the start and end addresses (physical) of the buffer; returns -1 if DMA is busy. */ s32 osDpSetNextBuffer(void* bufPtr, u64 size) {
+    register u32 dpStatus;
+    if (osDpIsDmaBusy()) {
         return -1;
     }
     (*(vu32*)((u32)((0x04100000 + 0x0C))|0xA0000000)=(u32)((1 << 0)));
     while (1) {
-        stat = (*(vu32*)((u32)((0x04100000 + 0x0C))|0xA0000000));
-        if ((stat & (1 << 0)) == 0) {
+        dpStatus = (*(vu32*)((u32)((0x04100000 + 0x0C))|0xA0000000));
+        if ((dpStatus & (1 << 0)) == 0) {
             break;
         }
     }

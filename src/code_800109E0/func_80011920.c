@@ -17,23 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800113D4(void); /* matched callee */
-M2C_UNK func_8001CB24();                            /* extern */
-extern s32 D_8009BBD0;
+void runFrameStep(void); /* matched callee */
+M2C_UNK stepFadeChannels();                            /* extern */
+extern s32 gFadeState;
 
-void func_80011920(void) {
-    s32 var_s0;
+/* Steps the fade channels 16 times, then one step per pass while gFadeState is 1, and finishes with one more step. */ void func_80011920(void) {
+    s32 stepCount;
 
-    var_s0 = 0;
+    stepCount = 0;
     do {
 loop_1:
-        var_s0 += 1;
-        func_8001CB24();
-        func_800113D4();
-        if (var_s0 < 0x10) {
+        stepCount += 1;
+        stepFadeChannels();
+        runFrameStep();
+        if (stepCount < 0x10) {
             goto loop_1;
         }
-    } while (D_8009BBD0 == 1);
-    func_8001CB24();
-    func_800113D4();
+    } while (gFadeState == 1);
+    stepFadeChannels();
+    runFrameStep();
 }

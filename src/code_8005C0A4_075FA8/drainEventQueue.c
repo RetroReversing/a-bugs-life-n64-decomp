@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E8BC in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in drainEventQueue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -16,24 +16,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007B034(s32);                         /* extern */
-extern s32 D_80091958;
-extern s32 D_8009195C;
-extern s32 D_80091960;
-extern s32 D_80091964;
+M2C_UNK handleAudioEvent(s32);                         /* extern */
+extern s32 eventReadIndex;
+extern s32 eventWriteIndex;
+extern s32 eventQueueSize;
+extern s32 eventQueueBase;
 
-/* Handles every queued event between the read and write indices of the ring buffer, wrapping the read index at the queue size. */ void drainEventQueue(void) {
-    s32 nextRead;
+/* Handles every queued audio event between the read and write indices, wrapping the read index at eventQueueSize. */ /* Handles every queued event between the read and write indices of the ring buffer, wrapping the read index at the queue size. */ void drainEventQueue(void) {
+    s32 nextReadIndex;
 
-    if (D_80091958 != D_8009195C) {
+    if (eventReadIndex != eventWriteIndex) {
         do {
-            func_8007B034(D_80091964 + (D_80091958 * 8));
-            nextRead = D_80091958 + 1;
-            D_80091958 = nextRead;
-            if (nextRead == D_80091960) {
-                D_80091958 = 0;
+            handleAudioEvent(eventQueueBase + (eventReadIndex * 8));
+            nextReadIndex = eventReadIndex + 1;
+            eventReadIndex = nextReadIndex;
+            if (nextReadIndex == eventQueueSize) {
+                eventReadIndex = 0;
             }
-        } while (D_80091958 != D_8009195C);
+        } while (eventReadIndex != eventWriteIndex);
     }
 }
 

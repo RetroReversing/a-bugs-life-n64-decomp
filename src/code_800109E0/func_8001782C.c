@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80017740(u8, u8);                      /* extern */
-extern u8 D_801DCBDE;
-extern u8 D_801DCBDF;
+M2C_UNK setScaledVolumes(u8, u8);                      /* extern */
+extern u8 musicVolLeft;
+extern u8 musicVolRight;
 
-void func_8001782C(void) {
-    func_80017740(D_801DCBDE, D_801DCBDF);
+/* Recomputes the scaled left and right music volumes from the current settings. */ void func_8001782C(void) {
+    setScaledVolumes(musicVolLeft, musicVolRight);
 }
 

@@ -11,28 +11,28 @@ typedef struct { s16 tag, count, x, w, z, d; } Group_C;
 typedef struct { u8 pad0[8]; s16 y, z; u8 padC[0xC]; s16 x, w; s8 yHi, h, zHi, d; } Tri_C;
 typedef struct { u16 count; u16 pad; Vec3_C v[1]; } Block_C;
 
-s32 func_80008FF4(s32);
-void *func_8000C570(s32);
-s32 func_80032360();
-s32 func_80032BCC();
-s32 func_8003342C();
+s32 intSqrt(s32);
+void *getScratchVecSlot(s32);
+s32 sweepMoveAgainstGround();
+s32 moveWithGroundCollision();
+s32 collideWithSceneFace();
 extern s32 D_80099320;
 extern Slot_C D_800994D0[];
 extern s16 D_800996B4;
-extern Vec3_C D_8009B820[];
-extern s32 D_801BE0F4;
-extern u16 D_801BE5F0[];
-extern s32 D_801C33EC;
-extern Tri_C *D_801D1B18[];
+extern Vec3_C wallPoints[];
+extern s32 gGroundTriCount;
+extern u16 gGroundTriObj[];
+extern s32 wallPointCount;
+extern Tri_C *groundTris[];
 extern Block_C *D_801DDC1C;
-extern s32 D_801DDE38;
+extern s32 groundZoneCount;
 extern s32 D_801DDE84;
-extern u16 D_801E0640[];
+extern u16 groundZoneIndices[];
 extern Vec3_C D_801E19A8;
-extern Obj_C D_801E1F08[];
-extern Cell_C D_801EB9B0[];
+extern Obj_C sceneObjects[];
+extern Cell_C groundZones[];
 
-void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
+/* Moves one object by its velocity against nearby ground triangles and wall segments. It slides along surfaces it hits and tracks how long it has been stuck. */ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
     SVec_C dir;
     Vec4_C newPos;
     s32 radiusOrEnd;
@@ -48,10 +48,10 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
     Block_C *block;
 
     pos->y -= 0xC80;
-    D_801C33EC = 0;
-    D_801BE0F4 = 0;
+    wallPointCount = 0;
+    gGroundTriCount = 0;
     D_800996B4 = 0;
-    radiusOrEnd = func_80008FF4(vel->x * vel->x + vel->y * vel->y + vel->z * vel->z);
+    radiusOrEnd = intSqrt(vel->x * vel->x + vel->y * vel->y + vel->z * vel->z);
     radiusOrEnd += 0x1880;
 
     if (flags->ground == 1) {
@@ -76,21 +76,21 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
     maxType = 0x64;
     if (!id) maxType = 0x400;
 
-    list = func_8000C570(0);
+    list = getScratchVecSlot(0);
     n = 0;
-    for (i = 0; i < D_801DDE38; i++) {
-        if ((u32) (x - D_801EB9B0[i].x) < D_801EB9B0[i].w + size &&
-            (u32) (z - D_801EB9B0[i].z) < D_801EB9B0[i].d + size) {
-            u16 *src = &D_801E0640[D_801EB9B0[i].start];
-            for (j = 0; j < D_801EB9B0[i].count; j++) {
+    for (i = 0; i < groundZoneCount; i++) {
+        if ((u32) (x - groundZones[i].x) < groundZones[i].w + size &&
+            (u32) (z - groundZones[i].z) < groundZones[i].d + size) {
+            u16 *src = &groundZoneIndices[groundZones[i].start];
+            for (j = 0; j < groundZones[i].count; j++) {
                 *list++ = *src++;
             }
-            n += D_801EB9B0[i].count;
+            n += groundZones[i].count;
         }
     }
     if (id == 0) {
         Obj_C *p;
-        for (i = D_801DDE84, p = &D_801E1F08[i]; i < D_80099320; i++, p++) {
+        for (i = D_801DDE84, p = &sceneObjects[i]; i < D_80099320; i++, p++) {
             if (p->type != 0) {
                 *list++ = i;
                 n++;
@@ -98,9 +98,9 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
         }
     }
 
-    list = func_8000C570(0);
+    list = getScratchVecSlot(0);
     for (i = 0; i < n; i++) {
-        Obj_C *obj = &D_801E1F08[list[i]];
+        Obj_C *obj = &sceneObjects[list[i]];
         if ((u32) (x - obj->localOrMinX) < obj->w + size && (u32) (z - obj->localOrMinZ) < obj->d + size &&
             obj->type != 0 && obj->type < maxType) {
             s32 ly;
@@ -118,8 +118,8 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
                         if ((u32) (localOrMinX - tri->x) < tri->w + half &&
                             (u32) (localOrMinZ - ((tri->zHi << 6) + tri->z)) < (tri->d << 6) + half &&
                             (u32) (ly - ((tri->yHi << 6) + tri->y)) < (tri->h << 6) + half) {
-                            D_801D1B18[D_801BE0F4] = tri;
-                            D_801BE5F0[D_801BE0F4++] = list[i];
+                            groundTris[gGroundTriCount] = tri;
+                            gGroundTriObj[gGroundTriCount++] = list[i];
                         }
                     }
                     group = (Group_C *) tri;
@@ -153,11 +153,11 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
                      (block->v[j + 1].x >= localOrMinX && block->v[j].x <= x)) &&
                     ((block->v[j].z >= localOrMinZ && block->v[j + 1].z <= z) ||
                      (block->v[j + 1].z >= localOrMinZ && block->v[j].z <= z))) {
-                    if (D_801C33EC < 0x20) {
-                        D_8009B820[D_801C33EC] = block->v[j];
-                        D_801C33EC++;
-                        D_8009B820[D_801C33EC] = block->v[j + 1];
-                        D_801C33EC++;
+                    if (wallPointCount < 0x20) {
+                        wallPoints[wallPointCount] = block->v[j];
+                        wallPointCount++;
+                        wallPoints[wallPointCount] = block->v[j + 1];
+                        wallPointCount++;
                     }
                 }
             }
@@ -167,7 +167,7 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
 
     flags->hit = 0;
     D_800994D0[id].fE = 0;
-    if (D_801BE0F4 > 0 || D_801C33EC > 0) {
+    if (gGroundTriCount > 0 || wallPointCount > 0) {
         newPos = *pos;
         iter = 0;
         dir.x = vel->x;
@@ -175,10 +175,10 @@ void func_800336AC(Vec4_C *pos, Vec3_C *vel, Flags_C *flags, s32 id) {
         dir.z = vel->z;
         do {
             if (flags->ground == 1) {
-                i = func_8003342C(&dir, &newPos, vel, &D_800994D0[id]);
-                j = func_80032360(&dir, &newPos, vel, &D_800994D0[id]);
+                i = collideWithSceneFace(&dir, &newPos, vel, &D_800994D0[id]);
+                j = sweepMoveAgainstGround(&dir, &newPos, vel, &D_800994D0[id]);
             } else {
-                j = func_80032BCC(&dir, &newPos, vel, &D_800994D0[id]);
+                j = moveWithGroundCollision(&dir, &newPos, vel, &D_800994D0[id]);
                 i = 0;
             }
             if (j == 2) {

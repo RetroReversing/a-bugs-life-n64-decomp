@@ -18,68 +18,68 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800145B8(void); /* matched callee */
-void func_80014650(void); /* matched callee */
-s32 func_80014A6C(void); /* matched callee */
+void pollPakQuery(void); /* matched callee */
+void startPakReadData(void); /* matched callee */
+s32 deleteSaveFileFromPak(void); /* matched callee */
 s32 osPfsFreeBlocks(void *, s32 *); /* matched callee */
 s32 osPfsAllocateFile(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK *, M2C_UNK *, s32, s32 *); /* extern */
 s32 osPfsReadWriteFile(M2C_UNK *, s32, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_800846B8;
-extern M2C_UNK D_800846C8;
-extern s32 D_800846D0;
-extern M2C_UNK D_8008F2C8;
-extern s32 D_801BE130;
-extern s32 D_801BEB4C;
-extern s32 D_801C1BB8;
+extern M2C_UNK saveFileName;
+extern M2C_UNK saveFileExt;
+extern s32 lastPakFreeBlocksStatus;
+extern M2C_UNK pakFileSystem;
+extern s32 sharedWorkBuffer;
+extern s32 totalPlayTime;
+extern s32 pakChanged;
 
-s32 func_80014BE0(void) {
-    s32 sp20;
-    s32 sp24;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 var_v0;
+/* Saves the game to a Controller Pak: checks free blocks (needs at least 12), allocates the save file, writes sharedWorkBuffer to it. Returns 1 on success, 6 if there is not enough space, -1 on error. */ s32 func_80014BE0(void) {
+    s32 freeBytes;
+    s32 fileNo;
+    s32 status;
+    s32 freeBlocks;
+    s32 allocStatus;
+    s32 writeStatus;
+    s32 roundedBytes;
 
-    func_800145B8();
-    temp_v0 = osPfsFreeBlocks(&D_8008F2C8, &sp20);
-    D_800846D0 = temp_v0;
-    if (temp_v0 == 2) {
-        D_801C1BB8 = 1;
+    pollPakQuery();
+    status = osPfsFreeBlocks(&pakFileSystem, &freeBytes);
+    lastPakFreeBlocksStatus = status;
+    if (status == 2) {
+        pakChanged = 1;
     }
-    if (temp_v0 == 0) {
-        var_v0 = sp20 + 0xFF;
-        if (var_v0 < 0) {
-            var_v0 = sp20 + 0x1FE;
+    if (status == 0) {
+        roundedBytes = freeBytes + 0xFF;
+        if (roundedBytes < 0) {
+            roundedBytes = freeBytes + 0x1FE;
         }
-        temp_v0_2 = var_v0 >> 8;
-        sp20 = temp_v0_2;
-        D_801BEB4C = temp_v0_2;
-        if (temp_v0_2 >= 0xC) {
-            temp_v0_3 = osPfsAllocateFile(&D_8008F2C8, 0x3532, 0x4E425945, &D_800846B8, &D_800846C8, 0xC00, &sp24);
-            D_800846D0 = temp_v0_3;
-            if (temp_v0_3 == 2) {
-                D_801C1BB8 = 1;
+        freeBlocks = roundedBytes >> 8;
+        freeBytes = freeBlocks;
+        totalPlayTime = freeBlocks;
+        if (freeBlocks >= 0xC) {
+            allocStatus = osPfsAllocateFile(&pakFileSystem, 0x3532, 0x4E425945, &saveFileName, &saveFileExt, 0xC00, &fileNo);
+            lastPakFreeBlocksStatus = allocStatus;
+            if (allocStatus == 2) {
+                pakChanged = 1;
             }
-            if (temp_v0_3 == 0) {
-                temp_v0_4 = osPfsReadWriteFile(&D_8008F2C8, sp24, 1, 0, 0xC00, D_801BE130);
-                D_800846D0 = temp_v0_4;
-                if (temp_v0_4 == 2) {
-                    D_801C1BB8 = 1;
+            if (allocStatus == 0) {
+                writeStatus = osPfsReadWriteFile(&pakFileSystem, fileNo, 1, 0, 0xC00, sharedWorkBuffer);
+                lastPakFreeBlocksStatus = writeStatus;
+                if (writeStatus == 2) {
+                    pakChanged = 1;
                 }
-                if (temp_v0_4 == 0) {
-                    func_80014650();
+                if (writeStatus == 0) {
+                    startPakReadData();
                     return 1;
                 }
-                func_80014A6C();
+                deleteSaveFileFromPak();
                 return -1;
             }
             goto block_15;
         }
-        func_80014650();
+        startPakReadData();
         return 6;
     }
 block_15:
-    func_80014650();
+    startPakReadData();
     return -1;
 }

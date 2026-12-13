@@ -1,44 +1,44 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-extern void func_8005DA54(s32, s32, s32);
-extern s32 *D_800844E0[];
+extern void romDmaRead(s32, s32, s32);
+extern s32 *bootAssetTable[];
 
-void func_800122E8(void) {
+/* Walks bootAssetTable: each entry stores its load address in a slot and DMAs its ROM range to that address, with -2 setting a new base address and -1 ending the table. */ void func_800122E8(void) {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
     u8 dead_count_2 = 0;
     u8 dead_count_3 = 0;
     u8 dead_count_4 = 0;
-    s32 **p = D_800844E0;
-    s32 addr = 0x802F2800;
-    s32 *v;
+    s32 **entry = bootAssetTable;
+    s32 loadAddr = 0x802F2800;
+    s32 *slotPtr;
     s32 a1, sz;
     do {
-        v = *p;
-        if (v != (s32 *)-2) {
-            if (v != (s32 *)-1) {
-                p++;
-                *v = addr;
-                a1 = (s32)*p++;
-                sz = (s32)*p++;
+        slotPtr = *entry;
+        if (slotPtr != (s32 *)-2) {
+            if (slotPtr != (s32 *)-1) {
+                entry++;
+                *slotPtr = loadAddr;
+                a1 = (s32)*entry++;
+                sz = (s32)*entry++;
                 if (a1 != 0) {
-                    func_8005DA54(addr, a1, sz);
+                    romDmaRead(loadAddr, a1, sz);
                 } else {
                     dead_count_0++;
                 }
-                addr += sz;
-                v = *p;
+                loadAddr += sz;
+                slotPtr = *entry;
             }
         } else {
-            p++;
-            addr = (s32)*p;
-            p++;
-            v = *p;
+            entry++;
+            loadAddr = (s32)*entry;
+            entry++;
+            slotPtr = *entry;
         }
         dead_count_1++;
         dead_count_2++;
         dead_count_3++;
         dead_count_4++;
-    } while (v != (s32 *)-1);
+    } while (slotPtr != (s32 *)-1);
 }
 

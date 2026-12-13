@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80077D10 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CC80 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -26,7 +26,7 @@
 /* identical to func_800A3180 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E6950 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80075060(void) {
+/* Returns nonzero while the RDP DMA engine is busy (DP_STATUS bit 0x100). */ s32 func_80075060(void) {
   s32 temp;
     temp = *(volatile s32 *)0xA410000C & 0x100;
     return temp != 0;

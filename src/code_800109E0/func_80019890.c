@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006156C(s32);                         /* extern */
-extern s32 D_801DDC50;
+M2C_UNK requestDialogueMessage(s32);                         /* extern */
+extern s32 gDialogueState;
 
-void func_80019890(s32 arg0, void *arg1) {
-    if (((arg1 == NULL) || (M2C_FIELD(arg1, u16 *, 0x5C) & 0x4000)) && (((D_801DDC50 == 0) | (arg0 >= 0x74)) != 0)) {
-        func_8006156C(arg0 - 0x10);
+/* Requests dialogue message (id - 0x10) when there is no actor or the actor lacks flag 0x4000, and either no dialogue is active or the id is at least 0x74. */ void func_80019890(s32 dialogueId, void *actor) {
+    if (((actor == NULL) || (M2C_FIELD(actor, u16 *, 0x5C) & 0x4000)) && (((gDialogueState == 0) | (dialogueId >= 0x74)) != 0)) {
+        requestDialogueMessage(dialogueId - 0x10);
     }
 }
 

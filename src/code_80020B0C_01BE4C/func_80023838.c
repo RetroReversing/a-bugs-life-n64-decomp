@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,37 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80009064();
-s32 func_80023904();
+s32 noopTickHook();
+s32 runMenuWithLevelLoad();
 extern u8 D_80085F03[];
 extern s32 D_80099154;
-extern char D_801D1A60[];
+extern char slotValues[];
 extern struct { u8 value; } D_801D1A70;
 extern s32 D_801D2158;
-extern s16 D_801DDE8C;
+extern s16 currentSlotIndex;
 
-void func_80023838(void) {
-    s32 var_a0;
-    s32 var_v1;
-    u8 temp_a0;
-    u8 temp_v0;
+/* Runs once a slot is set to 7: sums the 16 slotValues and, if the total is 0x70, sets bit 1 of D_801D1A70 and plays sound 0x29 (inferred, not fully confirmed). */ void func_80023838(void) {
+    s32 sum;
+    s32 i;
+    u8 curSlot;
+    u8 slotVal;
 
-    func_80023904(4, 0x80);
-    temp_a0 = *(D_801D1A60 + D_801DDE8C);
-    if ((temp_a0 == 7) && (D_80099154 != temp_a0)) {
-        if (D_801DDE8C != 0) {
-            func_80009064(*(D_80085F03 + D_801DDE8C), -1);
+    runMenuWithLevelLoad(4, 0x80);
+    curSlot = *(slotValues + currentSlotIndex);
+    if ((curSlot == 7) && (D_80099154 != curSlot)) {
+        if (currentSlotIndex != 0) {
+            noopTickHook(*(D_80085F03 + currentSlotIndex), -1);
         }
-        var_a0 = 0;
-        var_v1 = 0;
+        sum = 0;
+        i = 0;
         do {
-            temp_v0 = *(D_801D1A60 + var_v1);
-            var_a0 += temp_v0;
-            var_v1 += 1;
-        } while (var_v1 < 0x10);
-        if (var_a0 == 0x70) {
+            slotVal = *(slotValues + i);
+            sum += slotVal;
+            i += 1;
+        } while (i < 0x10);
+        if (sum == 0x70) {
             D_801D1A70.value |= 2;
-            func_80009064(0x29U, -1);
+            noopTickHook(0x29U, -1);
         }
         D_801D2158 = 1;
     }

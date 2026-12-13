@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006156C(s32);                         /* extern */
-extern s32 D_801DDC50;
+M2C_UNK requestDialogueMessage(s32);                         /* extern */
+extern s32 gDialogueState;
 
-void func_8001983C(s32 arg0, void *arg1) {
-    if (((arg1 == NULL) || (M2C_FIELD(arg1, u16 *, 0x5C) & 0x4000)) && (((D_801DDC50 == 0) | (arg0 >= 0x74)) != 0)) {
-        func_8006156C(arg0 - 0x10);
+/* Requests the dialogue line msgId (stored with a 0x10 offset) when obj is absent or has flag 0x4000 set, and dialogue isn't locked or msgId is at least 0x74. */ void func_8001983C(s32 msgId, void *obj) {
+    if (((obj == NULL) || (M2C_FIELD(obj, u16 *, 0x5C) & 0x4000)) && (((gDialogueState == 0) | (msgId >= 0x74)) != 0)) {
+        requestDialogueMessage(msgId - 0x10);
     }
 }
 

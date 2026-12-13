@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80011920();                            /* extern */
-M2C_UNK func_8001CAEC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK runFadeSteps();                            /* extern */
+M2C_UNK setScreenFadeTarget(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80062D00(void) {
-    func_8001CAEC(0x80, 0x80, 0x80, 8);
-    func_80011920();
+/* Starts a fade of the screen toward mid grey (0x80 in each channel, 8 steps) and runs the first step. */ void func_80062D00(void) {
+    setScreenFadeTarget(0x80, 0x80, 0x80, 8);
+    runFadeSteps();
 }
 

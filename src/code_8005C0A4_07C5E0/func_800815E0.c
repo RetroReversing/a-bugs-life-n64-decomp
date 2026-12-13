@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8006BF00 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005AD90 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -11,7 +11,7 @@
 /* identical to func_80077360 in PPG CHEMICAL X (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000DDD0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004D290 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800078E0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
+/* identical to writeCop0Status in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009E2D0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A310 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071DC0 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
@@ -27,7 +27,7 @@
 /* identical to func_8002B880 in WRESTLEMANIA 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036D30 in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800815E0(void) {
+/* Reads the audio interface length register (AI_LEN) and returns the DMA bytes still pending. */ s32 func_800815E0(void) {
     return *(volatile s32 *)0xA4500004;
 }
 

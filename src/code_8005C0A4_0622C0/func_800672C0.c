@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80008FF4(s32, s32, s32);               /* extern */
+M2C_UNK intSqrt(s32, s32, s32);               /* extern */
 
-void func_800672C0(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_lo_2;
+/* Calls intSqrt on the summed squares of (x, y, z); C returns nothing, so the length is left in v0 for the caller. */ /* Returns the length of the vector (x, y, z) via intSqrt of the summed squares; the extra squared arguments are needed to match. */ void func_800672C0(s32 x, s32 y, s32 z) {
+    s32 zSq;
 
-    temp_lo_2 = arg2 * arg2;
-    func_80008FF4((arg0 * arg0) + (arg1 * arg1) + temp_lo_2, (arg1 * arg1), temp_lo_2);
+    zSq = z * z;
+    intSqrt((x * x) + (y * y) + zSq, (y * y), zSq);
 }
 

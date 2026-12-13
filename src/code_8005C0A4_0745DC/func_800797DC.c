@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_800672E8 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053274 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -40,9 +40,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800797DC(void *arg0, const u8 *arg1) {
-    M2C_FIELD(arg0, s16 *, 0xB2) = 0;
-    M2C_FIELD(arg0, s16 *, 0xB4) = (s16) *arg1;
-    return arg1 + 1;
+/* Clears the object's field at 0xB2, stores the next stream byte at 0xB4 and returns the stream position after it. */ void *func_800797DC(void *obj, const u8 *stream) {
+    M2C_FIELD(obj, s16 *, 0xB2) = 0;
+    M2C_FIELD(obj, s16 *, 0xB4) = (s16) *stream;
+    return stream + 1;
 }
 

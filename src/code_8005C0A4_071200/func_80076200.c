@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80034E70 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContGetInitData in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -20,31 +20,31 @@ typedef struct {
 } __OSContRequesFormat;
 
 extern u32 D_801D3E30[16];
-extern u8 D_801DDE34;
+extern u8 osMaxControllers;
 
-void func_80076200(u8 *pattern, OSContStatus *data) {
-    u8 *pifEntry;
-    __OSContRequesFormat resp;
-    int i;
-    u8 bits = 0;
+/* Reads each controller channel's init/query response from PIF RAM, fills contStatus with type and status for every channel that answered, and stores a bitmask of connected channels in connectedMask. */ void func_80076200(u8 *connectedMask, OSContStatus *contStatus) {
+    u8 *pifChannel;
+    __OSContRequesFormat response;
+    int chan;
+    u8 connectedBits = 0;
 
     /* Reads each channel's init/query response from the PIF RAM. Fills data[i]
        with type and status for every channel that answered, and stores a bitmask
        of the connected channels in *pattern. */
-    pifEntry = (u8*)&D_801D3E30;
+    pifChannel = (u8*)&D_801D3E30;
 
-    for (i = 0; i < D_801DDE34; i++, pifEntry += sizeof(resp), data++) {
-        resp = *((__OSContRequesFormat*)pifEntry);
-        data->errno = (resp.rxsize & 0xC0) >> 4;
+    for (chan = 0; chan < osMaxControllers; chan++, pifChannel += sizeof(response), contStatus++) {
+        response = *((__OSContRequesFormat*)pifChannel);
+        contStatus->errno = (response.rxsize & 0xC0) >> 4;
 
-        if (data->errno != 0) {
+        if (contStatus->errno != 0) {
             continue;
         }
 
-        data->type = ((resp.typel << 8) | resp.typeh);
-        data->status = resp.status;
-        bits |= (1 << i);
+        contStatus->type = ((response.typel << 8) | response.typeh);
+        contStatus->status = response.status;
+        connectedBits |= (1 << chan);
     }
-    *pattern = bits;
+    *connectedMask = connectedBits;
 }
 

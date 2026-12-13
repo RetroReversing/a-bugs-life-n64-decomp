@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80048678 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _allocatePVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _allocatePVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocatePVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to allocatePVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 alLink();
 s32 alUnlink();
 
@@ -11,7 +11,7 @@ s32 alUnlink();
  * If both are empty, scans the active list for an idle voice (+0xD8 == 0) whose wave priority
  * (+0x16 of its wave at +8) is no greater than `prio` and returns the one with the lowest
  * priority. Returns 1 when a voice was picked from the active list, 0 otherwise. */
-s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
+/* Picks a free voice from the pool, or steals the lowest-priority idle active voice; returns 1 if it came from the active list. */ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 maxPrio)
 {
     s32 found = 0;
     void *voice;
@@ -27,10 +27,10 @@ s32 _allocatePVoice(u8 *pool, void **voiceOut, s16 prio)
     } else {
         voice = *(void **)(pool + 0xC);
         while (voice != NULL) {
-            if (prio >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
+            if (maxPrio >= *(s16 *)(*(u8 **)((u8 *)voice + 8) + 0x16) && *(s32 *)((u8 *)voice + 0xD8) == 0) {
                 *voiceOut = voice;
                 found = 1;
-                prio = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
+                maxPrio = *(u16 *)(*(u8 **)((u8 *)voice + 8) + 0x16);
             }
             voice = *(void **)voice;
         }

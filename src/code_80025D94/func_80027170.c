@@ -32,138 +32,138 @@ typedef struct {
     u8 pad[7];
 } Slot;
 
-void func_800123C4(void);
-void func_80008FC8(void *, s32, s32);
-void func_800269F4(Obj *);
-s32 func_800345DC(s32 *, s32);
-void func_80026C10(void);
-void func_80026DA4(void);
-void func_80026E14(void);
-void func_80026E64(void);
-void func_80026E8C(void);
-void func_80026EB4(void);
-void func_80026EE8(void);
-void func_80026F6C(void);
-void func_80026F94(void);
-void func_80027014(void);
+void loadCreatFile(void);
+void fillBytes(void *, s32, s32);
+void initActiveObject(Obj *);
+s32 findGroundHeightWithEffect(s32 *, s32);
+void updateActorLean(void);
+void playObjectStateSound(void);
+void updateSoundCueObject(void);
+void playLevelObjectSound(void);
+void updateSoundPosObject(void);
+void playSoundIfCountBelowTwo(void);
+void updateSoundEventObject(void);
+void playLevelObjectSoundAlt(void);
+void turnObjectTowardPlayer(void);
+void updateEffectEmitter(void);
 
 extern u8 D_80087007[];
 extern s32 D_80092358;
-extern s32 D_8009B6F0;
+extern s32 activeObjects;
 extern Spawn D_801C1BE0[];
 extern s32 D_801D87D4;
-extern Obj D_801DDE90[];
-extern Slot D_801EA380[];
+extern Obj activeObjectPool[];
+extern Slot effectSlots[];
 
+/* Clears the object list and builds live objects from the level spawn table: sets each object's update callback and state, and per-type slot info. */
 void func_80027170(void) {
     s32 i;
-    s32 count;
-    Spawn *spawn;
-    Obj *obj;
+    s32 nextSpawnIndex;
+    Spawn *spawnDef;
+    Obj *objSlot;
 
-    func_800123C4();
-    func_80008FC8(D_801DDE90, 0, 0x2100);
-    func_80008FC8(D_801EA380, 0, 0x200);
-    spawn = D_801C1BE0;
-    obj = D_801DDE90;
+    loadCreatFile();
+    fillBytes(activeObjectPool, 0, 0x2100);
+    fillBytes(effectSlots, 0, 0x200);
+    spawnDef = D_801C1BE0;
+    objSlot = activeObjectPool;
     do {
-        count = 1;
+        nextSpawnIndex = 1;
     } while (0);
-    for (i = 0, D_8009B6F0 = 0; i < 0x40; i++) {
-        if (spawn->type != 0) {
-            if (D_80087007[spawn->type]) {
-                D_801EA380[spawn->type].unk0 = i + 1;
+    for (i = 0, activeObjects = 0; i < 0x40; i++) {
+        if (spawnDef->type != 0) {
+            if (D_80087007[spawnDef->type]) {
+                effectSlots[spawnDef->type].unk0 = i + 1;
             } else {
-                D_801EA380[spawn->type].unk0 = 0x7F;
+                effectSlots[spawnDef->type].unk0 = 0x7F;
             }
-            obj->spawn = spawn;
-            switch (spawn->type) {
+            objSlot->spawn = spawnDef;
+            switch (spawnDef->type) {
             case 6:
-                spawn->state = 8;
-                obj->update = func_80026EB4;
+                spawnDef->state = 8;
+                objSlot->update = playSoundIfCountBelowTwo;
                 break;
             case 10:
-                spawn->state = 2;
-                obj->update = func_80026EE8;
+                spawnDef->state = 2;
+                objSlot->update = updateSoundEventObject;
                 break;
             case 12:
-                spawn->state = 1;
+                spawnDef->state = 1;
                 break;
             case 13:
-                spawn->state = 4;
-                obj->update = func_80026EB4;
+                spawnDef->state = 4;
+                objSlot->update = playSoundIfCountBelowTwo;
                 break;
             case 15:
-                spawn->state = 6;
-                obj->update = func_80026DA4;
+                spawnDef->state = 6;
+                objSlot->update = playObjectStateSound;
                 break;
             case 17:
-                spawn->state = 4;
-                obj->update = func_80027014;
+                spawnDef->state = 4;
+                objSlot->update = updateEffectEmitter;
                 break;
             case 18:
-                spawn->state = 3;
+                spawnDef->state = 3;
                 break;
             case 19:
-                spawn->state = 6;
+                spawnDef->state = 6;
                 break;
             case 29:
-                obj->update = func_80026E14;
+                objSlot->update = updateSoundCueObject;
                 break;
             case 31:
-                obj->update = func_80026E8C;
+                objSlot->update = updateSoundPosObject;
                 break;
             case 34:
-                spawn->state = 2;
-                obj->update = func_80026F6C;
+                spawnDef->state = 2;
+                objSlot->update = playLevelObjectSoundAlt;
                 break;
             case 16:
-                obj->update = func_80026E64;
+                objSlot->update = playLevelObjectSound;
                 break;
             case 22:
-                obj->update = func_80026E64;
+                objSlot->update = playLevelObjectSound;
                 break;
             case 36:
-                obj->update = func_80026E64;
+                objSlot->update = playLevelObjectSound;
                 break;
             case 9:
-                spawn->state = 2;
-                obj->update = func_80026C10;
+                spawnDef->state = 2;
+                objSlot->update = updateActorLean;
                 break;
             case 37:
-                spawn->state = 2;
-                obj->update = func_80026C10;
+                spawnDef->state = 2;
+                objSlot->update = updateActorLean;
                 break;
             case 39:
-                spawn->state = 8;
-                obj->update = func_80026F94;
+                spawnDef->state = 8;
+                objSlot->update = turnObjectTowardPlayer;
                 break;
             case 40:
-                spawn->state = 8;
+                spawnDef->state = 8;
                 break;
             case 41:
-                spawn->state = 8;
+                spawnDef->state = 8;
                 break;
             }
-            if (spawn->flags & 0x20) {
-                spawn->x <<= 5;
-                spawn->y <<= 5;
-                spawn->z <<= 5;
-                spawn->index = count++;
+            if (spawnDef->flags & 0x20) {
+                spawnDef->x <<= 5;
+                spawnDef->y <<= 5;
+                spawnDef->z <<= 5;
+                spawnDef->index = nextSpawnIndex++;
             }
-            func_800269F4(obj);
-            if (spawn->flags & 0x20) {
-                s32 h = func_800345DC(obj->pos, 0) + 0x3200;
-                obj->y = h;
-                obj->y38 = h;
-                obj->y2C = obj->y;
-                obj->spawn->y = obj->y;
+            initActiveObject(objSlot);
+            if (spawnDef->flags & 0x20) {
+                s32 h = findGroundHeightWithEffect(objSlot->pos, 0) + 0x3200;
+                objSlot->y = h;
+                objSlot->y38 = h;
+                objSlot->y2C = objSlot->y;
+                objSlot->spawn->y = objSlot->y;
             }
         }
-        obj++;
-        spawn++;
+        objSlot++;
+        spawnDef++;
     }
     D_80092358 = 0;
     D_801D87D4 = 0;
 }
-

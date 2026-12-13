@@ -14,26 +14,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80083A10;
-extern s32 D_80091938;
+extern f32 noiseStateScale;
+extern s32 noiseState;
 
-s32 scaleByNoiseState(s32 arg0) {
-    s32 temp_a1;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
+/* Advances noiseState by eight shift-register steps and returns scale times the state normalised to about [-0.5, 0.5). */ s32 scaleByNoiseState(s32 scale) {
+    s32 shifted;
+    s32 tapBits;
+    s32 feedback;
+    s32 step;
 
-    var_a2 = 0;
+    step = 0;
     do {
-        temp_a1 = D_80091938 * 2;
-        temp_v0 = D_80091938 & 0x48000000;
-        temp_v1 = (temp_v0 == 0x48000000) | (temp_v0 == 0x08000000);
-        D_80091938 = temp_a1;
-        var_a2 += 1;
-        if (temp_v1 != 0) {
-            D_80091938 = temp_a1 | 1;
+        shifted = noiseState * 2;
+        tapBits = noiseState & 0x48000000;
+        feedback = (tapBits == 0x48000000) | (tapBits == 0x08000000);
+        noiseState = shifted;
+        step += 1;
+        if (feedback != 0) {
+            noiseState = shifted | 1;
         }
-    } while (var_a2 < 8);
-    return (s32) ((f32) arg0 * (((f32) D_80091938 / D_80083A10) / D_80083A10));
+    } while (step < 8);
+    return (s32) ((f32) scale * (((f32) noiseState / noiseStateScale) / noiseStateScale));
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to _frexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046F98 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -4177,12 +4177,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -7520,11 +7520,11 @@ extern	f64	__pow(f64, f64);
  
 
 
-static  Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
+static  Acmd *envMixerPullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
                             s32 sampleOffset, Acmd *p) ;
-static  s16 _getRate(f64 vol, f64 tgt, s32 count, u16* ratel);
+static  s16 getRampRate(f64 vol, f64 tgt, s32 count, u16* ratel);
 
-static  f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+static  f32 applyVolumeDecay(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
  
 
@@ -7534,7 +7534,7 @@ Acmd *alEnvmixerPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset,
 s32 alEnvmixerParam(void *filter, s32 paramID, void *param);
 
 
-static Acmd* _pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
+static Acmd* envMixerPullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount,
                     s32 sampleOffset, Acmd *p);
 
 
@@ -7554,9 +7554,9 @@ _ldexpf(f64 in, s32 ex);
 
 
 static
-s16 _getRate(f64 vol, f64 tgt, s32 count, u16* ratel);
+s16 getRampRate(f64 vol, f64 tgt, s32 count, u16* ratel);
 static
-f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
+f32 applyVolumeDecay(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
@@ -7564,19 +7564,19 @@ f32 _getVol(f32 ivol, s32 samples, s16 ratem, u16 ratel);
 
 
 
-f64
-_frexpf(f64 value, s32 *eptr)
+/* Splits value into a mantissa in [0.5, 1) and a power of two stored in *exponent, as libm frexp does. */ f64
+_frexpf(f64 value, s32 *exponent)
 {
-    f64 absvalue;
+    f64 magnitude;
 
-    *eptr = 0;
+    *exponent = 0;
     if (value == 0.0)  
         return (value);
-    absvalue = (value > 0.0) ? value : -value;
-    for ( ; absvalue >= 1.0; absvalue *= 0.5)
-        ++*eptr;
-    for ( ; absvalue < 0.5; absvalue += absvalue)
-        --*eptr;
-    return (value > 0.0 ? absvalue : -absvalue);
+    magnitude = (value > 0.0) ? value : -value;
+    for ( ; magnitude >= 1.0; magnitude *= 0.5)
+        ++*exponent;
+    for ( ; magnitude < 0.5; magnitude += magnitude)
+        --*exponent;
+    return (value > 0.0 ? magnitude : -magnitude);
 }
 

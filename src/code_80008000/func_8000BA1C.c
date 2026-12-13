@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -20,20 +20,20 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
+extern Gfx *gfxDlCursor;
 
-void func_8000BA1C(void) {
+/* Appends display-list commands that set the RDP to a combine mode with a black primary colour, followed by a pipe sync. */ void func_8000BA1C(void) {
     void *temp_v0;
 
-    gRawWords(D_801BE558++, 0xBA001402, 0x100000);
-    gRawWords(D_801BE558++, 0xB6000000, 0x10000);
-    gRawWords(D_801BE558++, 0xB900031D, 0x0C193078);
-    gDPSetCombine(D_801BE558++, 0x127fff, -0xDC8);
-    gRawWords(D_801BE558++, 0xBC000404, 2);
-    gRawWords(D_801BE558++, 0xBC000C04, 2);
-    gRawWords(D_801BE558++, 0xBC001404, 0xFFFE);
-    gRawWords(D_801BE558++, 0xBC001C04, 0xFFFE);
-    gDPSetPrimColor(D_801BE558++, 0, 0, 0, 0, 0, 0);
-    gDPPipeSync(D_801BE558++);
+    gRawWords(gfxDlCursor++, 0xBA001402, 0x100000);
+    gRawWords(gfxDlCursor++, 0xB6000000, 0x10000);
+    gRawWords(gfxDlCursor++, 0xB900031D, 0x0C193078);
+    gDPSetCombine(gfxDlCursor++, 0x127fff, -0xDC8);
+    gRawWords(gfxDlCursor++, 0xBC000404, 2);
+    gRawWords(gfxDlCursor++, 0xBC000C04, 2);
+    gRawWords(gfxDlCursor++, 0xBC001404, 0xFFFE);
+    gRawWords(gfxDlCursor++, 0xBC001C04, 0xFFFE);
+    gDPSetPrimColor(gfxDlCursor++, 0, 0, 0, 0, 0, 0);
+    gDPPipeSync(gfxDlCursor++);
 }
 

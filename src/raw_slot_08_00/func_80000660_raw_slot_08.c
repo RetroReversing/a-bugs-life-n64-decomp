@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { s32 x, y, z, w; } Trail;
@@ -41,35 +41,37 @@ typedef struct {
 
 extern Cam D_801DF228;
 extern Anim D_801DF2AC;
-extern Vec D_801E1998;
+extern Vec playerPosX;
 extern s32 D_801E19B8, D_801E19C8, D_801E19D0;
 extern s16 D_801E1A1A, D_801E1A1E;
 extern u16 D_801E1A28;
 extern s16 D_801E1A2A, D_801E1A2C;
-extern u8 D_801E1A2F, D_801E1A39, D_801E1A3A;
-extern s32 D_801E1E88, D_801E1E8C;
-extern s32 D_801C4A90;
-extern s16 D_801C5740;
-extern s16 D_801E0420;
-extern u8 *D_801BE0DC;
-extern s32 D_801D8B68, D_801D8B6C, D_801D8B70;
+extern u8 D_801E1A2F, sceneFrameCounter, D_801E1A3A;
+extern s32 clearObjectsOnExit, sceneExitRequested;
+extern s32 sceneExitMode;
+extern s16 sceneExitStarted;
+extern s16 sceneTimer;
+extern u8 *effectRandPtr;
+extern s32 playerPos, D_801D8B6C, D_801D8B70;
 extern u16 D_801D8B76;
-extern s16 D_800881A0[];
+extern s16 sinTable[];
 extern char D_80001258[];
 extern u8 D_80001268[];
 extern s32 D_80001280, D_80001284, D_80001288, D_80001290;
 extern Trail D_80001298[];
-extern s32 D_800018D8, D_800018DC, D_800018E0, D_800018E4, D_800018E8;
+extern s32 D_800018D8, D_800018DC, D_800018E0, D_800018E4, menuScrollOffset;
 
-s32 func_8000C2A4(s32, s32);
-void func_8001983C();
-void func_80028DA0();
-Part *func_8002D2F0();
-void func_80019B40();
-s32 func_800345DC();
+s32 vecToAngle(s32, s32);
+void triggerObjectDialogue();
+void setObjectAnim();
+Part *spawnEffectSlot();
+void noopTableHook();
+s32 findGroundHeightWithEffect();
 
+/* Per-frame update of the scene's follow camera: runs the exit-trigger checks, keeps the
+ * follower object on the player's position and trail, and spawns sparkle effects around the player. */
 void func_80000660_raw_slot_08(void) {
-    __typeof__(D_801C5740) mode;
+    __typeof__(sceneExitStarted) mode;
     
     s32 diff;
     s32 i;
@@ -78,37 +80,37 @@ void func_80000660_raw_slot_08(void) {
     Anim *obj;
     s32 dz;
 
-    if (D_801E1E88 != 0 && D_801C4A90 == 0 && D_801E1A39 >= 0x14 && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 0 && sceneFrameCounter >= 0x14 && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 1 && D_801E1A2F == 3 && D_801C5740 == 0) {
-        D_801C5740 = 1;
-        D_801E1E8C = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 1 && D_801E1A2F == 3 && sceneExitStarted == 0) {
+        sceneExitStarted = 1;
+        sceneExitRequested = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801E1E88 != 0 && D_801C4A90 == 2 && D_801E1A3A == 0xF && D_801C5740 == 0) {
-        D_801E1E8C = 1;
-        D_801C5740 = 1;
-        D_801E0420 = 0x78;
+    if (clearObjectsOnExit != 0 && sceneExitMode == 2 && D_801E1A3A == 0xF && sceneExitStarted == 0) {
+        sceneExitRequested = 1;
+        sceneExitStarted = 1;
+        sceneTimer = 0x78;
     }
-    if (D_801C5740 == 0) {
-        func_80019B40(D_80001258, 0, 4);
+    if (sceneExitStarted == 0) {
+        noopTableHook(D_80001258, 0, 4);
     }
     if (D_800018DC > 0) {
         D_800018DC -= 0x40;
     }
-    if (D_801E1A39 != D_80001290) {
+    if (sceneFrameCounter != D_80001290) {
         D_800018DC = 0xE00;
-        D_80001290 = D_801E1A39;
+        D_80001290 = sceneFrameCounter;
     }
     {
         s32 y;
         obj = &D_801DF2AC;
-        i = D_801E1998.x;
-        dz = D_801E1998.z;
-        y = D_801E1998.y;
+        i = playerPosX.x;
+        dz = playerPosX.z;
+        y = playerPosX.y;
         obj->pos.x = i;
         obj->pos.y = y;
         obj->pos.z = dz;
@@ -125,27 +127,27 @@ void func_80000660_raw_slot_08(void) {
         }
         if (D_801E1A2C < 0) {
             if (obj->anim != 3) {
-                func_80028DA0(obj, 3, 9);
+                setObjectAnim(obj, 3, 9);
                 obj->unk48 = 0xE0;
                 obj->unk49 = 0xE0;
-                D_801E0420 = 0x8C;
+                sceneTimer = 0x8C;
                 D_801E19C8 = -0x700;
                 D_801E1A1A = 0;
             }
         } else {
             if (D_801E1A2A == 0x58 && obj->anim != 1) {
-                func_80028DA0(obj, 1, 6);
+                setObjectAnim(obj, 1, 6);
                 D_801E19C8 = -0x400;
                 D_801E1A1A = 0;
             }
             if (obj->anim == 1 && obj->frame == 0x1B0000) {
-                func_80028DA0(obj, 0, 2);
+                setObjectAnim(obj, 0, 2);
             }
             if (D_801E1A1E == 0x12 && obj->anim != 1) {
-                func_80028DA0(obj, 2, 4);
+                setObjectAnim(obj, 2, 4);
             }
             if (obj->anim == 2 && obj->frame == 0x110000) {
-                func_80028DA0(obj, 0, 2);
+                setObjectAnim(obj, 0, 2);
             }
         }
     }
@@ -153,21 +155,21 @@ void func_80000660_raw_slot_08(void) {
         obj = (Anim *)&D_801DF228;
         if (obj->flags & 0x4000) {
             if (D_80001284 == 0) {
-                func_8001983C(D_80001268[*D_801BE0DC++ & 7], obj);
-                D_80001284 = (*D_801BE0DC++ + 0x5A) * 2;
+                triggerObjectDialogue(D_80001268[*effectRandPtr++ & 7], obj);
+                D_80001284 = (*effectRandPtr++ + 0x5A) * 2;
             }
         }
         if (D_80001284 > 0) {
             D_80001284--;
         }
-        diff = (func_8000C2A4(obj->pos.x - (&D_801E1998)->x, obj->pos.z - (&D_801E1998)->z) - obj->angle + 0x800) & 0xFFF;
+        diff = (vecToAngle(obj->pos.x - (&playerPosX)->x, obj->pos.z - (&playerPosX)->z) - obj->angle + 0x800) & 0xFFF;
         if (diff >= 0x800) {
             diff -= 0x1000;
         }
         obj->angle = (obj->angle + (diff >> 3) / 2) & 0xFFF;
-        D_80001298[D_800018E0].x = (&D_801E1998)->x;
-        D_80001298[D_800018E0].y = D_801E1998.y + 0x3000;
-        D_80001298[D_800018E0].z = (&D_801E1998)->z;
+        D_80001298[D_800018E0].x = (&playerPosX)->x;
+        D_80001298[D_800018E0].y = playerPosX.y + 0x3000;
+        D_80001298[D_800018E0].z = (&playerPosX)->z;
         D_800018E0++;
         if (D_800018E0 >= 100) {
             D_800018E0 = 0;
@@ -182,8 +184,8 @@ void func_80000660_raw_slot_08(void) {
                 }
             }
         } else {
-            if (--D_800018E8 == 0) {
-                D_800018E8 = 0x1E;
+            if (--menuScrollOffset == 0) {
+                menuScrollOffset = 0x1E;
                 if (D_80001280 >= 13) {
                     D_80001280--;
                 }
@@ -205,10 +207,10 @@ void func_80000660_raw_slot_08(void) {
         obj->pos3.z = obj->pos2.z;
     }
     if (--D_80001288 < 0) {
-        { s32 __add_a = ((*D_801BE0DC++ - 0x80) << 9); s32 __add_b = D_800881A0[D_801D8B76 & 0xFFF] * 4; i = __add_a + __add_b; }
-        dz = ((*D_801BE0DC++ - 0x80) << 9) + D_800881A0[((s16)D_801D8B76 + 0x400) & 0xFFF] * 4;
-        part = func_8002D2F0(D_801D8B68 + i, D_801D8B6C - 0x18000, D_801D8B70 + dz, 0, 0x1800, 0, 0x80, 0x3E);
-        part->unk1C = func_800345DC(part, part->unk28);
+        { s32 __add_a = ((*effectRandPtr++ - 0x80) << 9); s32 __add_b = sinTable[D_801D8B76 & 0xFFF] * 4; i = __add_a + __add_b; }
+        dz = ((*effectRandPtr++ - 0x80) << 9) + sinTable[((s16)D_801D8B76 + 0x400) & 0xFFF] * 4;
+        part = spawnEffectSlot(playerPos + i, D_801D8B6C - 0x18000, D_801D8B70 + dz, 0, 0x1800, 0, 0x80, 0x3E);
+        part->unk1C = findGroundHeightWithEffect(part, part->unk28);
         if (part->unk1C == 0x80000000) {
             part->unk22 = 0;
             D_80001288 = 0;
@@ -217,10 +219,9 @@ void func_80000660_raw_slot_08(void) {
         }
     }
     {
-        i = ((*D_801BE0DC++ - 0x80) << 9) + D_800881A0[D_801D8B76 & 0xFFF] * 4;
-        dz = ((*D_801BE0DC++ - 0x80) << 9) + D_800881A0[((s16)D_801D8B76 + 0x400) & 0xFFF] * 4;
-        func_8002D2F0(D_801D8B68 + i, D_801D8B6C - 0x18000, D_801D8B70 + dz, 0, 0x2000, 0, 0, 0x3F);
+        i = ((*effectRandPtr++ - 0x80) << 9) + sinTable[D_801D8B76 & 0xFFF] * 4;
+        dz = ((*effectRandPtr++ - 0x80) << 9) + sinTable[((s16)D_801D8B76 + 0x400) & 0xFFF] * 4;
+        spawnEffectSlot(playerPos + i, D_801D8B6C - 0x18000, D_801D8B70 + dz, 0, 0x2000, 0, 0, 0x3F);
     }
 }
-
 

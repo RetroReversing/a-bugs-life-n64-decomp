@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,32 +18,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
-M2C_UNK func_80019BFC(s32, s32, s32, s32, s32);     /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, s32, s32);     /* extern */
-extern u8 D_80087C88[];
-extern M2C_UNK D_80087C98;
-extern u8 *D_801BE0DC;
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
+M2C_UNK setLightSource(s32, s32, s32, s32, s32);     /* extern */
+M2C_UNK spawnEffect(s32, s32, s32, s32, s32);     /* extern */
+extern u8 burstEffectTypes[];
+extern M2C_UNK burstLightLevels;
+extern u8 *effectRandPtr;
 
-void func_8002B62C(void *arg0) {
+/* Spawns a 16-effect burst at a dying object: a random type set and light level picked from the effect random table, then a sound. */ void func_8002B62C(void *obj) {
     s32 temp_a3;
-    s32 temp_s3;
-    s32 var_s0;
-    u8 *temp_v0;
-    u8 temp_s2;
-    u8 *temp;
+    s32 lightIndex;
+    s32 i;
+    u8 *rnd;
+    u8 baseType;
+    u8 *nextRnd;
 
-    temp_v0 = D_801BE0DC;
-    temp = temp_v0 + 1;
-    D_801BE0DC = temp;
-    var_s0 = 0;
-    temp_s3 = *temp_v0 & 0xF;
-    temp_s2 = *(D_80087C88 + temp_s3);
+    rnd = effectRandPtr;
+    nextRnd = rnd + 1;
+    effectRandPtr = nextRnd;
+    i = 0;
+    lightIndex = *rnd & 0xF;
+    baseType = *(burstEffectTypes + lightIndex);
     do {
-        func_8002D058(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s16 *, 0x66), M2C_FIELD(arg0, s32 *, 0xC), (temp_s2 + (var_s0 & 1)), 5);
-        var_s0 += 1;
-    } while (var_s0 < 0x10);
-    func_8001902C(4, arg0 + 4);
-    func_80019BFC(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, s32 *, 0xC), *(s32 *)((u8 *)&D_80087C98 + (temp_s3 * 4)), 0x14);
+        spawnEffect(M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8) + M2C_FIELD(obj, s16 *, 0x66), M2C_FIELD(obj, s32 *, 0xC), (baseType + (i & 1)), 5);
+        i += 1;
+    } while (i < 0x10);
+    playSoundEvent(4, obj + 4);
+    setLightSource(M2C_FIELD(obj, s32 *, 4), M2C_FIELD(obj, s32 *, 8), M2C_FIELD(obj, s32 *, 0xC), *(s32 *)((u8 *)&burstLightLevels + (lightIndex * 4)), 0x14);
 }
 

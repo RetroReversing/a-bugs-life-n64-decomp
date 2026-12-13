@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,65 +14,65 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800305E4(void *, u8);                      /* extern */
-M2C_UNK func_8005D4D4(s32, M2C_UNK, u8);            /* extern */
-extern u8 *D_801BE0DC;
+s32 updateDialogueActive(void *, u8);                      /* extern */
+M2C_UNK uploadTextureFrame(s32, M2C_UNK, u8);            /* extern */
+extern u8 *effectRandPtr;
 extern u8 D_801DDE10[];
 extern u8 D_801DDEEC[];
-extern u8 D_801EA380;
+extern u8 effectSlots;
 
-void func_800247C4(void) {
-    s16 temp_v0;
-    s16 temp_v0_2;
-    s32 var_s1;
-    u8 *temp_v1;
-    u8 *temp_v1_2;
-    u8 *var_s0;
-    u8 *var_s2;
-    u8 temp_a1;
-    u16 *temp;
+/* Ticks the 64 effect slots once per frame: each active slot runs a blink timer and, for slot IDs with the flag bit set, a second timer that re-triggers its effect. */ void func_800247C4(void) {
+    s16 timerA;
+    s16 timerB;
+    s32 slotIndex;
+    u8 *randPtr;
+    u8 *randPtr2;
+    u8 *fields;
+    u8 *slot;
+    u8 slotId;
+    u16 *flags;
 
-    var_s2 = &D_801EA380;
-    var_s1 = 0;
-    var_s0 = &D_801EA380 + 6;
+    slot = &effectSlots;
+    slotIndex = 0;
+    fields = &effectSlots + 6;
     loop_0: {
-        if (*var_s2 != 0) {
-            temp_v0 = M2C_FIELD(var_s0, s16 *, -2);
-            if (temp_v0 == 0) {
-                if (M2C_FIELD(var_s0, u8 *, -4) == 0) {
-                    M2C_FIELD(var_s0, s16 *, -2) = 6;
-                    M2C_FIELD(var_s0, u8 *, -4) = 1U;
+        if (*slot != 0) {
+            timerA = M2C_FIELD(fields, s16 *, -2);
+            if (timerA == 0) {
+                if (M2C_FIELD(fields, u8 *, -4) == 0) {
+                    M2C_FIELD(fields, s16 *, -2) = 6;
+                    M2C_FIELD(fields, u8 *, -4) = 1U;
                 } else {
-                    temp_v1 = D_801BE0DC;
-                    D_801BE0DC = temp_v1 + 1;
-                    M2C_FIELD(var_s0, s16 *, -2) = (s16) (((*temp_v1 & 0x3F) + 0x1E) * 2);
-                    M2C_FIELD(var_s0, u8 *, -4) = 0U;
+                    randPtr = effectRandPtr;
+                    effectRandPtr = randPtr + 1;
+                    M2C_FIELD(fields, s16 *, -2) = (s16) (((*randPtr & 0x3F) + 0x1E) * 2);
+                    M2C_FIELD(fields, u8 *, -4) = 0U;
                 }
-                func_8005D4D4(var_s1, 0, M2C_FIELD(var_s0, u8 *, -4));
+                uploadTextureFrame(slotIndex, 0, M2C_FIELD(fields, u8 *, -4));
             } else {
-                M2C_FIELD(var_s0, s16 *, -2) = (s16) (temp_v0 - 1);
+                M2C_FIELD(fields, s16 *, -2) = (s16) (timerA - 1);
             }
-            temp_a1 = *var_s2;
-            if (temp_a1 != 0x7F) {
-                temp_v0_2 = M2C_FIELD(var_s0, s16 *, 0);
-                if (temp_v0_2 == 0) {
-                    temp = (u16 *)&D_801DDEEC[((temp_a1 - 1) * 0x84)];
-                    if ((*temp & 0x4001) == 0x4001) {
-                        if (func_800305E4((temp_a1 * 0x84) + D_801DDE10, temp_a1) != 0) {
-                            M2C_FIELD(var_s0, u8 *, -3) = (u8) ((M2C_FIELD(var_s0, u8 *, -3) + 1) & 1);
+            slotId = *slot;
+            if (slotId != 0x7F) {
+                timerB = M2C_FIELD(fields, s16 *, 0);
+                if (timerB == 0) {
+                    flags = (u16 *)&D_801DDEEC[((slotId - 1) * 0x84)];
+                    if ((*flags & 0x4001) == 0x4001) {
+                        if (updateDialogueActive((slotId * 0x84) + D_801DDE10, slotId) != 0) {
+                            M2C_FIELD(fields, u8 *, -3) = (u8) ((M2C_FIELD(fields, u8 *, -3) + 1) & 1);
                         } else {
-                            M2C_FIELD(var_s0, u8 *, -3) = 0U;
+                            M2C_FIELD(fields, u8 *, -3) = 0U;
                         }
-                        temp_v1_2 = D_801BE0DC;
-                        D_801BE0DC = temp_v1_2 + 1;
-                        M2C_FIELD(var_s0, s16 *, 0) = (s16) (((*temp_v1_2 & 7) + 3) * 2);
-                        func_8005D4D4(var_s1, 1, M2C_FIELD(var_s0, u8 *, -3));
-                        var_s0 += 8;
+                        randPtr2 = effectRandPtr;
+                        effectRandPtr = randPtr2 + 1;
+                        M2C_FIELD(fields, s16 *, 0) = (s16) (((*randPtr2 & 7) + 3) * 2);
+                        uploadTextureFrame(slotIndex, 1, M2C_FIELD(fields, u8 *, -3));
+                        fields += 8;
                     } else {
                         goto block_17;
                     }
                 } else {
-                    M2C_FIELD(var_s0, s16 *, 0) = (s16) (temp_v0_2 - 1);
+                    M2C_FIELD(fields, s16 *, 0) = (s16) (timerB - 1);
                     goto block_17;
                 }
             } else {
@@ -80,10 +80,10 @@ void func_800247C4(void) {
             }
         } else {
 block_17:
-            var_s0 += 8;
+            fields += 8;
         }
-        var_s1 += 1;
-        var_s2 += 8;
-    } if (var_s1 < 0x40) { goto loop_0; }
+        slotIndex += 1;
+        slot += 8;
+    } if (slotIndex < 0x40) { goto loop_0; }
 }
 

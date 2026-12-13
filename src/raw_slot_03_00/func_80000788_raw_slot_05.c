@@ -18,35 +18,35 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000C2A4(s32, s32); /* matched callee */
-s32 func_8001902C(s32, void *);             /* extern */
-s32 func_8002D058(s32, s32, s32, s32, s32);     /* extern */
-extern s32 func_80001674_raw_slot_20;
-extern s32 D_801E1998;
-extern s32 D_801E19A0;
+s32 vecToAngle(s32, s32); /* matched callee */
+s32 playSoundEvent(s32, void *);             /* extern */
+s32 spawnEffect(s32, s32, s32, s32, s32);     /* extern */
+extern s32 runMenuSequence;
+extern s32 playerPosX;
+extern s32 playerPosZ;
 
-void func_80000788_raw_slot_05(void *arg0) {
-    s16 *temp_v1;
+/* Turns an object to face the player and, the first time it triggers, spawns a burst of 8 effects and plays a sound. */ void func_80000788_raw_slot_05(void *obj) {
+    s16 *flagPtr;
     s32 temp_s0;
-    s32 var_s0;
-    s32 var_s2;
+    s32 effectIdx;
+    s32 effectCount;
 
-    var_s0 = 0;
-    (*(s32 *)((s8 *)arg0 + 0x14)) = (s32) (func_8000C2A4((D_801E1998 - (*(s32 *)((s8 *)arg0 + 0x28))) >> 5, (D_801E19A0 - (*(s32 *)((s8 *)arg0 + 0x30))) >> 5) & 0xFFF);
-    (*(s32 *)((s8 *)arg0 + 0x50)) = (s32) ((*(s32 *)((s8 *)arg0 + 8)) | 1);
-    temp_v1 = (void *)(((*(u8 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x80)) + 0xF)) * 2)); temp_v1 = (void *)((char *)temp_v1 + (s32)((&func_80001674_raw_slot_20 + 0xe3)));
-    if (*temp_v1 == 0) {
-        *temp_v1 = 1;
-        var_s2 = 0;
-        (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x6A)) + 0x960);
+    effectIdx = 0;
+    (*(s32 *)((s8 *)obj + 0x14)) = (s32) (vecToAngle((playerPosX - (*(s32 *)((s8 *)obj + 0x28))) >> 5, (playerPosZ - (*(s32 *)((s8 *)obj + 0x30))) >> 5) & 0xFFF);
+    (*(s32 *)((s8 *)obj + 0x50)) = (s32) ((*(s32 *)((s8 *)obj + 8)) | 1);
+    flagPtr = (void *)(((*(u8 *)((s8 *)(*(s32 **)((s8 *)obj + 0x80)) + 0xF)) * 2)); flagPtr = (void *)((char *)flagPtr + (s32)((&runMenuSequence + 0xe3)));
+    if (*flagPtr == 0) {
+        *flagPtr = 1;
+        effectCount = 0;
+        (*(u16 *)((s8 *)obj + 0x6A)) = (u16) ((*(u16 *)((s8 *)obj + 0x6A)) + 0x960);
         do {
-            func_8002D058((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), (*(s32 *)((s8 *)arg0 + 0xC)), var_s0 + 0x15, 0xC);
-            var_s0 += 1;
-            var_s0 &= -(var_s0 < 3);
-            var_s2 += 1;
-        } while (var_s2 < 8);
-        (*(s32 *)((s8 *)arg0 + 0x20)) = -0x400;
-        func_8001902C(0x66, arg0 + 4);
+            spawnEffect((*(s32 *)((s8 *)obj + 4)), (*(s32 *)((s8 *)obj + 8)), (*(s32 *)((s8 *)obj + 0xC)), effectIdx + 0x15, 0xC);
+            effectIdx += 1;
+            effectIdx &= -(effectIdx < 3);
+            effectCount += 1;
+        } while (effectCount < 8);
+        (*(s32 *)((s8 *)obj + 0x20)) = -0x400;
+        playSoundEvent(0x66, obj + 4);
     }
 }
 

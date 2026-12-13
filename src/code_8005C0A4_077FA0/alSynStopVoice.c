@@ -1,10 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to alSynStopVoice in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048730 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in Shadowman (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynStopVoice in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,42 +13,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *__allocParam();
+void *allocParam();
 
 /* Stops a voice by queuing a stop event: if the voice has a handler, allocates a parameter block, fills it with event type 0xF and the synth time plus the handler's offset, then sends it to the handler's owner as message 3. */
 void alSynStopVoice(void *synth, void *voice) {
-    s32 (*fn)(void *, s32, void *);
-    s32 time;
-    void *evt;
-    void *owner;
+    s32 (*handler)(void *, s32, void *);
+    s32 eventTime;
+    void *stopEvent;
+    void *ownerObj;
 #ifdef PORT
-    s32 delta;
+    s32 handlerOffset;
 #endif
 
-    fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-    if (fn != NULL) {
-        evt = __allocParam();
-        if (evt != NULL) {
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            time = *(s32 *)((char *)synth + 0x1C);
-            owner = *(void * *)((char *)fn + 0xD8);
+    handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+    if (handler != NULL) {
+        stopEvent = allocParam();
+        if (stopEvent != NULL) {
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            eventTime = *(s32 *)((char *)synth + 0x1C);
+            ownerObj = *(void * *)((char *)handler + 0xD8);
 #ifdef PORT
-            delta = *(s32 *)((char *)fn + 0xD8);
+            handlerOffset = *(s32 *)((char *)handler + 0xD8);
 #endif
-            fn = (s32 (*)(void *, s32, void *))0xF;
-            *(s16 *)((char *)evt + 8) = 0xF;
-            *(s32 *)((char *)evt + 0) = 0;
+            handler = (s32 (*)(void *, s32, void *))0xF;
+            *(s16 *)((char *)stopEvent + 8) = 0xF;
+            *(s32 *)((char *)stopEvent + 0) = 0;
 #ifdef PORT
-            time += delta;
+            eventTime += handlerOffset;
 #else
-            time += owner;
+            eventTime += ownerObj;
 #endif
-            *(s32 *)((char *)evt + 4) = time;
-            fn = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
-            owner = *(void * *)((char *)fn + 0xC);
-            fn = M2C_FIELD(owner, s32 (**)(void *, s32, void *), 8);
-            fn(owner, 3, evt);
+            *(s32 *)((char *)stopEvent + 4) = eventTime;
+            handler = M2C_FIELD(voice, s32 (**)(void *, s32, void *), 8);
+            ownerObj = *(void * *)((char *)handler + 0xC);
+            handler = M2C_FIELD(ownerObj, s32 (**)(void *, s32, void *), 8);
+            handler(ownerObj, 3, stopEvent);
         }
     }
 }
-

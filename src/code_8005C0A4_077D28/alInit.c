@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alInit in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alInit in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_8008D7E0;
+extern s32 synthDriverPtr;
 
-void alInit(s32 arg0) {
-    if (D_8008D7E0 == 0) {
-        D_8008D7E0 = arg0;
+/* Initialises the audio library's synth driver once: stores the driver pointer and creates the synth if none is set yet. */ void alInit(s32 synthDriver) {
+    if (synthDriverPtr == 0) {
+        synthDriverPtr = synthDriver;
         alSynNew();
     }
 }

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to __osResetGlobalIntMask in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osResetGlobalIntMask in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resetGlobalIntMask in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resetGlobalIntMask in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,15 +16,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006ED80();                                /* extern */
-M2C_UNK func_8006EDA0(s32);                         /* extern */
-extern s32 D_8008C830;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 leoEventFlags;
 
-void __osResetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Clears the given bits from leoEventFlags (keeping bits 0x401 set) with interrupts disabled. */ void __osResetGlobalIntMask(s32 clearMask) {
+    s32 savedInt;
 
-    temp_v0 = func_8006ED80();
-    D_8008C830 &= ~arg0 | 0x401;
-    func_8006EDA0(temp_v0);
+    savedInt = __osDisableInt();
+    leoEventFlags &= ~clearMask | 0x401;
+    __osRestoreInt(savedInt);
 }
 

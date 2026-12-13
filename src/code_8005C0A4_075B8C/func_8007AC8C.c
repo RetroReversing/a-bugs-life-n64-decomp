@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8008E5A0 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in pushTypeZeroEvent in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -18,14 +18,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK pushEventQueue(s8 *);                        /* extern */
 
-/* Queues an event with type 0 and the given value on the event ring buffer. */ void func_8007AC8C(s32 value) {
+/* Queues a type-0 music event carrying eventValue on the audio event queue. */ /* Queues an event with type 0 and the given value on the event ring buffer. */ void func_8007AC8C(s32 eventValue) {
     struct {
         s8 f10;
         s32 f14;
     } __repair_frame;
 
     __repair_frame.f10 = 0;
-    __repair_frame.f14 = value;
+    __repair_frame.f14 = eventValue;
     pushEventQueue(&__repair_frame);
 }
 

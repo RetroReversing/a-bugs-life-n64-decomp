@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_800379DC(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8003801C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
-    func_800379DC(a0, a1, a2, a3, a4, a5, a6, a7, 0x80, 0x80, 0x80);
+void queueSpriteQuad(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+/* Queues a sprite quad with depth offset zoff and full-white (0x80) colour; see queueSpriteQuad. */ void func_8003801C(s32 x, s32 y, s32 z, s32 halfW, s32 halfH, s32 id, s32 frame, s32 zoff) {
+    queueSpriteQuad(x, y, z, halfW, halfH, id, frame, zoff, 0x80, 0x80, 0x80);
 }
 

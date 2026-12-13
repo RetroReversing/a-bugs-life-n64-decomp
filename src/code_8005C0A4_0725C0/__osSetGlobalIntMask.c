@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __osSetGlobalIntMask in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osSetGlobalIntMask in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -16,15 +16,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006ED80();                                /* extern */
-M2C_UNK func_8006EDA0(s32);                         /* extern */
-extern s32 D_8008C830;
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
+extern s32 leoEventFlags;
 
-void __osSetGlobalIntMask(s32 arg0) {
-    s32 temp_v0;
+/* Sets the given bits in leoEventFlags with interrupts disabled, then restores the previous interrupt state. */
+void __osSetGlobalIntMask(s32 mask) {
+    s32 savedInt;
 
-    temp_v0 = func_8006ED80();
-    D_8008C830 |= arg0;
-    func_8006EDA0(temp_v0);
+    savedInt = __osDisableInt();
+    leoEventFlags |= mask;
+    __osRestoreInt(savedInt);
 }
 

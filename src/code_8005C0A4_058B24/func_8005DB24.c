@@ -22,28 +22,28 @@ s32 osPiStartDma(u8 *, s32, s32, s32, s32, s32, s32); /* matched callee */
 s32 osRecvMesg(void *, void *, s32); /* matched callee */
 M2C_UNK osInvalICache(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
-extern M2C_UNK D_8009B6C8;
+extern M2C_UNK romDmaMsgQueue;
 
-void func_8005DB24(s32 arg0, s32 arg1, s32 arg2) {
-    u8 sp20[0x18];
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
+/* DMAs byteCount bytes from ROM to RAM in chunks of at most 0x1000 bytes, waiting for each transfer, and invalidates the instruction cache afterwards. */ void func_8005DB24(s32 romAddr, s32 ramAddr, s32 byteCount) {
+    u8 ioMesg[0x18];
+    s32 chunkSize;
+    s32 doneBytes;
+    s32 bytesLeft;
 
-    var_s2 = arg2;
+    bytesLeft = byteCount;
     osWritebackDCacheAll();
     osInvalICache(0x80000000, 0x400000);
-    var_s0 = 0x1000;
-    var_s1 = 0;
+    chunkSize = 0x1000;
+    doneBytes = 0;
     do {
-        if (var_s2 < var_s0) {
-            var_s0 = var_s2;
+        if (bytesLeft < chunkSize) {
+            chunkSize = bytesLeft;
         }
-        osPiStartDma(sp20, 0, 0, arg0 + var_s1, arg1 + var_s1, var_s0, (s32) &D_8009B6C8);
-        osRecvMesg(&D_8009B6C8, NULL, 1);
-        var_s2 -= var_s0;
-        var_s1 += var_s0;
-    } while (var_s2 > 0);
+        osPiStartDma(ioMesg, 0, 0, romAddr + doneBytes, ramAddr + doneBytes, chunkSize, (s32) &romDmaMsgQueue);
+        osRecvMesg(&romDmaMsgQueue, NULL, 1);
+        bytesLeft -= chunkSize;
+        doneBytes += chunkSize;
+    } while (bytesLeft > 0);
     osWritebackDCacheAll();
     osInvalICache(0x80000000, 0x400000);
 }

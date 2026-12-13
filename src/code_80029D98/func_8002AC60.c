@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80008FC8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_8009235C;
-extern s32 D_801C1BB0;
-extern M2C_UNK D_801EA6C0;
+M2C_UNK fillBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern s32 specialHitCount;
+extern s32 effectCursor;
+extern M2C_UNK itemList;
 
-void func_8002AC60(void) {
-    func_80008FC8(&D_801EA6C0, 0, 0xE00);
-    D_801C1BB0 = 0;
-    D_8009235C = 0;
+/* Zeroes the 0xE00-byte itemList and resets effectCursor and specialHitCount. */ void func_8002AC60(void) {
+    fillBytes(&itemList, 0, 0xE00);
+    effectCursor = 0;
+    specialHitCount = 0;
 }
 

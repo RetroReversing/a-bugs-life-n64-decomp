@@ -27,7 +27,7 @@ typedef struct {
 } MusPtrBank;
 
 extern f64 D_80083A08;
-void func_8007C7EC(s32 *p, s32 a, s32 n);
+void rebaseNonZeroWords(s32 *p, s32 a, s32 n);
 void osWritebackDCacheAll(void);
 
 #ifdef PORT
@@ -40,13 +40,13 @@ void osWritebackDCacheAll(void);
 /* Relocates a sound bank loaded at pptr: turns its stored offsets into pointers,
  * converts detune/basenote bytes into float pitch offsets, and fixes up each
  * wave's base, loop and book addresses. wptr is the wave data base. */
-/* Relocates a loaded sound bank: turns its stored offsets into pointers, converts detune and basenote bytes into float pitch offsets, and fixes up each wave's base, loop and book addresses. */ void func_8007C2CC(s32 bankPtr, s32 waveBase) {
+/* Relocates a loaded sound bank: turns its stored offsets into pointers, converts detune and basenote bytes into float pitch offsets, and fixes up each wave's base, loop and book addresses. */ /* Relocates a loaded sound bank: turns its stored offsets into pointers, converts detune and basenote bytes into float pitch offsets, and fixes up each wave's base, loop and book addresses. */ void func_8007C2CC(s32 bankPtr, s32 waveBase) {
     MusWave *wave;
     MusPtrBank *ptr;
-    s32 i;
+    s32 waveIndex;
     s32 c;
     u8 *p;
-    f64 scale;
+    f64 detuneScale;
     f32 f;
     u8 unused[8];
 
@@ -54,40 +54,40 @@ void osWritebackDCacheAll(void);
     if (ptr->flags & 0x80000000)
         return;
     ptr->flags |= 0x80000000;
-    func_8007C7EC((s32 *)&ptr->basenote, bankPtr, 3);
-    func_8007C7EC((s32 *)ADDR_OF(ptr->wave_list), bankPtr, ptr->count);
-    i = 0;
+    rebaseNonZeroWords((s32 *)&ptr->basenote, bankPtr, 3);
+    rebaseNonZeroWords((s32 *)ADDR_OF(ptr->wave_list), bankPtr, ptr->count);
+    waveIndex = 0;
     if (ptr->count > 0) {
-    scale = D_80083A08;
+    detuneScale = D_80083A08;
     do {
-        p = ptr->detune + i * 4;
+        p = ptr->detune + waveIndex * 4;
         {
             u8 db = *p;
             if (db & 0x80) c = db - 0x100; else c = db;
         }
-        *(f32 *)p = (f = c) / scale;
+        *(f32 *)p = (f = c) / detuneScale;
         {
-            u8 nb = ptr->basenote[i] - 0x30;
+            u8 nb = ptr->basenote[waveIndex] - 0x30;
             if (nb & 0x80) f = nb - 0x100; else f = nb;
         }
         *(f32 *)p += f;
-        p = (u8 *)WAVE(i * 4);
+        p = (u8 *)WAVE(waveIndex * 4);
         if (((MusWave *)p)->flags == 0) {
             {
             s32 b = ((MusWave *)p)->base;
             if ((b & 0xFF000000) != 0xFF000000)
                 ((MusWave *)p)->base = b += waveBase;
             }
-            WAVE(i * 4)->flags = 1;
-            wave = WAVE(i * 4);
+            WAVE(waveIndex * 4)->flags = 1;
+            wave = WAVE(waveIndex * 4);
             if (wave->loop)
                 wave->loop += bankPtr;
-            wave = WAVE(i * 4);
+            wave = WAVE(waveIndex * 4);
             if (wave->type == 0)
                 wave->book += bankPtr;
         }
-        i++;
-    } while (i < ptr->count);
+        waveIndex++;
+    } while (waveIndex < ptr->count);
     }
     osWritebackDCacheAll();
 }

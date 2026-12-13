@@ -1,156 +1,156 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_80008008(s32);
-s32 func_80014A6C(void);
-void func_80062CA0(void);
-void func_80062D00(void);
-void func_80062D34(void);
-s32 func_80000ACC_raw_slot_20();
-void func_800012A4_raw_slot_20(s32, s32);
-void func_80001B54_raw_slot_20(s32);
+void storeWithCacheFlush(s32);
+s32 deleteSaveFileFromPak(void);
+void fadeOutScreenIfActive(void);
+void startGreyScreenFade(void);
+void fadeToNeutralGray(void);
+s32 controllerPakPromptLoop();
+void waitFramesOrSkip(s32, s32);
+void copySectorToSaveSlot(s32);
 s32 D_80003FC4(s32);
-void func_80011920();
-s32 func_80014498();
-s32 func_80014758();
-s32 func_80014BE0();
-void func_8005E7FC(s32, s32, s32, s32, s32, s32);
-s32 func_80062D60();
-extern s32 D_80005EBC;
-extern s32 D_800846CC;
-extern s32 D_800846D0;
-extern s32 D_801C1BB8;
-extern s32 D_801DDC48;
-extern s32 D_801E0634;
+void runFadeSteps();
+s32 checkPakFreeSpace();
+s32 controllerPakInit();
+s32 createSaveFile();
+void showMessageInSlot(s32, s32, s32, s32, s32, s32);
+s32 waitForPadChoice();
+extern s32 menuHighlightMask;
+extern s32 controllerPakState;
+extern s32 lastPakFreeBlocksStatus;
+extern s32 pakChanged;
+extern s32 waitTimer;
+extern s32 menuDirtyFlags;
 extern s32 D_801EB9AC;
-extern s32 func_800004C8_raw_slot_00;
+extern s32 drawMenuHudOverlay;
 
-s32 func_80001674_raw_slot_20(s32 arg0, s32 arg1) {
-    s32 state;
-    s32 result;
+/* Runs the menu/intro text sequence and returns when a choice is made or the sequence ends. */ /* Runs a menu/intro text sequence and returns a result code (0 done, 1 chosen, 2 cancelled). */ s32 func_80001674_raw_slot_20(s32 playIntro, s32 introArg) {
+    s32 menuState;
+    s32 menuResult;
 
-    D_801DDC48 = -1;
-    func_80008008((s32) &func_800004C8_raw_slot_00);
-    state = 0;
-    D_801E0634 = 0;
+    waitTimer = -1;
+    storeWithCacheFlush((s32) &drawMenuHudOverlay);
+    menuState = 0;
+    menuDirtyFlags = 0;
     while (1) {
-        result = func_80014758();
-        if (func_80000ACC_raw_slot_20() != 0) {
-            return (D_800846CC != 4) * 2;
+        menuResult = controllerPakInit();
+        if (controllerPakPromptLoop() != 0) {
+            return (controllerPakState != 4) * 2;
         }
-        if (state == 2) {
-            state = 3;
-            if (D_801C1BB8 != 0) {
-                D_801C1BB8 = 0;
-                func_80062CA0();
-                D_80005EBC = D_80003FC4(3);
-                func_80062D34();
-                func_80062D60();
-                func_80062CA0();
-                D_80005EBC = 0;
+        if (menuState == 2) {
+            menuState = 3;
+            if (pakChanged != 0) {
+                pakChanged = 0;
+                fadeOutScreenIfActive();
+                menuHighlightMask = D_80003FC4(3);
+                fadeToNeutralGray();
+                waitForPadChoice();
+                fadeOutScreenIfActive();
+                menuHighlightMask = 0;
                 return 2;
             }
         }
-        if (state < 2) {
-            if (state == 0) {
-                state = 1;
-                if (D_801C1BB8 != 0 && D_801EB9AC == 0) {
-                    D_801C1BB8 = 0;
-                    func_80062CA0();
-                    D_80005EBC = D_80003FC4(0xB);
-                    func_80062D34();
-                    func_80062D60();
-                    func_80062CA0();
-                    D_80005EBC = D_80003FC4(0x11);
-                    func_80062D34();
-                    if (func_80062D60() == 1) {
+        if (menuState < 2) {
+            if (menuState == 0) {
+                menuState = 1;
+                if (pakChanged != 0 && D_801EB9AC == 0) {
+                    pakChanged = 0;
+                    fadeOutScreenIfActive();
+                    menuHighlightMask = D_80003FC4(0xB);
+                    fadeToNeutralGray();
+                    waitForPadChoice();
+                    fadeOutScreenIfActive();
+                    menuHighlightMask = D_80003FC4(0x11);
+                    fadeToNeutralGray();
+                    if (waitForPadChoice() == 1) {
                         return 2;
                     }
-                    func_80062CA0();
-                    D_80005EBC = D_80003FC4(0x12);
-                    func_80062D34();
-                    func_80062D60();
-                    func_80014758();
-                    func_80000ACC_raw_slot_20();
-                    if (D_800846CC != 4) {
-                        D_801C1BB8 = 0;
-                        func_80062CA0();
-                        D_80005EBC = 0;
+                    fadeOutScreenIfActive();
+                    menuHighlightMask = D_80003FC4(0x12);
+                    fadeToNeutralGray();
+                    waitForPadChoice();
+                    controllerPakInit();
+                    controllerPakPromptLoop();
+                    if (controllerPakState != 4) {
+                        pakChanged = 0;
+                        fadeOutScreenIfActive();
+                        menuHighlightMask = 0;
                         return 0;
                     }
                     return 0;
                 }
             }
-            state = 3;
-            if (arg0 != 0) {
-                func_8005E7FC(0x69, 0xC, 0, 0x18, -1, 0xFFC0FFFF);
-                func_8005E7FC(0x6A, 0xD, 0, 0xC, -1, 0xFFC0FFFF);
-                func_8005E7FC(0x44, 0xE, 0, -0xC, -1, 0xFFC0FFFF);
-                D_80005EBC = 0x7000;
-                func_80062D34();
-                state = func_80062D60();
-                func_80062CA0();
-                D_80005EBC = 0;
-                if (state != 1) {
+            menuState = 3;
+            if (playIntro != 0) {
+                showMessageInSlot(0x69, 0xC, 0, 0x18, -1, 0xFFC0FFFF);
+                showMessageInSlot(0x6A, 0xD, 0, 0xC, -1, 0xFFC0FFFF);
+                showMessageInSlot(0x44, 0xE, 0, -0xC, -1, 0xFFC0FFFF);
+                menuHighlightMask = 0x7000;
+                fadeToNeutralGray();
+                menuState = waitForPadChoice();
+                fadeOutScreenIfActive();
+                menuHighlightMask = 0;
+                if (menuState != 1) {
                     return 0;
                 }
-                state = 2;
+                menuState = 2;
                 continue;
             }
         }
-        if (state == 3) {
-            func_80001B54_raw_slot_20(arg1);
-            state = 4;
-            func_80062D34();
-            D_80005EBC = D_80003FC4(8);
-            func_80011920();
+        if (menuState == 3) {
+            copySectorToSaveSlot(introArg);
+            menuState = 4;
+            fadeToNeutralGray();
+            menuHighlightMask = D_80003FC4(8);
+            runFadeSteps();
         }
-        if (result == 0) {
-            func_80014A6C();
-            result = func_80014BE0();
-            if (result == 1) {
-                func_80062CA0();
-                D_80005EBC = D_80003FC4(0x17);
-                func_80062D00();
-                func_800012A4_raw_slot_20(0xF, 0x64);
-                D_801C1BB8 = 0;
+        if (menuResult == 0) {
+            deleteSaveFileFromPak();
+            menuResult = createSaveFile();
+            if (menuResult == 1) {
+                fadeOutScreenIfActive();
+                menuHighlightMask = D_80003FC4(0x17);
+                startGreyScreenFade();
+                waitFramesOrSkip(0xF, 0x64);
+                pakChanged = 0;
                 return 1;
-            } else if (result == 6) {
-                func_80062CA0();
-                D_80005EBC = D_80003FC4(0xD);
-                func_80062D34();
-                func_80062D60();
-            } else if (D_800846D0 == 2) {
-                func_80062CA0();
-                D_80005EBC = D_80003FC4(0x11);
-                func_80062D34();
-                if (func_80062D60() != 1) {
-                    func_80062CA0();
-                    D_80005EBC = D_80003FC4(0x12);
-                    func_80062D34();
-                    func_80062D60();
+            } else if (menuResult == 6) {
+                fadeOutScreenIfActive();
+                menuHighlightMask = D_80003FC4(0xD);
+                fadeToNeutralGray();
+                waitForPadChoice();
+            } else if (lastPakFreeBlocksStatus == 2) {
+                fadeOutScreenIfActive();
+                menuHighlightMask = D_80003FC4(0x11);
+                fadeToNeutralGray();
+                if (waitForPadChoice() != 1) {
+                    fadeOutScreenIfActive();
+                    menuHighlightMask = D_80003FC4(0x12);
+                    fadeToNeutralGray();
+                    waitForPadChoice();
                 }
                 continue;
             } else {
-                func_80062CA0();
-                if (func_80014498() != 0) {
-                    D_80005EBC = D_80003FC4(0xD);
-                    func_80062D34();
-                    func_80062D60();
+                fadeOutScreenIfActive();
+                if (checkPakFreeSpace() != 0) {
+                    menuHighlightMask = D_80003FC4(0xD);
+                    fadeToNeutralGray();
+                    waitForPadChoice();
                 } else {
-                    D_80005EBC = D_80003FC4(9);
-                    func_80062D34();
-                    func_80062D60();
+                    menuHighlightMask = D_80003FC4(9);
+                    fadeToNeutralGray();
+                    waitForPadChoice();
                 }
             }
         } else {
-            func_80062CA0();
-            D_80005EBC = D_80003FC4(5);
-            func_80062D34();
-            func_80062D60();
-            func_80062CA0();
+            fadeOutScreenIfActive();
+            menuHighlightMask = D_80003FC4(5);
+            fadeToNeutralGray();
+            waitForPadChoice();
+            fadeOutScreenIfActive();
         }
-        func_80062CA0();
-        D_80005EBC = 0;
+        fadeOutScreenIfActive();
+        menuHighlightMask = 0;
         return 0;
     }
 }

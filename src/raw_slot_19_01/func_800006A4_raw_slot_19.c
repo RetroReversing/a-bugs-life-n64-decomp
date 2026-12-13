@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80060384(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK drawHudImage(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_8009B80C;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -27,19 +27,19 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
-extern s32 D_801E0424;
-extern s32 D_801E0634;
+extern Gfx *gfxDlCursor;
+extern s32 gMenuHudImage;
+extern s32 menuDirtyFlags;
 extern s32 D_801EA374;
 
-void func_800006A4_raw_slot_19(void) {
-    void *temp_v0;
-    void *temp_v1;
+/* Queues a display-list draw of the HUD image D_801EA374 between two G_SETOTHERMODE commands that switch the render mode on and back off, and records the dirty flags. */ void func_800006A4_raw_slot_19(void) {
+    void *unusedV0;
+    void *unusedV1;
 
-    D_801E0634 = D_8009B80C;
-    gRawWords(D_801BE558++, 0xBA000C02, 0x2000);
-    D_801E0424 = D_801EA374;
-    func_80060384(D_801EA374, 0, 0, 0x808080FF, -1);
-    gRawWords(D_801BE558++, 0xBA000C02, 0);
+    menuDirtyFlags = D_8009B80C;
+    gRawWords(gfxDlCursor++, 0xBA000C02, 0x2000);
+    gMenuHudImage = D_801EA374;
+    drawHudImage(D_801EA374, 0, 0, 0x808080FF, -1);
+    gRawWords(gfxDlCursor++, 0xBA000C02, 0);
 }
 

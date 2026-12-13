@@ -6,105 +6,105 @@ typedef struct { s16 nx, ny, nz; s16 px, py, pz; s16 e0, e1, e2, e3, e4, e5; } F
 typedef struct { s32 x, y, z; u8 pad[0x24]; } Obj_2BCC;
 typedef struct { s32 index; Face_2BCC *face; Vec16_2BCC n; } Hit_2BCC;
 
-void func_800306E0(void *, void *, void *);
-void func_800307BC(void *, void *, void *);
-void func_800308A8(void *, void *, void *);
-void func_80030984(void *, void *, void *);
-s32 func_80031C94(s32 *, s32 *, s32 *, Vec16_2BCC *, Vec32_2BCC *, Vec16_2BCC *);
-s32 func_80031FE8(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
+void slidePointAlongDir(void *, void *, void *);
+void deflectVelocityAlongNormal(void *, void *, void *);
+void projectPointOntoPlane(void *, void *, void *);
+void reflectVelocityOffFace(void *, void *, void *);
+s32 findWallHit(s32 *, s32 *, s32 *, Vec16_2BCC *, Vec32_2BCC *, Vec16_2BCC *);
+s32 pointInFace(s32, s32, s32, s32, s32, s32, s32, s32, s32, void *);
 extern u8 D_80099610[];
-extern s32 D_801BE0F4;
-extern s16 D_801BE5F0[];
-extern Face_2BCC *D_801D1B18[];
-extern Obj_2BCC D_801E1F08[];
+extern s32 gGroundTriCount;
+extern s16 gGroundTriObj[];
+extern Face_2BCC *groundTris[];
+extern Obj_2BCC sceneObjects[];
 
-s32 func_80032BCC(Vec16_2BCC *vel, Vec32_2BCC *pos, Vec32_2BCC *arg2, Hit_2BCC *hit) {
+/* Sweeps the point along vel against the ground triangles and stops at the first hit; slides or reflects the velocity off that face and advances pos. Returns 0 for no hit, 1 when the hit normal has normal.y < -0x2000, otherwise 2. */ /* Sweeps the moving point along vel against the ground triangles, stops at the first hit, slides or reflects the velocity off the face, and advances pos; returns 0 for no hit, 1 for a floor hit with a wall-like normal, or 2 otherwise. */ s32 func_80032BCC(Vec16_2BCC *vel, Vec32_2BCC *pos, Vec32_2BCC *arg2, Hit_2BCC *hit) {
     Vec32_2BCC p;
     Vec32_2BCC from;
     Vec32_2BCC to;
     Vec32_2BCC start;
     Vec16_2BCC normal;
     Vec16_2BCC v;
-    s32 best;
-    s32 d0;
-    s32 d1;
+    s32 bestT;
+    s32 distFrom;
+    s32 distTo;
     Face_2BCC *face;
-    Face_2BCC *hitFace;
-    s16 hitIdx;
-    s16 prev;
-    s16 count;
+    Face_2BCC *hitTri;
+    s16 hitObj;
+    s16 prevObj;
+    s16 hitCount;
     s32 i;
-    s16 idx;
-    s32 a;
-    s32 b;
-    s32 den;
+    s16 objIdx;
+    s32 distFromPlane;
+    s32 distToPlane;
+    s32 denom;
 
-    count = 0;
-    best = 0x7FFFFFFF;
-    prev = -1;
-    for (i = 0; i < D_801BE0F4; i++) {
-        idx = D_801BE5F0[i];
-        face = D_801D1B18[i];
-        if (idx != prev) {
+    hitCount = 0;
+    bestT = 0x7FFFFFFF;
+    prevObj = -1;
+    for (i = 0; i < gGroundTriCount; i++) {
+        objIdx = gGroundTriObj[i];
+        face = groundTris[i];
+        if (objIdx != prevObj) {
             start = *pos;
             v = *vel;
-            from.x = start.x - D_801E1F08[idx].x;
-            from.y = start.y - D_801E1F08[idx].y;
-            from.z = start.z - D_801E1F08[idx].z;
-            to.x = start.x + v.x - D_801E1F08[idx].x;
-            to.y = start.y + v.y - D_801E1F08[idx].y;
-            to.z = start.z + v.z - D_801E1F08[idx].z;
-            prev = idx;
+            from.x = start.x - sceneObjects[objIdx].x;
+            from.y = start.y - sceneObjects[objIdx].y;
+            from.z = start.z - sceneObjects[objIdx].z;
+            to.x = start.x + v.x - sceneObjects[objIdx].x;
+            to.y = start.y + v.y - sceneObjects[objIdx].y;
+            to.z = start.z + v.z - sceneObjects[objIdx].z;
+            prevObj = objIdx;
         }
-        b = (face->nx * (to.x - (face->px << 5)) + face->ny * (to.y - (face->py << 5)) + face->nz * (to.z - (face->pz << 5))) >> 14;
-        if (b < 0) {
-            a = (face->nx * (from.x - (face->px << 5)) + face->ny * (from.y - (face->py << 5)) + face->nz * (from.z - (face->pz << 5))) >> 14;
-            if (a >= 0) {
-                den = a - b;
-                p.x = start.x - D_801E1F08[idx].x + v.x * a / den;
-                p.y = start.y - D_801E1F08[idx].y + v.y * a / den;
-                p.z = start.z - D_801E1F08[idx].z + v.z * a / den;
-                if ((s16)func_80031FE8((p.x >> 5) - face->px, (p.y >> 5) - face->py, (p.z >> 5) - face->pz,
+        distToPlane = (face->nx * (to.x - (face->px << 5)) + face->ny * (to.y - (face->py << 5)) + face->nz * (to.z - (face->pz << 5))) >> 14;
+        if (distToPlane < 0) {
+            distFromPlane = (face->nx * (from.x - (face->px << 5)) + face->ny * (from.y - (face->py << 5)) + face->nz * (from.z - (face->pz << 5))) >> 14;
+            if (distFromPlane >= 0) {
+                denom = distFromPlane - distToPlane;
+                p.x = start.x - sceneObjects[objIdx].x + v.x * distFromPlane / denom;
+                p.y = start.y - sceneObjects[objIdx].y + v.y * distFromPlane / denom;
+                p.z = start.z - sceneObjects[objIdx].z + v.z * distFromPlane / denom;
+                if ((s16)pointInFace((p.x >> 5) - face->px, (p.y >> 5) - face->py, (p.z >> 5) - face->pz,
                                        face->e0, face->e1, face->e2, face->e3, face->e4, face->e5, face)) {
-                    s32 t = (a << 14) / den;
-                    if (t < best) {
-                        d0 = a;
-                        d1 = b;
-                        best = t;
+                    s32 t = (distFromPlane << 14) / denom;
+                    if (t < bestT) {
+                        distFrom = distFromPlane;
+                        distTo = distToPlane;
+                        bestT = t;
                         normal = *(Vec16_2BCC *)face;
-                        count++;
-                        hitFace = face;
-                        hitIdx = idx;
+                        hitCount++;
+                        hitTri = face;
+                        hitObj = objIdx;
                     }
                 }
             }
         }
     }
-    if (func_80031C94(&best, &d0, &d1, &normal, pos, vel) == 1) {
-        count++;
+    if (findWallHit(&bestT, &distFrom, &distTo, &normal, pos, vel) == 1) {
+        hitCount++;
     }
-    if (count > 0) {
-        d1 -= 0xC0;
-        d0 >>= 3;
-        d1 >>= 3;
-        pos->x += vel->x * d0 / (d0 - d1);
-        pos->y += vel->y * d0 / (d0 - d1);
-        pos->z += vel->z * d0 / (d0 - d1);
-        vel->x -= vel->x * d0 / (d0 - d1);
-        vel->y -= vel->y * d0 / (d0 - d1);
-        vel->z -= vel->z * d0 / (d0 - d1);
+    if (hitCount > 0) {
+        distTo -= 0xC0;
+        distFrom >>= 3;
+        distTo >>= 3;
+        pos->x += vel->x * distFrom / (distFrom - distTo);
+        pos->y += vel->y * distFrom / (distFrom - distTo);
+        pos->z += vel->z * distFrom / (distFrom - distTo);
+        vel->x -= vel->x * distFrom / (distFrom - distTo);
+        vel->y -= vel->y * distFrom / (distFrom - distTo);
+        vel->z -= vel->z * distFrom / (distFrom - distTo);
         if (normal.y >= -0x2000) {
             if (hit != (Hit_2BCC *)D_80099610) {
-                func_800307BC(&normal, vel, vel);
+                deflectVelocityAlongNormal(&normal, vel, vel);
             } else {
-                func_80030984(&normal, vel, vel);
+                reflectVelocityOffFace(&normal, vel, vel);
             }
             hit->n = normal;
             hit->n.w = 1;
             if (hit != (Hit_2BCC *)D_80099610) {
-                func_800306E0(&normal, arg2, arg2);
+                slidePointAlongDir(&normal, arg2, arg2);
             } else {
-                func_800308A8(&normal, arg2, arg2);
+                projectPointOntoPlane(&normal, arg2, arg2);
             }
             vel->x += normal.x / 0x400;
             vel->y += normal.y / 0x400;
@@ -112,12 +112,12 @@ s32 func_80032BCC(Vec16_2BCC *vel, Vec32_2BCC *pos, Vec32_2BCC *arg2, Hit_2BCC *
             arg2->x += normal.x / 0x400;
             arg2->z += normal.z / 0x400;
         } else {
-            func_80030984(&normal, vel, vel);
-            func_800308A8(&normal, arg2, arg2);
+            reflectVelocityOffFace(&normal, vel, vel);
+            projectPointOntoPlane(&normal, arg2, arg2);
         }
         if (normal.y < -0x2000) {
-            hit->face = hitFace;
-            hit->index = hitIdx;
+            hit->face = hitTri;
+            hit->index = hitObj;
             return 1;
         }
         return 2;

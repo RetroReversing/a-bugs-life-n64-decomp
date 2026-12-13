@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct {
     s16 count;
@@ -55,7 +55,7 @@ typedef struct {
         s32 res; \
         s32 fld; \
         off = rec->data; \
-        base = (s32)D_801EA278; \
+        base = (s32)sceneDataBase; \
         off = off + base; \
         rec->data = off; \
         obj = (Obj12584 *)off; \
@@ -70,7 +70,7 @@ typedef struct {
         vec[0] = obj->unkC; \
         vec[1] = obj->unkE; \
         vec[2] = obj->unk10; \
-        func_8001554C(vec, &obj->next); \
+        rotMatrixFromAngles(vec, &obj->next); \
     }
 #define FIXUP_B(rec, field, next) \
     { \
@@ -79,7 +79,7 @@ typedef struct {
         s32 res; \
         s32 fld; \
         off = rec->data; \
-        base = (s32)D_801EA278; \
+        base = (s32)sceneDataBase; \
         off = off + base; \
         rec->data = off; \
         obj = (Obj12584 *)off; \
@@ -94,24 +94,26 @@ typedef struct {
         vec[0] = obj->unkC; \
         vec[1] = obj->unkE; \
         vec[2] = obj->unk10; \
-        func_8001554C(vec, &obj->next); \
+        rotMatrixFromAngles(vec, &obj->next); \
     }
 
-void func_8001554C();
-void func_80048338();
+void rotMatrixFromAngles();
+void resetSceneIdTable();
 extern u8 *D_8009C0A0;
-extern Slot12584 D_801BE150[];
-extern Table12584 *D_801BE5E8;
-extern Chunk12584 *D_801C4980[];
+extern Slot12584 slotScaleRows[];
+extern Table12584 *objSlotTable;
+extern Chunk12584 *sceneChunkTable[];
 extern s32 D_801C5738;
 extern s32 D_801C573C;
 extern s16 D_801C5750;
 extern u8 D_801D8B80[];
-extern u8 *D_801EA278;
+extern u8 *sceneDataBase;
 extern Rec12584 *D_801EA2EC;
-extern s32 D_801EA594;
-extern Rec12584 *D_801ECDF8;
+extern s32 menuScrollMode;
+extern Rec12584 *menuScrollView;
 
+/* Relocates the scene data file at sceneDataBase, indexes its chunks, fixes up the
+ * object records and tables, then starts the scene subsystem. */
 void func_80012584(void) {
     u16 vec[4];
     s32 base;
@@ -134,9 +136,9 @@ void func_80012584(void) {
         D_8009C0A0[i] = value;
     }
 
-    ptr = D_801EA278;
+    ptr = sceneDataBase;
     for (i = 63; i >= 0; i--) {
-        D_801C4980[i] = 0;
+        sceneChunkTable[i] = 0;
     }
     i = *(s32 *)ptr;
     ptr += 4;
@@ -146,11 +148,11 @@ void func_80012584(void) {
         chunk = (Chunk12584 *)ptr;
 
         if (chunk->type < 0) {
-            D_801C4980[-chunk->type] = chunk;
+            sceneChunkTable[-chunk->type] = chunk;
             size = (chunk->count * 3 + 1) / 2 * 4 + 0x10;
             do { ptr += size; } while (0);
         } else {
-            D_801C4980[chunk->type] = chunk;
+            sceneChunkTable[chunk->type] = chunk;
             if (chunk->type == 0x3F) {
                 size = chunk->count * 16 + 4;
                 do { ptr += size; } while (0);
@@ -160,13 +162,13 @@ void func_80012584(void) {
             }
         }
     }
-    if (D_801C4980[63] == 0) {
-        D_801C4980[63] = (Chunk12584 *)&D_801C5750;
+    if (sceneChunkTable[63] == 0) {
+        sceneChunkTable[63] = (Chunk12584 *)&D_801C5750;
     }
     D_801C573C = *(s32 *)ptr;
     ptr += 4;
     if (D_801C573C != 0) {
-        D_801C573C += (s32)D_801EA278;
+        D_801C573C += (s32)sceneDataBase;
     }
     D_801EA2EC = (Rec12584 *)ptr;
     while (((Rec12584 *)ptr)->flags >= 0) {
@@ -185,38 +187,38 @@ void func_80012584(void) {
     }
     ptr += sizeof(Rec12584);
     {
-    D_801BE5E8 = (Table12584 *)ptr;
+    objSlotTable = (Table12584 *)ptr;
     {
         i = 0;
         if (((Table12584 *)ptr)->count >= 0) {
             u8 *base;
             u8 *m;
             m = ptr;
-            base = D_801EA278;
+            base = sceneDataBase;
 
             for (; i <= ((Table12584 *)m)->count; i++) {
                 if (((Table12584 *)m)->items[i] != 0) {
                     ((Table12584 *)m)->items[i] = (Item12584 *)((s32)((Table12584 *)m)->items[i] + (s32)base);
-                    D_801BE150[i].unk6 = ((Table12584 *)m)->items[i]->unkE;
-                    D_801BE150[i].unk8 = ((Table12584 *)m)->items[i]->unk10->unkC;
-                    D_801BE150[i].unkA = ((Table12584 *)m)->items[i]->unk10->unkE;
-                    D_801BE150[i].unkC = ((Table12584 *)m)->items[i]->unk10->unk10;
-                    D_801BE150[i].unk0 = ((Table12584 *)m)->items[i]->unk10->unk12;
-                    D_801BE150[i].unk2 = ((Table12584 *)m)->items[i]->unk10->unk14;
-                    D_801BE150[i].unk4 = ((Table12584 *)m)->items[i]->unk10->unk16;
+                    slotScaleRows[i].unk6 = ((Table12584 *)m)->items[i]->unkE;
+                    slotScaleRows[i].unk8 = ((Table12584 *)m)->items[i]->unk10->unkC;
+                    slotScaleRows[i].unkA = ((Table12584 *)m)->items[i]->unk10->unkE;
+                    slotScaleRows[i].unkC = ((Table12584 *)m)->items[i]->unk10->unk10;
+                    slotScaleRows[i].unk0 = ((Table12584 *)m)->items[i]->unk10->unk12;
+                    slotScaleRows[i].unk2 = ((Table12584 *)m)->items[i]->unk10->unk14;
+                    slotScaleRows[i].unk4 = ((Table12584 *)m)->items[i]->unk10->unk16;
                 }
             }
         }
     }
     }
     {
-        min += (u32)D_801EA278;
-        ptr = (u8 *)&D_801BE5E8->items[D_801BE5E8->count + 1];
+        min += (u32)sceneDataBase;
+        ptr = (u8 *)&objSlotTable->items[objSlotTable->count + 1];
         if ((u32)ptr < min) {
-            if (D_801EA594 != -1) {
-                D_801EA594 = 2;
+            if (menuScrollMode != -1) {
+                menuScrollMode = 2;
             }
-            D_801ECDF8 = (Rec12584 *)ptr;
+            menuScrollView = (Rec12584 *)ptr;
             for (; ((Rec12584 *)ptr)->flags >= 0; ptr += sizeof(Rec12584)) {
                 do { do { if (!(((Rec12584 *)ptr)->flags & 8)) {
                     FIXUP_B(((Rec12584 *)ptr), unk14, unk18)
@@ -234,8 +236,6 @@ void func_80012584(void) {
         } else {
             D_801C5738 = D_801C573C;
         }
-        func_80048338(flag);
+        resetSceneIdTable(flag);
     }
 }
-
-

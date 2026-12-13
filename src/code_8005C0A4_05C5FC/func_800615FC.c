@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8005CAC8 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006156C();                            /* extern */
+M2C_UNK requestDialogueMessage();                            /* extern */
 
-void func_800615FC(void) {
-    func_8006156C();
+/* Shows the dialogue message selected by the cutscene script, by forwarding to requestDialogueMessage. */ void func_800615FC(void) {
+    requestDialogueMessage();
 }
 

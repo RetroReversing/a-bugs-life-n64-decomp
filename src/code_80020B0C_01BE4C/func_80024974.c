@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80092338;
+extern void *animScaleBitData;
 
-void func_80024974(void *arg0) {
-    D_80092338 = arg0 + ((M2C_FIELD(arg0, u16 *, 8) * 2) + 0xC);
+/* Points animScaleBitData just past the header's u16 entry table (count at +8, two bytes each, plus 0xC). */ void func_80024974(void *header) {
+    animScaleBitData = header + ((M2C_FIELD(header, u16 *, 8) * 2) + 0xC);
 }
 

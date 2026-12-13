@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80078F38 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_80300C08 in All Star Baseball 99 (matched), with its names changed by decompdecomp */
@@ -16,25 +16,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800068A8(s32, s32, u8);                /* extern */
+M2C_UNK piWriteWord(s32, s32, u8);                /* extern */
 M2C_UNK piWriteByte(s32, u8);                     /* extern */
 
 /* Copies size bytes from src to PI address piAddr. The head and tail that are not
    4-byte aligned are written a byte at a time; the middle is written in whole words. */
-void piCopyBuffer(s32 piAddr, u8 *src, u32 size) {
-    s32 temp_a0;
-    s32 var_a0;
-    s32 var_a0_2;
+/* Copies size bytes from src to PI address piAddr: unaligned head bytes first, then whole big-endian words, then the unaligned tail bytes. */ void piCopyBuffer(s32 piAddr, u8 *src, u32 size) {
+    s32 byteAddr;
+    s32 wordAddr;
+    s32 tailAddr;
     s32 addr;
     s32 misalign;
     u32 left;
     u8 *srcCursor;
-    u8 temp_a1;
-    u8 temp_a1_2;
-    u8 temp_a1_3;
-    s32 temp_a2;
-    u8 temp_v0;
-    u8 temp_v1;
+    u8 headByte;
+    u8 byte0;
+    u8 tailByte;
+    s32 byte3;
+    u8 byte1;
+    u8 byte2;
     void *srcWordEnd;
 
     addr = piAddr;
@@ -43,44 +43,44 @@ void piCopyBuffer(s32 piAddr, u8 *src, u32 size) {
     if (left != 0) {
         misalign = addr & 3;
 loop_2:
-        temp_a0 = addr;
+        byteAddr = addr;
         if (misalign != 0) {
             /*__repair_loop_weight*/do { addr += 1; } while (0);
-            temp_a1 = *srcCursor;
+            headByte = *srcCursor;
             do { srcCursor += 1; } while (0);
             do { do { do { left -= 1; } while (0); } while (0); } while (0);
-            piWriteByte(temp_a0, temp_a1);
+            piWriteByte(byteAddr, headByte);
             misalign = addr & 3;
             if (left != 0) {
                 goto loop_2;
             }
         }
     }
-    var_a0 = addr; if (left >= 4U) {
+    wordAddr = addr; if (left >= 4U) {
         srcWordEnd = srcCursor + 3;
         __repair_rows: {
             do { addr += 4; } while (0);
-            temp_v0 = M2C_FIELD(srcWordEnd, u8 *, -2);
-            temp_v1 = M2C_FIELD(srcWordEnd, u8 *, -1);
-            temp_a2 = M2C_FIELD(srcWordEnd, u8 *, 0);
+            byte1 = M2C_FIELD(srcWordEnd, u8 *, -2);
+            byte2 = M2C_FIELD(srcWordEnd, u8 *, -1);
+            byte3 = M2C_FIELD(srcWordEnd, u8 *, 0);
             do { srcWordEnd += 4; } while (0);
-            temp_a1_2 = *srcCursor;
+            byte0 = *srcCursor;
             do { srcCursor += 4; } while (0);
             do { do { do { left -= 4; } while (0); } while (0); } while (0);
-            func_800068A8(var_a0, (temp_a1_2 << 0x18) | (temp_v0 << 0x10) | (temp_v1 << 8) | temp_a2, temp_a2);
-            var_a0 = addr;
+            piWriteWord(wordAddr, (byte0 << 0x18) | (byte1 << 0x10) | (byte2 << 8) | byte3, byte3);
+            wordAddr = addr;
         }
 if (left >= 4U) goto __repair_rows;
     }
     if (left != 0) {
-        var_a0_2 = addr;
+        tailAddr = addr;
         do {
             do { addr += 1; } while (0);
-            temp_a1_3 = *srcCursor;
+            tailByte = *srcCursor;
             do { srcCursor += 1; } while (0);
             do { do { do { left -= 1; } while (0); } while (0); } while (0);
-            piWriteByte(var_a0_2, temp_a1_3);
-            var_a0_2 = addr;
+            piWriteByte(tailAddr, tailByte);
+            tailAddr = addr;
         } while (left != 0);
     }
 }

@@ -1,68 +1,68 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-void func_80008008();
-void func_8001CAEC();
-void func_80062CA0();
-void func_80062D34();
-s32 func_800012A4_raw_slot_20();
+void storeWithCacheFlush();
+void setScreenFadeTarget();
+void fadeOutScreenIfActive();
+void fadeToNeutralGray();
+s32 waitFramesOrSkip();
 s32 D_80003FC4();
-s32 func_80014498();
-s32 func_80014758();
+s32 checkPakFreeSpace();
+s32 controllerPakInit();
 extern s32 D_80005EAC;
-extern s32 D_80005EBC;
+extern s32 menuHighlightMask;
 extern s32 D_80005ECC;
-extern s32 D_800846CC;
-extern s32 D_801DDC48;
-extern s32 D_801E0634;
-extern s32 func_800004C8_raw_slot_00;
-extern s32 func_80008000;
+extern s32 controllerPakState;
+extern s32 waitTimer;
+extern s32 menuDirtyFlags;
+extern s32 drawMenuHudOverlay;
+extern s32 noopHook;
 
-void func_80001334_raw_slot_20(void) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Controller pak startup screen: fades in, waits for the pak check, then shows the matching pak message and waits for the playerPosX to continue. */ void func_80001334_raw_slot_20(void) {
+    s32 pakResult;
+    s32 pakState2;
 
-    D_801DDC48 = -1;
-    func_80008008((s32) &func_800004C8_raw_slot_00);
-    D_801E0634 = 0;
+    waitTimer = -1;
+    storeWithCacheFlush((s32) &drawMenuHudOverlay);
+    menuDirtyFlags = 0;
     D_80005EAC = 1;
-    func_8001CAEC(0x80, 0x80, 0x80, 2);
-    func_800012A4_raw_slot_20(0x3C, 0x12C);
+    setScreenFadeTarget(0x80, 0x80, 0x80, 2);
+    waitFramesOrSkip(0x3C, 0x12C);
     do {
-func_80062CA0();
+fadeOutScreenIfActive();
     D_80005EAC = 0;
-    D_80005EBC = D_80003FC4(0x32);
-    func_8001CAEC(0x80, 0x80, 0x80, 2);
-    func_800012A4_raw_slot_20(0x1E, 0x258);
+    menuHighlightMask = D_80003FC4(0x32);
+    setScreenFadeTarget(0x80, 0x80, 0x80, 2);
+    waitFramesOrSkip(0x1E, 0x258);
 } while (0);
     do {
-func_80062CA0();
-    func_80014758();
-    if (D_800846CC == 1) {
+fadeOutScreenIfActive();
+    controllerPakInit();
+    if (controllerPakState == 1) {
         D_80005ECC = 0;
     }
-    temp_v0 = func_80014498();
-    if ((temp_v0 != 0)) {
-        if ((temp_v0 != -1)) {
+    pakResult = checkPakFreeSpace();
+    if ((pakResult != 0)) {
+        if ((pakResult != -1)) {
             D_80005ECC = 2;
         }
     }
-    temp_v1 = D_80005ECC;
-    if (temp_v1 != 0) {
-        if (temp_v1 == 1) {
-            D_80005EBC = D_80003FC4(0x1B);
+    pakState2 = D_80005ECC;
+    if (pakState2 != 0) {
+        if (pakState2 == 1) {
+            menuHighlightMask = D_80003FC4(0x1B);
         }
         if (D_80005ECC == 2) {
-            D_80005EBC = D_80003FC4(0x1C);
+            menuHighlightMask = D_80003FC4(0x1C);
         }
         if (D_80005ECC == 3) {
-            D_80005EBC = D_80003FC4(0x1D);
+            menuHighlightMask = D_80003FC4(0x1D);
         }
-        func_80062D34();
-        func_800012A4_raw_slot_20(0x2D, 0x12C);
-        func_80062CA0();
+        fadeToNeutralGray();
+        waitFramesOrSkip(0x2D, 0x12C);
+        fadeOutScreenIfActive();
     }
-    func_80008008((s32) &func_80008000);
+    storeWithCacheFlush((s32) &noopHook);
 } while (0);
 }
 

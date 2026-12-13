@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __scYield in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scYield in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,15 +20,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80075440(void *);                      /* extern */
+M2C_UNK setRspSignal(void *);                      /* extern */
 
-void __scYield(void *arg0) {
-    void *temp_a0;
+/* Scheduler yield: if the current task is in its running state (1), flags it as yielded (bit 0x10) and hands it to setRspSignal. */ void __scYield(void *sched) {
+    void *task;
 
-    temp_a0 = M2C_FIELD(arg0, void **, 0x274);
-    if (M2C_FIELD(temp_a0, s32 *, 0x10) == 1) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 0x10);
-        func_80075440(temp_a0);
+    task = M2C_FIELD(sched, void **, 0x274);
+    if (M2C_FIELD(task, s32 *, 0x10) == 1) {
+        M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) | 0x10);
+        setRspSignal(task);
     }
 }
 

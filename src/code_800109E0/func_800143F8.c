@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006F300();
-extern s8 D_800846B6;
-extern char D_8008F2C8[];
+s32 controllerReadStatus();
+extern s8 rumbleMotorReady;
+extern char pakFileSystem[];
 
-void func_800143F8(s32 arg0) {
-    func_8006F300((arg0 * 0x68) + D_8008F2C8);
-    D_800846B6 = 1;
+/* Reads the controller status for a port's pak handle and marks the rumble motor as on. */ void func_800143F8(s32 port) {
+    controllerReadStatus((port * 0x68) + pakFileSystem);
+    rumbleMotorReady = 1;
 }
 

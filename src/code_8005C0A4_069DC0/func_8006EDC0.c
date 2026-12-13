@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8006EDC0(f32 arg0) {
-    return __builtin_sqrtf(arg0);
+/* Returns the square root of a float. */ f32 func_8006EDC0(f32 value) {
+    return __builtin_sqrtf(value);
 }
 

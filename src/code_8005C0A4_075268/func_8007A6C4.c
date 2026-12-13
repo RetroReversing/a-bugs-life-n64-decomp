@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80080F08 in CARMAGEDDON64 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007D2F8 in Army Men Sarge (matched), with its names changed by decompdecomp */
@@ -29,21 +29,21 @@ typedef struct VoiceChannel {
     s32 loops;
     u8 pad7C[316 - 0x7C];
 } VoiceChannel;
-extern s32 D_80091914;
-extern VoiceChannel *D_8009191C;
+extern s32 musChannelCount;
+extern VoiceChannel *musChannels;
 
 /* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already playing is stopped instead of fading. */
-void func_8007A6C4(s32 typeMask, s32 fadeFrames) {
+/* Starts a fade on every active voice channel whose type matches typeMask: looping channels use bit 0, one-shot channels use bit 1. A channel that is already fading out is stopped instead. */ void func_8007A6C4(s32 typeMask, s32 fadeFrames) {
     VoiceChannel *channel;
     s32 i;
-    s32 time;
+    s32 fadeDuration;
 
-    time = fadeFrames;
+    fadeDuration = fadeFrames;
     if (fadeFrames == 0) {
-        time = 1;
+        fadeDuration = 1;
     }
-    channel = D_8009191C;
-    for (i = 0; i < D_80091914; i++, channel++) {
+    channel = musChannels;
+    for (i = 0; i < musChannelCount; i++, channel++) {
         if (channel->loops != 0 ? (typeMask & 1) == 0 : (typeMask & 2) == 0) {
             continue;
         }
@@ -53,7 +53,7 @@ void func_8007A6C4(s32 typeMask, s32 fadeFrames) {
                 channel->pendingFade = 0;
                 channel->flags &= ~1;
             } else {
-                channel->fadeTime = time;
+                channel->fadeTime = fadeDuration;
                 channel->pendingFade = fadeFrames;
             }
         }

@@ -18,31 +18,31 @@ typedef struct {
 typedef struct { s32 pos[3]; u8 padC[0x14]; AMat view; AMat m1; AMat m2; } AWork;
 typedef struct { s16 a, b, start, end; } ARange;
 
-void func_800151C0(void *);
-void func_80015234(void *);
-void func_80015260(void *, void *);
-void func_800152A8(void *, void *, void *);
-void func_8001554C();
-void func_800161A8();
-void func_80048408();
-void func_8004CAA0();
-void func_80053C9C();
+void loadRotMatrix(void *);
+void loadTransVector(void *);
+void setTransVector(void *, void *);
+void multiplyMatrix3x3(void *, void *, void *);
+void rotMatrixFromAngles();
+void normalizeVec3Fixed();
+void submitObjectPrimitives();
+void transformLitObjectQuads();
+void emitObjectQuads();
 extern s32 D_800927C0;
-extern AObj D_80092E50[];
-extern AWork *D_8009B808;
+extern AObj animPartPool[];
+extern AWork *gCamera;
 extern s16 D_801BE12A;
 extern s16 D_801BE12E;
-extern ARange *D_801E1790;
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
+extern ARange *objTypeDataTable;
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
 extern s32 D_801E19B4;
 extern s32 D_801E19B8;
 extern s32 D_801E19BC;
 extern s32 D_801E19E4;
 extern ASVec D_801E19F8;
 extern s16 D_801E19FE;
-extern s16 D_801E1A00;
+extern s16 lightOut;
 extern s16 D_801E1A02;
 extern s16 D_801E1A04;
 extern s16 D_801E1A06;
@@ -53,34 +53,34 @@ int abs(int);
 
 #define DOTROW(a, b, c, M, r) (((a) * (M).m[r][0] + (b) * (M).m[r][1] + (c) * (M).m[r][2]) / 4096)
 #define DOTCOL(a, b, c, M, k) (((a) * (M).m[0][k] + (b) * (M).m[1][k] + (c) * (M).m[2][k]) / 4096)
-#define REL(row, y) (((D_801E1998 - D_8009B808->pos[0]) * D_8009B808->view.m[row][0] + ((y) - D_8009B808->pos[1]) * D_8009B808->view.m[row][1] + (D_801E19A0 - D_8009B808->pos[2]) * D_8009B808->view.m[row][2]) / 0x20000)
+#define REL(row, y) (((playerPosX - gCamera->pos[0]) * gCamera->view.m[row][0] + ((y) - gCamera->pos[1]) * gCamera->view.m[row][1] + (playerPosZ - gCamera->pos[2]) * gCamera->view.m[row][2]) / 0x20000)
 
 #define PLACE() \
-    sp28.vx = DOTROW(obj->x, obj->y, obj->z, D_8009B808->m1, 0) + sp18.vx; \
-    sp28.vy = DOTROW(obj->x, obj->y, obj->z, D_8009B808->m1, 1) + sp18.vy; \
-    sp28.vz = DOTROW(obj->x, obj->y, obj->z, D_8009B808->m1, 2) + sp18.vz; \
-    func_8001554C(&obj->rot, &D_8009B808->m2); \
+    sp28.vx = DOTROW(obj->x, obj->y, obj->z, gCamera->m1, 0) + sp18.vx; \
+    sp28.vy = DOTROW(obj->x, obj->y, obj->z, gCamera->m1, 1) + sp18.vy; \
+    sp28.vz = DOTROW(obj->x, obj->y, obj->z, gCamera->m1, 2) + sp18.vz; \
+    rotMatrixFromAngles(&obj->rot, &gCamera->m2); \
     if (obj->flag == 1) { \
-        func_800152A8(&D_8009B808->m1, &D_8009B808->m2, &D_8009B808->m2); \
-        obj->mat.m[0][0] = D_8009B808->m2.m[0][0] * obj->sx / 4096; \
-        obj->mat.m[1][0] = D_8009B808->m2.m[1][0] * obj->sx / 4096; \
-        obj->mat.m[2][0] = D_8009B808->m2.m[2][0] * obj->sx / 4096; \
-        obj->mat.m[0][1] = D_8009B808->m2.m[0][1] * obj->sy / 4096; \
-        obj->mat.m[1][1] = D_8009B808->m2.m[1][1] * obj->sy / 4096; \
-        obj->mat.m[2][1] = D_8009B808->m2.m[2][1] * obj->sy / 4096; \
-        obj->mat.m[0][2] = D_8009B808->m2.m[0][2] * obj->sz / 4096; \
-        obj->mat.m[1][2] = D_8009B808->m2.m[1][2] * obj->sz / 4096; \
-        obj->mat.m[2][2] = D_8009B808->m2.m[2][2] * obj->sz / 4096; \
+        multiplyMatrix3x3(&gCamera->m1, &gCamera->m2, &gCamera->m2); \
+        obj->mat.m[0][0] = gCamera->m2.m[0][0] * obj->sx / 4096; \
+        obj->mat.m[1][0] = gCamera->m2.m[1][0] * obj->sx / 4096; \
+        obj->mat.m[2][0] = gCamera->m2.m[2][0] * obj->sx / 4096; \
+        obj->mat.m[0][1] = gCamera->m2.m[0][1] * obj->sy / 4096; \
+        obj->mat.m[1][1] = gCamera->m2.m[1][1] * obj->sy / 4096; \
+        obj->mat.m[2][1] = gCamera->m2.m[2][1] * obj->sy / 4096; \
+        obj->mat.m[0][2] = gCamera->m2.m[0][2] * obj->sz / 4096; \
+        obj->mat.m[1][2] = gCamera->m2.m[1][2] * obj->sz / 4096; \
+        obj->mat.m[2][2] = gCamera->m2.m[2][2] * obj->sz / 4096; \
     } else { \
-        func_800152A8(&D_8009B808->m1, &D_8009B808->m2, &obj->mat); \
+        multiplyMatrix3x3(&gCamera->m1, &gCamera->m2, &obj->mat); \
     }
 
 #define SETUP() \
-    func_80015260(&obj->mat, &sp28); \
-    func_80015234(&obj->mat); \
-    func_800151C0(&obj->mat);
+    setTransVector(&obj->mat, &sp28); \
+    loadTransVector(&obj->mat); \
+    loadRotMatrix(&obj->mat);
 
-void func_8003AAAC(void) {
+/* Projects the camera-visible anim parts: places each one in camera space, builds its matrix and dispatches by draw type. */ void func_8003AAAC(void) {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
     u8 dead_count_2 = 0;
@@ -94,13 +94,13 @@ void func_8003AAAC(void) {
     s32 i;
     s32 y;
 
-    sp48.vx = (D_801E1998 - D_8009B808->pos[0]) / 32;
-    sp48.vy = (D_801E199C + D_801BE12A - D_8009B808->pos[1]) / 32;
-    sp48.vz = (D_801E19A0 - D_8009B808->pos[2]) / 32;
-    sp18.vz = DOTROW(sp48.vx, sp48.vy, sp48.vz, D_8009B808->view, 2);
+    sp48.vx = (playerPosX - gCamera->pos[0]) / 32;
+    sp48.vy = (playerPosY + D_801BE12A - gCamera->pos[1]) / 32;
+    sp48.vz = (playerPosZ - gCamera->pos[2]) / 32;
+    sp18.vz = DOTROW(sp48.vx, sp48.vy, sp48.vz, gCamera->view, 2);
     if (sp18.vz <= -D_801BE12E
-        || (sp18.vx = DOTROW(sp48.vx, sp48.vy, sp48.vz, D_8009B808->view, 0), abs(sp18.vx) - D_801BE12E >= sp18.vz)
-        || (sp18.vy = DOTROW(sp48.vx, sp48.vy, sp48.vz, D_8009B808->view, 1), abs(sp18.vy) - D_801BE12E >= sp18.vz)) {
+        || (sp18.vx = DOTROW(sp48.vx, sp48.vy, sp48.vz, gCamera->view, 0), abs(sp18.vx) - D_801BE12E >= sp18.vz)
+        || (sp18.vy = DOTROW(sp48.vx, sp48.vy, sp48.vz, gCamera->view, 1), abs(sp18.vy) - D_801BE12E >= sp18.vz)) {
         D_801E1A28 |= 1;
     }
     if (D_801E19E4 != 0x80000000) {
@@ -120,57 +120,57 @@ void func_8003AAAC(void) {
         sp58.vx = D_801E19B4;
         sp58.vy = D_801E19B8 + 0x800;
         sp58.vz = D_801E19BC;
-        func_8001554C(&sp58, &D_8009B808->m1);
-        sp38.vx = DOTCOL(D_801E1A00, D_801E1A02, D_801E1A04, D_8009B808->m1, 0);
-        sp38.vy = DOTCOL(D_801E1A00, D_801E1A02, D_801E1A04, D_8009B808->m1, 1);
-        sp38.vz = DOTCOL(D_801E1A00, D_801E1A02, D_801E1A04, D_8009B808->m1, 2);
-        func_800161A8(&sp38, &sp38);
-        func_800152A8(&D_8009B808->view, &D_8009B808->m1, &D_8009B808->m1);
-        sp18.vx = REL(0, D_801E199C);
-        sp18.vy = REL(1, D_801E199C);
-        sp18.vz = REL(2, D_801E199C);
-        func_80015260(&D_8009B808->m1, &sp18);
+        rotMatrixFromAngles(&sp58, &gCamera->m1);
+        sp38.vx = DOTCOL(lightOut, D_801E1A02, D_801E1A04, gCamera->m1, 0);
+        sp38.vy = DOTCOL(lightOut, D_801E1A02, D_801E1A04, gCamera->m1, 1);
+        sp38.vz = DOTCOL(lightOut, D_801E1A02, D_801E1A04, gCamera->m1, 2);
+        normalizeVec3Fixed(&sp38, &sp38);
+        multiplyMatrix3x3(&gCamera->view, &gCamera->m1, &gCamera->m1);
+        sp18.vx = REL(0, playerPosY);
+        sp18.vy = REL(1, playerPosY);
+        sp18.vz = REL(2, playerPosY);
+        setTransVector(&gCamera->m1, &sp18);
         if (D_801E19FE != 0) {
-            if (D_801E1790->end - D_801E1790->start >= 0x1D) {
-                y = D_801E1790->start + 0xB;
+            if (objTypeDataTable->end - objTypeDataTable->start >= 0x1D) {
+                y = objTypeDataTable->start + 0xB;
             } else {
-                y = D_801E1790->start + 0xA;
+                y = objTypeDataTable->start + 0xA;
             }
-            D_80092E50[y].rot = D_801E19F8;
+            animPartPool[y].rot = D_801E19F8;
         }
-        for (i = D_801E1790->start, obj = &D_80092E50[i]; i < D_801E1790->end; obj++, i++) {
+        for (i = objTypeDataTable->start, obj = &animPartPool[i]; i < objTypeDataTable->end; obj++, i++) {
             switch (obj->type) {
             case 1:
                 PLACE();
                 SETUP();
-                func_80048408(obj, 0, 0, 0, 0);
+                submitObjectPrimitives(obj, 0, 0, 0, 0);
                 break;
             case 5:
                 PLACE();
                 SETUP();
-                func_80048408(obj, 2, 0, 0, 0);
+                submitObjectPrimitives(obj, 2, 0, 0, 0);
                 break;
             case 9:
                 PLACE();
-                D_8009B808->m1.t[0] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, D_8009B808->m2, 0);
-                D_8009B808->m1.t[1] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, D_8009B808->m2, 1);
-                D_8009B808->m1.t[2] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, D_8009B808->m2, 2);
+                gCamera->m1.t[0] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, gCamera->m2, 0);
+                gCamera->m1.t[1] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, gCamera->m2, 1);
+                gCamera->m1.t[2] = DOTCOL(sp38.vx, sp38.vy, sp38.vz, gCamera->m2, 2);
                 SETUP();
-                func_800161A8(D_8009B808->m1.t, D_8009B808->m1.t);
-                obj->vx = D_8009B808->m1.t[0];
-                obj->vy = D_8009B808->m1.t[1];
-                obj->vz = D_8009B808->m1.t[2];
-                D_8009B808->m1.t[0] *= 8;
-                D_8009B808->m1.t[1] *= 8;
-                D_8009B808->m1.t[2] *= 8;
-                func_80048408(obj, 4, ((struct { s16 v; } *)&D_801E1A06)->v, ((struct { s32 v; } *)&D_801E1A08)->v, 0);
+                normalizeVec3Fixed(gCamera->m1.t, gCamera->m1.t);
+                obj->vx = gCamera->m1.t[0];
+                obj->vy = gCamera->m1.t[1];
+                obj->vz = gCamera->m1.t[2];
+                gCamera->m1.t[0] *= 8;
+                gCamera->m1.t[1] *= 8;
+                gCamera->m1.t[2] *= 8;
+                submitObjectPrimitives(obj, 4, ((struct { s16 v; } *)&D_801E1A06)->v, ((struct { s32 v; } *)&D_801E1A08)->v, 0);
                 break;
             case 10:
                 if (D_801E1A08 == 0) {
             case 2:
-                    func_80053C9C(obj);
+                    emitObjectQuads(obj);
                 } else {
-                    func_8004CAA0(obj, D_801E1A06, D_801E1A08);
+                    transformLitObjectQuads(obj, D_801E1A06, D_801E1A08);
                 }
                 break;
             }

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_33bb10515932d32cf379.h"
+#include "decompdecomp_sync_3f3f9bb0e1f2ddfd4dad.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_8002897C in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,23 +17,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800068A8(s32 *, s32); /* matched callee */
-s32 func_800068E0(s32 *); /* matched callee */
-M2C_UNK func_8000691C(M2C_UNK);                     /* extern */
+void piWriteWord(s32 *, s32); /* matched callee */
+s32 piReadWord(s32 *); /* matched callee */
+M2C_UNK spinDelay(M2C_UNK);                     /* extern */
 
-void issueDiskCommand(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_800068A8((s32 *)0xB1FFFFE4, arg1);
-    func_800068A8((s32 *)0xB1FFFFE8, arg2);
-    func_800068A8((s32 *)0xB1FFFFEC, arg3);
-    func_800068A8((s32 *)0xB1FFFFE0, arg0);
+/* Sends a command and its three parameters to the 64DD command registers at 0xB1FFFFE0-0xB1FFFFEC, waits for the drive to finish, and reads the final status. */
+void issueDiskCommand(s32 command, s32 param0, s32 param1, s32 param2) {
+    piWriteWord((s32 *)0xB1FFFFE4, param0);
+    piWriteWord((s32 *)0xB1FFFFE8, param1);
+    piWriteWord((s32 *)0xB1FFFFEC, param2);
+    piWriteWord((s32 *)0xB1FFFFE0, command);
     do {
-        func_8000691C(0x3E8);
-        if (func_800068E0((s32 *)0xB1FFFFF0) != 0) {
-            func_800068A8((s32 *)0xB1FFFFE0, 0);
+        spinDelay(0x3E8);
+        if (piReadWord((s32 *)0xB1FFFFF0) != 0) {
+            piWriteWord((s32 *)0xB1FFFFE0, 0);
             __builtin_mips_debug_break_1();
-            func_800068A8((s32 *)0xB1FFFFE0, arg0);
+            piWriteWord((s32 *)0xB1FFFFE0, command);
         }
-    } while (func_800068E0((s32 *)0xB1FFFFE0) != 0);
-    func_800068E0((s32 *)0xB1FFFFDC);
+    } while (piReadWord((s32 *)0xB1FFFFE0) != 0);
+    piReadWord((s32 *)0xB1FFFFDC);
 }
-

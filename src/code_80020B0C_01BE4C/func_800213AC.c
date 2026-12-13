@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct { s32 x, y, z, w; } Pos34978;
 
@@ -27,36 +27,36 @@ typedef struct { s32 x, y, z; } Vec3_C;
 typedef struct { u8 hit, ground; } Flags_C;
 typedef struct { s32 a, b, c; s16 x, y, z, w; } Ang213AC;
 extern CamMode213AC D_80085CC0[];
-extern s16 D_800881A0[];
+extern s16 sinTable[];
 extern s32 D_80091F24;
 extern s32 D_800990C4;
 extern s32 D_80099330;
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern s32 D_801BE0E0;
 extern Flags_C D_801C5748;
 extern s32 D_801D1A90;
 extern s32 D_801D3E78;
 extern s32 D_801DDE88;
 extern s16 D_801E0630;
-extern s32 D_801E1998;
-extern s32 D_801E199C[];
-extern s32 D_801E19A0;
+extern s32 playerPosX;
+extern s32 playerPosY[];
+extern s32 playerPosZ;
 extern s32 D_801E19B8;
 extern s32 D_801E19D0;
 typedef struct { s16 value; } __repair_global_s16;
 extern __repair_global_s16 D_801E1A1C;
 extern s16 D_801E1A20;
-extern s16 D_801E1A24;
-extern u16 D_801E1E50;
+extern s16 currentRowIndex;
+extern u16 padButtons;
 extern s16 D_801EA250;
-extern s32 D_801ECDF4;
-s32 func_8000C2A4(s32, s32);
-void func_80018FE0(s16 *);
-void func_800336AC(Pos34978 *, Vec3_C *, Flags_C *, s32);
-s32 func_80034978(Pos34978 *);
+extern s32 gameState;
+s32 vecToAngle(s32, s32);
+void clampTurnRate(s16 *);
+void moveObjectWithCollision(Pos34978 *, Vec3_C *, Flags_C *, s32);
+s32 findGroundHeight(Pos34978 *);
 int abs(int);
 
-void func_800213AC(Cam213AC *cam) {
+/* Per-frame camera update: swings the camera behind the player's heading, keeps it at a set distance and height above the ground, and eases its position and look angles toward the player. */ void func_800213AC(Cam213AC *cam) {
     Vec213AC unused;
     Pos34978 old;
     Vec3_C vel;
@@ -84,7 +84,7 @@ void func_800213AC(Cam213AC *cam) {
     if (timer != 0) {
         cam->flags -= 0x100;
     }
-    if (D_801E1E50 & 0x40) {
+    if (padButtons & 0x40) {
         desiredDistance = D_80085CC0[mode].altDist;
     } else {
         desiredDistance = D_80085CC0[mode].dist;
@@ -96,11 +96,11 @@ void func_800213AC(Cam213AC *cam) {
         s0 = 0x6000;
     }
     curDist = cam->dist;
-    if (D_801E1E50 & 0x400) {
+    if (padButtons & 0x400) {
         u16 f;
         D_80091F24 = 2;
         timer = 0x10;
-        func_80018FE0(&D_801EA250);
+        clampTurnRate(&D_801EA250);
         desiredDistance = 0x258;
         range = 0x27100;
 f = cam->flags;
@@ -110,11 +110,11 @@ f |= 0x1000;
 *(u16 *)((u8 *)cam + 0x22) = f;
 diff = (D_801E19B8 - cam->angle) & 0xFFF;
         step = 0x50;
-        if (D_801E1E50 & 0x40) {
+        if (padButtons & 0x40) {
             s3 = 0x3000;
             s0 = 0x1000;
         }
-        if (D_801E1E50 & 0x10) {
+        if (padButtons & 0x10) {
             s0 = 0x8000;
         }
     } else {
@@ -125,9 +125,9 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
         if (diff != 0) {
             v2 = D_801E19D0;
         } else {
-            v2 = D_801E1E50 & 0xF0;
+            v2 = padButtons & 0xF0;
         }
-        if (v2 == 0 || D_801E1A24 != 0) {
+        if (v2 == 0 || currentRowIndex != 0) {
             diff = (D_801E19B8 - cam->angle) & 0xFFF;
             if (abs(D_801E19B8 - cam->angle) >= 0x181) {
                 if (D_80099330 < 0x50) {
@@ -148,9 +148,9 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
             }
         } else {
             D_801D3E78 = 0;
-            diff = (func_8000C2A4(D_801E1998 - cam->x, D_801E19A0 - cam->z) - cam->angle) & 0xFFF;
+            diff = (vecToAngle(playerPosX - cam->x, playerPosZ - cam->z) - cam->angle) & 0xFFF;
             D_80099330 = 0x28;
-            if (D_801ECDF4 == 8) {
+            if (gameState == 8) {
                 step = 0x64;
             } else {
                 step = 0x28;
@@ -185,16 +185,16 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
     } else {
         cam->angle += diff / 2;
     }
-    if (!(D_801E1E50 & 0x400) && D_801D1A90 != 0 && D_801BE0E0 == 0) {
-        if (D_801E1E50 & 2) {
+    if (!(padButtons & 0x400) && D_801D1A90 != 0 && D_801BE0E0 == 0) {
+        if (padButtons & 2) {
             cam->angle -= 0x18;
         }
-        if (D_801E1E50 & 4) {
+        if (padButtons & 4) {
             cam->angle += 0x18;
         }
         cam->angle &= 0xFFF;
     }
-    diff = func_8000C2A4(D_801E1998 - cam->target.components.x, D_801E19A0 - cam->target.components.z) & 0xFFF;
+    diff = vecToAngle(playerPosX - cam->target.components.x, playerPosZ - cam->target.components.z) & 0xFFF;
     v = diff - cam->angle;
     if (((v + 0x100) & 0xFFF) >= 0x201) {
         if ((v & 0xFFF) >= 0x801) {
@@ -208,16 +208,16 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
     old.y = cam->target.components.y;
     old.z = cam->target.components.z;
     {
-        s32 rise = (D_800881A0[(cam->pitch + 0x800) & 0xFFF] * curDist) >> 9;
+        s32 rise = (sinTable[(cam->pitch + 0x800) & 0xFFF] * curDist) >> 9;
         rise -= 0x200;
-        cam->target.components.y = D_801E199C[0] + rise;
+        cam->target.components.y = playerPosY[0] + rise;
     }
-    len = (D_800881A0[(cam->pitch + 0x400) & 0xFFF]);
+    len = (sinTable[(cam->pitch + 0x400) & 0xFFF]);
     len *= curDist;
     len >>= 14;
-    cam->target.components.x = D_801E1998 - ((D_800881A0[cam->angle & 0xFFF] * len) >> 9);
-    cam->target.components.z = D_801E19A0 - ((D_800881A0[(cam->angle + 0x400) & 0xFFF] * len) >> 9);
-    diff = func_80034978(&cam->target.position);
+    cam->target.components.x = playerPosX - ((sinTable[cam->angle & 0xFFF] * len) >> 9);
+    cam->target.components.z = playerPosZ - ((sinTable[(cam->angle + 0x400) & 0xFFF] * len) >> 9);
+    diff = findGroundHeight(&cam->target.position);
     if (diff == 0x80000000) {
         diff = cam->target.components.y - 1;
     }
@@ -246,8 +246,8 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
             }
         }
     }
-    if (D_801E199C[0] - 0x200 < cam->target.components.y) {
-        cam->target.components.y = D_801E199C[0] - 0x200;
+    if (playerPosY[0] - 0x200 < cam->target.components.y) {
+        cam->target.components.y = playerPosY[0] - 0x200;
     }
     cam->target.components.y -= s0;
     vel.x = (cam->target.components.x - old.x) / 2;
@@ -271,14 +271,14 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
     if (vel.z < -0x1000) {
         vel.z = -0x1000;
     }
-    dx = (D_801E1998 - cam->x) >> 5;
-    dy = (D_801E199C[0] - cam->y) >> 5;
-    dz = (D_801E19A0 - cam->z) >> 5;
+    dx = (playerPosX - cam->x) >> 5;
+    dy = (playerPosY[0] - cam->y) >> 5;
+    dz = (playerPosZ - cam->z) >> 5;
     if ((dx * dx + dy * dy + dz * dz < range) & (timer == 0)) {
         saved.x = old.x;
         saved.y = old.y;
         saved.z = old.z;
-        func_800336AC(&old, &vel, &D_801C5748, 0x10);
+        moveObjectWithCollision(&old, &vel, &D_801C5748, 0x10);
         if (abs(vel.x) < 0x200 && vel.y < 0x200 && ((abs(vel.z) < 0x200) & (timer == 0))) {
             cam->target.components.x = saved.x;
             cam->target.components.y = saved.y;
@@ -289,8 +289,8 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
             cam->target.components.z = old.z;
         }
     }
-    if (D_801E199C[0] - 0x200 < cam->target.components.y) {
-        cam->target.components.y = D_801E199C[0] - 0x200;
+    if (playerPosY[0] - 0x200 < cam->target.components.y) {
+        cam->target.components.y = playerPosY[0] - 0x200;
     }
     if (D_801E19D0 == 0) {
         if (cam->lead < 0x20) {
@@ -305,24 +305,24 @@ diff = (D_801E19B8 - cam->angle) & 0xFFF;
         s32 lookX;
         s32 h;
 h = cam->dist * 4 - 0x3E10;
-s3 = D_801E199C[0] + h - cam->height - s3;
-lookX = D_801E1998 + ((D_800881A0[cam->target.components.rotY & 0xFFF] * cam->lead) >> 6);
+s3 = playerPosY[0] + h - cam->height - s3;
+lookX = playerPosX + ((sinTable[cam->target.components.rotY & 0xFFF] * cam->lead) >> 6);
 s3 = (s3 - cam->y) >> 5;
-s1 = D_801E19A0 + ((D_800881A0[(cam->target.components.rotY + 0x400) & 0xFFF] * cam->lead) >> 6);
+s1 = playerPosZ + ((sinTable[(cam->target.components.rotY + 0x400) & 0xFFF] * cam->lead) >> 6);
         lookX = (lookX - cam->x) >> 5;
         s1 = (s1 - cam->z) >> 5;
-        ang.y = func_8000C2A4(lookX, s1);
+        ang.y = vecToAngle(lookX, s1);
         if (s3 < 0) {
-            ang.x = -func_8000C2A4(s3 * s3, s1 * s1 + lookX * lookX);
+            ang.x = -vecToAngle(s3 * s3, s1 * s1 + lookX * lookX);
         } else {
-            ang.x = -func_8000C2A4(-s3 * s3, s1 * s1 + lookX * lookX);
+            ang.x = -vecToAngle(-s3 * s3, s1 * s1 + lookX * lookX);
         }
     }
     {
     s32 px;
     s32 tx;
-    if (D_801E1E50 & 0x100) {
-        if (D_801E1E50 & 0x200) {
+    if (padButtons & 0x100) {
+        if (padButtons & 0x200) {
         tx = cam->target.components.x;
         px = cam->x;
         s0 = tx - px;
@@ -345,7 +345,7 @@ s1 = D_801E19A0 + ((D_800881A0[(cam->target.components.rotY + 0x400) & 0xFFF] * 
     cam->z += (s1 >> 2) / 2;
     }
     if (cam->shake == 1) {
-        ang.x += (*D_801BE0DC++ - 0x80) >> 2;
+        ang.x += (*effectRandPtr++ - 0x80) >> 2;
     }
     diff = (ang.x - cam->target.components.rotX) & 0xFFF;
     if (diff >= 0x800) {
@@ -378,7 +378,7 @@ s1 = D_801E19A0 + ((D_800881A0[(cam->target.components.rotY + 0x400) & 0xFFF] * 
     }
     cam->target.components.rotY = (cam->target.components.rotY + diff / 8) & 0xFFF;
     if (D_801E1A1C.value < -0x1000) {
-        cam->target.components.rotX += D_800881A0[((D_801E1A1C.value + 0x1800) * 2) & 0xFFE] >> 10;
+        cam->target.components.rotX += sinTable[((D_801E1A1C.value + 0x1800) * 2) & 0xFFE] >> 10;
     }
 }
 

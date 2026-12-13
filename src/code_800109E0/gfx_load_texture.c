@@ -70,63 +70,65 @@ typedef union { Gwords words; long long force_align; } Gfx;
   gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
 
 extern s32 D_8009BFF8;
-extern s16 *D_801BE0F8;
-extern Gfx *D_801BE558;
+extern s16 *gClutTpageOffset;
+extern Gfx *gfxDlCursor;
 extern s32 D_801BEB54;
 extern s32 D_801BEB98;
-extern u32 **D_801DDC44;
+extern u32 **gTexTable;
 
-void gfx_load_texture(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    u32 *table;
-    u32 tex;
-    u32 flags;
+/* Emits the display-list commands to bind one texture, and for 4/8-bit formats its palette,
+ * skipping the loads when the same texture or palette is already resident in TMEM. */
+void gfx_load_texture(s16 setIndex, s16 texIndex, s16 palSetIndex, s16 palSlot) {
+    u32 *entries;
+    u32 texAddr;
+    u32 texFlags;
     s32 width, height;
-    s32 masks, maskt, shifts, shiftt;
+    s32 maskS, maskT, shiftS, shiftT;
 
-    if (D_801BE0F8[arg0] != -1) {
-        tex = (u32)D_801DDC44[arg0];
-        table = (u32 *)tex;
-        tex = table[arg1] & ~0x3F;
-        flags = ((u32 *)D_801DDC44[arg0] == table ? table : table)[arg1] & 0x3F;
-        if ((flags & 0xC) == 4 || (flags & 0xC) == 8) {
-            u32 *pal = D_801DDC44[arg2];
-            if (D_801BEB54 != arg2) {
-                D_801BEB54 = arg2;
-                gDPLoadTLUT_pal256(D_801BE558++, pal + 16);
+    if (gClutTpageOffset[setIndex] != -1) {
+        texAddr = (u32)gTexTable[setIndex];
+        entries = (u32 *)texAddr;
+        texAddr = entries[texIndex] & ~0x3F;
+        texFlags = ((u32 *)gTexTable[setIndex] == entries ? entries : entries)[texIndex] & 0x3F;
+        if ((texFlags & 0xC) == 4 || (texFlags & 0xC) == 8) {
+            u32 *palData = gTexTable[palSetIndex];
+            if (D_801BEB54 != palSetIndex) {
+                D_801BEB54 = palSetIndex;
+                gDPLoadTLUT_pal256(gfxDlCursor++, palData + 16);
             }
         }
-        width = ((flags & 1) + 1) << 5;
-        masks = (flags & 1) + 5;
-        shifts = 15 - (flags & 1);
-        height = ((flags & 2) + 2) << 4;
-        maskt = (flags & 2) ? 6 : 5;
-        shiftt = (flags & 2) ? 14 : 15;
-        switch ((s32)(flags & 0xC)) {
+        width = ((texFlags & 1) + 1) << 5;
+        maskS = (texFlags & 1) + 5;
+        shiftS = 15 - (texFlags & 1);
+        height = ((texFlags & 2) + 2) << 4;
+        maskT = (texFlags & 2) ? 6 : 5;
+        shiftT = (texFlags & 2) ? 14 : 15;
+        switch ((s32)(texFlags & 0xC)) {
         case 0:
             break;
         case 4:
-            if (D_801BEB98 != arg3) {
+            if (D_801BEB98 != palSlot) {
                 D_8009BFF8 = -1;
             }
-            if (D_8009BFF8 != tex) {
-                gDPSetTextureLUT(D_801BE558++, 2 << 14);
-                gDPLoadTextureBlock_4b(D_801BE558++, tex, 2, width, height, arg3, 2, 2, masks, maskt, shifts, shiftt);
-                D_8009BFF8 = tex;
-                D_801BEB98 = arg3;
+            if (D_8009BFF8 != texAddr) {
+                gDPSetTextureLUT(gfxDlCursor++, 2 << 14);
+                gDPLoadTextureBlock_4b(gfxDlCursor++, texAddr, 2, width, height, palSlot, 2, 2, maskS, maskT, shiftS, shiftT);
+                D_8009BFF8 = texAddr;
+                D_801BEB98 = palSlot;
             }
             break;
         case 8:
-            if (D_8009BFF8 != tex) {
-                gDPSetTextureLUT(D_801BE558++, 2 << 14);
-                gDPLoadTextureBlock(D_801BE558++, tex, 2, 1, 2, 1, 1, 1, 1, width, height, 0, 2, 2, masks, maskt, shifts, shiftt);
-                D_8009BFF8 = tex;
+            if (D_8009BFF8 != texAddr) {
+                gDPSetTextureLUT(gfxDlCursor++, 2 << 14);
+                gDPLoadTextureBlock(gfxDlCursor++, texAddr, 2, 1, 2, 1, 1, 1, 1, width, height, 0, 2, 2, maskS, maskT, shiftS, shiftT);
+                D_8009BFF8 = texAddr;
             }
             break;
         case 12:
-            if (D_8009BFF8 != tex) {
-                gDPSetTextureLUT(D_801BE558++, 0);
-                gDPLoadTextureBlock(D_801BE558++, tex, 0, 2, 2, 0, 0, 2, 2, width, height, 0, 0, 0, masks, maskt, shifts, shiftt);
-                D_8009BFF8 = tex;
+            if (D_8009BFF8 != texAddr) {
+                gDPSetTextureLUT(gfxDlCursor++, 0);
+                gDPLoadTextureBlock(gfxDlCursor++, texAddr, 0, 2, 2, 0, 0, 2, 2, width, height, 0, 0, 0, maskS, maskT, shiftS, shiftT);
+                D_8009BFF8 = texAddr;
                 if (height + width > 64) {
                     D_801BEB54 = -1;
                 }

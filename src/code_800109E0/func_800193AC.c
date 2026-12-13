@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800305D4(s16, s16);                    /* extern */
-extern s16 D_800857F0[];
-extern s16 D_80085810[];
+M2C_UNK noopPairEntryHook(s16, s16);                    /* extern */
+extern s16 pairTableX[];
+extern s16 pairTableY[];
 
-void func_800193AC(s32 arg0, s32 arg1) {
-    func_800305D4(D_800857F0[arg0], D_80085810[arg1]);
+/* Looks up the pixel offsets for a grid cell in pairTableX and pairTableY and passes them to noopPairEntryHook. */ void func_800193AC(s32 cellX, s32 cellY) {
+    noopPairEntryHook(pairTableX[cellX], pairTableY[cellY]);
 }
 

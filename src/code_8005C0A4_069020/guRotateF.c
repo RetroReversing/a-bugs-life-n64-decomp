@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-f32 func_80079380(f32);
+f32 cosf(f32);
 extern void guNormalize(float *x, float *y, float *z);
 extern void guMtxIdentF(float mf[4][4]);
-extern float func_800750E0(float angle);
-extern float func_80079380(float angle);
+extern float sinf(float angle);
+extern float cosf(float angle);
 
 /* Builds a 4x4 float matrix that rotates by angle (degrees) about the axis (x, y, z).
    The axis is normalised first; the result is written into mf. */
-void guRotateF(float mf[4][4], float angle, float x, float y, float z)
+/* Builds a 4x4 float rotation matrix about an axis (x, y, z) by angle in degrees; the axis is normalised first. */ void guRotateF(float mf[4][4], float angle, float x, float y, float z)
 {
 	static float	dtor = 3.1415926 / 180.0;
 	float	sine;
@@ -18,8 +18,8 @@ void guRotateF(float mf[4][4], float angle, float x, float y, float z)
 
 	guNormalize(&x, &y, &z);
 	angle *= dtor;
-	sine = func_800750E0(angle);
-	cosine = func_80079380(angle);
+	sine = sinf(angle);
+	cosine = cosf(angle);
 	t = (1 - cosine);
 	ab = x * y * t;
 	bc = y * z * t;

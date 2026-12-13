@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002D058(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK spawnEffect(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
-void func_8002BBCC(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 var_s0;
+/* Spawns a burst of 16 effects at the given position, using template 0x77 and params 5. */ void func_8002BBCC(s32 posX, M2C_UNK posY, M2C_UNK posZ) {
+    s32 i;
 
-    var_s0 = 0;
+    i = 0;
     do {
-        func_8002D058(arg0, arg1, arg2, 0x77, 5);
-        var_s0 += 1;
-    } while (var_s0 < 0x10);
+        spawnEffect(posX, posY, posZ, 0x77, 5);
+        i += 1;
+    } while (i < 0x10);
 }
 

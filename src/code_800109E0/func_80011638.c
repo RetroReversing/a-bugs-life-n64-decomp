@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801DDE90;
+extern M2C_UNK activeObjectPool;
 
-void func_80011638(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(&D_801DDE90 + arg0 * 0x21) = 0;
-    *(&D_801DDE90 + arg1 * 0x21) = 0;
-    *(&D_801DDE90 + arg2 * 0x21) = 0;
-    *(&D_801DDE90 + arg3 * 0x21) = 0;
+/* Zeroes the first field of four entries in activeObjectPool, each entry being 0x21 bytes. */ void func_80011638(s32 index0, s32 index1, s32 index2, s32 index3) {
+    *(&activeObjectPool + index0 * 0x21) = 0;
+    *(&activeObjectPool + index1 * 0x21) = 0;
+    *(&activeObjectPool + index2 * 0x21) = 0;
+    *(&activeObjectPool + index3 * 0x21) = 0;
 }
 

@@ -14,34 +14,34 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000EEE4();
+s32 setSpriteInfoLevel();
 extern u8 D_80085B1B[];
-extern u8 D_801E1A30[];
+extern u8 worldLevelBits[];
 extern struct { s16 value; } D_801EA25E;
 
-void func_8001BE70(s32 arg0) {
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_v1;
-    s8 temp_a1;
+/* Advances a world's level (cycling 0-7 in worldLevelBits) and pushes the sprite info to match; when the level reaches 1, appends the world index as a nibble to the packed list in D_801EA25E. */ void func_8001BE70(s32 worldIndex) {
+    s32 doneBits;
+    s32 indexNibble;
+    s32 nibbleCount;
+    s8 newLevelBits;
 
-    var_s0 = arg0;
-    temp_a1 = ((*(D_801E1A30 + var_s0) + 1) & 7) * 0x11;
-    *(D_801E1A30 + var_s0) = temp_a1;
-    func_8000EEE4(*(D_80085B1B + var_s0), (temp_a1 & 7) - 1);
-    if ((*(D_801E1A30 + var_s0) & 7) == 1) {
-        var_a0 = D_801EA25E.value;
-        var_v1 = 0;
+    indexNibble = worldIndex;
+    newLevelBits = ((*(worldLevelBits + indexNibble) + 1) & 7) * 0x11;
+    *(worldLevelBits + indexNibble) = newLevelBits;
+    setSpriteInfoLevel(*(D_80085B1B + indexNibble), (newLevelBits & 7) - 1);
+    if ((*(worldLevelBits + indexNibble) & 7) == 1) {
+        doneBits = D_801EA25E.value;
+        nibbleCount = 0;
 for (;;)
 {
-        if (!(var_a0 & 0xF)) {
-            D_801EA25E.value = (u16) D_801EA25E.value | var_s0;
+        if (!(doneBits & 0xF)) {
+            D_801EA25E.value = (u16) D_801EA25E.value | indexNibble;
             return;
         }
-        var_a0 >>= 4;
-        var_v1 += 1;
-        var_s0 *= 0x10;
-        if (var_v1 >= 4) {
+        doneBits >>= 4;
+        nibbleCount += 1;
+        indexNibble *= 0x10;
+        if (nibbleCount >= 4) {
 
         } else {
             continue;

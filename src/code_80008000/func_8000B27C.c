@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -14,14 +13,12 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
+extern Gfx *gfxDlCursor;
 
+/* Appends the RDP state reset used before each dialogue frame: two set-other-modes commands, texture enable off, and a pipe sync. */
 void func_8000B27C(void) {
-    void *temp_v1;
-
-    gRawWords(D_801BE558++, 0xB900031D, 0);
-    gRawWords(D_801BE558++, 0xBB000000, 0);
-    gRawWords(D_801BE558++, 0xBA001402, 0x300000);
-    gDPPipeSync(D_801BE558++);
+    gRawWords(gfxDlCursor++, 0xB900031D, 0);
+    gRawWords(gfxDlCursor++, 0xBB000000, 0);
+    gRawWords(gfxDlCursor++, 0xBA001402, 0x300000);
+    gDPPipeSync(gfxDlCursor++);
 }
-

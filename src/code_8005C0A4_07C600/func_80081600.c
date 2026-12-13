@@ -1,40 +1,40 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to ai_dma_start in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80081600 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in audioDmaStart in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* Audio DMA registers (AI) and the "buffer flip" flag shared with the audio code. */
 #define AI_DRAM_ADDR (*(vs32 *)0xA4500000)
 #define AI_LEN       (*(vs32 *)0xA4500004)
 
-extern u8 D_8008DAE0;
+extern u8 audioBufferFlip;
 extern s32 osVirtualToPhysical(s32);
-extern s32 func_800816A0(void);
+extern s32 aiFifoIsFull(void);
 
 /* Starts an audio DMA from virtual address vaddr for len bytes. Alternates between two
  * halves of the buffer (0x2000 apart) so the DMA does not overlap the previous one.
  * Returns 0 if the transfer started, -1 if the AI FIFO is full. */
-s32 func_80081600(s32 vaddr, s32 len)
+/* Starts an audio DMA of len bytes from vaddr, alternating between two 0x2000-byte halves of the buffer; returns -1 if the AI FIFO is full. */ s32 func_80081600(s32 vaddr, s32 len)
 {
-  s32 addr = vaddr;
-  s32 ret;
-  if (D_8008DAE0 != 0)
+  s32 dmaAddr = vaddr;
+  s32 result;
+  if (audioBufferFlip != 0)
   {
-    addr -= 0x2000;
+    dmaAddr -= 0x2000;
   }
   if (((vaddr + len) & 0x1FFF) == 0)
   {
-    D_8008DAE0 = 1; }
+    audioBufferFlip = 1; }
   else
   {
-    D_8008DAE0 = 0;
+    audioBufferFlip = 0;
   }
-  if (func_800816A0() == 0)
+  if (aiFifoIsFull() == 0)
   {
-    ret = osVirtualToPhysical(addr);
-    AI_DRAM_ADDR = ret;
-    ret = 0;
+    result = osVirtualToPhysical(dmaAddr);
+    AI_DRAM_ADDR = result;
+    result = 0;
     AI_LEN = len;
-    return ret;
+    return result;
   }
   return -1;
 }

@@ -26,120 +26,120 @@ typedef struct {
     u8 message[32];
 } Screen;
 
-extern s32 D_80005EB8;
-extern u8 D_80005EEC[];
-extern s32 D_801BEB4C;
-extern Record D_801D2160[];
-extern Screen *D_801DDC90;
-extern u8 **D_801ECDC4;
+extern s32 hiScoreLanguage;
+extern u8 hiScoreCharMap[];
+extern s32 totalPlayTime;
+extern Record hiScores[];
+extern Screen *hiScoreScreen;
+extern u8 **messagePointerTable;
 
+/* Fills the hi-score screen text: default entries for empty slots, then names, times, the total and the footer message. */
 void func_80000E0C_raw_slot_20(void) {
     Screen *screen;
-    s32 i;
-    s32 j;
-    s32 k;
-    s32 first;
-    u8 c;
-    u8 *s;
+    s32 row;
+    s32 col;
+    s32 initialIdx;
+    s32 atWordStart;
+    u8 ch;
+    u8 *msg;
 
-    for (i = 0; i < 16; i++) {
-        if (D_801D2160[i].time == 0) {
-            D_801D2160[i].name[0] = 0x1E;
-            D_801D2160[i].name[1] = 0x26;
-            D_801D2160[i].name[2] = 0x29;
-            D_801D2160[i].name[3] = 0x2D;
-            D_801D2160[i].name[4] = 0x32;
-            D_801D2160[i].name[5] = 0xF;
-            D_801D2160[i].name[6] = 0x1F;
-            D_801D2160[i].name[7] = 0x22;
-            D_801D2160[i].name[8] = 0x25;
-            D_801D2160[i].name[9] = 0x1E;
-            D_801D2160[i].name[10] = 0xF;
-            D_801D2160[i].name[11] = 0xF;
-            D_801D2160[i].name[12] = 0xF;
-            D_801D2160[i].name[13] = 0xF;
-            D_801D2160[i].name[14] = 0xF;
-            D_801D2160[i].name[15] = 0xF;
-            D_801D2160[i].initials[0] = 0;
-            D_801D2160[i].initials[1] = 0;
-            D_801D2160[i].initials[2] = 0;
-            D_801D2160[i].initials[3] = 0;
+    for (row = 0; row < 16; row++) {
+        if (hiScores[row].time == 0) {
+            hiScores[row].name[0] = 0x1E;
+            hiScores[row].name[1] = 0x26;
+            hiScores[row].name[2] = 0x29;
+            hiScores[row].name[3] = 0x2D;
+            hiScores[row].name[4] = 0x32;
+            hiScores[row].name[5] = 0xF;
+            hiScores[row].name[6] = 0x1F;
+            hiScores[row].name[7] = 0x22;
+            hiScores[row].name[8] = 0x25;
+            hiScores[row].name[9] = 0x1E;
+            hiScores[row].name[10] = 0xF;
+            hiScores[row].name[11] = 0xF;
+            hiScores[row].name[12] = 0xF;
+            hiScores[row].name[13] = 0xF;
+            hiScores[row].name[14] = 0xF;
+            hiScores[row].name[15] = 0xF;
+            hiScores[row].initials[0] = 0;
+            hiScores[row].initials[1] = 0;
+            hiScores[row].initials[2] = 0;
+            hiScores[row].initials[3] = 0;
         }
     }
-    screen = D_801DDC90;
-    for (i = 0; i < 16; i++) {
-        first = 1;
-        for (j = 0; j < 16; j++) {
-            c = D_801D2160[i].name[j];
-            c = D_80005EEC[c < 0x42 ? c : 0x42];
-            if (c < 'A' || c > 'Z') {
-                if (c == 0) {
-                    c = ' ';
+    screen = hiScoreScreen;
+    for (row = 0; row < 16; row++) {
+        atWordStart = 1;
+        for (col = 0; col < 16; col++) {
+            ch = hiScores[row].name[col];
+            ch = hiScoreCharMap[ch < 0x42 ? ch : 0x42];
+            if (ch < 'A' || ch > 'Z') {
+                if (ch == 0) {
+                    ch = ' ';
                 }
-                first = 1;
+                atWordStart = 1;
             } else {
-                if (!first) {
-                    c += 0x20;
+                if (!atWordStart) {
+                    ch += 0x20;
                 }
-                first = 0;
+                atWordStart = 0;
             }
-            if (c == '\'') {
-                first = 0;
+            if (ch == '\'') {
+                atWordStart = 0;
             }
-            ((u8 *) screen)[i * 32 + j + 0x46] = c;
-            for (k = 0; k < 4; k++) {
-                c = D_801D2160[i].initials[k];
-                if (c >= 26) {
-                    c += 0x27;
+            ((u8 *) screen)[row * 32 + col + 0x46] = ch;
+            for (initialIdx = 0; initialIdx < 4; initialIdx++) {
+                ch = hiScores[row].initials[initialIdx];
+                if (ch >= 26) {
+                    ch += 0x27;
                 } else {
-                    c += 0x20;
+                    ch += 0x20;
                 }
-                ((u8 *) screen)[i * 32 + k + 0x57] = c;
+                ((u8 *) screen)[row * 32 + initialIdx + 0x57] = ch;
             }
         }
     }
-    for (i = 0; i < 16; i++) {
-        j = D_801D2160[i].time >> 8;
-        if (j < 10) {
-            screen->lines[i].time[0] = j + '0';
-            screen->lines[i].time[1] = ' ';
-            screen->lines[i].time[2] = ' ';
-        } else if (j < 100) {
-            screen->lines[i].time[0] = j / 10 + '0';
-            screen->lines[i].time[1] = j % 10 + '0';
-            screen->lines[i].time[2] = ' ';
+    for (row = 0; row < 16; row++) {
+        col = hiScores[row].time >> 8;
+        if (col < 10) {
+            screen->lines[row].time[0] = col + '0';
+            screen->lines[row].time[1] = ' ';
+            screen->lines[row].time[2] = ' ';
+        } else if (col < 100) {
+            screen->lines[row].time[0] = col / 10 + '0';
+            screen->lines[row].time[1] = col % 10 + '0';
+            screen->lines[row].time[2] = ' ';
         } else {
-            screen->lines[i].time[0] = j / 100 + '0';
-            j %= 100;
-            screen->lines[i].time[1] = j / 10 + '0';
-            screen->lines[i].time[2] = j % 10 + '0';
+            screen->lines[row].time[0] = col / 100 + '0';
+            col %= 100;
+            screen->lines[row].time[1] = col / 10 + '0';
+            screen->lines[row].time[2] = col % 10 + '0';
         }
     }
-    j = (D_801BEB4C + 0xFF) / 256;
-    screen->total[0] = j >= 100 ? j / 100 + '0' : ' ';
-    if (j >= 10) {
-        screen->total[1] = j / 10 % 10 + '0';
+    col = (totalPlayTime + 0xFF) / 256;
+    screen->total[0] = col >= 100 ? col / 100 + '0' : ' ';
+    if (col >= 10) {
+        screen->total[1] = col / 10 % 10 + '0';
     } else {
         screen->total[1] = ' ';
     }
-    screen->total[2] = j % 10 + '0';
-    switch (D_80005EB8) {
+    screen->total[2] = col % 10 + '0';
+    switch (hiScoreLanguage) {
     case 0:
     default:
-        s = D_801ECDC4[0];
-        s++;
+        msg = messagePointerTable[0];
+        msg++;
         break;
     case 0x400:
-        s = D_801ECDC4[1];
-        s++;
+        msg = messagePointerTable[1];
+        msg++;
         break;
     case 0x800:
-        s = D_801ECDC4[2];
-        s++;
+        msg = messagePointerTable[2];
+        msg++;
         break;
     }
-    for (j = 0; j < 32; j++) {
-        ((u8 *) screen)[j + 0x2E0] = *s++;
+    for (col = 0; col < 32; col++) {
+        ((u8 *) screen)[col + 0x2E0] = *msg++;
     }
 }
-

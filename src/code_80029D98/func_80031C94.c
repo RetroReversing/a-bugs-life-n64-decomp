@@ -3,56 +3,56 @@
 typedef struct { s16 x, y, z, w; } SV;
 typedef struct { s32 x, y, z; } V3;
 typedef struct { s16 x, y, z; } S3;
-extern void func_800162E4(SV *, SV *);
-extern V3 D_8009B820[];
-extern s32 D_801C33EC;
+extern void normalizeVec3s16(SV *, SV *);
+extern V3 wallPoints[];
+extern s32 wallPointCount;
 
+/* Sweeps the position along vel against the wall segments (pairs of wallPoints) and keeps the earliest hit fraction in *best; returns 1 if a hit is nearer. */
 s32 func_80031C94(s32 *best, s32 *outD0, s32 *outD1, SV *outN, V3 *pos, S3 *vel) {
-    SV n;
-    SV e;
-    V3 hit;
+    SV normal;
+    SV edge;
+    V3 hitPos;
     s32 i;
-    s32 ret;
-    s32 d0, d1, frac;
+    s32 hit;
+    s32 startDist, endDist, hitFrac;
 
-    n.y = 0;
-    if (D_801C33EC == 0) {
+    normal.y = 0;
+    if (wallPointCount == 0) {
         return 0;
     }
-    ret = 0;
-    for (i = 0; i < D_801C33EC; i += 2) {
-        n.x = D_8009B820[i].z - D_8009B820[i + 1].z;
-        n.z = D_8009B820[i + 1].x - D_8009B820[i].x;
-        func_800162E4(&n, &n);
+    hit = 0;
+    for (i = 0; i < wallPointCount; i += 2) {
+        normal.x = wallPoints[i].z - wallPoints[i + 1].z;
+        normal.z = wallPoints[i + 1].x - wallPoints[i].x;
+        normalizeVec3s16(&normal, &normal);
         {
-            s32 nx = n.x;
-            s32 nz = n.z;
-            n.x = nx * 4;
-            n.z = nz * 4;
+            s32 nx = normal.x;
+            s32 nz = normal.z;
+            normal.x = nx * 4;
+            normal.z = nz * 4;
         }
-        d0 = (n.x * (pos->x - (D_8009B820[i].x << 5)) + n.z * (pos->z - (D_8009B820[i].z << 5))) >> 14;
-        if (d0 >= 0) {
-            d1 = (n.x * (pos->x + vel->x - (D_8009B820[i].x << 5)) + n.z * (pos->z + vel->z - (D_8009B820[i].z << 5))) >> 14;
-            if (d1 < 0) {
-                e.x = D_8009B820[i + 1].x - D_8009B820[i].x;
-                e.z = D_8009B820[i + 1].z - D_8009B820[i].z;
-                hit.x = pos->x + vel->x * d0 / (d0 - d1);
-                hit.z = pos->z + vel->z * d0 / (d0 - d1);
-                if (e.x * (hit.x - (D_8009B820[i].x << 5)) + e.z * (hit.z - (D_8009B820[i].z << 5)) >= -0x2000) {
-                    if (-e.x * (hit.x - (D_8009B820[i + 1].x << 5)) - e.z * (hit.z - (D_8009B820[i + 1].z << 5)) >= -0x2000) {
-                        frac = (d0 << 14) / (d0 - d1);
-                        if (frac < *best) {
-                            *outD0 = d0;
-                            *outD1 = d1;
-                            ret = 1;
-                            *outN = n;
-                            *best = frac;
+        startDist = (normal.x * (pos->x - (wallPoints[i].x << 5)) + normal.z * (pos->z - (wallPoints[i].z << 5))) >> 14;
+        if (startDist >= 0) {
+            endDist = (normal.x * (pos->x + vel->x - (wallPoints[i].x << 5)) + normal.z * (pos->z + vel->z - (wallPoints[i].z << 5))) >> 14;
+            if (endDist < 0) {
+                edge.x = wallPoints[i + 1].x - wallPoints[i].x;
+                edge.z = wallPoints[i + 1].z - wallPoints[i].z;
+                hitPos.x = pos->x + vel->x * startDist / (startDist - endDist);
+                hitPos.z = pos->z + vel->z * startDist / (startDist - endDist);
+                if (edge.x * (hitPos.x - (wallPoints[i].x << 5)) + edge.z * (hitPos.z - (wallPoints[i].z << 5)) >= -0x2000) {
+                    if (-edge.x * (hitPos.x - (wallPoints[i + 1].x << 5)) - edge.z * (hitPos.z - (wallPoints[i + 1].z << 5)) >= -0x2000) {
+                        hitFrac = (startDist << 14) / (startDist - endDist);
+                        if (hitFrac < *best) {
+                            *outD0 = startDist;
+                            *outD1 = endDist;
+                            hit = 1;
+                            *outN = normal;
+                            *best = hitFrac;
                         }
                     }
                 }
             }
         }
     }
-    return ret;
+    return hit;
 }
-

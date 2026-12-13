@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801DCBB8;
-extern s32 D_801DCBBC;
-extern s32 D_801DCBC0;
+extern s32 gMatrixTransX;
+extern s32 gMatrixTransY;
+extern s32 gMatrixTransZ;
 
-void func_8001527C(void *arg0) {
-    D_801DCBB8 = M2C_FIELD(arg0, s32 *, 0);
-    D_801DCBBC = M2C_FIELD(arg0, s32 *, 4);
-    D_801DCBC0 = M2C_FIELD(arg0, s32 *, 8);
+/* Copies the x, y, z translation words from vec into the gMatrixTrans globals. */ void func_8001527C(void *vec) {
+    gMatrixTransX = M2C_FIELD(vec, s32 *, 0);
+    gMatrixTransY = M2C_FIELD(vec, s32 *, 4);
+    gMatrixTransZ = M2C_FIELD(vec, s32 *, 8);
 }
 

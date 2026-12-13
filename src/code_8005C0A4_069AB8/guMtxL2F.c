@@ -1,41 +1,41 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guMtxL2F in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxL2F in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void guMtxL2F(f32 *arg0, s32 *arg1)
+/* Converts a 4x4 fixed-point integer matrix (16.16 split across two 16-bit words) into floats. */ void guMtxL2F(f32 *mf, s32 *im)
 {
     volatile s32 sp0;
     volatile s32 sp4;
-    s32 var_t1;
-    s32 var_a3;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 *var_a1;
-    u16 *var_t0;
-    f32 *var_a2;
+    s32 row;
+    s32 col;
+    s32 fixA;
+    s32 fixB;
+    s32 *src;
+    u16 *frac;
+    f32 *dst;
 
-    var_t0 = (u16 *) ((char *) arg1 + 0x20);
-    var_t1 = 0;
-    var_a1 = arg1;
+    frac = (u16 *) ((char *) im + 0x20);
+    row = 0;
+    src = im;
     do {
-        var_a3 = 0;
-        var_a2 = arg0;
+        col = 0;
+        dst = mf;
         do {
-            temp_v0 = (*var_a1 & 0xFFFF0000) | var_t0[0];
-            sp0 = temp_v0;
-            temp_v1 = ((*var_a1 << 0x10) & 0xFFFF0000) | var_t0[1];
-            sp4 = temp_v1;
-            var_a2[0] = (f32) temp_v0 * 0.000015258789f;
-            var_a2[1] = (f32) temp_v1 * 0.000015258789f;
-            var_a3 += 1;
-            var_t0 += 2;
-            var_a1 += 1;
-            var_a2 += 2;
-        } while (var_a3 < 2);
-        var_t1 += 1;
-        arg0 += 4;
-    } while (var_t1 < 4);
+            fixA = (*src & 0xFFFF0000) | frac[0];
+            sp0 = fixA;
+            fixB = ((*src << 0x10) & 0xFFFF0000) | frac[1];
+            sp4 = fixB;
+            dst[0] = (f32) fixA * 0.000015258789f;
+            dst[1] = (f32) fixB * 0.000015258789f;
+            col += 1;
+            frac += 2;
+            src += 1;
+            dst += 2;
+        } while (col < 2);
+        row += 1;
+        mf += 4;
+    } while (row < 4);
 }
 

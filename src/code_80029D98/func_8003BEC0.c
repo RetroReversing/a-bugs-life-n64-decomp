@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,34 +14,37 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003BFD4(M2C_UNK, M2C_UNK, s32);       /* extern */
-extern s32 D_8008A61C;
-extern s16 D_8009272E;
-extern s32 D_8009916C;
+M2C_UNK setSpriteFrame(M2C_UNK, M2C_UNK, s32);       /* extern */
+extern s32 animFrameCounter;
+extern s16 gAnimFramesPaused;
+extern s32 animFrameStep;
 
+/* Unless animation is paused, advances the shared animation counter by animFrameStep and
+ * selects the current frame for the animated water/effect sprites: an 8-frame cycle for
+ * ids 0x20-0x24 and a 16-frame cycle for ids 0x14 and 0x29-0x2D. */
 void func_8003BEC0(void) {
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_s1;
-    s32 temp_v0;
+    s32 halfCount;
+    s32 frame16;
+    s32 frame8;
+    s32 newCounter;
 
-    if (D_8009272E == 0) {
-        temp_v0 = D_8008A61C + D_8009916C;
-        temp_s0 = temp_v0 / 2;
-        temp_s1 = temp_s0 & 7;
-        D_8008A61C = temp_v0;
-        temp_s0_2 = temp_s0 & 0xF;
-        func_8003BFD4(0x20, 0, temp_s1);
-        func_8003BFD4(0x21, 0, temp_s1);
-        func_8003BFD4(0x22, 0, temp_s1);
-        func_8003BFD4(0x23, 0, temp_s1);
-        func_8003BFD4(0x24, 0, temp_s1);
-        func_8003BFD4(0x29, 0, temp_s0_2);
-        func_8003BFD4(0x2A, 0, temp_s0_2);
-        func_8003BFD4(0x2B, 0, temp_s0_2);
-        func_8003BFD4(0x2C, 0, temp_s0_2);
-        func_8003BFD4(0x2D, 0, temp_s0_2);
-        func_8003BFD4(0x14, 0, temp_s0_2);
+    if (gAnimFramesPaused == 0) {
+        newCounter = animFrameCounter + animFrameStep;
+        halfCount = newCounter / 2;
+        frame8 = halfCount & 7;
+        animFrameCounter = newCounter;
+        frame16 = halfCount & 0xF;
+        setSpriteFrame(0x20, 0, frame8);
+        setSpriteFrame(0x21, 0, frame8);
+        setSpriteFrame(0x22, 0, frame8);
+        setSpriteFrame(0x23, 0, frame8);
+        setSpriteFrame(0x24, 0, frame8);
+        setSpriteFrame(0x29, 0, frame16);
+        setSpriteFrame(0x2A, 0, frame16);
+        setSpriteFrame(0x2B, 0, frame16);
+        setSpriteFrame(0x2C, 0, frame16);
+        setSpriteFrame(0x2D, 0, frame16);
+        setSpriteFrame(0x14, 0, frame16);
     }
 }
 

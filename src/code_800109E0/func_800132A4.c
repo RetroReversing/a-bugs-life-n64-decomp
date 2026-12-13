@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK gfx_fixup_display_list(void *, void *, M2C_UNK);     /* extern */
-extern s32 D_801C22E4;
-extern void **D_801DDC40;
+M2C_UNK fixupDisplayList(void *, void *, M2C_UNK);     /* extern */
+extern s32 fixedDisplayListCount;
+extern void **displayListTable;
 
-void func_800132A4(void) {
-    void **var_s0;
-    void *temp_v1;
+/* Walks the null-terminated display-list table, converting each offset to an absolute pointer and fixing up its list. */ void func_800132A4(void) {
+    void **entry;
+    void *dl;
 
-    var_s0 = D_801DDC40;
-    if (*var_s0 != NULL) {
+    entry = displayListTable;
+    if (*entry != NULL) {
         do {
-            temp_v1 = (s32)*var_s0 + (s32)D_801DDC40;
-            *var_s0 = temp_v1;
-            gfx_fixup_display_list(temp_v1 + 8, temp_v1 + M2C_FIELD(temp_v1, s32 *, 4), -1);
-            var_s0 += 1;
-            D_801C22E4 += 1;
-        } while (*var_s0 != NULL);
+            dl = (s32)*entry + (s32)displayListTable;
+            *entry = dl;
+            fixupDisplayList(dl + 8, dl + M2C_FIELD(dl, s32 *, 4), -1);
+            entry += 1;
+            fixedDisplayListCount += 1;
+        } while (*entry != NULL);
     }
 }
 

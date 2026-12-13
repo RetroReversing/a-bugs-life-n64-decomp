@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -14,13 +14,13 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_801BE558;
+extern Gfx *gfxDlCursor;
 
-void func_8000B2F4(void) {
-    void *temp_v0;
+/* Appends two set-other-modes commands and a pipe sync to the display list at gfxDlCursor. */ void func_8000B2F4(void) {
+    void *unusedPtr;
 
-    gRawWords(D_801BE558++, 0xBB000001, 0x80008000);
-    gRawWords(D_801BE558++, 0xBA001402, 0);
-    gDPPipeSync(D_801BE558++);
+    gRawWords(gfxDlCursor++, 0xBB000001, 0x80008000);
+    gRawWords(gfxDlCursor++, 0xBA001402, 0);
+    gDPPipeSync(gfxDlCursor++);
 }
 

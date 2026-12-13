@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,41 +17,41 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800113D4(void); /* matched callee */
-M2C_UNK func_8001CB24();                            /* extern */
-extern s32 D_8009BBD0;
-extern u16 D_8009BFF0;
+void runFrameStep(void); /* matched callee */
+M2C_UNK stepFadeChannels();                            /* extern */
+extern s32 gFadeState;
+extern u16 padButtonsPrev;
 extern u16 D_801D87CA;
 
+/* Runs the pak prompt's fade loop until a button is pressed: returns 1, 2 or 3 for the first pressed choice, or 0 if the fade ends first. Holds off for a few frames before reading the pad. */
 s32 func_800009E8_raw_slot_20(void) {
-    s32 var_s0;
-    s32 var_s1;
-    int temp;
+    s32 choice;
+    s32 inputDelay;
+    int pressed;
 
-    var_s0 = 0;
-    var_s1 = 4;
+    choice = 0;
+    inputDelay = 4;
     do {
 loop_1:
-        if (var_s1 == 0) {
-            temp = D_801D87CA & 0x4000;
-            if (temp && !(D_8009BFF0 & 0x4000)) {
-                var_s0 = 1;
+        if (inputDelay == 0) {
+            pressed = D_801D87CA & 0x4000;
+            if (pressed && !(padButtonsPrev & 0x4000)) {
+                choice = 1;
             }
-            if (((s16) D_801D87CA & 0x8000) && !((s16) D_8009BFF0 & 0x8000)) {
-                var_s0 = 2;
+            if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+                choice = 2;
             }
-            if ((D_801D87CA & 8) && !(D_8009BFF0 & 8)) {
-                var_s0 = 3;
+            if ((D_801D87CA & 8) && !(padButtonsPrev & 8)) {
+                choice = 3;
             }
         } else {
-            var_s1 -= 1;
+            inputDelay -= 1;
         }
-        func_8001CB24();
-        func_800113D4();
-        if (var_s0 == 0) {
+        stepFadeChannels();
+        runFrameStep();
+        if (choice == 0) {
             goto loop_1;
         }
-    } while (D_8009BBD0 == 1);
-    return var_s0;
+    } while (gFadeState == 1);
+    return choice;
 }
-

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct { s16 x, y; } Sxy_67610;
 typedef struct { s16 x, y, z; } Xyz_67610;
@@ -31,51 +31,51 @@ typedef struct { s32 x, y, z; s32 pad[5]; s16 m[9]; } Cam_67610;
 typedef struct { s16 m[3][3]; s32 t[3]; } Mtx_67610;
 
 int abs(int);
-void *func_8000C570();
+void *getScratchVecSlot();
 s32 gfx_load_texture();
-s32 func_800151C0();
-s32 func_80015234();
-s32 func_80015260();
-s32 func_80015BDC();
-extern Vtx_67610 *D_8009B804;
-extern Cam_67610 *D_8009B808;
-extern Gfx_67610 *D_801BE558;
-extern Tex_67610 *D_801C46A0[];
-extern s32 D_801C55B0;
-extern Trail_67610 D_801D2370[];
+s32 loadRotMatrix();
+s32 loadTransVector();
+s32 setTransVector();
+s32 projectQuad();
+extern Vtx_67610 *gVtxCursor;
+extern Cam_67610 *gCamera;
+extern Gfx_67610 *gfxDlCursor;
+extern Tex_67610 *spriteInfoTable[];
+extern s32 maxQuadDepth;
+extern Trail_67610 ropePool[];
 extern s32 D_801DCFFC;
-extern Scr_67610 *D_801EA27C;
+extern Scr_67610 *gProjOut;
 
 #define SETVTX(i, tu, tv) \
-    *(s16 *)D_8009B804 = D_801EA27C->v[i].x; \
-    D_8009B804->y = -D_801EA27C->v[i].y; \
-    D_8009B804->z = -D_801EA27C->v[i].z; \
-    D_8009B804->s = tu; \
-    D_8009B804->t = tv; \
-    D_8009B804->rg = rg; \
-    D_8009B804->ba = ba; \
-    D_8009B804++
+    *(s16 *)gVtxCursor = gProjOut->v[i].x; \
+    gVtxCursor->y = -gProjOut->v[i].y; \
+    gVtxCursor->z = -gProjOut->v[i].z; \
+    gVtxCursor->s = tu; \
+    gVtxCursor->t = tv; \
+    gVtxCursor->rg = rg; \
+    gVtxCursor->ba = ba; \
+    gVtxCursor++
 
 #define HALF(c) \
-    q->v[1].x = q->c.x + D_801D2370[i].pts[j].x / 32; \
-    q->v[1].y = q->c.y + D_801D2370[i].pts[j].y / 32; \
-    q->v[1].z = q->c.z + D_801D2370[i].pts[j].z / 32; \
-    q->v[3].x = D_801D2370[i].pts[j].x / 32 - q->c.x; \
-    q->v[3].y = D_801D2370[i].pts[j].y / 32 - q->c.y; \
-    q->v[3].z = D_801D2370[i].pts[j].z / 32 - q->c.z; \
-    q->v[0].x = q->c.x + D_801D2370[i].pts[j + 1].x / 32; \
-    q->v[0].y = q->c.y + D_801D2370[i].pts[j + 1].y / 32; \
-    q->v[0].z = q->c.z + D_801D2370[i].pts[j + 1].z / 32; \
-    q->v[2].x = D_801D2370[i].pts[j + 1].x / 32 - q->c.x; \
-    q->v[2].y = D_801D2370[i].pts[j + 1].y / 32 - q->c.y; \
-    q->v[2].z = D_801D2370[i].pts[j + 1].z / 32 - q->c.z; \
-    otz = func_80015BDC(&q->v[0], &q->v[1], &q->v[2], &q->v[3], D_801EA27C, &p, &flag); \
-    if (otz > 40 && otz < D_801C55B0 \
-        && (D_801EA27C->sxy[0].x <= 320 || D_801EA27C->sxy[1].x <= 320 || D_801EA27C->sxy[2].x <= 320 || D_801EA27C->sxy[3].x <= 320) \
-        && (D_801EA27C->sxy[0].x >= 0 || D_801EA27C->sxy[1].x >= 0 || D_801EA27C->sxy[2].x >= 0 || D_801EA27C->sxy[3].x >= 0) \
-        && (D_801EA27C->sxy[0].y <= 240 || D_801EA27C->sxy[1].y <= 240 || D_801EA27C->sxy[2].y <= 240 || D_801EA27C->sxy[3].y <= 240) \
-        && (D_801EA27C->sxy[0].y >= 0 || D_801EA27C->sxy[1].y >= 0 || D_801EA27C->sxy[2].y >= 0 || D_801EA27C->sxy[3].y >= 0)) { \
-        tex = D_801C46A0[D_801D2370[i].tex]; \
+    q->v[1].x = q->c.x + ropePool[i].pts[j].x / 32; \
+    q->v[1].y = q->c.y + ropePool[i].pts[j].y / 32; \
+    q->v[1].z = q->c.z + ropePool[i].pts[j].z / 32; \
+    q->v[3].x = ropePool[i].pts[j].x / 32 - q->c.x; \
+    q->v[3].y = ropePool[i].pts[j].y / 32 - q->c.y; \
+    q->v[3].z = ropePool[i].pts[j].z / 32 - q->c.z; \
+    q->v[0].x = q->c.x + ropePool[i].pts[j + 1].x / 32; \
+    q->v[0].y = q->c.y + ropePool[i].pts[j + 1].y / 32; \
+    q->v[0].z = q->c.z + ropePool[i].pts[j + 1].z / 32; \
+    q->v[2].x = ropePool[i].pts[j + 1].x / 32 - q->c.x; \
+    q->v[2].y = ropePool[i].pts[j + 1].y / 32 - q->c.y; \
+    q->v[2].z = ropePool[i].pts[j + 1].z / 32 - q->c.z; \
+    otz = projectQuad(&q->v[0], &q->v[1], &q->v[2], &q->v[3], gProjOut, &p, &flag); \
+    if (otz > 40 && otz < maxQuadDepth \
+        && (gProjOut->sxy[0].x <= 320 || gProjOut->sxy[1].x <= 320 || gProjOut->sxy[2].x <= 320 || gProjOut->sxy[3].x <= 320) \
+        && (gProjOut->sxy[0].x >= 0 || gProjOut->sxy[1].x >= 0 || gProjOut->sxy[2].x >= 0 || gProjOut->sxy[3].x >= 0) \
+        && (gProjOut->sxy[0].y <= 240 || gProjOut->sxy[1].y <= 240 || gProjOut->sxy[2].y <= 240 || gProjOut->sxy[3].y <= 240) \
+        && (gProjOut->sxy[0].y >= 0 || gProjOut->sxy[1].y >= 0 || gProjOut->sxy[2].y >= 0 || gProjOut->sxy[3].y >= 0)) { \
+        tex = spriteInfoTable[ropePool[i].tex]; \
         v0 = tex->v; \
         u0 = tex->u; \
         page = tex->page & 0x1F; \
@@ -88,12 +88,12 @@ extern Scr_67610 *D_801EA27C;
         v1 = (v1 & 0x3F) << 4; \
         gfx_load_texture(page, tile, page, tile); \
         { \
-            Gfx_67610 *g = D_801BE558++; \
+            Gfx_67610 *g = gfxDlCursor++; \
             g->w0 = 0x0400103F; \
-            g->w1 = (u32)D_8009B804; \
+            g->w1 = (u32)gVtxCursor; \
         } \
         { \
-            Gfx_67610 *g = D_801BE558++; \
+            Gfx_67610 *g = gfxDlCursor++; \
             g->w0 = 0xB1040200; \
             g->w1 = 0x00060204; \
         } \
@@ -103,7 +103,7 @@ extern Scr_67610 *D_801EA27C;
         SETVTX(3, u1, v1); \
     }
 
-void func_80067610(s32 *pos, Mtx_67610 *mtx) {
+/* Projects each visible rope into screen space and emits its textured quad segments into the display list. */ void func_80067610(s32 *pos, Mtx_67610 *mtx) {
     s32 v[3];
     Tex_67610 *tex;
     s16 u0, v0, u1, v1;
@@ -124,34 +124,34 @@ void func_80067610(s32 *pos, Mtx_67610 *mtx) {
     s16 rg;
     u16 ba;
 
-    q = func_8000C570(0);
+    q = getScratchVecSlot(0);
     rg = 0x2C80;
     ba = 0x80FF;
     lim = (D_801DCFFC * 5 / 16) * (D_801DCFFC * 5 / 16);
     for (i = 0; i < 8; i++) {
-        if (D_801D2370[i].count != 0) {
-            dist = ((D_801D2370[i].center[0] - D_8009B808->x) / 512) * ((D_801D2370[i].center[0] - D_8009B808->x) / 512);
-            dist += ((D_801D2370[i].center[2] - D_8009B808->z) / 512) * ((D_801D2370[i].center[2] - D_8009B808->z) / 512);
-            r = D_801D2370[i].radius;
+        if (ropePool[i].count != 0) {
+            dist = ((ropePool[i].center[0] - gCamera->x) / 512) * ((ropePool[i].center[0] - gCamera->x) / 512);
+            dist += ((ropePool[i].center[2] - gCamera->z) / 512) * ((ropePool[i].center[2] - gCamera->z) / 512);
+            r = ropePool[i].radius;
             if (dist - (r / 16) * (r / 16) < lim) {
-                v[0] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[0] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[1] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[2]) / 0x20000;
-                v[1] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[3] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[4] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[5]) / 0x20000;
-                v[2] = ((D_801D2370[i].center[0] - D_8009B808->x) * D_8009B808->m[6] + (D_801D2370[i].center[1] - D_8009B808->y) * D_8009B808->m[7] + (D_801D2370[i].center[2] - D_8009B808->z) * D_8009B808->m[8]) / 0x20000;
-                rad = D_801D2370[i].radius;
+                v[0] = ((ropePool[i].center[0] - gCamera->x) * gCamera->m[0] + (ropePool[i].center[1] - gCamera->y) * gCamera->m[1] + (ropePool[i].center[2] - gCamera->z) * gCamera->m[2]) / 0x20000;
+                v[1] = ((ropePool[i].center[0] - gCamera->x) * gCamera->m[3] + (ropePool[i].center[1] - gCamera->y) * gCamera->m[4] + (ropePool[i].center[2] - gCamera->z) * gCamera->m[5]) / 0x20000;
+                v[2] = ((ropePool[i].center[0] - gCamera->x) * gCamera->m[6] + (ropePool[i].center[1] - gCamera->y) * gCamera->m[7] + (ropePool[i].center[2] - gCamera->z) * gCamera->m[8]) / 0x20000;
+                rad = ropePool[i].radius;
                 if (-rad < v[2] && abs(v[0]) - rad < v[2] && v[2] * 120 / 160 > abs(v[1]) - rad) {
-                    v[0] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[0][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[0][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[0][2]) / 0x20000;
-                    v[1] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[1][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[1][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[1][2]) / 0x20000;
-                    v[2] = ((D_801D2370[i].pos[0] - pos[0]) * mtx->m[2][0] + (D_801D2370[i].pos[1] - pos[1]) * mtx->m[2][1] + (D_801D2370[i].pos[2] - pos[2]) * mtx->m[2][2]) / 0x20000;
-                    q->a.x = D_801D2370[i].pts[0].w * mtx->m[0][0] / 4096;
-                    q->a.y = D_801D2370[i].pts[0].w * mtx->m[0][1] / 4096;
-                    q->a.z = D_801D2370[i].pts[0].w * mtx->m[0][2] / 4096;
-                    q->b.x = D_801D2370[i].pts[0].w * mtx->m[1][0] / 4096;
-                    q->b.y = D_801D2370[i].pts[0].w * mtx->m[1][1] / 4096;
-                    q->b.z = D_801D2370[i].pts[0].w * mtx->m[1][2] / 4096;
-                    func_800151C0(mtx);
-                    func_80015260(mtx, v);
-                    func_80015234(mtx);
-                    for (j = 0; j < D_801D2370[i].count - 1; j++) {
+                    v[0] = ((ropePool[i].pos[0] - pos[0]) * mtx->m[0][0] + (ropePool[i].pos[1] - pos[1]) * mtx->m[0][1] + (ropePool[i].pos[2] - pos[2]) * mtx->m[0][2]) / 0x20000;
+                    v[1] = ((ropePool[i].pos[0] - pos[0]) * mtx->m[1][0] + (ropePool[i].pos[1] - pos[1]) * mtx->m[1][1] + (ropePool[i].pos[2] - pos[2]) * mtx->m[1][2]) / 0x20000;
+                    v[2] = ((ropePool[i].pos[0] - pos[0]) * mtx->m[2][0] + (ropePool[i].pos[1] - pos[1]) * mtx->m[2][1] + (ropePool[i].pos[2] - pos[2]) * mtx->m[2][2]) / 0x20000;
+                    q->a.x = ropePool[i].pts[0].w * mtx->m[0][0] / 4096;
+                    q->a.y = ropePool[i].pts[0].w * mtx->m[0][1] / 4096;
+                    q->a.z = ropePool[i].pts[0].w * mtx->m[0][2] / 4096;
+                    q->b.x = ropePool[i].pts[0].w * mtx->m[1][0] / 4096;
+                    q->b.y = ropePool[i].pts[0].w * mtx->m[1][1] / 4096;
+                    q->b.z = ropePool[i].pts[0].w * mtx->m[1][2] / 4096;
+                    loadRotMatrix(mtx);
+                    setTransVector(mtx, v);
+                    loadTransVector(mtx);
+                    for (j = 0; j < ropePool[i].count - 1; j++) {
                         HALF(a)
                         HALF(b)
                     }

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80015DA0 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80015260(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32) M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x1C) = (s32) M2C_FIELD(arg1, s32 *, 8);
+/* Copies a three-component translation vector into the matrix's translation slot. */ void func_80015260(void *matrix, void *translation) {
+    M2C_FIELD(matrix, s32 *, 0x14) = (s32) M2C_FIELD(translation, s32 *, 0);
+    M2C_FIELD(matrix, s32 *, 0x18) = (s32) M2C_FIELD(translation, s32 *, 4);
+    M2C_FIELD(matrix, s32 *, 0x1C) = (s32) M2C_FIELD(translation, s32 *, 8);
 }
 

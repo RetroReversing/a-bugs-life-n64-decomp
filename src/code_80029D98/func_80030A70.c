@@ -1,8 +1,8 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8000C204();
-s32 func_8000C248();
-s32 func_8005D560();
+void strcpy();
+s32 strcat();
+s32 loadFontFile();
 extern char D_800835A0[];
 extern char D_800835A8[];
 extern s32 D_801DD818[];
@@ -18,7 +18,7 @@ typedef struct {
     s16 type;
     s16 flags;
 } Obj30;
-extern Obj30 D_801E1F08[];
+extern Obj30 sceneObjects[];
 
 typedef struct {
     s32 size;
@@ -38,21 +38,23 @@ typedef struct {
     Entry entries[1];
 } Block;
 
-s32 func_80030A70(char *arg0, s32 arg1, s16 **arg2) {
-    char name[0x68];
+/* Loads the two object blocks of an area (one from areaName, one from the shared
+ * terrain file): spawn entries are copied into sceneObjects, fixup entries are linked. */
+s32 func_80030A70(char *areaName, s32 objIndex, s16 **dataCursor) {
+    char path[0x68];
     s16 ids[100];
     Block *block;
     s32 i;
     s32 total;
     s16 *p;
 
-    func_8000C204(name, arg0);
-    func_8000C248(name, D_800835A0);
-    func_8005D560(name, *arg2);
+    strcpy(path, areaName);
+    strcat(path, D_800835A0);
+    loadFontFile(path, *dataCursor);
     total = 0;
-    p = *arg2;
+    p = *dataCursor;
     block = (Block *)(p + *(s32 *)p);
-    *arg2 = p + 2;
+    *dataCursor = p + 2;
     for (i = 0; i < 100; i++) {
         ids[i] = -1;
     }
@@ -65,82 +67,81 @@ s32 func_80030A70(char *arg0, s32 arg1, s16 **arg2) {
             if (block->entries[i].mode == 1) {
                 s32 j = ids[block->entries[i].id];
                 if (j >= 0) {
-                    D_801E1F08[arg1] = D_801E1F08[j];
-                    D_801E1F08[arg1].pos = block->entries[i].pos;
-                    D_801E1F08[arg1].pos.x <<= 5;
-                    D_801E1F08[arg1].pos.y <<= 5;
-                    D_801E1F08[arg1].pos.z <<= 5;
+                    sceneObjects[objIndex] = sceneObjects[j];
+                    sceneObjects[objIndex].pos = block->entries[i].pos;
+                    sceneObjects[objIndex].pos.x <<= 5;
+                    sceneObjects[objIndex].pos.y <<= 5;
+                    sceneObjects[objIndex].pos.z <<= 5;
                 } else {
-                    D_801E1F08[arg1].type = 0;
+                    sceneObjects[objIndex].type = 0;
                 }
             } else {
                 if (block->entries[i].link != 0) {
-                    D_801DFF96[block->entries[i].link] = arg1;
+                    D_801DFF96[block->entries[i].link] = objIndex;
                 }
-                D_801E1F08[arg1].type = block->entries[i].pos.w;
-                D_801E1F08[arg1].flags = block->entries[i].flags;
-                D_801E1F08[arg1].pos = block->entries[i].pos;
-                D_801E1F08[arg1].data = (s32)*arg2;
-                D_801E1F08[arg1].pos.x <<= 5;
-                D_801E1F08[arg1].pos.y <<= 5;
-                D_801E1F08[arg1].pos.z <<= 5;
+                sceneObjects[objIndex].type = block->entries[i].pos.w;
+                sceneObjects[objIndex].flags = block->entries[i].flags;
+                sceneObjects[objIndex].pos = block->entries[i].pos;
+                sceneObjects[objIndex].data = (s32)*dataCursor;
+                sceneObjects[objIndex].pos.x <<= 5;
+                sceneObjects[objIndex].pos.y <<= 5;
+                sceneObjects[objIndex].pos.z <<= 5;
                 if (block->entries[i].id >= 0) {
-                    ids[block->entries[i].id] = arg1;
+                    ids[block->entries[i].id] = objIndex;
                 }
             }
-            arg1++;
+            objIndex++;
         } else {
-            s32 *q = (s32 *)*arg2;
+            s32 *q = (s32 *)*dataCursor;
             if (*q == 0x12345678) {
                 *q = D_801DD818[block->entries[i].pos.w];
-                D_801DD818[block->entries[i].pos.w] = (s32)(*arg2 + 2);
+                D_801DD818[block->entries[i].pos.w] = (s32)(*dataCursor + 2);
             }
         }
-        *arg2 += block->entries[i].size;
+        *dataCursor += block->entries[i].size;
     }
-    func_8005D560(D_800835A8, *arg2);
-    p = *arg2;
+    loadFontFile(D_800835A8, *dataCursor);
+    p = *dataCursor;
     block = (Block *)(p + *(s32 *)p);
-    *arg2 = p + 2;
+    *dataCursor = p + 2;
     for (i = 0; i < block->count; i++) {
         if (block->entries[i].pos.w < 0x100) {
             total++;
             if (block->entries[i].mode == 1) {
                 s32 j = ids[block->entries[i].id];
                 if (j >= 0) {
-                    D_801E1F08[arg1] = D_801E1F08[j];
-                    D_801E1F08[arg1].pos = block->entries[i].pos;
-                    D_801E1F08[arg1].pos.x <<= 5;
-                    D_801E1F08[arg1].pos.y <<= 5;
-                    D_801E1F08[arg1].pos.z <<= 5;
+                    sceneObjects[objIndex] = sceneObjects[j];
+                    sceneObjects[objIndex].pos = block->entries[i].pos;
+                    sceneObjects[objIndex].pos.x <<= 5;
+                    sceneObjects[objIndex].pos.y <<= 5;
+                    sceneObjects[objIndex].pos.z <<= 5;
                 } else {
-                    D_801E1F08[arg1].type = 0;
+                    sceneObjects[objIndex].type = 0;
                 }
             } else {
                 if (block->entries[i].link != 0) {
-                    D_801DFF96[block->entries[i].link] = arg1;
+                    D_801DFF96[block->entries[i].link] = objIndex;
                 }
-                D_801E1F08[arg1].type = block->entries[i].pos.w;
-                D_801E1F08[arg1].flags = block->entries[i].flags;
-                D_801E1F08[arg1].pos = block->entries[i].pos;
-                D_801E1F08[arg1].data = (s32)*arg2;
-                D_801E1F08[arg1].pos.x <<= 5;
-                D_801E1F08[arg1].pos.y <<= 5;
-                D_801E1F08[arg1].pos.z <<= 5;
+                sceneObjects[objIndex].type = block->entries[i].pos.w;
+                sceneObjects[objIndex].flags = block->entries[i].flags;
+                sceneObjects[objIndex].pos = block->entries[i].pos;
+                sceneObjects[objIndex].data = (s32)*dataCursor;
+                sceneObjects[objIndex].pos.x <<= 5;
+                sceneObjects[objIndex].pos.y <<= 5;
+                sceneObjects[objIndex].pos.z <<= 5;
                 if (block->entries[i].id >= 0) {
-                    ids[block->entries[i].id] = arg1;
+                    ids[block->entries[i].id] = objIndex;
                 }
             }
-            arg1++;
+            objIndex++;
         } else {
-            s32 *q = (s32 *)*arg2;
+            s32 *q = (s32 *)*dataCursor;
             if (*q == 0x12345678) {
                 *q = D_801DD818[block->entries[i].pos.w];
-                D_801DD818[block->entries[i].pos.w] = (s32)(*arg2 + 2);
+                D_801DD818[block->entries[i].pos.w] = (s32)(*dataCursor + 2);
             }
         }
-        *arg2 += block->entries[i].size;
+        *dataCursor += block->entries[i].size;
     }
     return total;
 }
-

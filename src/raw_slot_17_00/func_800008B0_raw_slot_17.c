@@ -18,17 +18,17 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800004B0_raw_slot_15(s32, s32);        /* extern */
-extern M2C_UNK func_80001D88_raw_slot_20;
+M2C_UNK setMeterFillFrames(s32, s32);        /* extern */
+extern M2C_UNK runSaveSlotMenu;
 
-void func_800008B0_raw_slot_17(void) {
-    s32 var_a1;
+/* Reads the meter counter and sets the meter sprite fill via setMeterFillFrames, with a fill step that depends on the counter. */ void func_800008B0_raw_slot_17(void) {
+    s32 fillFrames;
 
-    if (M2C_FIELD(&func_80001D88_raw_slot_20, s32 *, 0x184) < 0xD) {
-        var_a1 = (M2C_FIELD(&func_80001D88_raw_slot_20, s32 *, 0x184) < 4) * 2;
-        if (M2C_FIELD(&func_80001D88_raw_slot_20, s32 *, 0x184) < 2) {
-            var_a1 = 5;
+    if (M2C_FIELD(&runSaveSlotMenu, s32 *, 0x184) < 0xD) {
+        fillFrames = (M2C_FIELD(&runSaveSlotMenu, s32 *, 0x184) < 4) * 2;
+        if (M2C_FIELD(&runSaveSlotMenu, s32 *, 0x184) < 2) {
+            fillFrames = 5;
         }
-        func_800004B0_raw_slot_15(M2C_FIELD(&func_80001D88_raw_slot_20, s32 *, 0x184), var_a1);
+        setMeterFillFrames(M2C_FIELD(&runSaveSlotMenu, s32 *, 0x184), fillFrames);
     }
 }

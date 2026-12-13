@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,18 +17,18 @@ typedef s32 M2C_UNK32;
 extern s32 D_800994D0;
 extern s32 D_801DDE84;
 extern s16 D_801E1A1A;
-extern char D_801E1F34[];
+extern char objSlotRecords[];
 
-s32 func_8003586C(void) {
-    s32 term;
+/* Returns 1 + the animSlots index of the tracked object (0 if none), using the current track record and the record base. */ s32 func_8003586C(void) {
+    s32 base;
 
-    term = 0;
+    base = 0;
     if (D_801E1A1A < 0x100) {
-        return term;
+        return base;
     }
-    if (*(s16 *)(D_801E1F34 + (D_800994D0 * 0x30)) >= 0x68) {
-        term = D_801DDE84 - 1;
-        return D_800994D0 - term;
+    if (*(s16 *)(objSlotRecords + (D_800994D0 * 0x30)) >= 0x68) {
+        base = D_801DDE84 - 1;
+        return D_800994D0 - base;
     } else {
         return 0;
     }

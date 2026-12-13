@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800798F8(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0xD5) = 0;
-    M2C_FIELD(arg0, s32 *, 0x68) = 0;
-    return arg1;
+/* Clears two state fields (byte at 0xD5, word at 0x68) on obj and returns value unchanged. */ s32 func_800798F8(void *obj, s32 value) {
+    M2C_FIELD(obj, s8 *, 0xD5) = 0;
+    M2C_FIELD(obj, s32 *, 0x68) = 0;
+    return value;
 }
 

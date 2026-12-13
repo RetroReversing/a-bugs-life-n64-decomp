@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800113D4(void); /* matched callee */
-M2C_UNK func_8001CB24();                            /* extern */
-extern s32 D_8009BBD0;
-extern u16 D_8009BFF0;
+void runFrameStep(void); /* matched callee */
+M2C_UNK stepFadeChannels();                            /* extern */
+extern s32 gFadeState;
+extern u16 padButtonsPrev;
 extern u16 D_801D87CA;
 
-s32 func_800004FC_raw_slot_18(void) {
-    s32 var_s0;
-    s32 var_s1;
-    int temp;
+/* Polls pad input for up to 0xF0 frames while the fade runs; returns 1 for a new B press, 2 for a new A press, or 0 on timeout. */ s32 func_800004FC_raw_slot_18(void) {
+    s32 choice;
+    s32 framesLeft;
+    int bPressed;
 
-    var_s0 = 0;
-    var_s1 = 0xF0;
+    choice = 0;
+    framesLeft = 0xF0;
 for (;;)
 {
-    temp = D_801D87CA & 0x4000;
-    if (temp && !(D_8009BFF0 & 0x4000)) {
-        var_s0 = 1;
+    bPressed = D_801D87CA & 0x4000;
+    if (bPressed && !(padButtonsPrev & 0x4000)) {
+        choice = 1;
     }
-    if (((s16) D_801D87CA & 0x8000) && !((s16) D_8009BFF0 & 0x8000)) {
-        var_s0 = 2;
+    if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+        choice = 2;
     }
-    var_s1 -= 1;
-    func_8001CB24();
-    func_800113D4();
-    if (((var_s0 == 0) || (D_8009BBD0 == 1)) && (var_s1 != 0)) {
+    framesLeft -= 1;
+    stepFadeChannels();
+    runFrameStep();
+    if (((choice == 0) || (gFadeState == 1)) && (framesLeft != 0)) {
         continue;
     }
 break;
 }
-    return var_s0;
+    return choice;
 }
 

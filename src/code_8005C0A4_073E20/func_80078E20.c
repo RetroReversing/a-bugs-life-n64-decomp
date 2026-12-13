@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_8005F060 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
-s32 func_8006ED80(void);
-void func_8006EDA0(s32);
-extern s32 *D_8008C780;
+s32 __osDisableInt(void);
+void __osRestoreInt(s32);
+extern s32 *__osViNext;
 
-s32 func_80078E20(void) {
-    s32 temp_s0;
-    s32 temp_v0;
+/* Reads the word at offset 4 of the pending VI context (__osViNext) with interrupts disabled, and returns it. */ s32 func_80078E20(void) {
+    s32 nextValue;
+    s32 savedInt;
 
-    temp_v0 = func_8006ED80();
-    temp_s0 = D_8008C780[1];
-    func_8006EDA0(temp_v0);
-    return temp_s0;
+    savedInt = __osDisableInt();
+    nextValue = __osViNext[1];
+    __osRestoreInt(savedInt);
+    return nextValue;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,124 +18,125 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800113D4(void); /* matched callee */
-s32 func_80014440(void); /* matched callee */
-void func_80062CA0(void); /* matched callee */
-void func_80062D34(void); /* matched callee */
-M2C_UNK func_80000ACC_raw_slot_20();                /* extern */
-M2C_UNK func_80000C90_raw_slot_20();                /* extern */
-M2C_UNK func_80000DDC_raw_slot_20();                /* extern */
-M2C_UNK func_80000E0C_raw_slot_20();                /* extern */
-M2C_UNK func_80014758();                            /* extern */
-s32 func_80014AE0(s32);                             /* extern */
-M2C_UNK func_80014D54();                            /* extern */
-M2C_UNK func_8001CB24();                            /* extern */
-extern s32 D_80005EB8;
-extern s32 D_800846CC;
-extern u16 D_8009BFF0;
-extern s32 D_801BEB4C;
-extern u8 D_801D2160[];
+void runFrameStep(void); /* matched callee */
+s32 controllerPakCheckFreeBlocks(void); /* matched callee */
+void fadeOutScreenIfActive(void); /* matched callee */
+void fadeToNeutralGray(void); /* matched callee */
+M2C_UNK controllerPakPromptLoop();                /* extern */
+M2C_UNK drawLetterGrid();                /* extern */
+M2C_UNK clearScratchBuffer();                /* extern */
+M2C_UNK buildHiScoreScreen();                /* extern */
+M2C_UNK controllerPakInit();                            /* extern */
+s32 deleteHiScoreFile(s32);                             /* extern */
+M2C_UNK validatePakSaveSlots();                            /* extern */
+M2C_UNK stepFadeChannels();                            /* extern */
+extern s32 hiScoreLanguage;
+extern s32 controllerPakState;
+extern u16 padButtonsPrev;
+extern s32 totalPlayTime;
+extern u8 hiScores[];
 extern u16 D_801D87CA;
 extern s32 D_801E001C;
 
+/* Hi-score name entry screen: lets the playerPosX move between the score slots and pick the letters, and returns when the entry is confirmed or cancelled. */
 void func_80004D70_raw_slot_20(void) {
     s32 temp_v1;
     s32 temp_v1_2;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
+    s32 repeatTimer;
+    s32 wasPressed;
+    s32 done;
     s32 var_v0;
 
-    var_s2 = 0;
+    done = 0;
 loop_1:
     D_801E001C = 0;
-    D_80005EB8 = 0;
-    var_s1 = 0;
-    func_80062CA0();
-    var_s0 = 0;
-    func_80014758();
-    temp_v1 = D_800846CC;
+    hiScoreLanguage = 0;
+    wasPressed = 0;
+    fadeOutScreenIfActive();
+    repeatTimer = 0;
+    controllerPakInit();
+    temp_v1 = controllerPakState;
     if (temp_v1 == 4) {
-        func_80000ACC_raw_slot_20();
-        func_80014758();
+        controllerPakPromptLoop();
+        controllerPakInit();
     }
-    if (D_800846CC == 1) {
+    if (controllerPakState == 1) {
         var_v0 = 0x1E0;
         do {
-            *((M2C_UNK *)((s8 *)D_801D2160 + var_v0)) = 0;
+            *((M2C_UNK *)((s8 *)hiScores + var_v0)) = 0;
             var_v0 -= 0x20;
         } while (var_v0 >= 0);
-        func_80014D54();
-        func_80000E0C_raw_slot_20();
-        func_80000C90_raw_slot_20();
-        func_80062D34();
+        validatePakSaveSlots();
+        buildHiScoreScreen();
+        drawLetterGrid();
+        fadeToNeutralGray();
 for (;;)
 {
-        func_8001CB24();
-        func_800113D4();
-        if (func_80014440() != 2) {
-            func_80000E0C_raw_slot_20();
-            func_80000C90_raw_slot_20();
-            if ((D_801D87CA & 8) && !(D_8009BFF0 & 8)) {
-                var_s2 = 1;
+        stepFadeChannels();
+        runFrameStep();
+        if (controllerPakCheckFreeBlocks() != 2) {
+            buildHiScoreScreen();
+            drawLetterGrid();
+            if ((D_801D87CA & 8) && !(padButtonsPrev & 8)) {
+                done = 1;
             }
             if (D_801D87CA & 0x4000) {
-                if (!(D_8009BFF0 & 0x4000) && (D_801E001C == 1)) {
-                    D_80005EB8 = 0x200;
+                if (!(padButtonsPrev & 0x4000) && (D_801E001C == 1)) {
+                    hiScoreLanguage = 0x200;
                 }
                 if (D_801D87CA & 0x4000) {
-                    if (!(D_8009BFF0 & 0x4000) && (D_801E001C == 2)) {
-                        D_80005EB8 = 0x400;
+                    if (!(padButtonsPrev & 0x4000) && (D_801E001C == 2)) {
+                        hiScoreLanguage = 0x400;
                     }
-                    if ((D_801D87CA & 0x4000) && !(D_8009BFF0 & 0x4000) && (D_801E001C == 3)) {
-                        D_80005EB8 = 0x800;
+                    if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && (D_801E001C == 3)) {
+                        hiScoreLanguage = 0x800;
                     }
                 }
             }
-            if (var_s0 == 0) {
+            if (repeatTimer == 0) {
                 if ((D_801D87CA & 0x10) && (D_801E001C > 0)) {
                     D_801E001C -= 1;
-                    var_s0 = 8;
-                    var_s1 = 0;
+                    repeatTimer = 8;
+                    wasPressed = 0;
                 }
                 if ((D_801D87CA & 0x40) && (D_801E001C < 0xF)) {
                     D_801E001C += 1;
-                    var_s0 = 8;
-                    var_s1 = 0;
+                    repeatTimer = 8;
+                    wasPressed = 0;
                 }
             } else {
-                var_s0 -= 1;
+                repeatTimer -= 1;
             }
-            temp_v1_2 = *((M2C_UNK *)((s8 *)D_801D2160 + (D_801E001C << 5)));
+            temp_v1_2 = *((M2C_UNK *)((s8 *)hiScores + (D_801E001C << 5)));
             if (temp_v1_2 == 0) {
-                D_80005EB8 = 0x800;
+                hiScoreLanguage = 0x800;
                 goto block_44;
             }
-            if (var_s1 == 0) {
-                if ((D_801D87CA & 0x4000) && !(D_8009BFF0 & 0x4000)) {
-                    var_s1 = 1;
+            if (wasPressed == 0) {
+                if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000)) {
+                    wasPressed = 1;
                 }
-                D_80005EB8 = 0x200;
+                hiScoreLanguage = 0x200;
                 goto block_44;
             }
-            if (D_80005EB8 == 0x400) {
-                if (((s16) D_801D87CA & 0x8000) && !((s16) D_8009BFF0 & 0x8000)) {
-                    D_801BEB4C += temp_v1_2;
-                    if (func_80014AE0(D_801E001C) == 0) {
-                        var_s1 = 0;
-                        *((M2C_UNK *)((s8 *)D_801D2160 + (D_801E001C << 5))) = 0;
-                        var_s0 = 0;
-                        func_80000E0C_raw_slot_20();
+            if (hiScoreLanguage == 0x400) {
+                if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+                    totalPlayTime += temp_v1_2;
+                    if (deleteHiScoreFile(D_801E001C) == 0) {
+                        wasPressed = 0;
+                        *((M2C_UNK *)((s8 *)hiScores + (D_801E001C << 5))) = 0;
+                        repeatTimer = 0;
+                        buildHiScoreScreen();
                         goto block_44;
                     }
                     goto loop_1;
                 }
                 goto block_44;
             }
-            D_80005EB8 = 0x400;
+            hiScoreLanguage = 0x400;
 block_44:
-            if (var_s2 != 0) {
-                func_80062CA0();
+            if (done != 0) {
+                fadeOutScreenIfActive();
                 D_801E001C = 0;
             } else {
                 continue;
@@ -146,6 +147,5 @@ block_44:
 break;
 }
     }
-    func_80000DDC_raw_slot_20();
+    clearScratchBuffer();
 }
-

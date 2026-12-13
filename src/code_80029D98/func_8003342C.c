@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -18,9 +18,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800308A8(void *, void *, void *);  /* extern: matched callee, 3 args */
-M2C_UNK func_80030984(void *, void *, void *);      /* extern */
-s32 func_80031FE8(s32, s32, s32, s16, s32, s32, s32, s32, s32, void *); /* extern */
+void projectPointOntoPlane(void *, void *, void *);  /* extern: matched callee, 3 args */
+M2C_UNK reflectVelocityOffFace(void *, void *, void *);      /* extern */
+s32 pointInFace(s32, s32, s32, s16, s32, s32, s32, s32, s32, void *); /* extern */
 
 typedef struct {
     s32 m0;
@@ -28,9 +28,9 @@ typedef struct {
     s32 m8;
     char padC[0x24];
 } IndexedRow;
-extern IndexedRow D_801E1F08[];
+extern IndexedRow sceneObjects[];
 
-s32 func_8003342C(void *arg0, void *arg1, M2C_UNK arg2, void *arg3) {
+/* Moves the offset vector out of the scene face plane (the face is taken from the scene object record) and returns whether the adjusted point lies inside the face. */ s32 func_8003342C(void *arg0, void *arg1, M2C_UNK arg2, void *arg3) {
     s32 sp28[3];
     s16 temp_a2;
     s32 temp_a0;
@@ -42,16 +42,16 @@ s32 func_8003342C(void *arg0, void *arg1, M2C_UNK arg2, void *arg3) {
     s32 var_v1_2;
     s32 var_v1_3;
     void *temp_s2;
-    void *temp_s2_copy;
+    void *face;
 
     temp_s2 = M2C_FIELD(arg3, M2C_UNK **, 4);
-    func_800308A8(temp_s2, arg2, arg2);
-    func_80030984(temp_s2, arg0, arg0);
-    temp_t1 = (M2C_FIELD(arg1, s32 *, 0) + M2C_FIELD(arg0, s16 *, 0)) - D_801E1F08[M2C_FIELD(arg3, s32 *, 0)].m0;
+    projectPointOntoPlane(temp_s2, arg2, arg2);
+    reflectVelocityOffFace(temp_s2, arg0, arg0);
+    temp_t1 = (M2C_FIELD(arg1, s32 *, 0) + M2C_FIELD(arg0, s16 *, 0)) - sceneObjects[M2C_FIELD(arg3, s32 *, 0)].m0;
     sp28[0] = temp_t1;
-    temp_t0 = (M2C_FIELD(arg1, s32 *, 4) + M2C_FIELD(arg0, s16 *, 2)) - D_801E1F08[M2C_FIELD(arg3, s32 *, 0)].m4;
+    temp_t0 = (M2C_FIELD(arg1, s32 *, 4) + M2C_FIELD(arg0, s16 *, 2)) - sceneObjects[M2C_FIELD(arg3, s32 *, 0)].m4;
     sp28[1] = temp_t0;
-    temp_a3 = (M2C_FIELD(arg1, s32 *, 8) + M2C_FIELD(arg0, s16 *, 4)) - D_801E1F08[M2C_FIELD(arg3, s32 *, 0)].m8;
+    temp_a3 = (M2C_FIELD(arg1, s32 *, 8) + M2C_FIELD(arg0, s16 *, 4)) - sceneObjects[M2C_FIELD(arg3, s32 *, 0)].m8;
     sp28[2] = temp_a3;
     temp_a2 = M2C_FIELD(temp_s2, s16 *, 0);
     temp_a0 = (s32) ((temp_a2 * (temp_t1 - (M2C_FIELD(temp_s2, s16 *, 6) << 5))) + (M2C_FIELD(temp_s2, s16 *, 2) * (temp_t0 - (M2C_FIELD(temp_s2, s16 *, 8) << 5))) + (M2C_FIELD(temp_s2, s16 *, 4) * (temp_a3 - (M2C_FIELD(temp_s2, s16 *, 0xA) << 5)))) >> 0x10;
@@ -63,18 +63,18 @@ s32 func_8003342C(void *arg0, void *arg1, M2C_UNK arg2, void *arg3) {
     if (var_v1 < 0) {
         var_v1 += 0xFFF;
     }
-    temp_s2_copy = temp_s2;
+    face = temp_s2;
     M2C_FIELD(arg0, s16 *, 0) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0) - (var_v1 >> 0xC));
-    var_v1_2 = M2C_FIELD(temp_s2_copy, s16 *, 2) * temp_a0;
+    var_v1_2 = M2C_FIELD(face, s16 *, 2) * temp_a0;
     if (var_v1_2 < 0) {
         var_v1_2 += 0xFFF;
     }
     M2C_FIELD(arg0, s16 *, 2) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 2) - (var_v1_2 >> 0xC));
-    var_v1_3 = M2C_FIELD(temp_s2_copy, s16 *, 4) * temp_a0;
+    var_v1_3 = M2C_FIELD(face, s16 *, 4) * temp_a0;
     if (var_v1_3 < 0) {
         var_v1_3 += 0xFFF;
     }
     M2C_FIELD(arg0, s16 *, 4) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 4) - (var_v1_3 >> 0xC));
-    return (func_80031FE8((sp28[0] >> 5) - M2C_FIELD(temp_s2_copy, s16 *, 6), (sp28[1] >> 5) - M2C_FIELD(temp_s2_copy, s16 *, 8), (sp28[2] >> 5) - M2C_FIELD(temp_s2_copy, s16 *, 0xA), M2C_FIELD(temp_s2_copy, s16 *, 0xC), (s32) M2C_FIELD(temp_s2_copy, s16 *, 0xE), (s32) M2C_FIELD(temp_s2_copy, s16 *, 0x10), (s32) M2C_FIELD(temp_s2_copy, s16 *, 0x12), (s32) M2C_FIELD(temp_s2_copy, s16 *, 0x14), (s32) M2C_FIELD(temp_s2_copy, s16 *, 0x16), temp_s2_copy) << 0x10) != 0;
+    return (pointInFace((sp28[0] >> 5) - M2C_FIELD(face, s16 *, 6), (sp28[1] >> 5) - M2C_FIELD(face, s16 *, 8), (sp28[2] >> 5) - M2C_FIELD(face, s16 *, 0xA), M2C_FIELD(face, s16 *, 0xC), (s32) M2C_FIELD(face, s16 *, 0xE), (s32) M2C_FIELD(face, s16 *, 0x10), (s32) M2C_FIELD(face, s16 *, 0x12), (s32) M2C_FIELD(face, s16 *, 0x14), (s32) M2C_FIELD(face, s16 *, 0x16), face) << 0x10) != 0;
 }
 

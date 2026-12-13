@@ -1,23 +1,23 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-extern unsigned char *D_801E1F00;
+extern unsigned char *terrainHeightMap;
 extern double D_800825A0;
 extern double D_800825A8;
 
-#define HEIGHT(x, y) (D_801E1F00[((y) / 1024) * 128 + (x) / 1024])
+#define HEIGHT(x, y) (terrainHeightMap[((y) / 1024) * 128 + (x) / 1024])
 
-float func_800082DC(int x, int y) {
-    float h00 = HEIGHT(x, y);
-    float h11 = HEIGHT(x + 1024, y + 1024);
-    float fx = x % 1024;
-    float fy = y % 1024;
-    float d = h11 - h00;
-    if (fx < fy) {
-        float a = HEIGHT(x, y + 1024) - h00;
-        return h00 + (a * fy) / D_800825A0 + ((d - a) * fx) / D_800825A0;
+/* Returns the terrain height at (x, y) by interpolating the four 1024-unit grid corners around it, split along the diagonal that matches the point's position. */ float func_800082DC(int x, int y) {
+    float cornerHeight = HEIGHT(x, y);
+    float diagHeight = HEIGHT(x + 1024, y + 1024);
+    float fracX = x % 1024;
+    float fracY = y % 1024;
+    float diagDelta = diagHeight - cornerHeight;
+    if (fracX < fracY) {
+        float stepAlongY = HEIGHT(x, y + 1024) - cornerHeight;
+        return cornerHeight + (stepAlongY * fracY) / D_800825A0 + ((diagDelta - stepAlongY) * fracX) / D_800825A0;
     } else {
-        float b = HEIGHT(x + 1024, y) - h00;
-        return h00 + (b * fx) / D_800825A8 + ((d - b) * fy) / D_800825A8;
+        float stepAlongX = HEIGHT(x + 1024, y) - cornerHeight;
+        return cornerHeight + (stepAlongX * fracX) / D_800825A8 + ((diagDelta - stepAlongX) * fracY) / D_800825A8;
     }
 }
 

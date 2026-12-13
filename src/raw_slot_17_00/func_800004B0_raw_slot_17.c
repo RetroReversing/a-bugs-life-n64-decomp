@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-s32 func_8003BFD4();
+s32 setSpriteFrame();
 unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
 {
   int __repair_constant = 0x33;
@@ -23,7 +23,7 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
   {
     if (arg0 < 2)
     {
-      func_8003BFD4(0x32, 0, arg0);
+      setSpriteFrame(0x32, 0, arg0);
       var_a0 = 0x33;
       if (arg1 >= 0)
       {
@@ -32,7 +32,7 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
         __repair_phase_var_a2 -= arg1 % 6;
         var_a3_1 = arg1 / 6;
         {
-          func_8003BFD4(var_a0, 0, __repair_phase_var_a2);
+          setSpriteFrame(var_a0, 0, __repair_phase_var_a2);
           return;
         }
       }
@@ -40,14 +40,14 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
     else
       if (arg0 < 4)
     {
-      func_8003BFD4(0x32, 0, arg0);
+      setSpriteFrame(0x32, 0, arg0);
       var_a0 = __repair_constant;
       if (arg1 >= 0)
       {
         var_a2 = ((arg0 * 3) - (arg1 % 3)) + 8;
         var_a3_2 = arg1 / 3;
         {
-          func_8003BFD4(var_a0, 0, var_a2);
+          setSpriteFrame(var_a0, 0, var_a2);
           return;
         }
       }
@@ -63,7 +63,7 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
     var_a0 = 0x32;
 
     var_a2 = arg0;
-    func_8003BFD4(var_a0, 0, var_a2);
+    setSpriteFrame(var_a0, 0, var_a2);
   }
 }
 

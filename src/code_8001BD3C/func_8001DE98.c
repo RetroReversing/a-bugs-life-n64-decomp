@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,19 +19,19 @@ M2C_UNK diskRunCommandS16(s32);                         /* extern */
 M2C_UNK piTransferChunked(s32, M2C_UNK *, s32);         /* extern */
 extern s8 D_80085B47;
 extern s8 D_80085B48;
-extern M2C_UNK D_801C33F0;
+extern M2C_UNK stageDataBuffer;
 extern s32 D_801EA624;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-void func_8001DE98(void) {
-    s8 *__base_D_80085B47;
-    s32 temp_v0;
+/* Writes the current game state as a two-digit number into the stage BIN filename, opens that file on the disk, and transfers it into the load buffer. */ void func_8001DE98(void) {
+    s8 *nameDigits;
+    s32 diskHandle;
 
-    __base_D_80085B47 = &D_80085B47;
-    (*__base_D_80085B47) = (D_801ECDF4 / 10) + 0x30;
-    D_80085B48 = ((D_801ECDF4 % 10) + 0x30);
-    temp_v0 = diskNamedCommand(__base_D_80085B47 - 0x17, 0);
-    piTransferChunked(temp_v0, &D_801C33F0, D_801EA624 * 2);
-    diskRunCommandS16(temp_v0);
+    nameDigits = &D_80085B47;
+    (*nameDigits) = (gameState / 10) + 0x30;
+    D_80085B48 = ((gameState % 10) + 0x30);
+    diskHandle = diskNamedCommand(nameDigits - 0x17, 0);
+    piTransferChunked(diskHandle, &stageDataBuffer, D_801EA624 * 2);
+    diskRunCommandS16(diskHandle);
 }
 

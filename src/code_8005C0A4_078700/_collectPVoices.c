@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* identical to _collectPVoices in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045120 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in Shadowman (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _collectPVoices in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in Shadowman (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to collectPVoices in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_8008EC30 in V-RALLY (matched), with its names changed by decompdecomp */
 
 #ifndef M2C_DEFINES
@@ -29,18 +29,18 @@ typedef s32 M2C_UNK32;
 s32 alLink();
 s32 alUnlink();
 
-void _collectPVoices(void *arg0) {
-    s32 var_s0;
-    void *var_s1;
+/* Moves every voice from the synth's pVoice list back onto the free list at synth+4, one at a time. */ void _collectPVoices(void *synth) {
+    s32 voice;
+    void *synthPtr;
 
-    var_s1 = arg0;
-    var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-    if (var_s0 != 0) {
+    synthPtr = synth;
+    voice = *(s32 *)((char *)synthPtr + 0x14);
+    if (voice != 0) {
         do {
-            alUnlink(var_s0);
-            alLink(var_s0, var_s1 + 4);
-            var_s0 = *(s32 *)((char *)var_s1 + 0x14);
-        } while (var_s0 != 0);
+            alUnlink(voice);
+            alLink(voice, synthPtr + 4);
+            voice = *(s32 *)((char *)synthPtr + 0x14);
+        } while (voice != 0);
     }
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8000ECEC(void *, void **, s32, void **); /* extern */
+M2C_UNK finishTextureSlots(void *, void **, s32, void **); /* extern */
 extern void *D_8008AAE8;
-extern void *D_801C46A0;
+extern void *spriteInfoTable;
 extern void *D_801C47BC;
 extern void *D_801C47C0;
 extern void *D_801C47C4;
@@ -40,7 +40,7 @@ extern s32 D_801C489C;
 
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { s32 w[4]; } __repair_words4;
-void func_80063F80(void) {
+/* Resets texture info state: clears the words at D_801C489C, copies the default table from D_8008AAE8 into spriteInfoTable, then adjusts the +6 field of the listed entries. */ void func_80063F80(void) {
     volatile u64 scratch;
     s32 *var_v0;
     s32 var_a2;
@@ -54,7 +54,7 @@ void func_80063F80(void) {
     var_a2 = 0x7F;
     var_v0 = &D_801C489C;
     for (; var_a2 >= 0; var_a2--, var_v0--) { *var_v0 = 0; }
-    var_a3 = &D_801C46A0;
+    var_a3 = &spriteInfoTable;
     var_a2_2 = (__repair_words4 *)&D_8008AAE8;
     do {
         *(__repair_words4 *)var_a3 = *var_a2_2;
@@ -63,7 +63,7 @@ void func_80063F80(void) {
     } while (var_a2_2 != (__repair_words4 *)((s8 *)&D_8008AAE8 + 0x1D0));
     *var_a3 = *(void **)var_a2_2;
     /*__repair_loop_weight*/do { var_a2 = 0; } while (0);
-    var_a1 = &D_801C46A0;
+    var_a1 = &spriteInfoTable;
     do {
         temp_a0 = *var_a1;
         var_a2 += 1;
@@ -76,7 +76,7 @@ void func_80063F80(void) {
         }
         var_a1 += 1;
     } while (var_a2 < 0x80);
-    func_8000ECEC(temp_a0, var_a1, var_a2, var_a3);
+    finishTextureSlots(temp_a0, var_a1, var_a2, var_a3);
     M2C_FIELD(D_801C47BC, u16 *, 6) = (u16) (M2C_FIELD(D_801C47BC, const u16 *, 6) - 0x40);
     M2C_FIELD(D_801C47C0, u16 *, 6) = (u16) (M2C_FIELD(D_801C47C0, const u16 *, 6) - 0x40);
     M2C_FIELD(D_801C47C4, u16 *, 6) = (u16) (M2C_FIELD(D_801C47C4, const u16 *, 6) - 0x40);

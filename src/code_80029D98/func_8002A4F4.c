@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,36 +14,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000866C();
-s32 func_800113D4();
-s32 func_80014270();
-s32 func_8001CAEC();
-s32 func_8001CB24();
-s32 func_8003BC44();
-s32 func_8003BEB8();
+s32 pollFrameInput();
+s32 runFrameStep();
+s32 loadLevelIntro();
+s32 setScreenFadeTarget();
+s32 stepFadeChannels();
+s32 drawHudGlyph();
+s32 noopStepHook();
 extern s32 D_8009B80C;
-extern s32 D_801E0634;
+extern s32 menuDirtyFlags;
 
-void func_8002A4F4(s32 arg0, s32 arg1) {
-    s32 reg_base;
-    s32 var_s0;
+/* When mode is 0, fades the screen to gray over 24 frames, drawing the HUD glyph and marking menu state dirty each frame, then finishes the fade. */ void func_8002A4F4(s32 unused, s32 mode) {
+    s32 glyphYBase;
+    s32 framesLeft;
 
-    reg_base = -0x8;
-    if (arg1 == 0) {
-        var_s0 = 0x18;
-        func_80014270();
-        func_8001CAEC(0x80, 0x80, 0x80, 0xC);
+    glyphYBase = -0x8;
+    if (mode == 0) {
+        framesLeft = 0x18;
+        loadLevelIntro();
+        setScreenFadeTarget(0x80, 0x80, 0x80, 0xC);
         do {
-            var_s0 -= 1;
-            func_800113D4();
-            func_8001CB24();
-            if (arg1 == 0) {
-                func_8003BC44(0x20, (reg_base + 0xc8), 0x80, 0);
+            framesLeft -= 1;
+            runFrameStep();
+            stepFadeChannels();
+            if (mode == 0) {
+                drawHudGlyph(0x20, (glyphYBase + 0xc8), 0x80, 0);
             }
-            D_801E0634 |= D_8009B80C;
-            func_8003BEB8();
-        } while (var_s0 != 0);
-        func_8000866C(0, 4);
+            menuDirtyFlags |= D_8009B80C;
+            noopStepHook();
+        } while (framesLeft != 0);
+        pollFrameInput(0, 4);
     }
 }
 

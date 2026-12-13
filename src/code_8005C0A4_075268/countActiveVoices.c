@@ -1,7 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-/* adapted from similar verified C in func_80095E24 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in countActiveVoices in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,32 +14,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct E8D594 {
-    s32 flags;
-    s32 f4;
+typedef struct MusChannel {
+    s32 unk0;
+    s32 inUse;
     u8 pad8[0x70];
-    s32 f78;
+    s32 typeFlag;
     u8 pad7C[0x13C - 0x7C];
-} E8D594;
-extern s32 D_80091914;
-extern E8D594 *D_8009191C;
+} MusChannel;
+extern s32 musChannelCount;
+extern MusChannel *musChannels;
 
-/* Counts the voice channels that are in use and match the mask: bit 1 for channels whose f78 is set, bit 2 for the rest. */ s32 countActiveVoices(s32 mask) {
-    E8D594 *channel;
+/* Counts the in-use voice channels whose type matches the mask: bit 1 for typeFlag set, bit 2 otherwise. */
+s32 countActiveVoices(s32 mask) {
+    MusChannel *channel;
     s32 index;
     s32 count;
 
     count = 0;
     index = 0;
-    channel = D_8009191C;
-    for (; index < D_80091914; index++, channel++) {
-        if (channel->f4 == 0) {
+    channel = musChannels;
+    for (; index < musChannelCount; index++, channel++) {
+        if (channel->inUse == 0) {
             continue;
         }
-        if (channel->f78 != 0 ? (mask & 1) : (mask & 2)) {
+        if (channel->typeFlag != 0 ? (mask & 1) : (mask & 2)) {
             count++;
         }
     }
     return count;
 }
-

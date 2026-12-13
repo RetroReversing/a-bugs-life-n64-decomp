@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80091760 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initAudioHeap in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 alHeapInit();
-s32 func_80081B4C();
-extern char D_80091BC0[];
+s32 fillMemory();
+extern char audioHeap[];
 
-/* Clears the audio heap memory, then initialises the audio library's heap allocator over it. */ void func_80081AA0(s32 heapBase, s32 heapSize) {
-    func_80081B4C(heapBase, 0, heapSize);
-    alHeapInit(D_80091BC0, heapBase, heapSize);
+/* Clears the audio heap memory, then initialises the audio library's heap allocator over it. */ /* Clears the audio heap memory, then initialises the audio library's heap allocator over it. */ void func_80081AA0(s32 heapBase, s32 heapSize) {
+    fillMemory(heapBase, 0, heapSize);
+    alHeapInit(audioHeap, heapBase, heapSize);
 }
 

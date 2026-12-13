@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alMainBusNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -18,14 +18,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800801E0();
+s32 alFilterInit();
 extern s32 D_8007DBA0;
-extern s32 func_8007DCE0;
+extern s32 appendSynFxEntry;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_800801E0(arg0, &D_8007DBA0, &func_8007DCE0, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises a main audio bus: sets up its filter, clears the field at +0x14, and stores the two arguments at +0x18 and +0x1C. */ void alMainBusNew(void *bus, s32 arg1, s32 arg2) {
+    alFilterInit(bus, &D_8007DBA0, &appendSynFxEntry, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = arg2;
+    M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }
 

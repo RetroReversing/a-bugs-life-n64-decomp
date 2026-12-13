@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800801E0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Initializes a filter block: clears its state words and stores the three coefficient parameters. */ void func_800801E0(void *filter, s32 paramA, s32 paramB, s32 paramC) {
+    M2C_FIELD(filter, s32 *, 0) = 0;
+    M2C_FIELD(filter, s32 *, 4) = paramA;
+    M2C_FIELD(filter, s32 *, 8) = paramB;
+    M2C_FIELD(filter, s16 *, 0xC) = 0;
+    M2C_FIELD(filter, s16 *, 0xE) = 0;
+    M2C_FIELD(filter, s32 *, 0x10) = paramC;
 }
 

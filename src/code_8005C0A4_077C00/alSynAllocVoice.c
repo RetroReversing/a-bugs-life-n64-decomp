@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80048550 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alSynAllocVoice in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -3530,7 +3530,7 @@ extern void 		__osGetHWIntrRoutine(OSHWIntr interrupt,
 
  
 extern void		__osSetGlobalIntMask(OSHWIntr);
-extern void		__osResetGlobalIntMask(OSHWIntr);
+extern void		resetGlobalIntMask(OSHWIntr);
 
 
 
@@ -8092,12 +8092,12 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
-s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
+s32             timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
  
@@ -8111,19 +8111,17 @@ void            func_800978E0 (ALLowPass *lp);
 
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 
-s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
+s32 allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
-    PVoice  *pvoice = 0;
+    PVoice  *physVoice = 0;
     ALFilter *filter;
     ALParam *param;
-    s32 stolen;
-
-
+    s32 wasStolen;
 
     voice->priority     = config->priority;
     voice->unityPitch   = config->unityPitch;
@@ -8132,47 +8130,38 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
     voice->state        = 0 ;
     voice->pvoice       = 0;
 
-    stolen = _allocatePVoice(synth, &pvoice, config->priority);
+    wasStolen = allocatePVoice(synth, &physVoice, config->priority);
 
-    if (pvoice) {     
+    if (physVoice) {
+        filter = physVoice->channelKnob;
 
-        filter = pvoice->channelKnob;
+        if (wasStolen) {
+            physVoice->offset = 512;
+            physVoice->vvoice->pvoice = 0;
 
-        if (stolen) {
-
-            pvoice->offset = 512;
-            pvoice->vvoice->pvoice = 0;  
-
-
-
-            param = __allocParam();
+            param = allocParam();
             param->delta      = synth->paramSamples;
             param->type       = AL_FILTER_SET_VOLUME;
             param->data.i     = 0;
-            param->moredata.i = pvoice->offset - 64;
+            param->moredata.i = physVoice->offset - 64;
             (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
 
-
-
-            param = __allocParam();
+            param = allocParam();
             if (param) {
-                param->delta  = synth->paramSamples + pvoice->offset;
+                param->delta  = synth->paramSamples + physVoice->offset;
                 param->type   = AL_FILTER_STOP_VOICE;
                 param->next   = 0;
                 (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
             } else {
-
             }
-
         } else {
-            pvoice->offset = 0;
+            physVoice->offset = 0;
         }
 
-        pvoice->vvoice = voice;      
-        voice->pvoice  = pvoice;
-
+        physVoice->vvoice = voice;
+        voice->pvoice  = physVoice;
     }
 
-    return (pvoice != 0);
+    return (physVoice != 0);
 }
 

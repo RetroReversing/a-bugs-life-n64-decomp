@@ -19,25 +19,25 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 alSynStopVoice();
-s32 func_80079560();
+s32 clearMusicChannelState();
 s32 drainEventQueue();
 s32 playSeqChannelNote();
 s32 chanStartVoice();
 s32 updateChannelVolumePan();
-s32 func_8007BA38(s32 *, s32, f32);             /* extern */
+s32 updateMusicVoicePitch(s32 *, s32, f32);             /* extern */
 s32 chanUpdateEnvelope();
-s32 func_8007BDB4();
-f32 func_8007BE6C();
+s32 stepChannelVolumeRamp();
+f32 stepPulseModulator();
 f32 computeSpinOffset();
-s32 func_8007BF2C();
-s32 func_8007BFF0();
-extern s32 D_80091914;
-extern s32 D_80091918;
-extern s32 *D_8009191C;
-extern s32 D_80091928;
-extern char D_801DDD08[];
+s32 seqRunTrackTicks();
+s32 advanceVoiceSequence();
+extern s32 musChannelCount;
+extern s32 musVoicePool;
+extern s32 *musChannels;
+extern s32 musFrameUsec;
+extern char gMusSynth[];
 
-s32 func_8007B158(void) {
+/* Music driver per-frame tick: drains the event queue, then steps every non-reserved channel (notes, envelope, spin, volume) and returns the frame period in microseconds. */ s32 func_8007B158(void) {
   s32 __repair_sentinel_neg0_arm;
   s32 sentinel_neg0;
     f32 var_fs0;
@@ -51,8 +51,8 @@ s32 func_8007B158(void) {
 
     drainEventQueue();
     var_s2 = -4;
-    var_s1 = D_8009191C;
-    if (var_s2 < (D_80091914 - 4)) {
+    var_s1 = musChannels;
+    if (var_s2 < (musChannelCount - 4)) {
 __repair_sentinel_neg0_arm = sentinel_neg0;
         var_s0 = var_s1 + 0xAA;
         var_s3 = -0x70;
@@ -82,17 +82,17 @@ block_10:
                 } else {
 block_11:
                     if ((M2C_FIELD(var_s0, s32 *, -0x72) != 0) && ((M2C_FIELD(var_s0, s32 *, -0x96) - M2C_FIELD(var_s0, s32 *, -0x9E)) < 0)) {
-                        func_8007BF2C(var_s1);
+                        seqRunTrackTicks(var_s1);
                     }
                     if ((M2C_FIELD(var_s0, s32 *, -0x76) != 0) && ((M2C_FIELD(var_s0, s32 *, -0x92) - M2C_FIELD(var_s0, s32 *, -0x9E)) < 0)) {
-                        func_8007BFF0(var_s1);
+                        advanceVoiceSequence(var_s1);
                     }
                     temp_v0 = M2C_FIELD(var_s0, s32 *, -0x9A);
                     if ((temp_v0 != __repair_sentinel_neg0_arm) && (M2C_FIELD(var_s0, s32 *, -0x9A) = (temp_v0 - 1), ((temp_v0 - 1) == __repair_sentinel_neg0_arm))) {
-                        M2C_FIELD(var_s0, s32 *, -0xA6) = func_80079560(var_s1, 0);
+                        M2C_FIELD(var_s0, s32 *, -0xA6) = clearMusicChannelState(var_s1, 0);
                         if (M2C_FIELD(var_s0, u8 *, 0x1F) != 0) {
                             M2C_FIELD(var_s0, u8 *, 0x1F) = 0U;
-                            alSynStopVoice(D_801DDD08, D_80091918 + var_s3);
+                            alSynStopVoice(gMusSynth, musVoicePool + var_s3);
                             goto block_21;
                         }
                     } else {
@@ -102,7 +102,7 @@ block_21:
                                 chanUpdateEnvelope(var_s1);
                             }
                             if ((M2C_FIELD(var_s0, u8 *, 0x2A) != 0) && ((M2C_FIELD(var_s0, s32 *, -0x16) - M2C_FIELD(var_s0, s32 *, -0x9E)) < 0)) {
-                                func_8007BDB4(var_s1);
+                                stepChannelVolumeRamp(var_s1);
                             }
                             temp_v0 = M2C_FIELD(var_s0, u8 *, 0x2B);
                             do { var_fs0 = M2C_FIELD(var_s0, f32 *, -0x7A); } while (0);
@@ -110,10 +110,10 @@ block_21:
                                 var_fs0 += computeSpinOffset(var_s1);
                             }
                             if (M2C_FIELD(var_s0, u8 *, 0x24) != 0) {
-                                var_fs0 += func_8007BE6C(var_s1);
+                                var_fs0 += stepPulseModulator(var_s1);
                             }
                             if (M2C_FIELD(var_s0, s32 *, -0xA2) == 0) {
-                                func_8007BA38(var_s1, var_s2, var_fs0);
+                                updateMusicVoicePitch(var_s1, var_s2, var_fs0);
                                 updateChannelVolumePan(var_s1, var_s2);
                             }
                         }
@@ -125,9 +125,9 @@ block_21:
             var_s2 += 1;
             var_s0 += 0x13C;
             var_s1 += 0x13C;
-        } if (var_s2 < (D_80091914 - 4)) { goto loop_0; }
+        } if (var_s2 < (musChannelCount - 4)) { goto loop_0; }
     }
-    return D_80091928;
+    return musFrameUsec;
 }
 
 

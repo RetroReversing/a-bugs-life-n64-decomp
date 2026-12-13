@@ -19,27 +19,25 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 countVoiceChannels();
-extern s32 D_8008A624;
-extern s32 D_8008A628;
-extern s32 D_8008A62C;
+extern s32 requestedDialogue;
+extern s32 dialogueScroll;
+extern s32 activeDialogue;
 extern s32 D_8008A630;
-extern char D_800927C8[];
+extern char voiceHandles[];
 extern s32 D_80099348;
 extern u8 D_801DCE53;
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
+/* Clears the dialogue once its voice channel has finished, and returns 1 while a dialogue is still active. */
 s32 func_800305E4(void) {
-    s16 var_v0;
-
-    if ((D_8008A630 != 0) && (D_80099348 != -1) && (countVoiceChannels(*(s32 *)(D_800927C8 + (D_80099348 * 4))) == 0)) {
-        if ((D_8008A62C == D_8008A624) && (D_801DCE53 == 0) && ((D_801ECDF4 != 0x11) || (D_8008A630 <= 0))) {
-            D_8008A62C = 0;
-            D_8008A624 = 0;
-            D_8008A628 = 0x10000;
+    if ((D_8008A630 != 0) && (D_80099348 != -1) && (countVoiceChannels(*(s32 *)(voiceHandles + (D_80099348 * 4))) == 0)) {
+        if ((activeDialogue == requestedDialogue) && (D_801DCE53 == 0) && ((gameState != 0x11) || (D_8008A630 <= 0))) {
+            activeDialogue = 0;
+            requestedDialogue = 0;
+            dialogueScroll = 0x10000;
         }
         D_8008A630 = 0;
     }
-    if (D_8008A62C != 0 || D_8008A624 != 0) { return 1; }
+    if (activeDialogue != 0 || requestedDialogue != 0) { return 1; }
     return 0;
 }
-

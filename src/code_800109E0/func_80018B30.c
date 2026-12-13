@@ -15,30 +15,30 @@ typedef s32 M2C_UNK32;
 #endif
 /* run4 */
 
-extern u8 *D_801BE104[];
+extern u8 *fontSrcPtr[];
 extern s32 D_801BE11C[];
-extern u8 D_801BE11F[];
-extern s32 D_801BE120[];
-extern u16 D_801BE122[];
+extern u8 fontPrimedByte[];
+extern s32 fontBitCount[];
+extern u16 fontPrimeCount[];
 
-void func_80018B30(void) {
-    u16 temp_v0;
-    u8 *temp_a1;
+/* Sets the font bit count to 3, then shifts one source byte per step into the bit buffer and the primed-byte slot until the prime count runs down past zero. */ void func_80018B30(void) {
+    u16 remaining;
+    u8 *srcPtr;
     s32 upd1;
 
-    D_801BE120[0] = 3;
+    fontBitCount[0] = 3;
 __repair_rows: {
         s32 temp;
         temp = D_801BE11C[0];
-        temp_a1 = D_801BE104[0];
+        srcPtr = fontSrcPtr[0];
         upd1 = temp << 8;
         D_801BE11C[0] = upd1;
-        D_801BE104[0] = 1 + temp_a1;
-        temp_v0 = D_801BE122[0];
-        D_801BE11F[0] = *temp_a1;
-        temp_v0 -= 1;
-        D_801BE122[0] = temp_v0;
+        fontSrcPtr[0] = 1 + srcPtr;
+        remaining = fontPrimeCount[0];
+        fontPrimedByte[0] = *srcPtr;
+        remaining -= 1;
+        fontPrimeCount[0] = remaining;
     }
-    if ((s16) temp_v0 != -1) goto __repair_rows;
+    if ((s16) remaining != -1) goto __repair_rows;
 }
 

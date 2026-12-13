@@ -1,7 +1,5 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-/* identical to func_8008ECF0 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in playSeqChannelNote in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Bank1E0 {
     u8 pad0[0x18];
     u8 *env;
@@ -88,28 +86,25 @@ typedef struct Chan1E0 {
 typedef u8 *(*Cmd1E0)(Chan1E0 *, u8 *);
 
 extern Cmd1E0 D_8008D720[];
-extern u8 D_801DDD08[];
-extern u8 *D_80091918;
-extern s32 D_80091928;
+extern u8 gMusSynth[];
+extern u8 *musVoicePool;
+extern s32 musFrameUsec;
 extern void alSynSetVol(void *, void *, s16, s32);
 extern void alSynSetFXMix(void *, void *, u8);
 extern void alSynStopVoice(void *, void *);
-extern void func_800795DC(Chan1E0 *, u8 *);
-extern void func_8007BB48(Chan1E0 *);
-extern void func_8007BD98(Chan1E0 *);
+extern void readSeqEnvelopeHeader(Chan1E0 *, u8 *);
+extern void updateSeqChannelTarget(Chan1E0 *);
+extern void resetSeqChannelVoice(Chan1E0 *);
 extern void chanStartVoice(Chan1E0 *, s32);
 
 /* Sound driver: runs the sequence commands for one channel, then starts its next note on the given voice. If the sequence has ended, the voice is stopped. */
 void playSeqChannelNote(Chan1E0 *chan, s32 voice) {
     u8 *seq;
-    s32 noteNum;
+    s32 note;
     s32 waveIdx;
     u8 byte;
-    s32 m;
-    s32 t;
     u8 fxLevel;
     Wave1E0 *waveTab;
-    u16 *map;
     f32 pitch;
 
     seq = chan->pdata;
@@ -126,7 +121,7 @@ void playSeqChannelNote(Chan1E0 *chan, s32 voice) {
     chan->pdata = seq;
     if (seq != NULL) {
         chan->oldf = chan->basef;
-        noteNum = *chan->pdata++;
+        note = *chan->pdata++;
         if (chan->velon) {
             chan->vel = *chan->pdata++;
             if (chan->vel > 127) {
@@ -163,21 +158,21 @@ void playSeqChannelNote(Chan1E0 *chan, s32 voice) {
         chan->end += chan->length << 8;
         chan->cD0 = chan->cCF;
         if (chan->bank != NULL && chan->drums == NULL && chan->bank->wmap[chan->wnum] == 0xFFFF) {
-            noteNum = 0x60;
+            note = 0x60;
         }
-        if (noteNum != 0x60) {
+        if (note != 0x60) {
         waveTab = chan->wtab;
         if (chan->drums != NULL) {
-            chan->wnum = chan->drums[noteNum].wave;
-            chan->cBD = chan->drums[noteNum].pan >> 1;
-            func_800795DC(chan, chan->bank->env + chan->drums[noteNum].env * 7);
-            noteNum = chan->drums[noteNum].note;
+            chan->wnum = chan->drums[note].wave;
+            chan->cBD = chan->drums[note].pan >> 1;
+            readSeqEnvelopeHeader(chan, chan->bank->env + chan->drums[note].env * 7);
+            note = chan->drums[note].note;
         }
         if (!chan->cD6) {
-            func_8007BB48(chan);
+            updateSeqChannelTarget(chan);
         }
         if (chan->cD4) {
-            func_8007BD98(chan);
+            resetSeqChannelVoice(chan);
         }
         waveIdx = chan->wnum;
         if (chan->bank != NULL) {
@@ -189,19 +184,19 @@ void playSeqChannelNote(Chan1E0 *chan, s32 voice) {
             chan->wave = waveTab->waves[waveIdx];
             if (chan->playing && chan->cA0) {
                 chan->cA0 = 0;
-                alSynSetVol(D_801DDD08, D_80091918 + voice * 28, 0, D_80091928);
+                alSynSetVol(gMusSynth, musVoicePool + voice * 28, 0, musFrameUsec);
             } else {
                 chanStartVoice(chan, voice);
             }
         }
-        pitch = (f32) noteNum + waveTab->detune[waveIdx];
+        pitch = (f32) note + waveTab->detune[waveIdx];
         chan->freq = pitch;
         byte = chan->cB9 * (1 - chan->cBA);
         chan->freq = pitch + ((byte & 0x80) ? byte - 0x100 : byte);
         fxLevel = chan->cCA;
         if (fxLevel != chan->cCC) {
             chan->cCC = fxLevel;
-            alSynSetFXMix(D_801DDD08, D_80091918 + voice * 28, chan->cCB + (((0x80 - chan->cCB) * fxLevel) >> 7));
+            alSynSetFXMix(gMusSynth, musVoicePool + voice * 28, chan->cCB + (((0x80 - chan->cCB) * fxLevel) >> 7));
         }
         } else {
             if (chan->cC3 < 4) {
@@ -215,8 +210,8 @@ void playSeqChannelNote(Chan1E0 *chan, s32 voice) {
     } else {
         if (chan->playing) {
             chan->playing = 0;
-            alSynSetVol(D_801DDD08, D_80091918 + voice * 28, 0, D_80091928);
-            alSynStopVoice(D_801DDD08, D_80091918 + voice * 28);
+            alSynSetVol(gMusSynth, musVoicePool + voice * 28, 0, musFrameUsec);
+            alSynStopVoice(gMusSynth, musVoicePool + voice * 28);
         }
     }
 }

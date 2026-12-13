@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,15 +18,15 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-extern char D_801DFF98[];
-extern char D_801E1F34[];
+extern char objSlotIndexTable[];
+extern char objSlotRecords[];
 
-void func_800358FC(s32 arg0) {
-    s16 temp_v1;
+/* Looks up the slot for a key and, if it has one, resets that slot's state to 0. */ void func_800358FC(s32 key) {
+    s16 slot;
 
-    temp_v1 = *(s16 *) ((u8 *) D_801DFF98 + (arg0 * 2));
-    if (temp_v1 != 0) {
-        *(u16 *)(D_801E1F34 + (temp_v1 * 0x30)) = 0;
+    slot = *(s16 *) ((u8 *) objSlotIndexTable + (key * 2));
+    if (slot != 0) {
+        *(u16 *)(objSlotRecords + (slot * 0x30)) = 0;
     }
 }
 

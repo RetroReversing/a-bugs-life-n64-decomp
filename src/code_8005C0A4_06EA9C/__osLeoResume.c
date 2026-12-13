@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __osLeoResume in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_801BAD6E[];
-extern char D_8008C808[];
+extern char __osRunQueue[];
 
 typedef struct Ring {
     s32 *wakeFlag;
@@ -19,18 +19,18 @@ void __osEnqueueThread(void *, s32);
 /* Pushes the word at D_801BAD6E+0x763E onto the ring at D_801BAD6E+0x763A
  * when it has room, then wakes the waiter (__osEnqueueThread on D_800A2518) if
  * the ring's wake flag is set. */
-void __osLeoResume(void) {
+/* Libultra helper: when the Leo command ring has room, stores the pending word in it and wakes the queued thread if its wake flag is set. */ void __osLeoResume(void) {
     Ring *ring;
-    s32 idx;
+    s32 slot;
 
     ring = *(Ring **)(D_801BAD6E + 0x763A);
     if (ring != NULL) {
         if (ring->count < ring->capacity) {
-            idx = (ring->head + ring->count) % ring->capacity;
-            ring->items[idx] = *(s32 *)(D_801BAD6E + 0x763E);
+            slot = (ring->head + ring->count) % ring->capacity;
+            ring->items[slot] = *(s32 *)(D_801BAD6E + 0x763E);
             ring->count++;
             if (*ring->wakeFlag != 0) {
-                __osEnqueueThread(D_8008C808, __osPopThread(ring, ring));
+                __osEnqueueThread(__osRunQueue, __osPopThread(ring, ring));
             }
         }
     }

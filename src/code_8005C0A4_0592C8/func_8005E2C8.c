@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,73 +19,73 @@ extern f32 m2c_fbits;
 #endif
 
 extern u8 *D_801E1EEC;
-extern s32 D_801EB8B0;
+extern s32 fontBuffers;
 
-s32 func_8005E2C8(u8 *arg0) {
-    u8 temp_v1;
-    s32 var_a3;
-    u8 *var_a0;
-    u8 *var_a1;
-    s32 temp_v1_2;
-    u8 temp;
+/* Measures the pixel width of a text line: spaces use the space advance and glyphs their font advance. Stops at a newline or NUL. */ s32 func_8005E2C8(u8 *text) {
+    u8 ch;
+    s32 width;
+    u8 *cursor;
+    u8 *advanceTable;
+    s32 glyph;
+    u8 firstCh;
 
-    var_a0 = arg0;
-    var_a3 = 0;
-    var_a1 = D_801E1EEC;
-    temp = *var_a0;
-    if (temp == 0x20) {
+    cursor = text;
+    width = 0;
+    advanceTable = D_801E1EEC;
+    firstCh = *cursor;
+    if (firstCh == 0x20) {
         do {
-            var_a0 += 1;
-            var_a3 += *var_a1;
-        } while (*var_a0 == 0x20);
+            cursor += 1;
+            width += *advanceTable;
+        } while (*cursor == 0x20);
     }
-    temp_v1 = *var_a0;
-    if ((temp_v1 != 0xA) & (temp_v1 != 0)) {
+    ch = *cursor;
+    if ((ch != 0xA) & (ch != 0)) {
 for (;;)
 {
-        if (temp_v1 != 0x20) {
-            switch (temp_v1) {
+        if (ch != 0x20) {
+            switch (ch) {
             case 16:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0));
                 break;
             case 17:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 4));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 4));
                 break;
             case 18:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 8));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 8));
                 break;
             case 19:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0xC));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0xC));
                 break;
             case 20:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0x10));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0x10));
                 break;
             case 21:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0x14));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0x14));
                 break;
             case 22:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0x18));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0x18));
                 break;
             case 23:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0x1C));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0x1C));
                 break;
             case 24:
-                var_a1 = (*(u8 **)((s8 *)&D_801EB8B0 + 0x20));
+                advanceTable = (*(u8 **)((s8 *)&fontBuffers + 0x20));
                 break;
             }
-            temp_v1_2 = *var_a0;
-            var_a0 += 1;
-            if (temp_v1_2 >= 0x21U) {
-                var_a3 = ((var_a3)) + ((1 + (*(u8 *)((s8 *)((temp_v1_2 * 8) + var_a1) + (-0x100)))));
+            glyph = *cursor;
+            cursor += 1;
+            if (glyph >= 0x21U) {
+                width = ((width)) + ((1 + (*(u8 *)((s8 *)((glyph * 8) + advanceTable) + (-0x100)))));
             }
-            temp_v1 = *var_a0;
-            if ((temp_v1 != 0xA) & (temp_v1 != 0)) {
+            ch = *cursor;
+            if ((ch != 0xA) & (ch != 0)) {
                 continue;
             }
         }
 break;
 }
     }
-    return var_a3;
+    return width;
 }
 

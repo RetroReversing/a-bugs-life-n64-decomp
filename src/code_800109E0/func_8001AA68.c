@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8001AA68(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
-    s32 temp_v1;
+/* Returns 1 if the X/Z distance between two positions (in 1/256 units) is less than radius. */ s32 func_8001AA68(void *posA, void *posB, s32 radius) {
+    s32 dx;
+    s32 dz;
 
-    temp_v0 = (s32) (M2C_FIELD(arg0, s32 *, 0) - M2C_FIELD(arg1, s32 *, 0)) >> 8;
-    temp_v1 = (s32) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg1, s32 *, 8)) >> 8;
-    return ((temp_v0 * temp_v0) + (temp_v1 * temp_v1)) < (arg2 * arg2);
+    dx = (s32) (M2C_FIELD(posA, s32 *, 0) - M2C_FIELD(posB, s32 *, 0)) >> 8;
+    dz = (s32) (M2C_FIELD(posA, s32 *, 8) - M2C_FIELD(posB, s32 *, 8)) >> 8;
+    return ((dx * dx) + (dz * dz)) < (radius * radius);
 }
 

@@ -25,8 +25,8 @@ typedef struct {
     s32 unk4;
 } DCEC_Entry;
 
-s32 func_8005D560(char *, u32 *);
-void func_8005E7FC(s32, s32, s16, s16, u32, u32);
+s32 loadFontFile(char *, u32 *);
+void showMessageInSlot(s32, s32, s16, s16, u32, u32);
 extern char D_800836C0[];
 extern char D_800836D4[];
 extern char D_800836E8[];
@@ -36,140 +36,140 @@ extern char D_80083724[];
 extern char D_80083738[];
 extern char D_8008374C[];
 extern char D_80083760[];
-extern s32 D_80084B04;
+extern s32 dialogueHeaderCount;
 extern s32 D_8008A644;
 extern s32 D_8008A648;
-extern s32 D_8008A64C[];
-extern s32 D_8009BFFC;
+extern s32 levelDataTable[];
+extern s32 dialogueControlCodeMask;
 extern s32 D_801BE0E0;
-extern u32 *D_801BE130;
-extern s32 D_801D87CC;
-extern DCEC_Slot D_801E0020[];
+extern u32 *sharedWorkBuffer;
+extern s32 gMessagePointerCount;
+extern DCEC_Slot textSlots[];
 extern DCEC_Entry *D_801E1EEC;
-extern u32 *D_801EB8B0[];
-extern u32 *D_801ECDC4;
+extern u32 *fontBuffers[];
+extern u32 *messagePointerTable;
 
-s32 func_8005DCEC(s32 arg0) {
-    u32 *dest;
-    u8 *p;
-    s32 i;
-    s32 j;
-    s32 count;
-    s32 mask;
-    u8 c;
+/* Loads the text slots, string table and font files for a level into the buffer at sharedWorkBuffer; returns bytes used. */ s32 func_8005DCEC(s32 levelId) {
+    u32 *cursor;
+    u8 *scan;
+    s32 idx;
+    s32 k;
+    s32 slotCount;
+    s32 fontMask;
+    u8 ch;
 
-    dest = D_801BE130;
-    i = 0;
-    while (D_8008A64C[i] != arg0) {
-        i += 2;
+    cursor = sharedWorkBuffer;
+    idx = 0;
+    while (levelDataTable[idx] != levelId) {
+        idx += 2;
     }
-    p = (u8 *)D_8008A64C[i + 1];
+    scan = (u8 *)levelDataTable[idx + 1];
     D_8008A648 = 0x64;
-    count = *p++;
-    for (i = 0; i < count; i++) {
-        D_801E0020[i].unk0 = dest;
-        D_801E0020[i].unk4 = dest;
-        D_801E0020[i].unkC = 0;
-        D_801E0020[i].unkE = 0;
-        D_801E0020[i].unk16 = p[0];
-        D_801E0020[i].unk10 = 1 << p[1];
-        D_801E0020[i].unk17 = p[2];
-        D_801E0020[i].unk18 = p[3];
-        D_801E0020[i].unk19 = p[4];
-        D_801E0020[i].unk1A = p[5];
-        D_801E0020[i].unk1B = p[2];
-        D_801E0020[i].unk1C = p[3];
-        D_801E0020[i].unk1D = p[4];
-        D_801E0020[i].unk1E = p[5];
-        D_801E0020[i].unk1F = 0;
-        p += 6;
-        dest += D_801E0020[i].unk10 * D_801E0020[i].unk16 / 8;
+    slotCount = *scan++;
+    for (idx = 0; idx < slotCount; idx++) {
+        textSlots[idx].unk0 = cursor;
+        textSlots[idx].unk4 = cursor;
+        textSlots[idx].unkC = 0;
+        textSlots[idx].unkE = 0;
+        textSlots[idx].unk16 = scan[0];
+        textSlots[idx].unk10 = 1 << scan[1];
+        textSlots[idx].unk17 = scan[2];
+        textSlots[idx].unk18 = scan[3];
+        textSlots[idx].unk19 = scan[4];
+        textSlots[idx].unk1A = scan[5];
+        textSlots[idx].unk1B = scan[2];
+        textSlots[idx].unk1C = scan[3];
+        textSlots[idx].unk1D = scan[4];
+        textSlots[idx].unk1E = scan[5];
+        textSlots[idx].unk1F = 0;
+        scan += 6;
+        cursor += textSlots[idx].unk10 * textSlots[idx].unk16 / 8;
     }
-    D_801ECDC4 = dest;
-    if (D_80084B04 != 0) {
-        for (i = 0; i < D_80084B04; i++) {
+    messagePointerTable = cursor;
+    if (dialogueHeaderCount != 0) {
+        for (idx = 0; idx < dialogueHeaderCount; idx++) {
             do {
-                p++;
-            } while (p[0] != 0 && p[1] != 0);
-            p += 2;
+                scan++;
+            } while (scan[0] != 0 && scan[1] != 0);
+            scan += 2;
         }
     }
-    D_801D87CC = 0;
-    mask = D_8009BFFC;
-    while (*p != 0) {
-        *dest++ = (u32)p;
-        D_801D87CC++;
+    gMessagePointerCount = 0;
+    fontMask = dialogueControlCodeMask;
+    while (*scan != 0) {
+        *cursor++ = (u32)scan;
+        gMessagePointerCount++;
         do {
-            c = *p++;
-            if (c >= 0x10 && c < 0x20) {
-                mask |= 1 << (c - 0x10);
+            ch = *scan++;
+            if (ch >= 0x10 && ch < 0x20) {
+                fontMask |= 1 << (ch - 0x10);
             }
-        } while (*p != 0);
-        p++;
+        } while (*scan != 0);
+        scan++;
     }
-    if (arg0 == 0x63) {
-        mask = 0x1FF;
+    if (levelId == 0x63) {
+        fontMask = 0x1FF;
     }
-    for (i = 0; i < 9; i++) {
-        if (mask & 1) {
-            D_801EB8B0[i] = dest;
-            switch (i) {
+    for (idx = 0; idx < 9; idx++) {
+        if (fontMask & 1) {
+            fontBuffers[idx] = cursor;
+            switch (idx) {
             case 0:
-                dest += (func_8005D560(D_800836C0, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_800836C0, fontBuffers[idx]) + 3) / 4;
                 break;
             case 1:
-                dest += (func_8005D560(D_800836D4, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_800836D4, fontBuffers[idx]) + 3) / 4;
                 break;
             case 2:
-                dest += (func_8005D560(D_800836E8, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_800836E8, fontBuffers[idx]) + 3) / 4;
                 break;
             case 3:
-                dest += (func_8005D560(D_800836FC, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_800836FC, fontBuffers[idx]) + 3) / 4;
                 break;
             case 4:
-                dest += (func_8005D560(D_80083710, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_80083710, fontBuffers[idx]) + 3) / 4;
                 break;
             case 5:
-                dest += (func_8005D560(D_80083724, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_80083724, fontBuffers[idx]) + 3) / 4;
                 break;
             case 6:
-                dest += (func_8005D560(D_80083738, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_80083738, fontBuffers[idx]) + 3) / 4;
                 break;
             case 7:
-                dest += (func_8005D560(D_8008374C, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_8008374C, fontBuffers[idx]) + 3) / 4;
                 break;
             case 8:
-                dest += (func_8005D560(D_80083760, D_801EB8B0[i]) + 3) / 4;
+                cursor += (loadFontFile(D_80083760, fontBuffers[idx]) + 3) / 4;
                 break;
             }
-            D_801E1EEC = (DCEC_Entry *)D_801EB8B0[i];
-            for (j = 0; j < D_8008A644; j++) {
-                D_801E1EEC[j].unk4 = (s32)((u8 *)D_801EB8B0[i] + D_8008A644 * 8 + (D_801E1EEC[j].unk4 + 0x20));
+            D_801E1EEC = (DCEC_Entry *)fontBuffers[idx];
+            for (k = 0; k < D_8008A644; k++) {
+                D_801E1EEC[k].unk4 = (s32)((u8 *)fontBuffers[idx] + D_8008A644 * 8 + (D_801E1EEC[k].unk4 + 0x20));
             }
             if (D_8008A648 == 0x64) {
-                D_8008A648 = i;
+                D_8008A648 = idx;
             }
         }
-        mask >>= 1;
+        fontMask >>= 1;
     }
-    if (arg0 == 0) {
-        func_8005E7FC(0, 0, 0, -0x64, 0xDCDC00FF, 0x200000FF);
+    if (levelId == 0) {
+        showMessageInSlot(0, 0, 0, -0x64, 0xDCDC00FF, 0x200000FF);
     }
-    if (arg0 < 0x33 && arg0 != 0) {
+    if (levelId < 0x33 && levelId != 0) {
         if (D_801BE0E0 == 0) {
-            func_8005E7FC(-0x25, 1, 0, 0x50, 0xF0E000FF, 0xB09000FF);
-            func_8005E7FC(-0x26, 2, 0, 0, 0xF0E000FF, 0xB09000FF);
+            showMessageInSlot(-0x25, 1, 0, 0x50, 0xF0E000FF, 0xB09000FF);
+            showMessageInSlot(-0x26, 2, 0, 0, 0xF0E000FF, 0xB09000FF);
         } else {
-            func_8005E7FC(-0x2D, 1, 0, 0, 0xF0E000FF, 0xB09000FF);
-            func_8005E7FC(-1, 2, 0, -0x6E, -1, -1);
+            showMessageInSlot(-0x2D, 1, 0, 0, 0xF0E000FF, 0xB09000FF);
+            showMessageInSlot(-1, 2, 0, -0x6E, -1, -1);
         }
-        func_8005E7FC(-0x27, 3, 0, -0x14, 0xF0E000FF, 0xB09000FF);
-        func_8005E7FC(-0x28, 4, 0, 0, 0xF0E000FF, 0xB09000FF);
-        func_8005E7FC(-0x29, 5, -0x10, -0x14, 0xF0E000FF, 0xB09000FF);
-        func_8005E7FC(-0x2A, 6, 0x18, -0x14, 0xF0E000FF, 0xB09000FF);
-        func_8005E7FC(-0x2B, 7, 0x58, 0x5A, 0xF0E000FF, 0xB09000FF);
-        func_8005E7FC(-0x2C, 8, 0x58, 0x5A, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x27, 3, 0, -0x14, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x28, 4, 0, 0, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x29, 5, -0x10, -0x14, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x2A, 6, 0x18, -0x14, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x2B, 7, 0x58, 0x5A, 0xF0E000FF, 0xB09000FF);
+        showMessageInSlot(-0x2C, 8, 0x58, 0x5A, 0xF0E000FF, 0xB09000FF);
     }
-    return (s32)dest - (s32)D_801BE130;
+    return (s32)cursor - (s32)sharedWorkBuffer;
 }
 

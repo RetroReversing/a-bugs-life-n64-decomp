@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct {
     u16 unk0;
@@ -22,33 +22,33 @@ typedef struct {
     char pad38[0x1C];
 } Part25DF4;
 
-s16 func_80025D94(s16 *, s16 *);
-extern u8 *D_80092338;
-extern Part25DF4 D_80092E50[];
-extern s16 *D_801BE110;
+s16 angleDiff(s16 *, s16 *);
+extern u8 *animScaleBitData;
+extern Part25DF4 animPartPool[];
+extern s16 *animIndices;
 
-void func_80025DF4(Anim25DF4 *anim, s32 time, s16 part) {
+/* Samples an animation at time (16.16 frame fraction) and writes each animated part's position, rotation and scale into animPartPool. */ void func_80025DF4(Anim25DF4 *anim, s32 time, s16 part) {
     s16 *base;
-    u16 raw;
-    s32 frame;
-    s32 i;
+    u16 isRaw;
+    s32 frameIdx;
+    s32 idx;
     s16 *frameData;
-    s16 *cur;
-    s16 *next;
-    Part25DF4 *p;
+    s16 *curKey;
+    s16 *nextKey;
+    Part25DF4 *dst;
     s16 *indices = anim->indices;
-    u16 frac = time;
+    u16 subFrame = time;
 
-    D_801BE110 = indices;
-    D_80092338 = (u8 *) anim + (anim->numBits * 2 + 0xC);
-    frame = time >> 16;
-    if ((anim->frames & 0x7FFF) >= frame) {
-        raw = anim->frames & 0x8000;
+    animIndices = indices;
+    animScaleBitData = (u8 *) anim + (anim->numBits * 2 + 0xC);
+    frameIdx = time >> 16;
+    if ((anim->frames & 0x7FFF) >= frameIdx) {
+        isRaw = anim->frames & 0x8000;
         frameData = indices + anim->numBits;
         base = (s16 *) ((u8 *) frameData + anim->offset);
-        frameData = base + frame * anim->stride;
-        for (i = 0; i < anim->count; i++) {
-            switch (D_801BE110[i]) {
+        frameData = base + frameIdx * anim->stride;
+        for (idx = 0; idx < anim->count; idx++) {
+            switch (animIndices[idx]) {
             case -1:
                 break;
             case -2:
@@ -57,51 +57,51 @@ void func_80025DF4(Anim25DF4 *anim, s32 time, s16 part) {
                 part++;
                 break;
             default:
-                p = &D_80092E50[part];
-                cur = frameData + D_801BE110[i];
+                dst = &animPartPool[part];
+                curKey = frameData + animIndices[idx];
                 if ((time >> 16) < (anim->frames & 0x7FFF) - 1) {
-                    next = cur + anim->stride;
+                    nextKey = curKey + anim->stride;
                 } else {
-                    next = base + D_801BE110[i];
+                    nextKey = base + animIndices[idx];
                 }
-                if (raw) {
-                    p->x = cur[9];
-                    p->y = cur[10];
-                    p->z = cur[11];
-                    p->hasScale = 0;
-                    p->data = cur;
+                if (isRaw) {
+                    dst->x = curKey[9];
+                    dst->y = curKey[10];
+                    dst->z = curKey[11];
+                    dst->hasScale = 0;
+                    dst->data = curKey;
                     part++;
                     break;
                 } else {
-                    p->data = 0;
-                    if (frac) {
-                        p->x = cur[0] + (((next[0] - cur[0]) * frac) >> 16);
-                        p->y = cur[1] + (((next[1] - cur[1]) * frac) >> 16);
-                        p->z = cur[2] + (((next[2] - cur[2]) * frac) >> 16);
-                        p->rx = cur[3] + ((func_80025D94(&cur[3], &next[3]) * frac) >> 16);
-                        p->ry = cur[4] + ((func_80025D94(&cur[4], &next[4]) * frac) >> 16);
-                        p->rz = cur[5] + ((func_80025D94(&cur[5], &next[5]) * frac) >> 16);
+                    dst->data = 0;
+                    if (subFrame) {
+                        dst->x = curKey[0] + (((nextKey[0] - curKey[0]) * subFrame) >> 16);
+                        dst->y = curKey[1] + (((nextKey[1] - curKey[1]) * subFrame) >> 16);
+                        dst->z = curKey[2] + (((nextKey[2] - curKey[2]) * subFrame) >> 16);
+                        dst->rx = curKey[3] + ((angleDiff(&curKey[3], &nextKey[3]) * subFrame) >> 16);
+                        dst->ry = curKey[4] + ((angleDiff(&curKey[4], &nextKey[4]) * subFrame) >> 16);
+                        dst->rz = curKey[5] + ((angleDiff(&curKey[5], &nextKey[5]) * subFrame) >> 16);
                     } else {
-                        p->x = cur[0];
-                        p->y = cur[1];
-                        p->z = cur[2];
-                        p->rx = cur[3];
-                        p->ry = cur[4];
-                        p->rz = cur[5];
+                        dst->x = curKey[0];
+                        dst->y = curKey[1];
+                        dst->z = curKey[2];
+                        dst->rx = curKey[3];
+                        dst->ry = curKey[4];
+                        dst->rz = curKey[5];
                     }
-                    if ((D_80092338[i / 8] >> (i % 8)) & 1) {
-                        if (frac) {
-                            p->sx = cur[6] + (((next[6] - cur[6]) * frac) >> 16);
-                            p->sy = cur[7] + (((next[7] - cur[7]) * frac) >> 16);
-                            p->sz = cur[8] + (((next[8] - cur[8]) * frac) >> 16);
+                    if ((animScaleBitData[idx / 8] >> (idx % 8)) & 1) {
+                        if (subFrame) {
+                            dst->sx = curKey[6] + (((nextKey[6] - curKey[6]) * subFrame) >> 16);
+                            dst->sy = curKey[7] + (((nextKey[7] - curKey[7]) * subFrame) >> 16);
+                            dst->sz = curKey[8] + (((nextKey[8] - curKey[8]) * subFrame) >> 16);
                         } else {
-                            p->sx = cur[6];
-                            p->sy = cur[7];
-                            p->sz = cur[8];
+                            dst->sx = curKey[6];
+                            dst->sy = curKey[7];
+                            dst->sz = curKey[8];
                         }
-                        p->hasScale = 1;
+                        dst->hasScale = 1;
                     } else {
-                        p->hasScale = 0;
+                        dst->hasScale = 0;
                     }
                 }
                 part++;

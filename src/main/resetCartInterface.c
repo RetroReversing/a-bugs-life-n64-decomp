@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80079314 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -17,20 +17,20 @@ typedef s32 M2C_UNK32;
 
 s32 osDisableInt();
 s32 osRestoreInt();
-s32 func_800068A8();
+s32 piWriteWord();
 s32 func_800077F0();
 extern s8 D_8008E080;
 extern s8 D_8008E082;
 
-void resetCartInterface(void) {
-    s32 temp_s0;
+/* Resets the cartridge interface with interrupts off: runs func_800077F0, clears two PI registers and sets two flags. */ void resetCartInterface(void) {
+    s32 intState;
 
-    temp_s0 = osDisableInt();
+    intState = osDisableInt();
     func_800077F0();
-    func_800068A8(0xB1FFFFF0, 0);
-    func_800068A8(0xB1FFFFFC, 0);
+    piWriteWord(0xB1FFFFF0, 0);
+    piWriteWord(0xB1FFFFFC, 0);
     D_8008E080 = 1;
     *(u8 *)&D_8008E082 = 0xFF;
-    osRestoreInt(temp_s0);
+    osRestoreInt(intState);
 }
 

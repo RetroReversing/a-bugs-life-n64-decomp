@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 typedef struct {
     u8 pad00[0xE];
@@ -45,21 +45,21 @@ typedef struct {
     u8 state;
 } Player_28608;
 
-s32 func_8000C2A4(s32, s32);
-void func_8002D058(s32, s32, s32, s32, s32);
-void func_800336AC(s32 *, s32 *, s16 *, u8);
-s32 func_80035944(u8, s16 *);
+s32 vecToAngle(s32, s32);
+void spawnEffect(s32, s32, s32, s32, s32);
+void moveObjectWithCollision(s32 *, s32 *, s16 *, u8);
+s32 getEntryValueIfEnabled(u8, s16 *);
 extern Vec_28608 D_80087034[];
-extern s16 D_800881A0[];
+extern s16 sinTable[];
 extern u8 D_801BE0CA;
 extern u8 D_801BE0CB;
-extern Player_28608 D_801E1998;
+extern Player_28608 playerPosX;
 
-#define P D_801E1998
+#define P playerPosX
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-void func_80028608(Obj_28608 *obj) {
+/* Updates one floating object: animates its bob phase, applies carried or homing velocity, gravity and ground contact, and kicks off the landing effects. */ void func_80028608(Obj_28608 *obj) {
   s32 __repair_radius_arm;
     s32 unused[4];
     Info_28608 *info = obj->info;
@@ -160,9 +160,9 @@ s32 __repair_phase_c;
         obj->vz = vz;
         obj->unk5E = 0;
     } else if (obj->unk5E != 0) {
-        c = D_800881A0[(0x1400 - obj->angle) & 0xFFF] >> 2;
+        c = sinTable[(0x1400 - obj->angle) & 0xFFF] >> 2;
         
-        s = D_800881A0[(0x1000 - obj->angle) & 0xFFF] >> 2;
+        s = sinTable[(0x1000 - obj->angle) & 0xFFF] >> 2;
         
         vx = ((obj->vx) * c + (obj->vz) * s) / 4096;
         {
@@ -191,8 +191,8 @@ s32 __repair_phase_c;
         if (vz < -limit) {
             vz = -limit;
         }
-        __repair_phase_c = D_800881A0[(obj->angle + 0x400) & 0xFFF] >> 2;
-        __repair_radius_arm = D_800881A0[obj->angle] >> 2;
+        __repair_phase_c = sinTable[(obj->angle + 0x400) & 0xFFF] >> 2;
+        __repair_radius_arm = sinTable[obj->angle] >> 2;
         obj->vx = (vx * __repair_phase_c + vz * __repair_radius_arm) / 4096;
         {
             s32 sideX = vx * __repair_radius_arm;
@@ -206,10 +206,10 @@ s32 __repair_phase_c;
         {
         s32 radiusSquared = radius * radius;
         if (radiusSquared < vz * vz + c * c) {
-            a = (func_8000C2A4(vz, c) + 0x800) & 0xFFF;
-            k = D_800881A0[a] >> 5;
+            a = (vecToAngle(vz, c) + 0x800) & 0xFFF;
+            k = sinTable[a] >> 5;
             obj->vx = k / 2;
-            k = D_800881A0[(a + 0x400) & 0xFFF] >> 5;
+            k = sinTable[(a + 0x400) & 0xFFF] >> 5;
             obj->vz = k / 2;
             if (obj->flags & 0x40) {
                 P.unk5C = 0;
@@ -231,7 +231,7 @@ s32 __repair_phase_c;
     }
     if (obj->flags & 8) {
         if (D_801BE0CA == 0 && obj->vy < -0x300) {
-            func_8002D058(obj->x, obj->unk50, obj->z, D_801BE0CB + 0x1B, 8);
+            spawnEffect(obj->x, obj->unk50, obj->z, D_801BE0CB + 0x1B, 8);
         }
         if (obj->vy > 0) {
             obj->unk50 = 0x80000000;
@@ -244,19 +244,19 @@ s32 __repair_phase_c;
             lift = 0x1000;
         }
         obj->y += lift;
-        func_800336AC(&obj->x, &obj->vx, &obj->unk5E, info->unk19);
+        moveObjectWithCollision(&obj->x, &obj->vx, &obj->unk5E, info->unk19);
         if (__builtin_abs(obj->vy) < 2) {
             obj->vy = 0;
         }
         if (obj->unk5E != 0 && D_801BE0CA == 0) {
-            func_8002D058(obj->x, obj->y, obj->z, 1, 1);
+            spawnEffect(obj->x, obj->y, obj->z, 1, 1);
         }
         if (obj->unk40 < 3 && !(obj->flags & 0x40) && D_801BE0CA == 0) {
-            func_8002D058(obj->x, obj->y - 0x2580, obj->z, 0x35, 3);
+            spawnEffect(obj->x, obj->y - 0x2580, obj->z, 0x35, 3);
         }
         obj->y -= lift;
     }
-    if (func_80035944(info->unk19, &obj->unk5E) == 1) {
+    if (getEntryValueIfEnabled(info->unk19, &obj->unk5E) == 1) {
         obj->unk6E = 0;
         obj->unk5A = 0;
         obj->unk62 = 4;

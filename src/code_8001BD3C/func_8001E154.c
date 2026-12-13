@@ -18,11 +18,12 @@ typedef struct {
     Part *parts;
 } Obj;
 typedef struct { s32 yaw, pitch; } Aim;
-extern s32 func_8000C2A4(s32, s32);
-extern s32 func_80008FF4(s32);
-extern u16 D_800881A0[];
-extern Obj *D_8009B6F0[];
+extern s32 vecToAngle(s32, s32);
+extern s32 intSqrt(s32);
+extern u16 sinTable[];
+extern Obj *activeObjects[];
 
+/* Finds the nearest active object inside the aim window and sets the yaw and pitch needed to hit it. */
 void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
     Obj *obj;
     Obj *target = 0;
@@ -32,17 +33,17 @@ void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
     s32 i;
     s32 dx, dz;
 
-    for (i = 0; (obj = D_8009B6F0[i]) != 0; i++) {
+    for (i = 0; (obj = activeObjects[i]) != 0; i++) {
         if ((obj->flags & 1) && !(obj->flags & 0xA0)) {
-            Part *p = &obj->parts[obj->part];
-            s32 s = (s16) D_800881A0[(obj->angle + 0xC00) & 0xFFF] >> 2;
-            s32 c = (s16) D_800881A0[(obj->angle + 0x800) & 0xFFF] >> 2;
+            Part *part = &obj->parts[obj->part];
+            s32 sinA = (s16) sinTable[(obj->angle + 0xC00) & 0xFFF] >> 2;
+            s32 cosA = (s16) sinTable[(obj->angle + 0x800) & 0xFFF] >> 2;
 
-            dx = (p->x * s + p->z * c) >> 12;
-            dz = (-(p->x * c) + p->z * s) >> 12;
+            dx = (part->x * sinA + part->z * cosA) >> 12;
+            dz = (-(part->x * cosA) + part->z * sinA) >> 12;
             dx = (x - (obj->x + dx)) >> 5;
             dz = (z - (obj->z + dz)) >> 5;
-            if (((((func_8000C2A4(dx, dz) - 0x800) & 0xFFF) - (yaw - range)) & 0xFFF) < range * 2) {
+            if (((((vecToAngle(dx, dz) - 0x800) & 0xFFF) - (yaw - range)) & 0xFFF) < range * 2) {
                 s32 dist = dx * dx + dz * dz;
 
                 if (dist <= best) {
@@ -50,7 +51,7 @@ void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
                     best = dist;
                     bx = dx;
                     bz = dz;
-                    dy = y - (target->y + p->y);
+                    dy = y - (target->y + part->y);
                 }
             }
         }
@@ -59,14 +60,14 @@ void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
     if (target == 0) {
         outYaw = yaw;
     } else {
-        dz = func_80008FF4(best) / 96;
+        dz = intSqrt(best) / 96;
         if (dz > 30) {
             dz = 30;
         }
         bx -= (target->vx * dz) >> 5;
         bz -= (target->vz * dz) >> 5;
-        outYaw = (func_8000C2A4(bx, bz) - 0x800) & 0xFFF;
-        dx = (func_80008FF4(bx * bx + bz * bz) << 12) / 3072;
+        outYaw = (vecToAngle(bx, bz) - 0x800) & 0xFFF;
+        dx = (intSqrt(bx * bx + bz * bz) << 12) / 3072;
         do { } while (0);
         pitch = 0;
         if (dx > 0) {
@@ -88,4 +89,3 @@ void func_8001E154(s32 x, s32 y, s32 z, s32 yaw, Aim *out, s32 range) {
     out->yaw = outYaw;
     out->pitch = pitch;
 }
-

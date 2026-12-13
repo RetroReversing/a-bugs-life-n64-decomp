@@ -21,9 +21,9 @@ extern f32 m2c_fbits;
 M2C_UNK gfx_load_texture(s32, s32, s32, s32);          /* extern */
 extern M2C_UNK D_1EA280;
 extern M2C_UNK D_1EA598;
-extern s32 D_800841A0;
+extern s32 frameBufferIndex;
 extern s32 D_80092E4C;
-extern s32 D_80099160;
+extern s32 gViewMtxTable;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -31,12 +31,12 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *volatile D_801BE558;
-extern s32 D_801C22E4;
+extern Gfx *volatile gfxDlCursor;
+extern s32 fixedDisplayListCount;
 extern s32 D_801D3E2C;
 extern u16 D_801D4780;
 extern u8 D_801D4F82[];
-extern s32 D_801DDC40;
+extern s32 displayListTable;
 
 typedef struct {
     s32 m0;
@@ -57,63 +57,63 @@ typedef struct {
     void *mC;
 } Rec_func_80011154_temp_v1_3;
 
-void func_80011154(void) {
+/* Emits the sprite display lists: loads each active sprite's texture, writes its matrix and vertex-block commands into the Gfx buffer, then sets the final matrix and the closing texture commands. */ void func_80011154(void) {
     volatile u64 scratch;
-    void *_cur1;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a1_2;
+    void *cmd;
+    s32 texW;
+    s32 texId;
+    s32 texH;
     s32 var_s1;
-    s32 var_s2;
-    s32 var_a0 ;
-    void *temp_a2;
+    s32 spriteIdx;
+    s32 nodeIdx ;
+    void *dlHead;
     void *temp_v1;
     void *temp_v1_2;
-    void *temp_v1_3;
+    void *dlTail;
 
-    var_s2 = 0;
-    gRawWords(D_801BE558++, 0xB7000000, 0x2000);
-    if (D_801C22E4 > 0) {
+    spriteIdx = 0;
+    gRawWords(gfxDlCursor++, 0xB7000000, 0x2000);
+    if (fixedDisplayListCount > 0) {
         do {
-            if ((&D_801D4780)[var_s2] != 0) {
-                temp_a1 = *(s32 *)*(s32 *)((var_s2 << 2) + D_801DDC40);
-                if (temp_a1 != -1) {
-                    temp_a0 = (s32) (temp_a1 << 8) >> 0x10;
-                    temp_a1_2 = temp_a1 & 0xFF;
-                    gfx_load_texture(temp_a0, temp_a1_2, temp_a0, temp_a1_2);
+            if ((&D_801D4780)[spriteIdx] != 0) {
+                texId = *(s32 *)*(s32 *)((spriteIdx << 2) + displayListTable);
+                if (texId != -1) {
+                    texW = (s32) (texId << 8) >> 0x10;
+                    texH = texId & 0xFF;
+                    gfx_load_texture(texW, texH, texW, texH);
                 }
-                var_a0 = (&D_801D4780)[var_s2];
+                nodeIdx = (&D_801D4780)[spriteIdx];
                 do {
-                    _cur1 = D_801BE558;
-                    (((Rec_func_80011154__cur1 *) _cur1)->m0) = 0x01020040;
-                    (((Rec_func_80011154__cur1 *) _cur1)->m4) = (s32) ((D_80099160 + ((&D_801D4780 + 0x400)[var_a0] << 6)) - 0x80000000);
-                    (((Rec_func_80011154__cur1 *) _cur1)->m8) = 0x06000000;
-                    (((Rec_func_80011154__cur1 *) _cur1)->mC) = (s32) (*(s32 *)((var_s2 << 2) + D_801DDC40) + 8);
-                    var_a0 = *(u16 *)((var_a0 * 2) + D_801D4F82);
-                    D_801BE558 = (Gfx *)((u8 *)_cur1 + 8);
-                    D_801BE558 = (Gfx *)((u8 *)_cur1 + 0x10);
-                } while (var_a0 != 0);
-                (&D_801D4780)[var_s2] = 0;
+                    cmd = gfxDlCursor;
+                    (((Rec_func_80011154__cur1 *) cmd)->m0) = 0x01020040;
+                    (((Rec_func_80011154__cur1 *) cmd)->m4) = (s32) ((gViewMtxTable + ((&D_801D4780 + 0x400)[nodeIdx] << 6)) - 0x80000000);
+                    (((Rec_func_80011154__cur1 *) cmd)->m8) = 0x06000000;
+                    (((Rec_func_80011154__cur1 *) cmd)->mC) = (s32) (*(s32 *)((spriteIdx << 2) + displayListTable) + 8);
+                    nodeIdx = *(u16 *)((nodeIdx * 2) + D_801D4F82);
+                    gfxDlCursor = (Gfx *)((u8 *)cmd + 8);
+                    gfxDlCursor = (Gfx *)((u8 *)cmd + 0x10);
+                } while (nodeIdx != 0);
+                (&D_801D4780)[spriteIdx] = 0;
             }
-            var_s2 += 1;
-        } while (var_s2 < D_801C22E4);
+            spriteIdx += 1;
+        } while (spriteIdx < fixedDisplayListCount);
     }
-    temp_a2 = D_801BE558;
+    dlHead = gfxDlCursor;
     D_801D3E2C = 2;
-    D_801BE558 = temp_a2 + 8;
-    (((Rec_func_80011154_temp_a2 *) temp_a2)->m0) = 0x01030040;
-    (((Rec_func_80011154_temp_a2 *) temp_a2)->m4) = (s32) ((D_80099160 + (D_800841A0 << 6)) - 0x80000000);
+    gfxDlCursor = dlHead + 8;
+    (((Rec_func_80011154_temp_a2 *) dlHead)->m0) = 0x01030040;
+    (((Rec_func_80011154_temp_a2 *) dlHead)->m4) = (s32) ((gViewMtxTable + (frameBufferIndex << 6)) - 0x80000000);
     if (D_80092E4C & 2) {
-        D_801BE558 = temp_a2 + 0x10;
-        (((Rec_func_80011154_temp_a2 *) temp_a2)->m8) = 0x01010040;
-        (((Rec_func_80011154_temp_a2 *) temp_a2)->mC) = &D_1EA280;
+        gfxDlCursor = dlHead + 0x10;
+        (((Rec_func_80011154_temp_a2 *) dlHead)->m8) = 0x01010040;
+        (((Rec_func_80011154_temp_a2 *) dlHead)->mC) = &D_1EA280;
     }
-    temp_v1_3 = D_801BE558;
-    D_801BE558 = temp_v1_3 + 8;
-    (((Rec_func_80011154_temp_v1_3 *) temp_v1_3)->m0) = 0xB6000000;
-    (((Rec_func_80011154_temp_v1_3 *) temp_v1_3)->m4) = 0x2000;
-    D_801BE558 = temp_v1_3 + 0x10;
-    (((Rec_func_80011154_temp_v1_3 *) temp_v1_3)->m8) = 0x01020040;
-    (((Rec_func_80011154_temp_v1_3 *) temp_v1_3)->mC) = &D_1EA598;
+    dlTail = gfxDlCursor;
+    gfxDlCursor = dlTail + 8;
+    (((Rec_func_80011154_temp_v1_3 *) dlTail)->m0) = 0xB6000000;
+    (((Rec_func_80011154_temp_v1_3 *) dlTail)->m4) = 0x2000;
+    gfxDlCursor = dlTail + 0x10;
+    (((Rec_func_80011154_temp_v1_3 *) dlTail)->m8) = 0x01020040;
+    (((Rec_func_80011154_temp_v1_3 *) dlTail)->mC) = &D_1EA598;
 }
 

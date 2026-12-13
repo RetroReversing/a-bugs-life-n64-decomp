@@ -18,10 +18,10 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8002FA10();
-s32 func_8002FA44();
-s32 func_8002FD54();
-s32 func_8002FFF8();
+s32 playSoundClipCentered();
+s32 playSoundForOwner();
+s32 updateSoundPanning();
+s32 playPositionalSound();
 extern s16 D_80084CC8;
 extern s16 D_80084CD0;
 extern s16 D_80084CD8;
@@ -31,139 +31,139 @@ extern char D_80084FBC[];
 extern char D_80085000[];
 extern char D_800857E0[];
 extern s32 D_80099158;
-extern char D_8009C000[];
+extern char sndVoiceSlots[];
 extern char D_8009C004[];
 extern char D_8009C008[];
 extern char D_8009C00C[];
 extern char D_8009C010[];
-extern u8 *D_801BE0DC;
+extern u8 *effectRandPtr;
 extern s16 D_801C43FC;
 extern s16 D_801D87D0;
 extern s16 D_801D87D2;
 extern s32 D_801EA378;
-extern s32 D_801EA6B0;
+extern s32 soundQueueHead;
 
 struct __rows_D_800857E0_2 { struct { s16 m0; } e[1]; };
-void func_8001902C(s32 arg0, void *arg1) {
-  s32 temp_a1_2;
+/* Plays sound event eventId at optional position pos. Non-negative ids index the event table; negative ids queue a command in the 8-slot ring and track peak values. */ void func_8001902C(s32 eventId, void *pos) {
+  s32 entryParam;
   s32 temp_s1;
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 temp_v0_4;
-  s32 var_v1;
-  s32 temp_a0;
-  s32 temp_a0_2;
-  s32 temp_v0_3;
-  s32 temp_v1;
-  s32 var_s1;
-  u8 *temp_v1_4;
-  void *temp_a1;
-  void *temp_s0;
-  if (arg0 < 0)
+  s32 tableValue;
+  s32 baseValue;
+  s32 entryCount;
+  s32 soundId;
+  s32 nextIndex;
+  s32 entryCountSigned;
+  s32 nextHead;
+  s32 slotOffset;
+  s32 volume;
+  u8 *randBytePtr;
+  void *cmdPtr;
+  void *entry;
+  if (eventId < 0)
   {
-    if (arg0 == -1)
+    if (eventId == -1)
     {
       if (D_80099158 == 0)
       {
         D_801EA378 = 0;
       }
-      temp_v0 = (((struct __rows_D_800857E0_2 *)D_800857E0)->e[D_801EA378].m0);
+      tableValue = (((struct __rows_D_800857E0_2 *)D_800857E0)->e[D_801EA378].m0);
       D_80099158 = 0x78;
-      temp_a0 = D_801EA378 + 1;
-      { s32 in_range = temp_a0 < 8;
-      D_801EA378 = temp_a0;
-      D_80084CC8 = temp_v0;
-      temp_v0_2 = temp_v0 + 0xC00;
-      D_80084CD0 = temp_v0_2;
-      D_80084CD8 = temp_v0_2;
-      D_80084CE0 = temp_v0_2;
-      D_80084CE8 = temp_v0_2;
+      nextIndex = D_801EA378 + 1;
+      { s32 in_range = nextIndex < 8;
+      D_801EA378 = nextIndex;
+      D_80084CC8 = tableValue;
+      baseValue = tableValue + 0xC00;
+      D_80084CD0 = baseValue;
+      D_80084CD8 = baseValue;
+      D_80084CE0 = baseValue;
+      D_80084CE8 = baseValue;
       if (!in_range)
       {
         D_801EA378 = 0;
       } }
     }
-    temp_v1 = D_801EA6B0 * 0x14;
-    *(s32 *)(D_8009C000 + temp_v1) = (*(s32 *)((s8 *)arg1 + 0));
-    *(s32 *)(D_8009C004 + temp_v1) = (*(s32 *)((s8 *)arg1 + 4));
-    *(s32 *)(D_8009C008 + temp_v1) = (*(s32 *)((s8 *)arg1 + 8));
-    *(s32 *)(D_8009C00C + temp_v1) = *(s32 *)(D_80084FBC - (arg0 * 4));
-    *(s16 *)(D_8009C010 + temp_v1) = 0;
-    temp_a1 = *(s32 *)(D_8009C00C + temp_v1);
-    *(s32 *)(D_8009C00C + temp_v1) = temp_a1 + 6;
-    if ((((*(s16 *)((s8 *)temp_a1 + 0))) != 0) || ((*(s16 *)((s8 *)temp_a1 + 2)) != 0))
+    slotOffset = soundQueueHead * 0x14;
+    *(s32 *)(sndVoiceSlots + slotOffset) = (*(s32 *)((s8 *)pos + 0));
+    *(s32 *)(D_8009C004 + slotOffset) = (*(s32 *)((s8 *)pos + 4));
+    *(s32 *)(D_8009C008 + slotOffset) = (*(s32 *)((s8 *)pos + 8));
+    *(s32 *)(D_8009C00C + slotOffset) = *(s32 *)(D_80084FBC - (eventId * 4));
+    *(s16 *)(D_8009C010 + slotOffset) = 0;
+    cmdPtr = *(s32 *)(D_8009C00C + slotOffset);
+    *(s32 *)(D_8009C00C + slotOffset) = cmdPtr + 6;
+    if ((((*(s16 *)((s8 *)cmdPtr + 0))) != 0) || ((*(s16 *)((s8 *)cmdPtr + 2)) != 0))
     {
-      if (D_801D87D0 < ((*(s16 *)((s8 *)temp_a1 + 0))))
+      if (D_801D87D0 < ((*(s16 *)((s8 *)cmdPtr + 0))))
       {
-        D_801D87D0 = ((*(s16 *)((s8 *)temp_a1 + 0)));
+        D_801D87D0 = ((*(s16 *)((s8 *)cmdPtr + 0)));
       }
-      if (D_801D87D2 < ((*(s16 *)((s8 *)temp_a1 + 2))))
+      if (D_801D87D2 < ((*(s16 *)((s8 *)cmdPtr + 2))))
       {
-        D_801D87D2 = ((*(s16 *)((s8 *)temp_a1 + 2)));
+        D_801D87D2 = ((*(s16 *)((s8 *)cmdPtr + 2)));
       }
-      if (D_801C43FC < (*(s16 *)((s8 *)temp_a1 + 4)))
+      if (D_801C43FC < (*(s16 *)((s8 *)cmdPtr + 4)))
       {
-        D_801C43FC = (*(s16 *)((s8 *)temp_a1 + 4));
+        D_801C43FC = (*(s16 *)((s8 *)cmdPtr + 4));
       }
     }
-    temp_v0_3 = D_801EA6B0 + 1;
-    D_801EA6B0 = temp_v0_3;
-    if (temp_v0_3 >= 8)
+    nextHead = soundQueueHead + 1;
+    soundQueueHead = nextHead;
+    if (nextHead >= 8)
     {
-      D_801EA6B0 = 0;
+      soundQueueHead = 0;
     }
   }
   else
   {
-    temp_s0 = (arg0 * 0x10) + D_80085000;
-    temp_v0_4 = (*(s16 *)((s8 *)temp_s0 + 0));
-    var_s1 = 0x96;
-    if (temp_v0_4 != 0)
+    entry = (eventId * 0x10) + D_80085000;
+    entryCount = (*(s16 *)((s8 *)entry + 0));
+    volume = 0x96;
+    if (entryCount != 0)
     {
-      temp_a1_2 = (*(s16 *)((s8 *)temp_s0 + 2));
-      if (temp_a1_2 == 0)
+      entryParam = (*(s16 *)((s8 *)entry + 2));
+      if (entryParam == 0)
       {
-        var_v1 = (((temp_v0_4 - 1) & 0xF) << 7) + 0x1200;
+        soundId = (((entryCount - 1) & 0xF) << 7) + 0x1200;
       }
-      else if ((*(s16 *)((s8 *)temp_s0 + 8)) >= 0)
+      else if ((*(s16 *)((s8 *)entry + 8)) >= 0)
       {
-        temp_v1_4 = D_801BE0DC;
-        D_801BE0DC = temp_v1_4 + 1;
-        var_v1 = temp_a1_2 + ((s32) (*temp_v1_4 * 8) >> (*(s16 *)((s8 *)temp_s0 + 8)));
+        randBytePtr = effectRandPtr;
+        effectRandPtr = randBytePtr + 1;
+        soundId = entryParam + ((s32) (*randBytePtr * 8) >> (*(s16 *)((s8 *)entry + 8)));
       }
       else
       {
-        var_v1 = temp_a1_2;
+        soundId = entryParam;
       }
-      if (arg1 == NULL)
+      if (pos == NULL)
       {
-        temp_a0_2 = (*(s16 *)((s8 *)temp_s0 + 0));
-        if (temp_a0_2 > 0)
+        entryCountSigned = (*(s16 *)((s8 *)entry + 0));
+        if (entryCountSigned > 0)
         {
-          func_8002FA10(temp_a0_2 - 1, var_v1, (*(s16 *)((s8 *)temp_s0 + 4)), (*(s16 *)((s8 *)temp_s0 + 6)));
+          playSoundClipCentered(entryCountSigned - 1, soundId, (*(s16 *)((s8 *)entry + 4)), (*(s16 *)((s8 *)entry + 6)));
         }
         else
         {
-          func_8002FA44((*(s16 *)((s8 *)temp_s0 + 2)), ~temp_a0_2, var_v1, (*(s16 *)((s8 *)temp_s0 + 4)), (s32) (*(s16 *)((s8 *)temp_s0 + 6)));
+          playSoundForOwner((*(s16 *)((s8 *)entry + 2)), ~entryCountSigned, soundId, (*(s16 *)((s8 *)entry + 4)), (s32) (*(s16 *)((s8 *)entry + 6)));
         }
       }
       else
       {
-        var_s1 = (((s32)((*(s16 *)((s8 *)temp_s0 + 0)))) > 0) ? func_8002FD54(((s32)((*(s16 *)((s8 *)temp_s0 + 0)))) - 1, var_v1, (*(s16 *)((s8 *)temp_s0 + 4)), arg1) : func_8002FFF8(arg1, ~((s32)((*(s16 *)((s8 *)temp_s0 + 0)))), var_v1, (*(s16 *)((s8 *)temp_s0 + 4)), arg1, (s32) (*(s16 *)((s8 *)temp_s0 + 6)));
+        volume = (((s32)((*(s16 *)((s8 *)entry + 0)))) > 0) ? updateSoundPanning(((s32)((*(s16 *)((s8 *)entry + 0)))) - 1, soundId, (*(s16 *)((s8 *)entry + 4)), pos) : playPositionalSound(pos, ~((s32)((*(s16 *)((s8 *)entry + 0)))), soundId, (*(s16 *)((s8 *)entry + 4)), pos, (s32) (*(s16 *)((s8 *)entry + 6)));
       }
     }
-    if (D_801D87D0 < (*(s16 *)((s8 *)temp_s0 + 0xA)))
+    if (D_801D87D0 < (*(s16 *)((s8 *)entry + 0xA)))
     {
-      D_801D87D0 = (*(s16 *)((s8 *)temp_s0 + 0xA));
+      D_801D87D0 = (*(s16 *)((s8 *)entry + 0xA));
     }
-    if (D_801D87D2 < (*(s16 *)((s8 *)temp_s0 + 0xC)))
+    if (D_801D87D2 < (*(s16 *)((s8 *)entry + 0xC)))
     {
-      D_801D87D2 = (*(s16 *)((s8 *)temp_s0 + 0xC));
+      D_801D87D2 = (*(s16 *)((s8 *)entry + 0xC));
     }
-    var_s1 = ((*(s16 *)((s8 *)temp_s0 + 0xE)) * var_s1) / 150;
-    if (D_801C43FC < var_s1)
+    volume = ((*(s16 *)((s8 *)entry + 0xE)) * volume) / 150;
+    if (D_801C43FC < volume)
     {
-      D_801C43FC = var_s1;
+      D_801C43FC = volume;
     }
   }
 }

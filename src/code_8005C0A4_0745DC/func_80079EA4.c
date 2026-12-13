@@ -16,12 +16,13 @@ typedef s32 M2C_UNK32;
 
 extern f64 D_80083970;
 
-void *func_80079EA4(void *arg0, u8 *arg1) {
-    f32 temp_fv0;
+/* Reads one byte from stream, scales it to a float (1/64 steps) into obj's field at 0x6C, sets obj's field at 0x24 from the field at 0x70, and returns the next stream byte. */
+void *func_80079EA4(void *obj, u8 *stream) {
+    f32 scale;
 
-    temp_fv0 = (f32) ((f64) (f32) *arg1 * D_80083970);
-    M2C_FIELD(arg0, f32 *, 0x6C) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x24) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) * temp_fv0);
-    return arg1 + 1;
+    scale = (f32) ((f64) (f32) *stream * D_80083970);
+    M2C_FIELD(obj, f32 *, 0x6C) = scale;
+    M2C_FIELD(obj, f32 *, 0x24) = (f32) (M2C_FIELD(obj, f32 *, 0x70) * scale);
+    return stream + 1;
 }
 

@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8002D058(s32, s32, s32, s32, s32);
-extern u8 *D_801BE0DC;
+void spawnEffect(s32, s32, s32, s32, s32);
+extern u8 *effectRandPtr;
 
-void func_8002BDDC(s32 *arg0) {
+/* Spawns three effects around basePos (x, y, z), offsetting X and Z by random 8-unit steps read from effectRandPtr. */ void func_8002BDDC(s32 *basePos) {
     s32 i;
     for (i = 0; i < 3; i++) {
-        u8 a = *D_801BE0DC++;
-        u8 b = *D_801BE0DC++;
-        func_8002D058(arg0[0] + a * 8, arg0[1], arg0[2] + b * 8, 1, 1);
+        u8 jitterX = *effectRandPtr++;
+        u8 jitterZ = *effectRandPtr++;
+        spawnEffect(basePos[0] + jitterX * 8, basePos[1], basePos[2] + jitterZ * 8, 1, 1);
     }
 }
 

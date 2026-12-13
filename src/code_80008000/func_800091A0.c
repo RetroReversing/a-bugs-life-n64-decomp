@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80008FC8(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK fillBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s16 D_80092726;
 extern s16 D_80092CE4;
 extern s16 D_8009B7F4;
@@ -26,7 +26,7 @@ extern M2C_UNK D_801EA2F0;
 extern s16 D_801EA592;
 extern s16 D_801EA6BC;
 
-void func_800091A0(void) {
+/* Clears the level's state counters and its two work tables (0x80 and 0x200 bytes). */ void func_800091A0(void) {
     D_8009B800 = 0;
     D_80092726 = 0;
     D_80092CE4 = 0;
@@ -35,7 +35,7 @@ void func_800091A0(void) {
     D_801EA592 = 0;
     D_801D215C = 0;
     D_801EA6BC = 0;
-    func_80008FC8(&D_801EA2F0, 0, 0x80);
-    func_80008FC8(&D_801C53A8, 0, 0x200);
+    fillBytes(&D_801EA2F0, 0, 0x80);
+    fillBytes(&D_801C53A8, 0, 0x200);
 }
 

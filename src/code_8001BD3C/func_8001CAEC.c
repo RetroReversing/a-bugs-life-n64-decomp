@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_801C33E4;
+extern s8 fadeLevelTarget;
 extern s8 D_801D87D8;
 extern s32 D_801E1788;
-extern s8 D_801E1E60;
+extern s8 fadeStep;
 extern s8 D_801E1E61;
 
-void func_8001CAEC(s8 arg0, s8 arg1, s8 arg2, s8 arg3) {
+/* Stores new screen fade targets and step, but only while the fade lock D_801E1788 is clear. */ void func_8001CAEC(s8 level, s8 param1, s8 param2, s8 step) {
     if (D_801E1788 == 0) {
-        D_801C33E4 = arg0;
-        D_801E1E61 = arg1;
-        D_801D87D8 = arg2;
-        D_801E1E60 = arg3;
+        fadeLevelTarget = level;
+        D_801E1E61 = param1;
+        D_801D87D8 = param2;
+        fadeStep = step;
     }
 }
 

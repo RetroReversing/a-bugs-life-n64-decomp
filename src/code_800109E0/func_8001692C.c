@@ -24,22 +24,22 @@ extern f64 D_80082920;
 extern f64 D_80082928;
 extern f32 D_80082930;
 
-void func_8001692C(s16 arg0, s16 arg1, s16 arg2, M2C_UNK *arg3) {
+/* Builds a combined rotation matrix from three angles (4096 units per turn, converted to degrees): rotates around X, Y and Z and multiplies them into outMtx. */ /* Builds a combined rotation matrix from three angles (in 4096-units-per-turn, converted to radians): rotates around X, Y and Z and multiplies them into outMtx. */ void func_8001692C(s16 angleX, s16 angleY, s16 angleZ, M2C_UNK *outMtx) {
     struct { u8 sp18[0x40]; u8 sp58[0x40]; u8 sp98[0x40]; u8 spD8[0x40]; } repair_stack_record;
-    f32 temp_fs0;
-    f32 temp_fs1;
-    f32 temp_fs2;
-    f32 temp_fs3;
+    f32 radX;
+    f32 radY;
+    f32 radZ;
+    f32 one;
 
-    temp_fs0 = (f32) (((f64) (f32) arg0 * D_80082920) / D_80082928);
-    temp_fs1 = (f32) (((f64) (f32) arg1 * D_80082920) / D_80082928);
-    temp_fs2 = (f32) (((f64) (f32) arg2 * D_80082920) / D_80082928);
-    temp_fs3 = D_80082930;
-    guRotate(repair_stack_record.sp18, temp_fs0, temp_fs3, 0.0f, 0.0f);
-    { { { guRotate(repair_stack_record.sp58, temp_fs1, 0.0f, temp_fs3, 0.0f); } } }
-    guRotate(repair_stack_record.sp98, temp_fs2, 0.0f, 0.0f, temp_fs3);
+    radX = (f32) (((f64) (f32) angleX * D_80082920) / D_80082928);
+    radY = (f32) (((f64) (f32) angleY * D_80082920) / D_80082928);
+    radZ = (f32) (((f64) (f32) angleZ * D_80082920) / D_80082928);
+    one = D_80082930;
+    guRotate(repair_stack_record.sp18, radX, one, 0.0f, 0.0f);
+    { { { guRotate(repair_stack_record.sp58, radY, 0.0f, one, 0.0f); } } }
+    guRotate(repair_stack_record.sp98, radZ, 0.0f, 0.0f, one);
     guMtxCatL(repair_stack_record.sp98, repair_stack_record.sp58, repair_stack_record.spD8);
-    guMtxCatL(repair_stack_record.spD8, repair_stack_record.sp18, arg3);
+    guMtxCatL(repair_stack_record.spD8, repair_stack_record.sp18, outMtx);
 }
 
 

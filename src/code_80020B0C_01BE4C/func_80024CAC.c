@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* Partial candidate from function #910533067096 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,14 +19,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801E1790;
+extern M2C_UNK objTypeDataTable;
 
-void func_80024CAC(void *arg0, s32 arg1, s16 arg2) {
-    void *temp_a1;
+/* If the object type's data exists and its count (+2) is at least slot, stores obj's self-relative pointer (+8) in the type data at word slot. */ /* If the object type's data entry exists and has at least slot+1 entries, stores obj's self-relative pointer at 8 into the entry's slot. */ void func_80024CAC(void *obj, s32 typeId, s16 slot) {
+    void *typeData;
 
-    temp_a1 = *((M2C_UNK *)((s8 *)&D_801E1790 + ((s32) (arg1 << 0x10) >> 0xE)));
-    if ((temp_a1 != NULL) && (M2C_FIELD(temp_a1, s16 *, 2) >= arg2)) {
-        M2C_FIELD(((arg2 * 4) + temp_a1), M2C_UNK **, 8) = (void *) (M2C_FIELD(arg0, s32 *, 8) + (s32)arg0);
+    typeData = *((M2C_UNK *)((s8 *)&objTypeDataTable + ((s32) (typeId << 0x10) >> 0xE)));
+    if ((typeData != NULL) && (M2C_FIELD(typeData, s16 *, 2) >= slot)) {
+        M2C_FIELD(((slot * 4) + typeData), M2C_UNK **, 8) = (void *) (M2C_FIELD(obj, s32 *, 8) + (s32)obj);
     }
 }
 

@@ -15,62 +15,63 @@ extern char D_80082E54[], D_80082E64[], D_80082E74[], D_80082E84[], D_80082E94[]
 extern char D_80082EC4[], D_80082ED4[], D_80082EE4[], D_80082EF4[], D_80082F04[], D_80082F14[], D_80082F24[];
 extern char D_80082F34[], D_80082F44[], D_80082F54[], D_80086520[];
 
-void func_80008FC8();
-void func_800520DC();
-void func_8001A88C();
-void func_80024AB4();
-void func_80024CF4();
+void fillBytes();
+void resetAnimState();
+void collectPageIds();
+void loadObjTypeData();
+void initObjTypeParts();
 
-extern Anim_C D_80092E50[];
-extern s32 D_801DD418[][4];
-extern Item_C D_801DDE90[];
-extern Pane_C *D_801E1790[];
-extern s32 D_801ECDF4;
+extern Anim_C animPartPool[];
+extern s32 textureBuckets[][4];
+extern Item_C activeObjectPool[];
+extern Pane_C *objTypeDataTable[];
+extern s32 gameState;
 extern Rect_C D_801BE128;
 
-#define LOAD(str, n) func_80024AB4(str, arg0, arg1, n, &ptrs[n], &rects[n])
+#define LOAD(str, n) loadObjTypeData(str, arg0, arg1, n, &typeNames[n], &typeRects[n])
 #define PAGE(str, n) \
     LOAD(str, n); \
-    D_80092E50[D_801E1790[n]->idx].w = rects[n].h; \
-    D_80092E50[D_801E1790[n]->idx].h = rects[n].y
+    animPartPool[objTypeDataTable[n]->idx].w = typeRects[n].h; \
+    animPartPool[objTypeDataTable[n]->idx].h = typeRects[n].y
 
+/* Loads the object type table for the current game state and the active object pool, then fills in the page and object rectangles. */
 void func_80024E68(s32 arg0, s32 arg1) {
-    char *ptrs[128];
-    Rect_C rects[128];
-    s32 ids[32];
+    char *typeNames[128];
+    Rect_C typeRects[128];
+    s32 pageIds[32];
     s32 i;
     s32 j;
-    char *name;
+    char *entry;
 
-    func_800520DC();
-    func_80008FC8(D_80092E50, 0, 0x6270);
+    resetAnimState();
+    fillBytes(animPartPool, 0, 0x6270);
     for (i = 0; i < 128; i++) {
-        D_801E1790[i] = 0;
+        objTypeDataTable[i] = 0;
         for (j = 3; j >= 0; j--) {
-            D_801DD418[i][j] = 0;
+            textureBuckets[i][j] = 0;
         }
-        ptrs[i] = D_80086520;
-        rects[i].x = rects[i].w = 0;
-        rects[i].y = rects[i].h = 500;
+        typeNames[i] = D_80086520;
+        typeRects[i].x = typeRects[i].w = 0;
+        typeRects[i].y = typeRects[i].h = 500;
     }
 
-    if (D_801ECDF4 == 2 || D_801ECDF4 == 3) {
+    if (gameState == 2 || gameState == 3) {
         LOAD(D_80082C08, 0);
-    } else if (D_801ECDF4 == 4 || D_801ECDF4 == 5) {
+    } else if (gameState == 4 || gameState == 5) {
         LOAD(D_80082C34, 0);
-    } else if (D_801ECDF4 != 6 && D_801ECDF4 != 0xA && D_801ECDF4 != 0xB && D_801ECDF4 != 0xE) {
+    } else if (gameState != 6 && gameState != 0xA && gameState != 0xB && gameState != 0xE) {
         LOAD(D_80082C18, 0);
-    } else if (D_801ECDF4 != 4 && D_801ECDF4 != 5) {
+    } else if (gameState != 4 && gameState != 5) {
         LOAD(D_80082C24, 0);
     } else {
         LOAD(D_80082C34, 0);
     }
-    D_801E1790[0]->a = 0;
+    objTypeDataTable[0]->a = 0;
 
-    name = (char *) D_801DDE90;
+    entry = (char *) activeObjectPool;
     i = 0;
     while (i < 64) {
-        switch (((Item_C *) name)->type) {
+        switch (((Item_C *) entry)->type) {
             case 1: LOAD(D_80082C44, 1); break;
             case 2: LOAD(D_80082C50, 2); break;
             case 3: LOAD(D_80082C5C, 3); break;
@@ -81,7 +82,7 @@ void func_80024E68(s32 arg0, s32 arg1) {
             case 8: LOAD(D_80082C98, 8); break;
             case 9: LOAD(D_80082CA4, 9); break;
             case 10: LOAD(D_80082CB4, 10); break;
-            case 11: func_80024CF4(D_80082CC0, arg0, arg1, 11, &ptrs[11], &rects[11]); break;
+            case 11: initObjTypeParts(D_80082CC0, arg0, arg1, 11, &typeNames[11], &typeRects[11]); break;
             case 12: LOAD(D_80082CCC, 12); break;
             case 13: LOAD(D_80082CD8, 13); break;
             case 14: LOAD(D_80082CE4, 14); break;
@@ -114,12 +115,12 @@ void func_80024E68(s32 arg0, s32 arg1) {
             case 41: LOAD(D_80082E74, 41); break;
         }
         i++;
-        name += sizeof(Item_C);
+        entry += sizeof(Item_C);
     }
 
-    func_8001A88C(ids);
-    for (i = 0; ids[i] >= 0; i++) {
-        switch (ids[i]) {
+    collectPageIds(pageIds);
+    for (i = 0; pageIds[i] >= 0; i++) {
+        switch (pageIds[i]) {
             case 1: PAGE(D_80082E84, 104); break;
             case 2: PAGE(D_80082E94, 105); break;
             case 3: PAGE(D_80082EA4, 106); break;
@@ -137,15 +138,14 @@ void func_80024E68(s32 arg0, s32 arg1) {
         }
     }
 
-    D_801BE128 = rects[0];
+    D_801BE128 = typeRects[0];
     for (i = 0; i < 64; i++) {
-        if (D_801DDE90[i].type > 0) {
-            D_801DDE90[i].ptr = ptrs[D_801DDE90[i].type];
-            D_801DDE90[i].rect.x = rects[D_801DDE90[i].type].x;
-            D_801DDE90[i].rect.y = rects[D_801DDE90[i].type].y;
-            D_801DDE90[i].rect.w = rects[D_801DDE90[i].type].w;
-            D_801DDE90[i].rect.h = rects[D_801DDE90[i].type].h;
+        if (activeObjectPool[i].type > 0) {
+            activeObjectPool[i].ptr = typeNames[activeObjectPool[i].type];
+            activeObjectPool[i].rect.x = typeRects[activeObjectPool[i].type].x;
+            activeObjectPool[i].rect.y = typeRects[activeObjectPool[i].type].y;
+            activeObjectPool[i].rect.w = typeRects[activeObjectPool[i].type].w;
+            activeObjectPool[i].rect.h = typeRects[activeObjectPool[i].type].h;
         }
     }
 }
-

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_801E1A24;
+extern s16 currentRowIndex;
 
 typedef struct {
     s32 m0;
@@ -26,14 +26,14 @@ typedef struct {
     s32 m8;
     char padC[0x338];
 } IndexedRow;
-extern IndexedRow D_801D2394[];
+extern IndexedRow rowTable[];
 
-void func_8006A7B8(s32 *arg0, s32 *arg1, s32 *arg2) {
+/* Copies the three words of the current rowTable entry (1-based currentRowIndex) into the output pointers, if the index is positive. */ void func_8006A7B8(s32 *outM0, s32 *outM4, s32 *outM8) {
     s16 *__base_D_801E1A24;
-    __base_D_801E1A24 = &D_801E1A24;
+    __base_D_801E1A24 = &currentRowIndex;
     if ((*__base_D_801E1A24) > 0) {
-        *arg0 = D_801D2394[(*__base_D_801E1A24) - 1].m0;
-        *arg1 = D_801D2394[(*__base_D_801E1A24) - 1].m4;
-        *arg2 = D_801D2394[(*__base_D_801E1A24) - 1].m8;
+        *outM0 = rowTable[(*__base_D_801E1A24) - 1].m0;
+        *outM4 = rowTable[(*__base_D_801E1A24) - 1].m4;
+        *outM8 = rowTable[(*__base_D_801E1A24) - 1].m8;
     }
 }

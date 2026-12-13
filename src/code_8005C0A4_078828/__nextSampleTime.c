@@ -18,28 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80074FA0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK siAssertStub(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_80083DE0;
 extern M2C_UNK D_80083DE4;
 
-s32 __nextSampleTime(void *arg0, void **arg1) {
-    s32 var_s1;
-    void *var_a0;
+/* Scans the audio event queue for the event due soonest after the current sample time, stores it in *nextEvent (NULL if none), and returns its time. */ s32 __nextSampleTime(void *queue, void **nextEvent) {
+    s32 bestDelta;
+    void *event;
 
-    var_s1 = 0x7FFFFFFF;
-    if (M2C_FIELD(arg0, M2C_UNK **, 0) == NULL) {
-        func_80074FA0(&D_80083DE0, &D_80083DE4, 0x133);
+    bestDelta = 0x7FFFFFFF;
+    if (M2C_FIELD(queue, M2C_UNK **, 0) == NULL) {
+        siAssertStub(&D_80083DE0, &D_80083DE4, 0x133);
     }
-    *arg1 = NULL;
-    var_a0 = M2C_FIELD(arg0, M2C_UNK **, 0);
-    if (var_a0 != NULL) {
+    *nextEvent = NULL;
+    event = M2C_FIELD(queue, M2C_UNK **, 0);
+    if (event != NULL) {
         do {
-            if ((M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_s1) {
-                *arg1 = var_a0;
-                var_s1 = M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
+            if ((M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(queue, s32 *, 0x20)) < bestDelta) {
+                *nextEvent = event;
+                bestDelta = M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(queue, s32 *, 0x20);
             }
-            var_a0 = M2C_FIELD(var_a0, M2C_UNK **, 0);
-        } while (var_a0 != NULL);
+            event = M2C_FIELD(event, M2C_UNK **, 0);
+        } while (event != NULL);
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }

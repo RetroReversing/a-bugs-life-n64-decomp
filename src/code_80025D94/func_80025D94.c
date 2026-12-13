@@ -1,21 +1,21 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
-s16 func_80025D94(s16 *arg0, s16 *arg1) {
-    s16 temp_v1_2;
-    s16 var_a0;
-    s32 temp_v1;
-    s32 var_v0;
+/* Returns the signed shortest difference from fromAngle to toAngle on a 12-bit circle (0x1000 per turn), in the range -0x800..0x800. */ s16 func_80025D94(s16 *fromAngle, s16 *toAngle) {
+    s16 wrapped;
+    s16 result;
+    s32 rawDiff;
+    s32 wrapBase;
 
-    temp_v1 = *arg1 - *arg0;
-    var_v0 = temp_v1;
-    if (temp_v1 < 0)
+    rawDiff = *toAngle - *fromAngle;
+    wrapBase = rawDiff;
+    if (rawDiff < 0)
     {
-        var_v0 = temp_v1 + 0xFFF;
+        wrapBase = rawDiff + 0xFFF;
     }
-    temp_v1_2 = temp_v1 - ((var_v0 >> 0xC) << 0xC);
-    temp_v1_2 = (temp_v1_2 >= 0x801) ? temp_v1_2 - 0x1000 : temp_v1_2;
-    var_a0 = temp_v1_2;
-    var_a0 = (var_a0 < -0x800) ? var_a0 + 0x1000 : var_a0;
-    return var_a0;
+    wrapped = rawDiff - ((wrapBase >> 0xC) << 0xC);
+    wrapped = (wrapped >= 0x801) ? wrapped - 0x1000 : wrapped;
+    result = wrapped;
+    result = (result < -0x800) ? result + 0x1000 : result;
+    return result;
 }
 

@@ -1,37 +1,37 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
-void func_8000EF3C(s32, s32, s32, s32);
-void func_80017EDC(s32, s32, s32, s32, s32, s32);
+void drawTimerDisplay(s32, s32, s32, s32);
+void playSoundClip(s32, s32, s32, s32, s32, s32);
 extern s32 D_800842E4;
-extern s16 D_801C5740;
-extern s16 D_801E0420;
+extern s16 sceneExitStarted;
+extern s16 sceneTimer;
 extern s32 D_801E0638;
-extern s32 D_801E1E88;
+extern s32 clearObjectsOnExit;
 extern s32 D_801E1EF8;
 
-void func_8000F188(void) {
-    s32 x;
-    s32 k;
-    s32 a;
-    s32 b;
+/* Converts the remaining frames to seconds and draws the exit countdown at (250, 110), flashing a warning in the last 10 seconds. */ /* Converts the remaining frames to seconds and draws the exit countdown at the top of the screen, flashing a warning in the last 10 seconds. */ void func_8000F188(void) {
+    s32 secondsLeft;
+    s32 framesPerSecond;
+    s32 totalFrames;
+    s32 elapsedFrames;
 
-    if (D_801E1E88 != 0) {
-        k = 60;
-        a = D_801E1EF8 * k + 60;
-        b = D_801E0638;
-        b++;
-        x = a - b;
-        if (x < 60 && D_801C5740 == 0) {
-            x = 0;
-            D_801C5740 = 4;
-            D_801E0420 = 60;
+    if (clearObjectsOnExit != 0) {
+        framesPerSecond = 60;
+        totalFrames = D_801E1EF8 * framesPerSecond + 60;
+        elapsedFrames = D_801E0638;
+        elapsedFrames++;
+        secondsLeft = totalFrames - elapsedFrames;
+        if (secondsLeft < 60 && sceneExitStarted == 0) {
+            secondsLeft = 0;
+            sceneExitStarted = 4;
+            sceneTimer = 60;
         }
-        x &= ~x >> 31;
-        x = x / k;
-        if (x < 11 && x != D_800842E4) {
-            func_80017EDC(-14, 0x80, 0x80, 0, 0, 0x1000);
+        secondsLeft &= ~secondsLeft >> 31;
+        secondsLeft = secondsLeft / framesPerSecond;
+        if (secondsLeft < 11 && secondsLeft != D_800842E4) {
+            playSoundClip(-14, 0x80, 0x80, 0, 0, 0x1000);
         }
-        func_8000EF3C(x, 0xFA, 0x6E, 1);
-        D_800842E4 = x;
+        drawTimerDisplay(secondsLeft, 0xFA, 0x6E, 1);
+        D_800842E4 = secondsLeft;
     }
 }

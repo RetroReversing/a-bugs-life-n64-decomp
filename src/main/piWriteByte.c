@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* adapted from similar verified C in func_80078EC0 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8000C230 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800068A8(s32, s32);                    /* extern */
-s32 func_800068E0(s32);                             /* extern */
+M2C_UNK piWriteWord(s32, s32);                    /* extern */
+s32 piReadWord(s32);                             /* extern */
 
-void piWriteByte(s32 arg0, u8 arg1) {
-    s32 sh;
+/* Writes one byte at a PI bus address by read-modifying the aligned 32-bit word that contains it. */ void piWriteByte(s32 addr, u8 value) {
+    s32 shift;
 
-    sh = (~arg0 & 3) * 8;
-    arg0 &= ~3;
-    func_800068A8(arg0, (func_800068E0(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    shift = (~addr & 3) * 8;
+    addr &= ~3;
+    piWriteWord(addr, (piReadWord(addr) & ~(0xFF << shift)) | (value << shift));
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to guMtxCatL in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -54,14 +54,14 @@ M2C_UNK guMtxF2L(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK guMtxL2F(M2C_UNK *, s32);              /* extern */
 
-void guMtxCatL(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    char sp10[0x40];
-    char sp50[0x40];
-    char sp90[0x40];
+/* Multiplies two fixed-point matrices (converted to float) and writes the product back to dstFixed as fixed-point. */ void guMtxCatL(s32 lhsFixed, s32 rhsFixed, M2C_UNK dstFixed) {
+    char lhsFloat[0x40];
+    char rhsFloat[0x40];
+    char productFloat[0x40];
 
-    guMtxL2F(sp10, arg0);
-    guMtxL2F(sp50, arg1);
-    guMtxCatF(sp10, sp50, sp90);
-    guMtxF2L(sp90, arg2);
+    guMtxL2F(lhsFloat, lhsFixed);
+    guMtxL2F(rhsFloat, rhsFixed);
+    guMtxCatF(lhsFloat, rhsFloat, productFloat);
+    guMtxF2L(productFloat, dstFixed);
 }
 

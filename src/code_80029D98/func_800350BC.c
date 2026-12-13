@@ -42,68 +42,68 @@ typedef struct {
     s16 active;
 } Obj350BC;
 
-s16 *func_8000C570();
-void func_800353CC();
+s16 *getScratchVecSlot();
+void snapPosToSurface();
 extern s32 D_80099320;
-extern s32 D_801BE0F4;
-extern u16 D_801BE5F0[];
-extern s16 D_801D1A8C;
-extern Poly350BC *D_801D1B18[];
-extern s16 D_801D87C8;
+extern s32 gGroundTriCount;
+extern u16 gGroundTriObj[];
+extern s16 groundObjIndex;
+extern Poly350BC *groundTris[];
+extern s16 groundObjIndexBelow;
 extern s32 D_801DDE84;
-extern Obj350BC D_801E1F08[];
+extern Obj350BC sceneObjects[];
 
-s32 func_800350BC(Pos350BC *arg0, s32 *arg1) {
+/* Finds the ground height under the queried position: gathers scene objects whose bounds cover the point, walks their collision trees for triangles under it, snaps the position to the surface, and returns the snapped height (0x80000000 if none). */ s32 func_800350BC(Pos350BC *arg0, s32 *arg1) {
     s32 unused[4];
     Pos350BC pos;
-    s32 saved;
+    s32 savedTriCount;
     s32 x;
     s32 z;
-    s32 dx;
-    s32 dz;
+    s32 localX;
+    s32 localZ;
     s32 i;
-    s32 n;
+    s32 activeCount;
     s32 count;
-    s16 *list;
-    Obj350BC *obj;
+    s16 *activeObjs;
+    Obj350BC *sceneObj;
     Node350BC *node;
     Poly350BC *poly;
 
     pos = *arg0;
-    saved = D_801BE0F4;
-    D_801BE0F4 = 0;
+    savedTriCount = gGroundTriCount;
+    gGroundTriCount = 0;
     x = pos.x + 0x1000;
     z = pos.z + 0x1000;
-    list = func_8000C570(0);
+    activeObjs = getScratchVecSlot(0);
     i = D_801DDE84;
-    n = 0;
-    obj = &D_801E1F08[i];
+    activeCount = 0;
+    sceneObj = &sceneObjects[i];
     {
         s32 big = 0x2000;
         s32 small = 0x100;
-        for (; i < D_80099320; i++, obj++) {
-            if (obj->active != 0) {
-                *list++ = i;
-                n++;
+        for (; i < D_80099320; i++, sceneObj++) {
+            if (sceneObj->active != 0) {
+                *activeObjs++ = i;
+                activeCount++;
             }
         }
-        D_801D1A8C = -1;
-        D_801D87C8 = -1;
-        list = func_8000C570(0);
-        for (i = 0; i < n; i++) {
-            obj = &D_801E1F08[list[i]];
-            if ((u32)(x - obj->minx) < (u32)(obj->w + big) && (u32)(z - obj->minz) < (u32)(obj->d + big) && obj->active != 0) {
-                dx = (x - obj->x) / 32;
-                dz = (z - obj->z) / 32;
-                node = obj->nodes;
+        groundObjIndex = -1;
+        groundObjIndexBelow = -1;
+        activeObjs = getScratchVecSlot(0);
+        for (i = 0; i < activeCount; i++) {
+            sceneObj = &sceneObjects[activeObjs[i]];
+            if ((u32)(x - sceneObj->minx) < (u32)(sceneObj->w + big) && (u32)(z - sceneObj->minz) < (u32)(sceneObj->d + big) && sceneObj->active != 0) {
+                localX = (x - sceneObj->x) / 32;
+                localZ = (z - sceneObj->z) / 32;
+                node = sceneObj->nodes;
                 while (node->type >= 0) {
                     count = node->count;
                     poly = (Poly350BC *)((u8 *)node + 0xC);
-                    if ((u32)(dx - node->x) < (u32)(node->w + small) && (u32)(dz - node->z) < (u32)(node->d + small)) {
+                    if ((u32)(localX - node->x) < (u32)(node->w + small) && (u32)(localZ - node->z) < (u32)(node->d + small)) {
                         for (; count > 0; poly++, count--) {
-                            if ((u32)(dx - poly->x) < (u32)(poly->w + small) && (u32)(dz - ((poly->zofs << 6) + poly->z)) < (u32)((poly->d << 6) + small)) {
-                                D_801D1B18[D_801BE0F4] = poly;
-                                D_801BE5F0[D_801BE0F4++] = list[i];
+                            if ((u32)(localX - poly->x) < (u32)(poly->w + small) && (u32)(localZ - ((poly->zofs << 6) + poly->z)) < (u32)((poly->d << 6) + small)) {
+                                groundTris[gGroundTriCount] = poly;
+                                gGroundTriObj[gGroundTriCount++] = activeObjs[i];
                             }
                         }
                         node = (Node350BC *)poly;
@@ -114,10 +114,10 @@ s32 func_800350BC(Pos350BC *arg0, s32 *arg1) {
             }
         }
     }
-    func_800353CC(&pos);
-    D_801BE0F4 = saved;
+    snapPosToSurface(&pos);
+    gGroundTriCount = savedTriCount;
     if (pos.y != 0x80000000) {
-        *arg1 = D_801D1A8C - D_801DDE84;
+        *arg1 = groundObjIndex - D_801DDE84;
     } else {
         *arg1 = -1;
     }

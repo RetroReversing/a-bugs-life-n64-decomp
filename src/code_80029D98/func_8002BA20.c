@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001902C(M2C_UNK, void *);             /* extern */
-M2C_UNK func_8002D058(s32, s32, s32, M2C_UNK, s32); /* extern */
+M2C_UNK playSoundEvent(M2C_UNK, void *);             /* extern */
+M2C_UNK spawnEffect(s32, s32, s32, M2C_UNK, s32); /* extern */
 
-void func_8002BA20(void *arg0) {
-    s32 var_s1;
+/* Spawns five effects 0x1000 above the object's position, then one at its centre, and plays sound event 5 there. */ void func_8002BA20(void *pos) {
+    s32 i;
 
-    var_s1 = 0;
-    for (; var_s1 < 5; var_s1++) {
-        func_8002D058(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4) - 0x1000, M2C_FIELD(arg0, s32 *, 8), 0x4B, 0x12);
+    i = 0;
+    for (; i < 5; i++) {
+        spawnEffect(M2C_FIELD(pos, s32 *, 0), M2C_FIELD(pos, s32 *, 4) - 0x1000, M2C_FIELD(pos, s32 *, 8), 0x4B, 0x12);
     }
-    func_8002D058(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 0x4D, 3);
-    func_8001902C(5, arg0);
+    spawnEffect(M2C_FIELD(pos, s32 *, 0), M2C_FIELD(pos, s32 *, 4), M2C_FIELD(pos, s32 *, 8), 0x4D, 3);
+    playSoundEvent(5, pos);
 }
 

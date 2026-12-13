@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80031DD0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sinApprox in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800750E0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800750E0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800750E0 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to sinf in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sinf in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3297,7 +3297,7 @@ extern int guRandom(void);
  
 
 
-extern float sinf(float angle);
+extern float func_800750E0(float angle);
 extern float cosf(float angle);
 extern signed short sins (unsigned short angle);
 extern signed short coss (unsigned short angle);
@@ -3442,7 +3442,7 @@ static const fu	zero = {0x00000000};
 
 
 
-/* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
+/* Single-precision sine: a polynomial for small angles, range-reduced by pi for larger ones. */ /* Computes sin(angle) in single precision: small angles use a polynomial directly, larger ones are reduced by multiples of pi first */ float
 func_800750E0 ( float angle )
 {
 double	r, rSq, poly;

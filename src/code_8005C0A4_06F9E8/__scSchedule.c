@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to __scSchedule in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scSchedule in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -47,10 +47,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80078E20();                                /* extern */
-s32 func_80075280();                                /* extern */
+s32 getViNextAtomic();                                /* extern */
+s32 getViCurrSecondWord();                                /* extern */
 
-s32 __scSchedule(void *arg0, s32 **arg1, s32 **arg2, s32 arg3) {
+/* libultra scheduler step: moves the next pending task out of the queue at arg0+0x268 into the ready slot arg1 (or the RDP slot arg2) when the task type allows, and repeats until no task moves. */ s32 __scSchedule(void *arg0, s32 **arg1, s32 **arg2, s32 arg3) {
     s32 * __repair_hoisted;
 
     s32 *temp_s1;
@@ -84,8 +84,8 @@ s32 __scSchedule(void *arg0, s32 **arg1, s32 **arg2, s32 arg3) {
         }
     } else {
         if (temp_s1 != NULL) {
-            temp_s0 = func_80078E20();
-            var_v0 = (s32) temp_s1 & -(temp_s0 == func_80075280());
+            temp_s0 = getViNextAtomic();
+            var_v0 = (s32) temp_s1 & -(temp_s0 == getViCurrSecondWord());
         } else {
             var_v0 = 0;
         }

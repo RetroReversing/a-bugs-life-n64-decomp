@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,22 +14,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800145B8();                            /* extern */
-M2C_UNK func_80014650();                            /* extern */
+M2C_UNK pollPakQuery();                            /* extern */
+M2C_UNK startPakReadData();                            /* extern */
 s32 osPfsFreeBlocks(M2C_UNK *, M2C_UNK *);          /* extern */
-extern M2C_UNK D_8008F2C8;
-extern s32 D_801C1BB8;
+extern M2C_UNK pakFileSystem;
+extern s32 pakChanged;
 
-s32 func_80014440(void) {
-    M2C_UNK sp10;
-    s32 temp_v0;
+/* Polls the controller pak, reads its free block count into freeBlocks, flags pakChanged when a new pak is inserted (status 2), and restarts the pak read. */ s32 func_80014440(void) {
+    M2C_UNK freeBlocks;
+    s32 status;
 
-    func_800145B8();
-    temp_v0 = osPfsFreeBlocks(&D_8008F2C8, &sp10);
-    if (temp_v0 == 2) {
-        D_801C1BB8 = 1;
+    pollPakQuery();
+    status = osPfsFreeBlocks(&pakFileSystem, &freeBlocks);
+    if (status == 2) {
+        pakChanged = 1;
     }
-    func_80014650();
-    return temp_v0;
+    startPakReadData();
+    return status;
 }
 

@@ -19,18 +19,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000C204(u8 *, u8 *); /* matched callee */
-M2C_UNK func_8000C248(u8 *, M2C_UNK *);             /* extern */
-M2C_UNK func_8005C0E0(M2C_UNK, s32 *); /* extern */
-M2C_UNK func_8005D560(u8 *, s32);     /* extern */
-extern M2C_UNK D_800836A0;
+void strcpy(u8 *, u8 *); /* matched callee */
+M2C_UNK strcat(u8 *, M2C_UNK *);             /* extern */
+M2C_UNK loadAnimParts(M2C_UNK, s32 *); /* extern */
+M2C_UNK loadFontFile(u8 *, s32);     /* extern */
+extern M2C_UNK allFileSuffix;
 
-void func_8005C388(u8 *arg0, M2C_UNK arg1, s32 *arg2) {
-    u8 sp10[0x80];
+/* Builds the object-type file path from basePath plus allFileSuffix, loads its font file, then loads the anim parts for objTypeId. */ void func_8005C388(u8 *basePath, M2C_UNK objTypeId, s32 *countPtr) {
+    u8 fullPath[0x80];
 
-    func_8000C204(sp10, arg0);
-    func_8000C248(sp10, &D_800836A0);
-    func_8005D560(sp10, *arg2);
-    func_8005C0E0(arg1, arg2);
+    strcpy(fullPath, basePath);
+    strcat(fullPath, &allFileSuffix);
+    loadFontFile(fullPath, *countPtr);
+    loadAnimParts(objTypeId, countPtr);
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_8005BA28 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008F76C in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,10 +33,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8008DB88;
+extern M2C_UNK gSynthNodeTemplate;
 
-void func_80082440(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x1C) = 6;
-    M2C_FIELD(arg0, M2C_UNK **, 0x20) = &D_8008DB88;
+/* Marks a synth node as type 6 and points it at the shared gSynthNodeTemplate. */ void func_80082440(void *node) {
+    M2C_FIELD(node, s8 *, 0x1C) = 6;
+    M2C_FIELD(node, M2C_UNK **, 0x20) = &gSynthNodeTemplate;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007ADE4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Returns the 32-bit field at offset 4 of a voice bank. */ s32 func_8007ADE4(void *bank) {
+    return M2C_FIELD(bank, s32 *, 4);
 }
 

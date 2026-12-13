@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to func_80002838 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800788E8 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -36,15 +36,15 @@
 /* identical to func_80055AF4 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000A6B4 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000B6D0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-s32 nameLengthWithNul(u8 *arg0)
+/* Returns the length of a NUL-terminated name, counting the terminator. */ s32 nameLengthWithNul(u8 *name)
 {
-    u8 *p;
+    u8 *cursor;
 
-    p = arg0 + 1;
-    if (*arg0 != 0) {
+    cursor = name + 1;
+    if (*name != 0) {
         do {
-        } while (*p++ != 0);
+        } while (*cursor++ != 0);
     }
-    return p - arg0;
+    return cursor - name;
 }
 

@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_801C48A4;
-extern s16 D_801EA590;
+extern s32 frameQuadCount;
+extern s16 gGroundShadowCount;
 
-void func_8000A0EC(void) {
-    D_801EA590 = 0;
-    D_801C48A4 = 0;
+/* Clears the per-frame ground shadow and quad counters before the sub-frame update. */ void func_8000A0EC(void) {
+    gGroundShadowCount = 0;
+    frameQuadCount = 0;
 }
 

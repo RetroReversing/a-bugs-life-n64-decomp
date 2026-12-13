@@ -11,24 +11,24 @@ typedef struct Voice {
     s16 base;      /* 0xA8 */
     u8 padAA[0x13C - 0xAA];
 } Voice;
-extern s32 D_80091924;
-extern Voice *D_8009191C;
-extern s32 D_80091914;
+extern s32 musFrameRate;
+extern Voice *musChannels;
+extern s32 musChannelCount;
 
-/* Sequence command: scales the volume byte at seq and applies it to the track when its direct flag is set, otherwise to every voice on the track's channel. Returns the advanced sequence pointer. */ u8 *seqCmdChannelVolume(u8 *track, u8 *seq) {
+/* Sequence command: scales the volume byte at seq and applies it to the track when its direct flag is set, otherwise to every voice on the track's channel. Returns the advanced sequence pointer. */ /* Sequence command: scales the volume byte at seq and applies it to the track when its direct flag is set, otherwise to every voice on the track's channel. Returns the advanced sequence pointer. */ u8 *seqCmdChannelVolume(u8 *track, u8 *seq) {
     s32 trackVol;
     s32 voiceVol;
     s32 i;
     Voice *voice;
 
-    trackVol = (*seq * 0x6000 / 120) / D_80091924;
+    trackVol = (*seq * 0x6000 / 120) / musFrameRate;
     voiceVol = (trackVol * *(s16 *) (track + 0x98)) >> 7;
     seq++;
     if (*(s32 *) (track + 0x78) != 0) {
         *(s16 *) (track + 0x9C) = trackVol;
     } else {
-        voice = D_8009191C;
-        for (i = 0; i < D_80091914; i++, voice++) {
+        voice = musChannels;
+        for (i = 0; i < musChannelCount; i++, voice++) {
             if (voice->channel == *(s32 *) (track + 0x74)) {
                 voice->base = trackVol;
                 voice->vol = voiceVol;

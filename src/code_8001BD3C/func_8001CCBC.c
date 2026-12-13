@@ -14,73 +14,73 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003586C();                                /* extern */
-s32 func_80035944(M2C_UNK, void *);                 /* extern */
-s32 func_8003598C(M2C_UNK, void *);                 /* extern */
-extern void *D_801DDE90;
-extern s16 D_801E0420;
-extern s32 D_801E1998;
-extern s32 D_801E199C;
-extern s32 D_801E19A0;
+s32 findTrackedSlot();                                /* extern */
+s32 getEntryValueIfEnabled(M2C_UNK, void *);                 /* extern */
+s32 isSafePointEntryLow(M2C_UNK, void *);                 /* extern */
+extern void *activeObjectPool;
+extern s16 sceneTimer;
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern s32 playerPosZ;
 extern s32 D_801E19B8;
-extern s32 D_801E19E8;
-extern s32 D_801E19EC;
-extern s32 D_801E19F0;
-extern s16 D_801E1A10;
+extern s32 savedPointX;
+extern s32 gSavedPointY;
+extern s32 savedPointZ;
+extern s16 savedPointAngle;
 extern s16 D_801E1A1C;
 extern u8 D_801E0A28[];
 extern u8 D_801E1A28[];
-extern s32 D_801ECDF4;
+extern s32 gameState;
 
-void func_8001CCBC(void) {
-  s32 temp_t0;
-  s32 temp_v1_2;
-  s32 var_a0;
-  s32 var_t1;
-  void **var_a2;
-  void **var_a3;
-  void *temp_s1;
-  void *temp_t2;
-  void *temp_v1;
-  void *var_29;
-  temp_s1 = D_801E1A28 - 0xE;
+/* Records the playerPosX's position and heading as the saved point when no live object is within its danger radius, then sets flag 0x8 on the run state. */ void func_8001CCBC(void) {
+  s32 dx;
+  s32 dz;
+  s32 radius;
+  s32 i;
+  void **objRef;
+  void **objSlot;
+  void *runState;
+  void *playerPtr;
+  void *objKind;
+  void *specialKind;
+  runState = D_801E1A28 - 0xE;
   M2C_FIELD(D_801E1A28, u16 *, 0) = (u16) (M2C_FIELD(D_801E1A28, u16 *, 0) & 0xFFF7);
-  if ((M2C_FIELD(D_801E1A28, s16 *, -0xE) != 0) && (D_801E0420 == 0) && (func_8003586C() == 0) && (D_801E1A1C == 0) && (D_801ECDF4 != 6) && (func_8003598C(0, (D_801E1A28 - 0xE)) != 0) && (func_80035944(0, ((D_801E1A28 - 0xE))) != 4))
+  if ((M2C_FIELD(D_801E1A28, s16 *, -0xE) != 0) && (sceneTimer == 0) && (findTrackedSlot() == 0) && (D_801E1A1C == 0) && (gameState != 6) && (isSafePointEntryLow(0, (D_801E1A28 - 0xE)) != 0) && (getEntryValueIfEnabled(0, ((D_801E1A28 - 0xE))) != 4))
   {
-    var_t1 = 0;
-    var_a3 = &D_801DDE90;
-    var_29 = (void *)0x29;
-    temp_t2 = D_801E1A28 - 0x90;
-    var_a2 = &D_801DDE90 + 0x20;
+    i = 0;
+    objSlot = &activeObjectPool;
+    specialKind = (void *)0x29;
+    playerPtr = D_801E1A28 - 0x90;
+    objRef = &activeObjectPool + 0x20;
     loop_8:
-    if ((!(M2C_FIELD(var_a2, u16 *, -0x24) & 0xA0) && (*var_a3 != NULL)) || (temp_v1 = *var_a3, (((u32) (temp_v1 - 0x27) < 2U) != 0)) || (temp_v1 == var_29))
+    if ((!(M2C_FIELD(objRef, u16 *, -0x24) & 0xA0) && (*objSlot != NULL)) || (objKind = *objSlot, (((u32) (objKind - 0x27) < 2U) != 0)) || (objKind == specialKind))
     {
-      do { temp_t0 = (s32) (M2C_FIELD(var_a2, s32 *, -0x58) - M2C_FIELD(temp_t2, s32 *, 0)) >> 8;
-      temp_v1_2 = (s32) (M2C_FIELD(var_a2, s32 *, -0x50) - M2C_FIELD(temp_t2, s32 *, 8)) >> 8;
-      if (((u32) ((*var_a3) - 0x27) < 2U) || ((*var_a3) == var_29))
+      do { dx = (s32) (M2C_FIELD(objRef, s32 *, -0x58) - M2C_FIELD(playerPtr, s32 *, 0)) >> 8;
+      dz = (s32) (M2C_FIELD(objRef, s32 *, -0x50) - M2C_FIELD(playerPtr, s32 *, 8)) >> 8;
+      if (((u32) ((*objSlot) - 0x27) < 2U) || ((*objSlot) == specialKind))
       {
-        var_a0 = M2C_FIELD(M2C_FIELD(var_a2, void **, 0), s16 *, 0x14) * 2;
+        radius = M2C_FIELD(M2C_FIELD(objRef, void **, 0), s16 *, 0x14) * 2;
       }
       else
       {
-        var_a0 = M2C_FIELD(M2C_FIELD(var_a2, void **, 0), s16 *, 0x16) * 2;
+        radius = M2C_FIELD(M2C_FIELD(objRef, void **, 0), s16 *, 0x16) * 2;
       } } while (0);
-      if (((temp_t0 * temp_t0) + (temp_v1_2 * temp_v1_2)) >= (var_a0 * var_a0))
+      if (((dx * dx) + (dz * dz)) >= (radius * radius))
       {
         goto block_19;
       }
       return;
     }
     block_19:
-    var_a2 += 33;
-    var_t1 += 1;
-    var_a3 += 33;
-    if (var_t1 >= 0x40)
+    objRef += 33;
+    i += 1;
+    objSlot += 33;
+    if (i >= 0x40)
     {
-      (*(s32 *)((char *)D_801E1A28 - 0x40)) = D_801E1998;
-      D_801E19EC = D_801E199C;
-      D_801E19F0 = D_801E19A0;
-      D_801E1A10 = (s16) D_801E19B8;
+      (*(s32 *)((char *)D_801E1A28 - 0x40)) = playerPosX;
+      gSavedPointY = playerPosY;
+      savedPointZ = playerPosZ;
+      savedPointAngle = (s16) D_801E19B8;
       M2C_FIELD(D_801E1A28, u16 *, 0) = (u16) (M2C_FIELD(D_801E1A28, u16 *, 0) | 8);
     }
     else

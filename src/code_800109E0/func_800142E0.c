@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,27 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800143F8(M2C_UNK);                     /* extern */
+M2C_UNK rumbleReadStatus(M2C_UNK);                     /* extern */
 s32 osMotorInit(M2C_UNK *, M2C_UNK *, M2C_UNK);     /* extern */
-extern u8 D_800846B4;
-extern u8 D_800846B5;
-extern u8 D_800846B6;
-extern M2C_UNK D_8008F2C8;
-extern s32 D_801DDD58;
-extern s32 D_801E1784;
-extern M2C_UNK D_801EA2C0;
+extern u8 rumbleTimer;
+extern u8 rumblePulses;
+extern u8 rumbleMotorReady;
+extern M2C_UNK pakFileSystem;
+extern s32 rumblePakPresent;
+extern s32 rumbleStartPending;
+extern M2C_UNK pakMesgQueue;
 
-void func_800142E0(void) {
-    if (D_801DDD58 != 0) {
-        if (((D_801E1784 == 0) || (D_800846B6 != 0)) && (D_800846B5 != 0)) {
-            if (!(D_800846B4 & 7) && (osMotorInit(&D_801EA2C0, &D_8008F2C8, 0) == 0)) {
-                func_800143F8(0);
-                D_800846B6 = 0;
-                D_800846B5 -= 1;
+/* Advances the rumble pak state machine once per poll. Runs the pending motor pulse on a timer (every 8 ticks) and clears the start-pending flag. */ void func_800142E0(void) {
+    if (rumblePakPresent != 0) {
+        if (((rumbleStartPending == 0) || (rumbleMotorReady != 0)) && (rumblePulses != 0)) {
+            if (!(rumbleTimer & 7) && (osMotorInit(&pakMesgQueue, &pakFileSystem, 0) == 0)) {
+                rumbleReadStatus(0);
+                rumbleMotorReady = 0;
+                rumblePulses -= 1;
             }
-            D_800846B4 -= 1;
+            rumbleTimer -= 1;
         }
-        D_801E1784 = 0;
+        rumbleStartPending = 0;
     }
 }
 

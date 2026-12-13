@@ -14,25 +14,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002D058();
-extern char D_80087C88[];
-extern u8 *D_801BE0DC;
+s32 spawnEffect();
+extern char burstEffectTypes[];
+extern u8 *effectRandPtr;
 
-void func_8002B708(void *arg0) {
-    u8 var_a3;
-    s32 var_s0;
-    u8 *temp_v0;
-    u8 temp_s2;
-    u8 *temp;
+/* Spawns five effects at basePos, picking the template from burstEffectTypes via one random byte from effectRandPtr. */ void func_8002B708(void *basePos) {
+    u8 sideOffset;
+    s32 i;
+    u8 *randPtr;
+    u8 baseType;
+    u8 *nextRandPtr;
 
-    temp_v0 = D_801BE0DC;
-    temp = temp_v0 + 1;
-    do { D_801BE0DC = temp; } while (0);
-    temp_s2 = *(D_80087C88 + (*temp_v0 & 0xF));
-    var_s0 = 0;
+    randPtr = effectRandPtr;
+    nextRandPtr = randPtr + 1;
+    do { effectRandPtr = nextRandPtr; } while (0);
+    baseType = *(burstEffectTypes + (*randPtr & 0xF));
+    i = 0;
     do {
-        func_8002D058(M2C_FIELD(arg0, s32 *, 0), M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), temp_s2 + (var_s0 & 1), 2);
-        var_s0 += 1;
-    } while (var_s0 < 5);
+        spawnEffect(M2C_FIELD(basePos, s32 *, 0), M2C_FIELD(basePos, s32 *, 4), M2C_FIELD(basePos, s32 *, 8), baseType + (i & 1), 2);
+        i += 1;
+    } while (i < 5);
 }
 

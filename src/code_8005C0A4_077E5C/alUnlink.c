@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to alUnlink in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alUnlink in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,17 +22,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alUnlink(void *arg0) {
-    void **temp_v1_2;
-    void *temp_v1;
+/* Removes a node from its doubly linked list by joining its neighbours (next at offset 0, prev at offset 4). */ void alUnlink(void *node) {
+    void **prev;
+    void *next;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    next = M2C_FIELD(node, void **, 0);
+    if (next != NULL) {
+        M2C_FIELD(next, void ***, 4) = (void **) M2C_FIELD(node, void ***, 4);
     }
-    temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1_2 != NULL) {
-        *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+    prev = M2C_FIELD(node, void ***, 4);
+    if (prev != NULL) {
+        *prev = M2C_FIELD(node, void **, 0);
     }
 }
 

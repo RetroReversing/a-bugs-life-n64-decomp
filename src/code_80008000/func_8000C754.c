@@ -19,27 +19,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000C754(void *arg0, void *arg1, void *arg2) {
-    s16 temp_t1;
-    s32 temp_a1;
-    s32 var_v0;
-    s32 var_v0_2;
+/* Projects an s16 vector through a 3-row s32 basis in fixed point: depth is the dot product divided by 1024, Y and Z are rounded shifts by 13, and X is divided by 8192; returns 1. */ /* Projects an s16 vector through a 3-row s32 basis in fixed point (/1024 for the depth, then /8192 with rounding for the X, Y and Z outputs) and returns 1. */ s32 func_8000C754(void *srcVec, void *basis, void *dstVec) {
+    s16 srcX;
+    s32 depth;
+    s32 yScaled;
+    s32 zScaled;
     s16 temp;
 
-    temp = M2C_FIELD(arg0, s16 *, 0);
-    temp_t1 = temp;
-    temp_a1 = (s32) ((temp_t1 * (M2C_FIELD(arg1, s32 *, 0))) + (M2C_FIELD(arg0, s16 *, 2) * M2C_FIELD(arg1, s32 *, 4)) + (M2C_FIELD(arg0, s16 *, 4) * M2C_FIELD(arg1, s32 *, 8))) / 1024;
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (((s32) (temp_t1 * temp_a1) / 8192) - (M2C_FIELD(arg1, s32 *, 0)));
-    var_v0 = M2C_FIELD(arg0, s16 *, 2) * temp_a1;
-    if (var_v0 < 0) {
-        var_v0 += 0x1FFF;
+    temp = M2C_FIELD(srcVec, s16 *, 0);
+    srcX = temp;
+    depth = (s32) ((srcX * (M2C_FIELD(basis, s32 *, 0))) + (M2C_FIELD(srcVec, s16 *, 2) * M2C_FIELD(basis, s32 *, 4)) + (M2C_FIELD(srcVec, s16 *, 4) * M2C_FIELD(basis, s32 *, 8))) / 1024;
+    M2C_FIELD(dstVec, s16 *, 0) = (s16) (((s32) (srcX * depth) / 8192) - (M2C_FIELD(basis, s32 *, 0)));
+    yScaled = M2C_FIELD(srcVec, s16 *, 2) * depth;
+    if (yScaled < 0) {
+        yScaled += 0x1FFF;
     }
-    M2C_FIELD(arg2, s16 *, 2) = (s16) ((var_v0 >> 0xD) - M2C_FIELD(arg1, s32 *, 4));
-    var_v0_2 = M2C_FIELD(arg0, s16 *, 4) * temp_a1;
-    if (var_v0_2 < 0) {
-        var_v0_2 += 0x1FFF;
+    M2C_FIELD(dstVec, s16 *, 2) = (s16) ((yScaled >> 0xD) - M2C_FIELD(basis, s32 *, 4));
+    zScaled = M2C_FIELD(srcVec, s16 *, 4) * depth;
+    if (zScaled < 0) {
+        zScaled += 0x1FFF;
     }
-    M2C_FIELD(arg2, s16 *, 4) = (s16) ((var_v0_2 >> 0xD) - M2C_FIELD(arg1, s32 *, 8));
+    M2C_FIELD(dstVec, s16 *, 4) = (s16) ((zScaled >> 0xD) - M2C_FIELD(basis, s32 *, 8));
     return 1;
 }
 

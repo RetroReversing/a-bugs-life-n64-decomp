@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* Partial candidate from function #910533066895 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -19,28 +19,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_801BE558;
+extern void *gfxDlCursor;
 
-void func_80012260(u16 *arg0, s32 arg1) {
-    s32 var_a2;
-    u8 temp_v0;
-    u16 *temp;
-    s8 *temp2;
+/* Walks the display list starting after the block header until G_ENDDL (0xB8), rebasing each G_VTX (0x04) address by vertexBase minus oldBase. */ void func_80012260(u16 *block, s32 oldBase) {
+    s32 foundEnd;
+    u8 opcode;
+    u16 *vertexBase;
+    s8 *dlStart;
 
-    var_a2 = 0;
-    temp2 = (s8 *) arg0 + 8;
-    D_801BE558 = temp2;
-    temp = (u16 *) ((s8 *) arg0 + (((s16) *arg0 / 2) * 2));
+    foundEnd = 0;
+    dlStart = (s8 *) block + 8;
+    gfxDlCursor = dlStart;
+    vertexBase = (u16 *) ((s8 *) block + (((s16) *block / 2) * 2));
     do {
-        temp_v0 = M2C_FIELD(D_801BE558, u8 *, 0);
-        if (temp_v0 == 0xB8) {
-            var_a2 = 1;
+        opcode = M2C_FIELD(gfxDlCursor, u8 *, 0);
+        if (opcode == 0xB8) {
+            foundEnd = 1;
         }
-        if (temp_v0 == 4) {
-            M2C_FIELD(D_801BE558, s32 *, 4) = M2C_FIELD(D_801BE558, s32 *, 4) + (s32) temp - arg1;
+        if (opcode == 4) {
+            M2C_FIELD(gfxDlCursor, s32 *, 4) = M2C_FIELD(gfxDlCursor, s32 *, 4) + (s32) vertexBase - oldBase;
         }
-        D_801BE558 += 8;
-    } while (var_a2 == 0);
+        gfxDlCursor += 8;
+    } while (foundEnd == 0);
 }
 
 

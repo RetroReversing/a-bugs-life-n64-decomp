@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_8f14abd49563af6036b6.h"
 #line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
-extern s32 **D_801DDC44;
+extern s32 **gTexTable;
 
 #define _S(v, s, w) (((u32)(v) & ((0x01 << (w)) - 1)) << (s))
 #define gCmd(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (b); }
@@ -31,91 +31,94 @@ extern s32 **D_801DDC44;
     SETTILESIZE(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); \
 }
 
-Gfx *gfx_fixup_display_list(Gfx *g, s32 base, s32 palIndex) {
-    u32 sel;
+/* Walks a display list up to G_ENDDL. Segment-relative pointers (0x04) are rebased by
+ * segBase; the custom texture (0x74) and palette (0x70) commands are expanded into real
+ * TMEM load sequences, with their texture pointers looked up in gTexTable. */
+Gfx *gfx_fixup_display_list(Gfx *dl, s32 segBase, s32 palOverride) {
+    u32 texRef;
 
-    while ((g->w0 & 0xFF000000) != 0xB8000000) {
-        switch (g->w0 >> 24) {
+    while ((dl->w0 & 0xFF000000) != 0xB8000000) {
+        switch (dl->w0 >> 24) {
         case 0x04:
-            g->w1 = base + g->w1;
+            dl->w1 = segBase + dl->w1;
             break;
         case 0x74: {
-            s32 w = g[7].w1;
-            s32 *tex;
-            u32 addr;
-            s32 info;
+            s32 texIndex = dl[7].w1;
+            s32 *texHeader;
+            u32 texAddr;
+            s32 texFlags;
             s32 width;
             s32 height;
             s32 masks;
             s32 shifts;
             s32 maskt;
             s32 shiftt;
-            Gfx *gfx;
+            Gfx *out;
 
-            sel = (u32)D_801DDC44[(w >> 4) & 0x1F];
-            if (sel == 0) {
-                sel = (u32)D_801DDC44[0];
+            texRef = (u32)gTexTable[(texIndex >> 4) & 0x1F];
+            if (texRef == 0) {
+                texRef = (u32)gTexTable[0];
             }
-            if (palIndex != -1) {
-                sel = (u32)D_801DDC44[palIndex];
+            if (palOverride != -1) {
+                texRef = (u32)gTexTable[palOverride];
             }
-            tex = (s32 *)sel;
-            sel = tex[w & 0xF] & ~0x3F;
-            addr = sel;
-            info = tex[w & 0xF];
-            width = ((info & 1) + 1) << 5;
-            masks = (info & 1) + 5;
-            shifts = 15 - (info & 1);
-            height = ((info & 2) + 2) << 4;
+            texHeader = (s32 *)texRef;
+            texRef = texHeader[texIndex & 0xF] & ~0x3F;
+            texAddr = texRef;
+            texFlags = texHeader[texIndex & 0xF];
+            width = ((texFlags & 1) + 1) << 5;
+            masks = (texFlags & 1) + 5;
+            shifts = 15 - (texFlags & 1);
+            height = ((texFlags & 2) + 2) << 4;
             maskt = 5;
-            if (info & 2) {
+            if (texFlags & 2) {
                 maskt = 6;
             }
-            shiftt = (info & 2) ? 14 : 15;
-            gfx = g;
-            switch (info & 0xC) {
+            shiftt = (texFlags & 2) ? 14 : 15;
+            out = dl;
+            switch (texFlags & 0xC) {
             case 0:
                 break;
             case 4:
-                gCmd(gfx++, 0xBA000E02, 0x8000);
-                LOADTEX(gfx++, addr, 2, 2, 0, width, height, ((u32)(width * height) >> 2) - 1, width / 16, width / 16, w & 0xF, maskt, shiftt, masks, shifts);
+                gCmd(out++, 0xBA000E02, 0x8000);
+                LOADTEX(out++, texAddr, 2, 2, 0, width, height, ((u32)(width * height) >> 2) - 1, width / 16, width / 16, texIndex & 0xF, maskt, shiftt, masks, shifts);
                 break;
             case 8:
-                gCmd(gfx++, 0xBA000E02, 0x8000);
-                LOADTEX(gfx++, addr, 2, 2, 1, width, height, ((u32)(width * height) >> 1) - 1, width / 8, width / 8, 0, maskt, shiftt, masks, shifts);
+                gCmd(out++, 0xBA000E02, 0x8000);
+                LOADTEX(out++, texAddr, 2, 2, 1, width, height, ((u32)(width * height) >> 1) - 1, width / 8, width / 8, 0, maskt, shiftt, masks, shifts);
                 break;
             case 12:
-                gCmd(gfx++, 0xBA000E02, 0);
-                LOADTEX(gfx++, addr, 0, 2, 2, width, height, (width * height) - 1, width / 4, width / 4, 0, maskt, shiftt, masks, shifts);
+                gCmd(out++, 0xBA000E02, 0);
+                LOADTEX(out++, texAddr, 0, 2, 2, width, height, (width * height) - 1, width / 4, width / 4, 0, maskt, shiftt, masks, shifts);
                 break;
             }
-            g += 7;
+            dl += 7;
             break;
         }
         case 0x70: {
-            s32 *tex;
-            Gfx *gfx;
+            s32 *texHeader;
+            Gfx *out;
 
-            sel = (u32)D_801DDC44[g[5].w1 & 0x1F];
-            if (sel == 0) {
-                sel = (u32)D_801DDC44[0];
+            texRef = (u32)gTexTable[dl[5].w1 & 0x1F];
+            if (texRef == 0) {
+                texRef = (u32)gTexTable[0];
             }
-            if (palIndex != -1) {
-                sel = (u32)D_801DDC44[palIndex];
+            if (palOverride != -1) {
+                texRef = (u32)gTexTable[palOverride];
             }
-            gfx = g;
-            SETTIMG(gfx++, 0, 2, 1, sel + 0x40);
-            TILESYNC(gfx++);
-            SETTILE(gfx++, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0);
-            LOADSYNC(gfx++);
-            gCmd(gfx++, 0xF0000000, _S(7, 24, 3) | _S(255, 14, 10));
-            PIPESYNC(gfx++);
-            g += 5;
+            out = dl;
+            SETTIMG(out++, 0, 2, 1, texRef + 0x40);
+            TILESYNC(out++);
+            SETTILE(out++, 0, 0, 0, 256, 7, 0, 0, 0, 0, 0, 0, 0);
+            LOADSYNC(out++);
+            gCmd(out++, 0xF0000000, _S(7, 24, 3) | _S(255, 14, 10));
+            PIPESYNC(out++);
+            dl += 5;
             break;
         }
         }
-        g++;
+        dl++;
     }
-    return g + 1;
+    return dl + 1;
 }
 

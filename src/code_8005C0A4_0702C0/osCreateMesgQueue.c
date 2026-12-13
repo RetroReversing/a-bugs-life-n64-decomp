@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to osCreateMesgQueue in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1450 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -20,12 +20,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8008C800;
 
-void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, M2C_UNK **, 0) = &D_8008C800;
-    M2C_FIELD(arg0, M2C_UNK **, 4) = &D_8008C800;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+/* Initialises an OS message queue: both queue lists start empty, valid count and first index are zero, and it stores the message buffer and its capacity. */ void osCreateMesgQueue(void *mq, s32 msgBuf, s32 msgCount) {
+    M2C_FIELD(mq, M2C_UNK **, 0) = &D_8008C800;
+    M2C_FIELD(mq, M2C_UNK **, 4) = &D_8008C800;
+    M2C_FIELD(mq, s32 *, 8) = 0;
+    M2C_FIELD(mq, s32 *, 0xC) = 0;
+    M2C_FIELD(mq, s32 *, 0x10) = msgCount;
+    M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
 

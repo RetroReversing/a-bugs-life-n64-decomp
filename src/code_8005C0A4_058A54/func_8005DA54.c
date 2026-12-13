@@ -18,32 +18,32 @@ s32 osInvalICache();
 s32 osPiStartDma();
 s32 osRecvMesg();
 s32 osWritebackDCacheAll();
-extern char D_8009B6C8[];
-extern char D_B00A89A0[];
+extern char romDmaMsgQueue[];
+extern char romDmaRamBase[];
 
-void func_8005DA54(s32 arg0, s32 arg1, s32 arg2) {
+/* Copies size bytes from the cartridge ROM at romAddr into RAM at romDmaRamBase + ramOffset, one PI DMA chunk (up to 4 KB) at a time, with the caches flushed before and after. */ void func_8005DA54(s32 romAddr, s32 ramOffset, s32 size) {
     char sp20[0x18];
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s3;
-    void *var_s2;
+    s32 chunkSize;
+    s32 remaining;
+    s32 romPos;
+    void *ramPtr;
 
-    var_s3 = arg0;
-    var_s1 = arg2;
-    var_s2 = arg1 + D_B00A89A0;
+    romPos = romAddr;
+    remaining = size;
+    ramPtr = ramOffset + romDmaRamBase;
     osWritebackDCacheAll();
     osInvalICache(0x80000000, 0x400000);
-    var_s0 = 0x1000;
+    chunkSize = 0x1000;
     do {
-        if (var_s1 < var_s0) {
-            var_s0 = var_s1;
+        if (remaining < chunkSize) {
+            chunkSize = remaining;
         }
-        osPiStartDma(sp20, 0, 0, var_s2, var_s3, var_s0, D_8009B6C8);
-        osRecvMesg(D_8009B6C8, 0, 1);
-        var_s2 += var_s0;
-        var_s1 -= var_s0;
-        var_s3 += var_s0;
-    } while (var_s1 > 0);
+        osPiStartDma(sp20, 0, 0, ramPtr, romPos, chunkSize, romDmaMsgQueue);
+        osRecvMesg(romDmaMsgQueue, 0, 1);
+        ramPtr += chunkSize;
+        remaining -= chunkSize;
+        romPos += chunkSize;
+    } while (remaining > 0);
     osWritebackDCacheAll();
     osInvalICache(0x80000000, 0x400000);
 }

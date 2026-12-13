@@ -18,19 +18,19 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80008008(s32); /* matched callee */
-void * func_8000C570(s32); /* matched callee */
-void func_80011400(void); /* matched callee */
+void storeWithCacheFlush(s32); /* matched callee */
+void * getScratchVecSlot(s32); /* matched callee */
+void loadDefaultLevel(void); /* matched callee */
 void guMtxIdent(void *); /* matched callee */
 void guScale(void *, f32, f32, f32); /* matched callee */
-M2C_UNK func_80001334_raw_slot_20();                /* extern */
-M2C_UNK func_800014CC_raw_slot_20();                /* extern */
-M2C_UNK func_80012488();                            /* extern */
-M2C_UNK func_80017898();                            /* extern */
-M2C_UNK func_8001D268(M2C_UNK *);                   /* extern */
-M2C_UNK func_80022F74();                            /* extern */
-M2C_UNK func_8005D560(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8005DC00();                            /* extern */
+M2C_UNK showControllerPakScreen();                /* extern */
+M2C_UNK controllerPakCheckAndPrompt();                /* extern */
+M2C_UNK clearAudioTables();                            /* extern */
+M2C_UNK initSoundDriver();                            /* extern */
+M2C_UNK initPaletteState(M2C_UNK *);                   /* extern */
+M2C_UNK runLevelLoop();                            /* extern */
+M2C_UNK loadFontFile(M2C_UNK *, s32);              /* extern */
+M2C_UNK buildLocalDialogueIndex();                            /* extern */
 u64 func_80078FC0();                                /* extern */
 M2C_UNK osViSetXScale(f32);                         /* extern */
 M2C_UNK osViSetYScale(f32);                         /* extern */
@@ -48,56 +48,56 @@ extern s16 D_80092780;
 extern s16 D_800927A0;
 extern s32 D_800990C0;
 extern s32 D_8009914C;
-extern s32 D_8009916C;
+extern s32 animFrameStep;
 extern s32 D_8009B7F8;
-extern s32 D_8009B808;
-extern s32 D_8009BBD4;
+extern s32 gCamera;
+extern s32 gSpriteParticleCount;
 extern f32 D_8009BFF4;
 extern M2C_UNK D_8009C0A8;
-extern M2C_UNK D_801BE0A8;
-extern M2C_UNK *D_801BE130;
+extern M2C_UNK hiScoreEntry;
+extern M2C_UNK *sharedWorkBuffer;
 extern f32 D_801BEB40;
 extern f32 D_801BEB44;
 extern f32 D_801BEB48;
-extern s32 D_801C1BB8;
-extern s32 D_801C43F0;
-extern s32 D_801C4694;
-extern s16 D_801C4A84;
+extern s32 pakChanged;
+extern s32 fadeImage;
+extern s32 pakReady;
+extern s16 screenFadeLevel;
 extern s32 D_801D1A90;
 extern s32 D_801D1B0C;
 extern s32 D_801D2158;
-extern M2C_UNK D_801DCBC8;
+extern M2C_UNK saveSectorBuffer;
 extern u8 D_801DCE50;
 extern s16 D_801DCFCC;
-extern s32 D_801DDC3C;
-extern s32 D_801E0634;
+extern s32 lastSaveSlot;
+extern s32 menuDirtyFlags;
 extern s32 D_801E1788;
 extern s16 D_801EA248;
 extern M2C_UNK D_801EA280;
-extern s32 D_801EA594;
+extern s32 menuScrollMode;
 extern M2C_UNK D_801EA598;
 extern s32 D_801EB9A0;
 extern s32 D_801EB9AC;
 extern s32 D_801ECDD0;
 extern s32 D_801ECDEC;
-extern M2C_UNK func_80008000;
+extern M2C_UNK noopHook;
 
-void func_8000841C(void) {
-    f32 temp_fs0;
-    u32 var_v1;
+/* Boot-time setup: resets the camera, sprite and menu globals, sets the default level-file paths and matrices, and initialises the fonts and display scale. */ void func_8000841C(void) {
+    f32 viScale;
+    u32 timerTicks;
 
     D_801BEB40 = D_800825C4;
     D_801BEB44 = D_800825C8;
     D_801BEB48 = D_800825CC;
-    var_v1 = (u32) func_80078FC0();
-    if ((s32) var_v1 < 0) {
-        var_v1 += 0xFF;
+    timerTicks = (u32) func_80078FC0();
+    if ((s32) timerTicks < 0) {
+        timerTicks += 0xFF;
     }
-    D_801ECDEC = (s32) var_v1 >> 8;
-    func_80008008((s32) &func_80008000);
-    D_80092350 = &D_801BE0A8;
-    D_801BE130 = &D_8009C0A8;
-    func_80017898();
+    D_801ECDEC = (s32) timerTicks >> 8;
+    storeWithCacheFlush((s32) &noopHook);
+    D_80092350 = &hiScoreEntry;
+    sharedWorkBuffer = &D_8009C0A8;
+    initSoundDriver();
     D_800990C0 = 0x12840;
     D_8009914C = 0xD44C;
     D_80092740 = 2;
@@ -109,32 +109,32 @@ void func_8000841C(void) {
     D_8009B7F8 = 0;
     D_8009BFF4 = D_800825D0;
     guScale(&D_801EA280, D_800825D4, D_800825D4, D_800825D4);
-    temp_fs0 = D_800825D8;
+    viScale = D_800825D8;
     guMtxIdent(&D_801EA598);
-    osViSetXScale(temp_fs0);
-    osViSetYScale(temp_fs0);
-    D_8009BBD4 = 0;
-    D_801EA594 = 0;
-    D_801E0634 = 0;
+    osViSetXScale(viScale);
+    osViSetYScale(viScale);
+    gSpriteParticleCount = 0;
+    menuScrollMode = 0;
+    menuDirtyFlags = 0;
     D_801E1788 = 0;
-    D_8009B808 = func_8000C570(0xFF) - 0x88;
+    gCamera = getScratchVecSlot(0xFF) - 0x88;
     D_801DCFCC = 0;
     D_801EA248 = 0;
-    D_801C4A84 = 0;
-    func_80012488();
-    func_8005DC00();
-    func_8005D560(&D_800825B0, D_801C43F0);
-    D_8009916C = 2;
-    D_801C4694 = 0;
-    D_801C1BB8 = 0;
-    func_8001D268(&D_801DCBC8);
-    func_80011400();
-    func_800014CC_raw_slot_20();
-    func_80001334_raw_slot_20();
+    screenFadeLevel = 0;
+    clearAudioTables();
+    buildLocalDialogueIndex();
+    loadFontFile(&D_800825B0, fadeImage);
+    animFrameStep = 2;
+    pakReady = 0;
+    pakChanged = 0;
+    initPaletteState(&saveSectorBuffer);
+    loadDefaultLevel();
+    controllerPakCheckAndPrompt();
+    showControllerPakScreen();
     D_801D1B0C = 0;
     D_801D2158 = 0;
-    D_801DDC3C = 0;
+    lastSaveSlot = 0;
     D_801EB9AC = 0;
     D_801D1A90 = (s32) D_801DCE50;
-    func_80022F74();
+    runLevelLoop();
 }

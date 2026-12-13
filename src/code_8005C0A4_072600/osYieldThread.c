@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* identical to osYieldThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osYieldThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -7,24 +7,24 @@
 /* identical to osYieldThread in V-RALLY (matched), with its names changed by decompdecomp */
 /* identical to func_80095C90 in V-RALLY (matched), with its names changed by decompdecomp */
 
-s32 func_800731C4();
-s32 func_8006ED80();
-s32 func_8006EDA0();
-extern char D_8008C808[];
-extern void *D_8008C810;
+s32 __osEnqueueAndYield();
+s32 __osDisableInt();
+s32 __osRestoreInt();
+extern char __osRunQueue[];
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_8008C810) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: disables interrupts, marks the thread runnable, moves it to the run queue, then restores interrupts. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = func_8006ED80();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_800731C4(&D_8008C808, 2);
-  func_8006EDA0(temp_s0);
+  int threadState;
+  s32 savedInt;
+  savedInt = __osDisableInt();
+  threadState = 2;
+  *((s16 *) inline_fn()) = threadState;
+  __osEnqueueAndYield(&__osRunQueue, 2);
+  __osRestoreInt(savedInt);
 }
 

@@ -21,44 +21,44 @@ typedef struct {
     s32 x, y, z;
 } Vec;
 
-extern Obj *D_8009B6F0[];
+extern Obj *activeObjects[];
 extern u8 D_801BE0CA;
-void func_800161A8(Vec *, Vec *);
+void normalizeVec3Fixed(Vec *, Vec *);
 
-void func_8002839C(void) {
+/* For each pair of flagged active objects that are closer than their bounds radius, pushes their velocities apart */ void func_8002839C(void) {
     Vec vec;
-    s32 i = 0;
-    s32 j;
-    s32 found = 0;
-    s32 radius;
+    s32 outerIdx = 0;
+    s32 innerIdx;
+    s32 haveBounds = 0;
+    s32 rangeSq;
     s32 ox, oy, oz;
     s32 ax, ay, az;
     s32 dx, dy, dz;
     Obj *a, *b;
 
     vec.y = 0;
-    for (i = 0; (a = D_8009B6F0[i]) != NULL; i++) {
+    for (outerIdx = 0; (a = activeObjects[outerIdx]) != NULL; outerIdx++) {
         if (a->flags & 0x20) {
-            if (!found) {
+            if (!haveBounds) {
                 s16 *p = a->bounds;
-                radius = p[7] * p[7] * 2;
+                rangeSq = p[7] * p[7] * 2;
                 ox = p[0];
                 oy = p[1];
                 oz = p[2];
-                found = 1;
+                haveBounds = 1;
             }
             ax = a->x + ox;
             ay = a->y + oy;
             az = a->z + oz;
-            for (j = i + 1; (b = D_8009B6F0[j]) != NULL; j++) {
+            for (innerIdx = outerIdx + 1; (b = activeObjects[innerIdx]) != NULL; innerIdx++) {
                 if (b->flags & 0x20) {
                     dx = (b->x + ox - ax) >> 5;
                     dy = (b->y + oy - ay) >> 5;
                     dz = (b->z + oz - az) >> 5;
-                    if (dx * dx + dy * dy + dz * dz < radius) {
+                    if (dx * dx + dy * dy + dz * dz < rangeSq) {
                         vec.x = dx + D_801BE0CA;
                         vec.z = dz;
-                        func_800161A8(&vec, &vec);
+                        normalizeVec3Fixed(&vec, &vec);
                         if (a->state < 3) {
                             a->vx += (-vec.x >> 4) / 2;
                             a->vz += (-vec.z >> 4) / 2;

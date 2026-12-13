@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,14 +17,14 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK D_800994D0;
 extern u8 D_801E1F36[];
 
-s16 func_80035944(s32 arg0, u8 *arg1) {
-    s16 var_v0;
+/* Returns the u16 value for entry (0x14-byte records) when its flag byte is 1, otherwise 0. */ s16 func_80035944(s32 entry, u8 *enabledFlag) {
+    s16 value;
 
-    var_v0 = 0;
-    if (*arg1 != 1) {
-        return var_v0;
+    value = 0;
+    if (*enabledFlag != 1) {
+        return value;
     }
-    var_v0 = *(u16 *)(D_801E1F36 + (*(s32 *)((u8 *)&D_800994D0 + (arg0 * 0x14)) * 0x30));
-    return var_v0;
+    value = *(u16 *)(D_801E1F36 + (*(s32 *)((u8 *)&D_800994D0 + (entry * 0x14)) * 0x30));
+    return value;
 }
 

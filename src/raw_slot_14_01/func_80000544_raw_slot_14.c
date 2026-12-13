@@ -12,12 +12,12 @@ extern s32 D_80001998[];
 extern s32 D_800019B0, D_800019B8, D_800019BC, D_800019C0, D_800019C4;
 extern s32 D_800019C8, D_800019CC, D_800019D0, D_800019D4, D_800019D8;
 extern s16 D_801DDEFE;
-extern s32 D_801E1E88;
-extern s32 D_801C4A90;
-void func_800482D0();
-void func_800116A0();
+extern s32 clearObjectsOnExit;
+extern s32 sceneExitMode;
+void setSceneSlotParams();
+void clearObjectsOutsideTypeRange();
 
-void func_80000544_raw_slot_14(void) {
+/* Resets the scene globals to their defaults, copies six table entries into the slot arrays, and clears objects outside the kept type range when exiting menu mode 2. */ void func_80000544_raw_slot_14(void) {
     s32 i;
 
     D_80001944 = 0x78;
@@ -48,15 +48,15 @@ void func_80000544_raw_slot_14(void) {
         D_80001998[i] = 0;
         D_80001978[i] = D_80001900[i];
     }
-    func_800482D0(9, 0x565, -0x10E, 0x07FFFF77);
-    if (D_801E1E88 != 0) {
-        switch (D_801C4A90) {
+    setSceneSlotParams(9, 0x565, -0x10E, 0x07FFFF77);
+    if (clearObjectsOnExit != 0) {
+        switch (sceneExitMode) {
         case 0:
             break;
         case 1:
             break;
         case 2:
-            func_800116A0();
+            clearObjectsOutsideTypeRange();
             break;
         }
     }

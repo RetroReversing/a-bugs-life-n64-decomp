@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,9 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003BB60(s16, s16, s16, s16);          /* extern */
+M2C_UNK pushSpriteParticle(s16, s16, s16, s16);          /* extern */
 
-void func_8003BC44(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
-    func_8003BB60(arg0, arg1, arg2, arg3);
+/* Queues one HUD glyph by passing its position and size through to the sprite particle pool. */
+void func_8003BC44(s16 x, s16 y, s16 z, s16 w) {
+    pushSpriteParticle(x, y, z, w);
 }
 

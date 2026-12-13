@@ -18,23 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800113D4(void); /* matched callee */
-s32 func_80014440(void); /* matched callee */
-M2C_UNK func_80017EDC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8001CB24();                            /* extern */
-M2C_UNK func_8005E660(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
+void runFrameStep(void); /* matched callee */
+s32 controllerPakCheckFreeBlocks(void); /* matched callee */
+M2C_UNK playSoundClip(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK stepFadeChannels();                            /* extern */
+M2C_UNK showMessageInSlotDefault(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_80005EB0;
-extern s32 D_80005EBC;
-extern s32 D_80005EC0;
-extern s32 D_80005F40;
-extern s32 D_80005F44;
-extern s32 D_80005F48;
-extern s32 D_80005F4C;
+extern s32 menuHighlightMask;
+extern s32 menuCursor;
+extern s32 slotSubLevel;
+extern s32 slotItemCount;
+extern s32 slotLevel;
+extern s32 slotFlagBitCount;
 extern s32 D_80005F50;
-extern u16 D_8009BFF0;
-extern s32 D_801BE130;
+extern u16 padButtonsPrev;
+extern s32 sharedWorkBuffer;
 extern u16 D_801D87CA;
-extern void *D_801ECDC4;
+extern void *messagePointerTable;
 
 typedef struct {
     u8 m0;
@@ -80,9 +80,9 @@ typedef struct {
     char pad102[0x6];
     u16 m108;
 } Rec_func_80001D88_raw_slot_20_D_801E002C;
-extern Rec_func_80001D88_raw_slot_20_D_801E002C D_801E002C;
+extern Rec_func_80001D88_raw_slot_20_D_801E002C slotX;
 
-s32 func_80001D88_raw_slot_20(s32 arg0, s32 arg1) {
+/* Runs the controller pak save-slot menu: fills in the slot's summary text, moves the cursor between slots, and returns when a slot is chosen or the pak is removed. */ s32 func_80001D88_raw_slot_20(s32 arg0, s32 arg1) {
   void *__repair_entry_temp_s1;
     s32 var_a0;
     s32 var_a0_2;
@@ -99,70 +99,70 @@ s32 func_80001D88_raw_slot_20(s32 arg0, s32 arg1) {
     D_80005EB0 = 1;
     do {
         if (arg0 == 0) {
-            var_v0 = (1 << (D_80005EC0 - 1)) + 8;
+            var_v0 = (1 << (menuCursor - 1)) + 8;
         } else {
-            temp_s1 = D_801BE130 + ((D_80005EC0 - 4) << 0xA);
+            temp_s1 = sharedWorkBuffer + ((menuCursor - 4) << 0xA);
             if (D_80005EB0 != 0) {
                 var_a0 = 0;
                 if ((((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m290) != 0) {
-                    D_80005F4C = 0;
+                    slotFlagBitCount = 0;
                     for (var_a0 = 0; var_a0 < 0x10; var_a0++) {
                         if (((u8 *)temp_s1 + var_a0)[2] & 1) {
-                            D_80005F4C += 1;
+                            slotFlagBitCount += 1;
                         }
                         if (((u8 *)temp_s1 + var_a0)[2] & 2) {
-                            D_80005F4C += 1;
+                            slotFlagBitCount += 1;
                         }
                         if (((u8 *)temp_s1 + var_a0)[2] & 4) {
-                            D_80005F4C += 1;
+                            slotFlagBitCount += 1;
                         }
                     }
                     D_80005F50 = (((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m290);
                     temp_v0 = (((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m0);
-                    D_80005F48 = (s32) temp_v0;
-                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m158), s8 *, 1) = (s8) (temp_v0 + 0x30);
-                    D_80005F44 = 0;
+                    slotLevel = (s32) temp_v0;
+                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m158), s8 *, 1) = (s8) (temp_v0 + 0x30);
+                    slotItemCount = 0;
                     for (var_a0 = 0; var_a0 < 0x3C; var_a0++) {
                         if (((s16 *)((u8 *)temp_s1 + 0x15C))[var_a0] != 0) {
-                            D_80005F44 += 1;
+                            slotItemCount += 1;
                         }
                     }
-                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m138), s8 *, 1) = (s8) ((D_80005F44 % 10) + 0x30);
-                    if (D_80005F44 >= 0xA) {
-                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m134), s8 *, 1) = (s8) ((D_80005F44 / 10) + 0x30);
+                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m138), s8 *, 1) = (s8) ((slotItemCount % 10) + 0x30);
+                    if (slotItemCount >= 0xA) {
+                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m134), s8 *, 1) = (s8) ((slotItemCount / 10) + 0x30);
                     } else {
-                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m134), s8 *, 1) = 0x20;
+                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m134), s8 *, 1) = 0x20;
                     }
-                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m130), s8 *, 1) = (s8) ((D_80005F4C % 10) + 0x30);
-                    if (D_80005F4C >= 0xA) {
-                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m12C), s8 *, 1) = (s8) ((D_80005F4C / 10) + 0x30);
+                    M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m130), s8 *, 1) = (s8) ((slotFlagBitCount % 10) + 0x30);
+                    if (slotFlagBitCount >= 0xA) {
+                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m12C), s8 *, 1) = (s8) ((slotFlagBitCount / 10) + 0x30);
                     } else {
-                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) D_801ECDC4)->m12C), s8 *, 1) = 0x20;
+                        M2C_FIELD((((Rec_func_80001D88_raw_slot_20_D_801ECDC4 *) messagePointerTable)->m12C), s8 *, 1) = 0x20;
                     }
-                    D_80005F40 = (s32) (((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m1);
-                    func_8005E660(0x41, 0, -0x40, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x42, 1, -0x40, -0x3D, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x43, 2, -0x40, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x56, 4, -0xF, -0x3D, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x4D, 5, 0x14, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x4E, 6, 0x1A, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(D_80005F40 + 0x59, 7, -0x14, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x59, 8, -0x40, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x4B, 9, -4, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
-                    func_8005E660(0x4C, 0xA, 2, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    slotSubLevel = (s32) (((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m1);
+                    showMessageInSlotDefault(0x41, 0, -0x40, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x42, 1, -0x40, -0x3D, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x43, 2, -0x40, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x56, 4, -0xF, -0x3D, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x4D, 5, 0x14, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x4E, 6, 0x1A, -0x51, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(slotSubLevel + 0x59, 7, -0x14, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x59, 8, -0x40, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x4B, 9, -4, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x4C, 0xA, 2, -0x47, 0xFF, 0xFF, 0xFF, 0xFF, 0);
                     D_80005EB0 = 0;
-                    D_801E002C.m0 = (u16) (D_801E002C.m0 + ((s16) D_801E002C.m8 / 2));
-                    D_801E002C.m20 = (u16) (D_801E002C.m20 + ((s16) D_801E002C.m28 / 2));
-                    D_801E002C.m40 = (u16) (D_801E002C.m40 + ((s16) D_801E002C.m48 / 2));
-                    D_801E002C.mE0 = (u16) (D_801E002C.mE0 + ((s16) D_801E002C.mE8 / 2));
-                    D_801E002C.m100 = (u16) (D_801E002C.m100 + ((s16) D_801E002C.m108 / 2));
+                    slotX.m0 = (u16) (slotX.m0 + ((s16) slotX.m8 / 2));
+                    slotX.m20 = (u16) (slotX.m20 + ((s16) slotX.m28 / 2));
+                    slotX.m40 = (u16) (slotX.m40 + ((s16) slotX.m48 / 2));
+                    slotX.mE0 = (u16) (slotX.mE0 + ((s16) slotX.mE8 / 2));
+                    slotX.m100 = (u16) (slotX.m100 + ((s16) slotX.m108 / 2));
                 } else {
-                    func_8005E660(0x75, 0xC, 0, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
+                    showMessageInSlotDefault(0x75, 0xC, 0, -0x33, 0xFF, 0xFF, 0xFF, 0xFF, 0);
                     D_80005EB0 = 0;
-                    D_80005F48 = 5;
-                    D_80005F4C = 0;
-                    D_80005F44 = 0;
-                    D_80005F40 = 0;
+                    slotLevel = 5;
+                    slotFlagBitCount = 0;
+                    slotItemCount = 0;
+                    slotSubLevel = 0;
                 }
             }
             var_v0 = (((Rec_func_80001D88_raw_slot_20_temp_s1 *) temp_s1)->m290);
@@ -172,34 +172,34 @@ s32 func_80001D88_raw_slot_20(s32 arg0, s32 arg1) {
                 var_v0 = 0x1808;
             }
         }
-        D_80005EBC = var_v0;
+        menuHighlightMask = var_v0;
         if (var_s3 == 0) {
-            if ((D_801D87CA & 0x4000) && !(D_8009BFF0 & 0x4000)) {
+            if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000)) {
                 var_s4 = 1;
             }
-            if (((s16) D_801D87CA & 0x8000) && !((s16) D_8009BFF0 & 0x8000)) {
+            if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
                 var_s4 = 2;
             }
-            if ((arg1 < D_80005EC0) && (D_801D87CA & 0x80) && !(D_8009BFF0 & 0x80)) {
-                func_80017EDC(0xE, 0x80, 0x80, 0, 0, 0x1000);
+            if ((arg1 < menuCursor) && (D_801D87CA & 0x80) && !(padButtonsPrev & 0x80)) {
+                playSoundClip(0xE, 0x80, 0x80, 0, 0, 0x1000);
                 var_s3 = 8;
                 D_80005EB0 = 1;
-                D_80005EC0 -= 1;
+                menuCursor -= 1;
             }
-            if ((D_80005EC0 < (arg1 + 2)) && (D_801D87CA & 0x20) && !(D_8009BFF0 & 0x20)) {
-                func_80017EDC(0xE, 0x80, 0x80, 0, 0, 0x1000);
+            if ((menuCursor < (arg1 + 2)) && (D_801D87CA & 0x20) && !(padButtonsPrev & 0x20)) {
+                playSoundClip(0xE, 0x80, 0x80, 0, 0, 0x1000);
                 D_80005EB0 = 1;
-                D_80005EC0 += 1;
+                menuCursor += 1;
                 var_s3 = 8;
             }
         } else {
             var_s3 -= 1;
         }
-        if (func_80014440() == 2) {
+        if (controllerPakCheckFreeBlocks() == 2) {
             var_s4 = 2;
         }
-        func_8001CB24();
-        func_800113D4();
+        stepFadeChannels();
+        runFrameStep();
     } while (var_s4 == 0);
     return var_s4;
 }

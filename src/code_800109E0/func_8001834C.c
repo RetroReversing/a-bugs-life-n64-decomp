@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
 #line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007ACB4(s32);                         /* extern */
-extern s32 D_80084B20;
-extern s32 D_801C22F0;
+M2C_UNK queueSeqStartEvent(s32);                         /* extern */
+extern s32 musFadeSeqId;
+extern s32 gMusFadeStep;
 
-void func_8001834C(void) {
-    if (D_80084B20 != 0) {
-        func_8007ACB4(D_80084B20);
-        D_801C22F0 = 0x20;
+/* Queues a start event for the music sequence being faded out and arms the fade timer. */ void func_8001834C(void) {
+    if (musFadeSeqId != 0) {
+        queueSeqStartEvent(musFadeSeqId);
+        gMusFadeStep = 0x20;
     }
 }
 
