@@ -13822,6 +13822,20 @@
    "timeout": 20,
    "vram": 2147887260,
    "function": "func_8006289C"
+  },
+  "146888:2147651016": {
+   "toolchain": "sn-n64-272-0001",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "vram": 2147651016,
+   "function": "func_80028DC8"
   }
  },
  "gp": 0,
@@ -18303,7 +18317,11 @@
    "seg": "code_80025D94",
    "vram": 2147651016,
    "rom": 146888,
-   "asm": "asm/nonmatchings/code_80025D94/func_80028DC8.s"
+   "asm": "asm/nonmatchings/code_80025D94/func_80028DC8.s",
+   "c": "src/code_80025D94/func_80028DC8.c",
+   "own": {
+    ".rdata": 2148020608
+   }
   },
   {
    "name": "func_80029D98",
@@ -30163,7 +30181,8 @@
   "dialogueTimer": 2149502432,
   "gameState": 2149502452,
   "menuScrollView": 2149502456,
-  "romDmaRamBase": 2953480608
+  "romDmaRamBase": 2953480608,
+  "rnc_unpack_method2": 2147577856
  },
  "tools": {
   "gcc-2.7.2-kmc": {
