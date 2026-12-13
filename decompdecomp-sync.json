@@ -2375,10 +2375,6 @@
       "reason": "No corresponding repository function boundary."
     },
     {
-      "function": "runOptionsMenu",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "alFxNew",
       "reason": "Function is not yet byte-identical."
     },
@@ -2393,6 +2389,10 @@
     {
       "function": "setupLevelObjects",
       "reason": "func_800005D0_raw_slot_17: Overlapping image mappings disagree about constant 0x80001D80 (4 bytes)."
+    },
+    {
+      "function": "runOptionsMenu",
+      "reason": "func_80002EB8_raw_slot_20: not identical yet\n  - the ROM has no bytes at jtbl_80005CE0 for your data: the ROM's code points there, but nothing is stored there to compare it with\n  - unverified constant at 0x80005CE0 (28 bytes); add a reviewed data mapping"
     },
     {
       "function": "drawFrameLayers",
