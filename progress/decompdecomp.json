@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797172660.221756,
- "revision": 9089,
+ "saved_at": 1797179704.232051,
+ "revision": 9112,
  "title": "A Bug's Life",
  "platform": "n64",
  "game": {
@@ -8474,6 +8474,20 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "383132:2147887260": {
+   "toolchain": "sn-n64-272-0001",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "function": "func_8006289C",
+   "vram": 2147887260
   }
  },
  "instructions": "",
@@ -8759,7 +8773,8 @@
   "local_source_193273529448": "common_local_source_193273529448.h",
   "local_source_193273529449": "common_local_source_193273529449.h",
   "local_source_193273529450": "common_local_source_193273529450.h",
-  "local_source_193273529451": "common_local_source_193273529451.h"
+  "local_source_193273529451": "common_local_source_193273529451.h",
+  "code_8005C0A4_05D89C": "common_code_8005C0A4_05D89C.h"
  },
  "functions": {
   "initMenuSpriteTable": {
@@ -11389,8 +11404,8 @@
   },
   "func_8006289C": {
    "vram": 2147887260,
-   "best_score": 4805,
-   "best_by": "manual-8692221c79934cf6"
+   "matched_by": "manual-5d948a2470794a4e",
+   "readable": false
   },
   "fadeOutScreenIfActive": {
    "vram": 2147888288,

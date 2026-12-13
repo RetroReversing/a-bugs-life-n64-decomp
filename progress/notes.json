@@ -3307,15 +3307,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:80222e4d4b19d7322c67edd62a0099924c9ad2cd24e6937ee28ef3d7962c9737"
  },
  {
-  "function": "func_8006289C",
-  "text": "Profile probe: this saved C scores 8085 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 12715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796082524.692169,
-  "score_before": 12715,
-  "score_after": 8085,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "initLevelObjects",
   "text": "Profile probe: this saved C scores 865 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O2 (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1040 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9671,15 +9662,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:54b69b3b19032103e7e0f7cb66c4c546e35a2b90573f384782d8ada2c4a48ba3"
  },
  {
-  "function": "func_8006289C",
-  "text": "Confirmed: target uses SN-style FP saves (swc1 pairs). sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float on saved C gives 8085 (own profile 12715). Remaining under SN: hoisted constant loads/regalloc (D_800837DC/E0 loaded before E4/E8; consts 0x400/0x7f7f/0x7fff in s-regs differ), loop-carried var_fs3/var_fs4 handling (target uses mov.s copies). Initializing var_fs3/4 = 0 made it worse. Next step: under the SN profile, rewrite the loop so fs3/fs4 prev-values are explicit copies (prev3=cur3; cur3=func_800750E0(x)) and the doubles are read as D_800837D8/E0 f64 externs rather than +4 offsets.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796591746.19864,
-  "score_before": 15457,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "runMenuSequence",
   "text": "Swapping D_801E0634=0 / var_s0=0 order: score unchanged 10609. Target uses 7 saved regs (s0-s7, frame 0x40, args copied to s6/s7) vs ours 5 (frame 0x30), and has 281 insns vs 261, so the draft is missing code/structure. Target references func_800004C8_raw_slot_00 (not _slot_20): the symbol names/addresses for func_800004C8 and func_80003FC4 are unresolved. Next step: resolve those addresses via rename_symbol, then rewrite as a while(1) state loop on s0 (0,2,3,4) and try the sn-n64-272-0001 profile.",
   "by": "claude-sonnet-9",
@@ -9953,14 +9935,6 @@
   "created_at": 1796592456.452214,
   "score_before": 18982,
   "score_after": 18982
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 12715/KMC; SN64 -G0 -mips3 -O2 -mgas -meb -mhard-float gives 8085. Swapping the two hoisted f64 constant-load statements (load D_800837D8+4 into temp_fs5 before D_800837E0+4 into temp_fs2) improved 8085 -> 8045 (68.7%), still far. Remaining under SN: 59 register rows, 25 operand, 21 missing, 17 reordered; target keeps 0x400/0x7F7F/0x7FFF in $s1/$s0/$s2, uses `mtc1 $zero,$f20` + `mov.s $f22,$f26` copies around the two function calls and loads D_800837EC/E4/E8 in order; candidate emits `?.rdata` float loads and mismatched s-register constants. The two loop-carried floats var_fs3/var_fs4 are uninitialized at first read in the m2c draft; target uses mov.s copies (initializing them to 0 was already tried and was worse). Needs a structured rewrite with explicit float temporaries and hoisted constants.\nswapped hoisted f64 constant loads under SN64 (8085 -> 8045)\nconstant load order now matches; register/constant-allocation blockers remain",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796592486.7231739,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "drawParticleSprites",
@@ -13606,15 +13580,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:46ae2b7d92f097d166ddf0cb75e4e88364c43696f36337a284a6607a377817ea"
  },
  {
-  "function": "func_8006289C",
-  "text": "Clean rewrite (start_from) with plain double literals; rodata values confirmed (60,220,150,150, step 3.14159/10, limit 3.14159*2). Use sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float: 13801 (old hacked C 8085). Remaining: frame 0x68 vs 0x60; mine puts z in GPR s3 and allocates 140.0 to an FPR with 80/60 in GPRs; target FPRs are 60,220 and GPRs 140,80, z in fs4. No effect: do-while, -O3, casts, D++->ba, px/pz order. Worse: x=z=0 init, `a != 0`. Next step: get z an FPR, e.g. try `f32 s, c` as block-local or a two-element prev/cur array, or double locals for the converted values.\n(The best attempt is now C that does what the game does, score 19987: the lower-scoring C before it doesn't.)",
-  "by": "claude-sonnet-9",
-  "created_at": 1796673483.552938,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "setSpriteFrame",
   "text": "Big progress (2290 -> 1695 own, 1450 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float). Key: `i=(frame+1)*2; s=D_801C46A0[id]; if (s->tex>100) { src=(u8*)s+i+8; ...`; clean typed C, s16 params. Top block now matches under SN. Only open area: first func_8005D3BC call in id==0x32 branch. Target loads table entry once (lw t0; move a0,t0), computes frame*4+a0 twice and loads +4 twice, uses a1=copy of tex (no tex reload). With local `t` (revision c51e2ff1, SN 1525) the rest matches closely but the two addresses/loads are shared; D_801DDC44[s->tex][frame+1] written twice gives two loads but reloads tex/entry. Tried volatile u32*, byte-offset second access, local tex: 1515-1530.",
   "by": "claude-sonnet-9",
@@ -13723,14 +13688,6 @@
   "created_at": 1796674927.635516,
   "score_before": 820,
   "score_after": 820
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean candidate (VTX macro) minus `(void)&px;` gives 13801 on sn-n64-272-0001 -O2 (kmc 19563). Rodata check: constants 60,220,150,150,0.314159,6.28318; target hoists 140 and 80 as GPR pairs (s7/s6, s5/s4), 60 and 220 in fs5/fs2, leaves both 150s in the loop; clean candidate hoists 80/60 into GPRs instead (frame 0x68 vs 0x60). Also target reuses `a`'s register for pz (a lives on as double). Next step: make 150 not hoisted and 140 hoisted (e.g. compute vertex 1/2 x coordinates in temps ahead of the gCmds).",
-  "by": "claude-sonnet-9",
-  "created_at": 1796674970.723646,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "drawScreenFade",
@@ -13876,14 +13833,6 @@
   "created_at": 1796676264.538518,
   "score_before": 350,
   "score_after": 350
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: large and far from matching (8045 under SN); left for a longer session.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796676270.180496,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "setSpriteFrame",
@@ -14033,14 +13982,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:46ae2b7d92f097d166ddf0cb75e4e88364c43696f36337a284a6607a377817ea"
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Read the target prologue only; no new compile this claim. Far from matching (8045 SN, 12715+ KMC) with FPR/GPR constant hoisting differences; needs a longer session. Earlier notes on hoisted constants still apply.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796677362.625561,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "huffmanBuildTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: 68000-style register-file code with a very large gap; prioritising smaller functions. Earlier handoffs still apply.\n\n[Released without compiling it once; notes not checked by a compile.] Automatic claim handed this back right after release; not compiled. Large gap, see earlier handoffs.",
   "by": "claude-sonnet-9",
@@ -14170,14 +14111,6 @@
   "created_at": 1796678391.278482,
   "score_before": 2075,
   "score_after": 2075
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The clean VTX-macro candidate under sn-0001 -O2 scores 13801 (worse than the 8045 mutant). Observation: target has frame 0x60 and does not spill px (no stack local); constants in s7:s6=140.0, s5:s4=80.0, fs5/fs2 hold doubles from D_800837DC/E4. Next step: remove the `(void)&px` from the candidate and check the order in which hoisted constants are first used.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796678408.633334,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "huffmanBuildTable",
@@ -14384,14 +14317,6 @@
   "score_after": 20205
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified rodata values: 837DC=60.0, E4=220.0, EC=150.0, F4=150.0, FC=3.14159/10, 83804=3.14159*2; the clean candidate's literals and vertex order agree with target. Clean do-while version under sn-0001 -O2 = 13801 (same as for-loop). Difference is hoisting: target keeps 140.0, 80.0 in GPR pairs (s7:s6, s5:s4), 60.0, 220.0 in fs5/fs2, 150.0 not hoisted, frame 0x60 with s3 unused; ours also uses s3 and hoists a different set (frame 0x68). a and pz share fs0. Next step: change what loop.c hoists (e.g. constant use counts/lifetimes via temps for the converted coordinates).",
-  "by": "claude-sonnet-9",
-  "created_at": 1796682724.009707,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "osAiSetFrequency",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: still waiting on boundary review (real end 0x80081810).",
   "by": "claude-sonnet-9",
@@ -14501,15 +14426,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e4fdd5b87b6dff0f2e41339465d0b6f0a6a9606f47837f6418f6245b36f74b95"
  },
  {
-  "function": "func_8006289C",
-  "text": "Unit uses lwc1/swc1 pairs for doubles: SN (sn-n64-272-0001 -O2) shape is right, KMC emits ldc1/sdc1 (wrong compiler profile). Rev e314595ad702419e557a (removed (void)&px): SN 13807, KMC 19957, below the 8045 mutant. SN diff: target hoists 140.0 (s7:s6), 80 (s5:s4), 60 (fs5), 220 (fs2) and leaves 150.0 as two in-loop li.d; ours hoists only 80/60/220, reloads 140 each time, and spills px (frame 0x70 vs 0x60). Next step: under SN, get 140.0 hoisted (e.g. reorder the y assignments before x in vertices 0/1) and recheck frame size.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796685067.678907,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "drawBoneQuadModel",
   "text": "Rev 3a395525303c672f6722 (clean, correct preamble): sn-n64-272-0001 -O2 = 30 (KMC 495). Refill reuses the `model` parameter as the allocator pointer (`model = (s32 *)D_80099148`), putting index in a1 and d in a0 like the target. Left: 0x10 and d-0x11 should be v1, head test v0 (ours v0, t0, v1). A shared temp (`n = 0x10; ... n = (s32)model-0x88`) gets v1/v0 right but moves d to a2 and index to a0 (75); with otz as temp, 90. A bogus version where g is read uninitialised at entry (so g can't prefer a0) matched the whole refill block with `Gfx *d` + shared `n` (only `move t0,a0` missing), so the allocation hinges on g's conflict with incoming a0.\n~60 SN refill/preamble spellings: param-as-g, model reuse, temps via n/otz/clut/j, d-relative orders\nbest stays 30; 75 and 90 forms as described in notes",
   "by": "claude-sonnet-9",
@@ -14560,15 +14476,6 @@
   "score_after": 2460
  },
  {
-  "function": "func_8006289C",
-  "text": "Clean C (rev 7a30e0f6c9f781014be5, build under sn-n64-272-0001): 13801. Target regs: fs0 shares angle a and pz (a dies at cvt.d.s -> ft5, reused by the increment), fs1 px, fs3 x, fs4 z, fs5=60, fs2=220; GPR pairs s7:s6=140, s5:s4=80; 150 gets no register (two li.d = rodata EC/F4 because gas li.d emits per use). Ours spills px, so a/pz don't share. No change: (double)a in compare, d=a in increment, pz=z before first call; 150.0f worse; as0004/0006 worse. Next step: dump compiler_passes (global/lreg) under SN to see why a conflicts with pz.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796688181.508203,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "updateMenuFrame",
   "text": "SN 0001 score 10 (`D=x=D&0x3F; x<<=16; t=x>>16`) remains best: only sll/sra intermediate is v0 vs target a0. This session (all worse): `D=c1=D&0x3F; c1<<=16; t=c1>>16` 130; c0/t as source of c1 copy 210; c1=x<<16 variants, reread of D_800996BC, x<<=16;c1=x: 300. Saved candidate also has volatile D_801DD004 which hurts under SN; use non-volatile. Next step: permute declaration order of t/c0/c1/x (and c1 at function scope) on the score-10 form to push the shift into a0.",
   "by": "claude-sonnet-9",
@@ -14611,15 +14518,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a620ac7aaeb442cc0f58eab25b3bd0b8dbc31a4575091585cd244cb3758a82ca"
  },
  {
-  "function": "func_8006289C",
-  "text": "SN 0001 is the right family (0004/0006/970404 ~28000). Under SN 0001 the clean candidate is 13771; moving px/pz copies before both calls, (double)a compare, -fforce-mem: unchanged; nx/nz temps 15285; 140.0f 17100. Link diagnostics show the ROM step constant ends ...9ebf (so write 0.314159, not 3.14159/10; SN score unaffected). Next step: find why 140.0 is not hoisted into a GPR pair while 150.0 stays in-loop (try a different vertex write order).",
-  "by": "claude-sonnet-9",
-  "created_at": 1796689553.869225,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "updateMenuFrame",
   "text": "Re-verified: SN 0001 score 10 is rev 2b12ec04bff71221918e (non-volatile D_801DD004; `x = D & 0x3F; D = x; x <<= 16; t = x >> 16;`), only sll/sra intermediate v0 vs a0. Also tried: c1 carrying D_8009916C then sum/mask/shift (251), x = D + D9916C; D = x &= 0x3F (131, frame 0x30), `D &= 0x3F` rereads and c1 copy forms (300). Next step: try an inline helper taking s16 for the colour phase, so the extension happens on an inlined parameter.",
   "by": "claude-sonnet-9",
@@ -14653,14 +14551,6 @@
   "created_at": 1796690870.953643,
   "score_before": 530,
   "score_after": 530
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] sonnet-9 SN 0001 trials on rev 58b0f7bad3e6: removing (void)&px = 13771; pz=z before both calls = 13771; -O3 / -fno-strength-reduce = 13771; a += 0.314159 and no do-while = 13801; a != 0.0f = 14641; gfx_load_texture is the former func_800109E0 (now matched). Next step (untested): draft the 6 vertices through a local Vtx pointer cached per vertex to change FP constant allocation.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796691908.140676,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "drawQuadList",
@@ -14699,14 +14589,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:4fc60fc4ce8f5eb16996f4d1cd8bdfacd5cc11d3d98ee4c53d18a26d4e015dce"
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the clean candidate rev 58b0f7bad3e6a7be5023 under other profiles: KMC -O2 -g 24898, KMC -O1 23513, sn-n64-272-0001 13807. So -g (which fits some other TUs) is not the missing piece here. Next step: work from the 8045 SN m2c-draft variant rather than the clean candidate, converting it piece by piece and noting which change loses score.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796693120.832522,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "updateFloatingObject",
   "text": "Clean struct rewrite saved (replaces the m2c draft): KMC 3605->1625, and the SAME C is 900 (98.1%) with sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Target looks SN-built (uses $at for indexed loads), so judge with try_compiler/compiler_experiments on SN. What worked: Player struct at D_801E1998 (+0x5C, +0x74 s16 timer, +0xA3 state); nested ifs for the abs(vx)/dist/abs(vz) test; `ty = obj->y + 0x4B00` temp; `max = 0x400` local clamp; `limit = 0x200` initialised at top; phase counter and homeX delta reuse variable vz; `s32 unused[4]` for frame 0x50. Left: register assignment (x/y/z table block: target x raw in $a2, `andi $v0; move $t0,$v0`, flags load before the three addu), rotation sin/cos regs ($a1/$v1 in target) and mult order. Tried without gain: declaration order, block-local sin/cos, -vx*s+vz*c form, u16 table temps, struct copy, expression-direct stores.",
   "by": "claude-sonnet-9",
@@ -14731,14 +14613,6 @@
   "score_before": 1905,
   "score_after": 1490,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:6bd0c3a304c7ea314f4cf1ba0953df7776614ccee83b61242f98d26c4bdca272"
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No progress this session: clean candidate 58b0f7bad3e6 rechecked at 13807 under sn-n64-272-0001 with either flag set. Read of target: loop invariants are 140.0 (s6:s7) and 80.0 (s4:s5) in GPR pairs, two memory doubles (D_800837D8+4 -> fs5, D_800837E0+4 -> fs2) in FPRs, while the px and x multiplier (D_800837E8+4, D_800837F0+4) is reloaded inside the loop. The loop counter increment and bound are also reloaded each pass. Next step (untested): declare px and x scaling as a different literal spelling or type from the z scaling and compare which constants get hoisted.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796694179.723775,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "drawSpriteParticles",
@@ -15398,14 +15272,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked or compiled this session; earlier notes still stand. Passed over to look for smaller targets.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796770689.387573,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "updateMenuFrame",
   "text": "SN 0001 diagnostics only (15 trials). `x = D&0x3F; D = x; c1 = x << 16; t = c1 >> 16` and variants: combine folds to a move (300). `D = c1 = D & 0x3F; c1 <<= 16; t = c1 >> 16` scores 130. Statement-expr s16 local also folds (300). The shifts survive only when the shifted register is overwritten in place; target's separate a0 (c1's register) is still unexplained. Next step: a real `static inline` helper with an s16 parameter (needs full-source try_compiler, still untested).",
   "by": "claude-sonnet-9",
@@ -15733,14 +15599,6 @@
   "score_after": 350
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; earlier notes stand (a clean libultra-style rewrite is still the needed step, not edits to the m2c candidate).",
-  "by": "claude-sonnet-9",
-  "created_at": 1796773628.641583,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "updateMenuFrame",
   "text": "SN 0001 (-O2 -mgas -meb -mhard-float), score-10 source reproduced (the saved kmc-profile candidate has `volatile D_801DD004`, which is 330 under SN: drop volatile). ~15 more forms of the s16 phase (nested inline(s16), union, (s16)x, x/n with an extra unbounded set, c1 as shift dest, `D&=0x3F` then reuse) all give 300-620 or stay at 10: combine knows the andi in the same block and folds any form where the shift destination differs from its source. Frame 0x38 needs the `D_800996BC += D_8009916C` form. No further untested hypothesis beyond a permuter run.",
   "by": "claude-sonnet-9",
@@ -15979,15 +15837,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:46ae2b7d92f097d166ddf0cb75e4e88364c43696f36337a284a6607a377817ea"
  },
  {
-  "function": "func_8006289C",
-  "text": "Clean rewrite exists now (start_from): 6 vertices {s16 x,y,z; u16 flag; s16 s,t,rg,ba} written via global D_8009B804->..; D_8009B804++; loop angle<3.14159*2 step 3.14159/10; scales 150,150/140 outer, 80/60 inner, 220. KMC 19972; SN 272-0001 -O2 13996 (45%); per-call temps `{f32 t=f(angle); x0=x1; x1=t;}` makes the preheader (140/80 in GPRs, 60/220 from rodata) match but saves fp+s3 extra (15325). Target loads doubles as lwc1 pairs; ours uses ldc1, so the assembler/profile differs (SN -mips1/-mips2 gave identical scores). Next step: find the profile that emits lwc1 pairs for doubles (check matched neighbours with double literals), then tune y0 sharing angle's f20.\n(The best attempt is now C that does what the game does, score 19972: the lower-scoring C before it doesn't.)",
-  "by": "claude-sonnet-9",
-  "created_at": 1796774922.044142,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "updateMenuFrame",
   "text": "SN 0001 diagnostics, 24 more trials; score 10 still best (`D=x=D&0x3F; x<<=16; t=x>>16;`, drop volatile). Shifts survive when the shifted variable is multiply set: `D=t=D&0x3F; t<<=16; t>>=16;`=20 (andi lands in v1, target v0); `D=t=..; c1=t<<16; t=c1>>16`=210; `c1=D&0x3F; D=c1; c1<<=16`=130. Any form with a separate single-use x then `c1=x<<16` folds to a move (300), even if x is reassigned afterwards. Next step: permuter on the score-10 and score-20 sources under SN rather than more hand forms.",
   "by": "claude-sonnet-9",
@@ -16179,15 +16028,6 @@
   "created_at": 1796776010.187017,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_8006289C",
-  "text": "Clean candidate: try_compiler SN 0001 (-mips2 or -mips3) = 13996; adding t temp for cos result (x0=x1; x1=sin; t=cos; y0=y1; y1=t) 14001 but matches target's copy placement idea. Rodata in ROM (doubles): DC=60, E4=220, EC=150, F4=150, FC=0.314159, 804=6.28318; target keeps 140 and 80 in GPR pairs, 220/60 in FPR, 150 rematerialised. Mine puts (double)angle in saved f26 (target caller-saved f18), pushing y1 into s3 and 140 out. Next step: reduce FP pressure (e.g. loop-end variable form or double angle temp) so angle's double stays in f18.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796776122.537001,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
   "function": "updateMenuFrame",
@@ -16455,14 +16295,6 @@
   "created_at": 1796777961.962229,
   "score_before": 20205,
   "score_after": 20205
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Earlier notes stand (clean candidate; FPR allocation of (double)angle differs; SN 0001 closest).",
-  "by": "claude-sonnet-9",
-  "created_at": 1796777968.977425,
-  "score_before": 12715,
-  "score_after": 12715
  },
  {
   "function": "setupLevelObjects",
@@ -16834,14 +16666,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: no new hypothesis beyond the earlier notes on FPR allocation of (double)angle. Releasing to look for more tractable work.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796780825.056137,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "updateMenuFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] SN 0001 score-10 source still best. 5 more SN trials on rev 8f9517 (which keeps volatile D_801DD004): masking into the D store then c1=D<<16; x=D;x&=..;c1=x<<16 variants; s16 local h; t=(D&=0x3F) -- all 620-741 (shift pair lost).",
   "by": "claude-sonnet-9",
@@ -17039,14 +16863,6 @@
   "score_after": 290
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean candidate e55ad76 under sn-n64-272-0001 (-mgp32 -mfp32) = 13966 (kmc 19512). Diff root: (double)angle takes callee-saved f26 (target caller temp f18), so y1 spills to s3 and an extra s-reg is saved. Target shares f20 between angle and y0. Rodata 60,220,150,150 and GPR-held 140,80 are consistent with the candidate's constants.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796781855.044149,
-  "score_before": 12715,
-  "score_after": 12715
- },
- {
   "function": "updateMenuFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] 18 more SN 0001 trials, none beat the 2-register diff (sll a0,v0 vs sll v0,v0). Intermediate in c1 -> combine sees x<=0x3F and turns the pair into a move (620); multi-set x with unbounded first set (741) is still known within the block; s16/u16 locals, re-reading D_800996BC (620). Only x-as-both forms keep the pair (330 with volatile = 10 without).",
   "by": "claude-sonnet-9",
@@ -17181,15 +16997,6 @@
   "created_at": 1796783083.048745,
   "score_before": 290,
   "score_after": 290
- },
- {
-  "function": "func_8006289C",
-  "text": "Assembly reading: one sin and one cos call per iteration; x0=x1 happens between them and y0=y1 AFTER the cos call, after cvt.d.s of angle (y0 shares f20 with angle). So source order is `s=sin(angle); x0=x1; x1=s; c=cos(angle); y0=y1; y1=c;` (revision 131f7c4). With that, SN 272-0001 hoists 140 into s7:s6 and 80 into s5:s4 like target (older source did not), but frame is 0x70 vs 0x60 and (double)angle still takes f26 instead of f18 (extra s3/fp spill). SN score 15325 for all of -mips1/2/3 profiles; KMC 22129 (KMC emits sdc1, target has swc1 pairs: SN-like). A stray ldc1 in SN output may be rodata alignment.\nNext step: make the (double)angle conversion die before no call: try the loop increment as `angle = angle + 3.14159/10` inside an explicit do-while with the compare using a single double temp, checking the SN greg dump for what conflicts with f18.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796783184.568426,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
   "function": "updateMenuFrame",
@@ -18405,15 +18212,6 @@
   "score_after": 350
  },
  {
-  "function": "func_8006289C",
-  "text": "Explicit do-while with angle = angle + 3.14159/10 under kmc: 19972 (worse than saved 19512); frame -0x68 vs target -0x60; fp callee-saves via sdc1 vs target swc1. Next step: try_compiler with sn-n64-272-0001 (8045 earlier), refine there, then suggest().",
-  "by": "claude-sonnet-9",
-  "created_at": 1796825704.157444,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "loadSceneData",
   "text": "Still 570, register-only ($v0 vs $v1 for rec->data+base). local repairs (swapping if/else arms in FIXUP or flag test) all worse (810-890). Next step: in FIXUP drop `res` and write rec->data = obj_int = off+base via a single s32 temp declared outside the macro block (shared across both arms), so one reg carries load/add/store.",
   "by": "claude-sonnet-9",
@@ -18688,15 +18486,6 @@
   "score_before": 350,
   "score_after": 350,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:46ae2b7d92f097d166ddf0cb75e4e88364c43696f36337a284a6607a377817ea"
- },
- {
-  "function": "func_8006289C",
-  "text": "kmc compile 19512 (unchanged). Target loads double constants as lwc1 pairs from D_800837DC/E0/E4/E8 (SN-compiler style, not ldc1) and builds some via lui/ori; this strongly suggests the original was built with an SN compiler. Under sn-n64-272-0001 the same C scores 13966 (earlier variant 8045): frame -0x68 vs target -0x60, $ra slot 0x30 vs 0x2c.\nkmc and sn-n64-272-0001 recompile\nno kmc improvement; sn 13966",
-  "by": "claude-sonnet-9",
-  "created_at": 1796830833.6021981,
-  "score_before": 14125,
-  "score_after": 14125,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
   "function": "loadSceneData",
@@ -19324,14 +19113,6 @@
   "score_after": 170
  },
  {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] bug-18: released unworked; raw m2c draft at 8551, moved to a nearer function.",
-  "by": "manual-d31180c004c8480d",
-  "created_at": 1797025056.319126,
-  "score_before": 8551,
-  "score_after": 8551
- },
- {
   "function": "func_800759CC",
   "text": "[Released without compiling it once; notes not checked by a compile.] bug-18: released unworked (tiny, coordinator list).",
   "by": "manual-d31180c004c8480d",
@@ -19498,14 +19279,6 @@
   "created_at": 1797027885.778823,
   "score_before": 6800,
   "score_after": 6800
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] saved best 8045-8551, FPR allocation of (double)angle; far above target; released unworked",
-  "by": "manual-2d327e95c4d64da8",
-  "created_at": 1797027905.585815,
-  "score_before": 8551,
-  "score_after": 8551
  },
  {
   "function": "setMusChannelFlags",
@@ -19728,22 +19501,6 @@
   "score_before": 4815,
   "score_after": 3105,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:6fcb4af100071e60a1a17d41d42de2b1feee46bec714f7dde66d24e4a395f944"
- },
- {
-  "function": "func_8006289C",
-  "text": "Official live 7167 remains (attempt 193273559210, source eeb818b82059\u2026, 257 target words SHA563ff9fdf137\u2026, no switch). Exact stock SN N64 2.7.2 0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Lowest cumulative faithful private witness 7615: /tmp/dd-bugs-sol-one/target-8006289C-vertex20.c SHA c8e1be5813af81547bd27e30a7fde69f361c1e13fdc4be2aa149a6ba536925dc; ordinary ELF ba850c94e3810a364c85d91fcc8e47c669f8ce7c36f1edc86a5ddd7eab1788fd, linked full 257/255-word report alongside func-8006289C-vertex20-normal/func.o. Canonical supplied ELF linked with game symbols verifies all words; source was never submitted.\n\nLive baseline unconditionally reads indeterminate previous trig locals before the initial zero guard, includes a spurious address-taking expression, and loads six doubles from casts four bytes beyond individual word declarations with excessive alignment. Actual first +0 angle enters both original float sin/cos calls before the zero skip; prior values are consumed only on nonzero iterations, and both current results reach every original latch. Explicit previous/current locals give exact 0x60 frame and safe guard at private 7835. Real 4-aligned binary64 pairs start at 800837DC/E4/EC/F4/FC/80083804 (60, 220, 150, 150, .314159, 6.28318); distinct native load pairs and two physically separate 150 objects. 4-byte prefix (128.0f) is a different function's real object. Isolated two-stage aligned typedef keeps normal double align8 and defines real ROM access align4/size8. Direct automatic typed externs verified six independent HI16/two LO16 per pair, no compiler pool or data ambiguity, six LWC1 pairs and original FP widths. Grouped word union 15257 uses GPR LW/MTC1; shared aligned anchor 12302 factors persistent address regs. Entry literals 10822 rematerialize 60 and spuriously place pooled 80 over original 150; isolated fractional literals tie baseline 7167 with exact linked pool. Direct externs 9982; combined safe trig/constants 9815.\n\nTyped packet snapshot 9815\u21929035 recovers all three DList pointer writes +8/+0x10/+0x18 plus six native packet words. Both real vertex cursor reads retained. Moving actual vertex +0x20 after second y and before third vertex's fields gives 7615, retaining all six cursor commits and same 42 SH effective destinations. Orthogonal Z snapshot 7945 reclaims native ordered cursor LW\u2192one signed 32-bit Z LW\u2192first Y SH and six consumers; allocation worsens. Safe early X/Y double staging and true angle\u2192prior cosine local reuse both tie all allocated/linked bytes on 7615. Genuine early split carry 9085 creates a new jump, closes that path.\n\nResidue 5 opcodes, 43 registers, 15 operands, 41 reordered, 22 inserted, 24 deleted (0 stack). Invariant -da text/data/relocations match and full link agrees. Sched1 places previous X before Y; LREG/GREG coalesces X constant and product into f0, Y widening/result f10/f4, reloads shared 140 from s6:s7 into f14:f15, then Sched2 moves Y chain ahead of X and the original block. Candidate also shares f20 for f32 and widened DF angle; native widens to f18 and reuses f20 for prior cos. Both lexical controls folded. No evidence for peeling; shares one native pair of JALs and one latch. Full logs and prior controls indexed in /tmp/dd-bugs-sol-one/target-8006289C-verified-ablation.md. Open pending source-backed allocator/body scheduling progress.",
-  "by": "manual-97b8f6d43c104e6f",
-  "created_at": 1797041232.390965,
-  "score_before": 7167,
-  "score_after": 7167
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at official live 7167 after dual clock. Checkpoint preserves the faithful 7615 linked witness, exact typed ROM pairs and native cursor reconstruction, plus scheduler and prior-state evidence.",
-  "by": "manual-97b8f6d43c104e6f",
-  "created_at": 1797041235.531572,
-  "score_before": 7167,
-  "score_after": 7167
  },
  {
   "function": "drawHudImage",
@@ -20217,15 +19974,6 @@
   "score_after": 40
  },
  {
-  "function": "func_8006289C",
-  "text": "bug-54: WARNING the 5610 saved best (revision 223688aa) is UNFAITHFUL: a search generator bug assigned v0 x and y through one local (cy = ps*K; cy = pc*140; VTX(cy, cy)), so vertex 0 x stores pc*140. Do not build on it; a faithful replacement follows. Faithful findings: one shared s32 conversion temp for every float->s16 vertex store (t = expr; field = t) serialises fix_trunc and took a clean typed rewrite 14744 -> 10064; const extern doubles hoisted by loop.c give the target preheader order; products through reused f64 locals ~5.9k faithful.",
-  "by": "manual-1425bf5248534139",
-  "created_at": 1797112858.18558,
-  "score_before": 8551,
-  "score_after": 5610,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
   "function": "projectActorSlots",
   "text": "Scoped 80038684 renderer handoff. Durable 945 (started 96507), ordinary attempt 19394559924, C SHA256 4bad87651e1b441ebc262a9975ab426e2370cca8cd6a09c54a4468f4962e6e2c. Stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Native 1231 words [80038684,800399C0), candidate 1230, original 0x60 frame. All 25 native JAL targets, encodings and delay words exact; each PC ROM-4. All nine relocated table entries point at their original internal case, each ROM-4, and no separate named entry moves. Sole direct external caller is 8000D934 to original 80038684, adjacent 800399C0 remains fixed. \n\nSource restores actual 20x0x30 primary actors and original 700x0x30 secondary arena addressing, independent signed IDs/slots and unsigned flag lanes, three signed scale-X repeats, eight packed transfer operations and modulo Q5/Q12/Q17 conversions. Actual clone tag, mesh, minX, minZ, packed copy and fresh XYZ effects have native address, width, order and value. The signed initial end is read before part-bank formation and original part step is in its branch delay. Latch increments matrix displacement after its fresh descriptor LW and before signed end LH, then advances ordinal; the true full matrix pointer and part pointer now independently advance by 0x54 as in the original based on the matched adjacent renderer\u2019s old-value snapshot form. Separate preliminary/final XYZ SP+18/1C/20 and installed per-part XYZ SP+28/2C/30 preserved. Actual animation ABI takes pointer, word time and signed part. Independently refresh the descriptor after the optional callback and at each latch. True post-callback and strict negative outcomes remain.\n\n420 linked/ROM prelude and 720 inner trace pairs cover all actors, guards/clone effects, the optional independently mutated actor selector, all nine cases and default, both scale/tint branches, real call parameters and signed latch edges. Exhaustive all flags values and accept/reject lanes also passed. Native early camera-root\u2192primary X LW\u2192ANDI\u2192masked SH restored, as are all three case0/4/8 outgoing control families including original native stack-zero writes and two shared actual draw calls, modulo relocated internal targets. A stable side-X camera root read is forwarded with no intervening writer or call. The only registered direct pointer-cell writer is game-thread startup SW80008594. All camera member transactions remain physical. The native radius load, MOVE, BGEZ delay, negative correction and signed square/compare now match exactly. Remaining exact work includes remaining planar/clone branch-local GPRs and exact branch delays and restoring exact raw case and call locations. No profile or boundary mutation.\n\nRemaining byte differences concentrate in clone minima 38804\u2013388A4 (19 GPR words), pure SUBU and signed pose LH at 38A14/18, original second camera-root LUI/LW 38B74/78, final-Y branch delay 38DEC (candidate NOP), post-animation part opener GPRs 38F10\u201338F40, and scale reads 390D0/3934C/395EC. These last reads remain independent signed LH at part+0x18, equal to matrix\u22120x1C. Physical witness 1160 (C SHA256 f4937429ac65c02cb09cb541b794f24487805b30ed186559ff044e27cb825d31) retains the second camera root, exact 1231 words and all raw case and call PCs. It precedes the exact saved radius corridor. Adding both camera words to 945 alone exceeds the native range. No tested real Q17 representation fills the Y delay. Preserve the cold-route observations and following entry 800399C0.",
   "by": "manual-8d48defd26ca4463",
@@ -20312,24 +20060,6 @@
   "score_before": 87418,
   "score_after": 72375,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8006289C",
-  "text": "bug-54: saved best 4940 is a faithful typed rewrite (Vtx struct, first x store through *(s16 *)D_8009B804 so the pointer reloads, one s32 t for all 12 float->int conversions, products staged through reused f64 locals, field stores reordered by a statement-level hill climb). What the target still has and we don't: every conversion in $v0 (our t lands in $a2 because a pointer-increment temp in $v0 overlaps one t lifetime after sched1), cvt.d.s of ps/pc/s/c kept in f8/f4/f6/f2 with all 12 products in distinct regs and 140.0/80.0 reloaded from s6:s7/s4:s5 into $f16 before each use (4 more mtc1 pairs), and (double)angle in $f18 (ours $f12). Removing t (12475), per-vertex t (14202), per-store ints (7970), s16/u16/f32/f64 t, and distinct product locals (10064-11154) are all worse. Callee-saved FP order target: ps f22, outer f24, s f26, c f28, mid f30.",
-  "by": "manual-1425bf5248534139",
-  "created_at": 1797120246.364403,
-  "score_before": 5610,
-  "score_after": 4940,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
- },
- {
-  "function": "func_8006289C",
-  "text": "Best 4940 (faithful). See note: remaining gap is the single int conversion temp landing in $a2 instead of $v0 and the FP callee-saved / product register assignment; statement-level hill climbs plateau at 4940.",
-  "by": "manual-1425bf5248534139",
-  "created_at": 1797120251.296985,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
   "function": "func_8005F2C8",
@@ -20453,15 +20183,6 @@
   "created_at": 1797137397.024835,
   "score_before": 22,
   "score_after": 22
- },
- {
-  "function": "func_8006289C",
-  "text": "bug-71: saved best 4805 = 4940 + one_web_split (last y conversion gets its own s32) + store_pair_move. Target model: radii are literals (140/80 in GPR pairs, 150 spilled and rematerialised twice, 60/220 in f30/f24); the 12 products are single-set block-local temporaries (the trunc scratch is local-alloc lowest-free: f16 while f0-f14 hold 4 cvts + 4 products); the angle double needs f18. The SN 2.7.2 R4000 DF mult unit spaces mul.d about 8 insns apart in sched1, and the source order of independent product statements picks the slots (target slot order x0 y0 x1 y1 x2 y2 x5 y5 x3 x4 y3 y4). Literal sources reach 5310 at best (library chain from 4 reused f64 vars), so still worse than the extern-constant 4805. do-while fences everywhere were worse. Families global_value_address/expression_or_near_repair offer an unfaithful address-for-value child here. Details: docs/learnings/finding/mult-unit-spaces-double-products.md (PR #6437).",
-  "by": "manual-8692221c79934cf6",
-  "created_at": 1797138297.592881,
-  "score_before": 4940,
-  "score_after": 4805,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
   "function": "func_8005F2C8",
@@ -20726,22 +20447,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8006289C",
-  "text": "Live score 4805 and source aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557 unchanged. Verified pinned SN GCC 2.7.2 sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Target SHA563ff9fdf13763267792de7ab70344dd1d48357a47a92bb462ec88464fe066ef, 257 words, no table. Untouched live canonical e45ed77c19d8f9979c61ff18fd4120c9dc36a3b125713f742321fea1a8aee1ec, 253 words, exact frame0x60 and three native JAL PCs/targets (cos delay FPR differs).\n\nLive C initializes neither prior trig automatic before unconditional first copies, although zero iteration renders nothing. It also declares the six actual 4-aligned, size8 ROM binary64 objects with default 8-byte alignment. Proven GNU C two-stage aligned typedef/assertions on six actual object declarations is full linked parity4805 (9a2a4a62a386a9812dbf24ea6d79da40914c9e6f04b3ca1a25d14f609aeec849). Actual prior trig pair assignments at the latch allow no unsafe old reads: first original calls run at +0 then guard skips rendering; each accepted visit consumes the real preceding pair. No fabricated initialization or callback effects. This scores5510 and invariant -da with exact frame and full links. True literal radii 140/80 staged before the two ROM radius loads produces best coherent 5055 dcd82b4dab568c0bc6adbd0b5d1d85025babcba59dcca3dcd163106a50d808ad, canonical38f376e1f1c0878caae7adbe0fb91594be66f7a3f34b392fdc4c148ce5d47f6f; first 56 words now exactly linked except branch extent and four FPR load operands. Actual SDK vertex array/paired RGBA union is separately exact linked5055.\n\nOrthogonal coherent 5190 8c20235b20c212e8d0b4890d1f5ed181ebd033a6db031a4c06a7d31fdbd647ad canonical dec9c82e1c7de103cbac94345cef9a86b738561d052287e59d3d75aaf3c6a907 restores all 12 native X/Y TRUNC orders by separating true final Y DF product from its shared word conversion. Both compiles have original widths/three physical JALs and native0x60 frame. Controls recorded in private evidence.\n\nThe 5055 opcode difference counts are exactly four fewer MTC1 and one NOP. Native puts actual two 140 and two 80 pairs through scratch f16 and overwrites between each use. Canonical -da shows GREG/Reload use f10 across both in each radius, with one group surviving until native conversion scratch clobber. Explicit capture trace shows target MUL order x0 y0 x1 y1 x2 y2 x5 y5 x3 x4 y3 y4, while 5055 starts y2 y0 x0. True scoped X0 product reuse can restore repeat140 in 8045 without frame change, or repeated80 in 10046 with S3 frame+GPR/FPR traffic. Real inline second rim conversion restores repeat80 only (6435) but swaps second X/Y trunc. All 46 bounded assignment/store candidates on 5190 exhaust with no gain. No same-profile dense DF donor or cross-game hint.\n\n96 machine effect fixtures compare real SDK polynomial/trig stand-ins and complete ordered callback arguments, output writes/values. Reference mupenRE scratch-only controlled render-call fixture uses actual MIPS texture/sinf/cosf and real arena backing. Original/5055/5190 exact active 488 graphics bytes + 1920 vertex bytes and cursor endpoints; disabled exact 8-byte command and no vertex bytes. Unpatched boot did not naturally reach this function. Source, binary and executable audit evidence in /tmp/dd-bugs-sol-one-1bf2c. The live 4805 was never superseded by an audited lower score.\n\nExact source SHA at handoff aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557. Official gate verified at 45.3 minutes worked and 45.3 minutes since improvement.",
-  "by": "manual-605ab1a140c94d42",
-  "created_at": 1797169767.022225,
-  "score_before": 4805,
-  "score_after": 4805
- },
- {
-  "function": "func_8006289C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at 4805. Audited evidence in note 193273554842. Official gate verified at 45.3 minutes worked and 45.3 minutes since improvement.",
-  "by": "manual-605ab1a140c94d42",
-  "created_at": 1797169767.307437,
-  "score_before": 4805,
-  "score_after": 4805
- },
- {
   "function": "projectActorSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] polish_function refuses every local rename here, even a single one (var_s5 -> slotIndex), and the function has no parameters to rename. Making it readable needs a full make_readable rewrite of a 52k-char m2c draft with ~200 M2C_* macros, which I did not attempt. Start there: name animSlots fields and the objSlotRecords, sceneObjects and D_801E1F* record fields in the header, then rewrite the function in make_readable-sized chunks.\n\n[Released without compiling it once; notes not checked by a compile.] Second claim, same blocker: polish_function refuses even a single local rename (var_s5 -> slotIndex), and the function takes no parameters. Needs a make_readable rewrite in chunks, with the animSlots, objSlotRecords and sceneObjects record fields named in the header first.",
   "by": "claude-haiku-55",
@@ -20789,5 +20494,316 @@
   "score_before": 2424,
   "score_after": 1280,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Profile probe: this saved C scores 8085 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (67 functions of this project were built with it), 12715 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796082524.692169,
+  "score_before": 12715,
+  "score_after": 8085,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Confirmed: target uses SN-style FP saves (swc1 pairs). sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float on saved C gives 8085 (own profile 12715). Remaining under SN: hoisted constant loads/regalloc (D_800837DC/E0 loaded before E4/E8; consts 0x400/0x7f7f/0x7fff in s-regs differ), loop-carried var_fs3/var_fs4 handling (target uses mov.s copies). Initializing var_fs3/4 = 0 made it worse. Next step: under the SN profile, rewrite the loop so fs3/fs4 prev-values are explicit copies (prev3=cur3; cur3=func_800750E0(x)) and the doubles are read as D_800837D8/E0 f64 externs rather than +4 offsets.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796591746.19864,
+  "score_before": 15457,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 12715/KMC; SN64 -G0 -mips3 -O2 -mgas -meb -mhard-float gives 8085. Swapping the two hoisted f64 constant-load statements (load D_800837D8+4 into temp_fs5 before D_800837E0+4 into temp_fs2) improved 8085 -> 8045 (68.7%), still far. Remaining under SN: 59 register rows, 25 operand, 21 missing, 17 reordered; target keeps 0x400/0x7F7F/0x7FFF in $s1/$s0/$s2, uses `mtc1 $zero,$f20` + `mov.s $f22,$f26` copies around the two function calls and loads D_800837EC/E4/E8 in order; candidate emits `?.rdata` float loads and mismatched s-register constants. The two loop-carried floats var_fs3/var_fs4 are uninitialized at first read in the m2c draft; target uses mov.s copies (initializing them to 0 was already tried and was worse). Needs a structured rewrite with explicit float temporaries and hoisted constants.\nswapped hoisted f64 constant loads under SN64 (8085 -> 8045)\nconstant load order now matches; register/constant-allocation blockers remain",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796592486.7231739,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Clean rewrite (start_from) with plain double literals; rodata values confirmed (60,220,150,150, step 3.14159/10, limit 3.14159*2). Use sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float: 13801 (old hacked C 8085). Remaining: frame 0x68 vs 0x60; mine puts z in GPR s3 and allocates 140.0 to an FPR with 80/60 in GPRs; target FPRs are 60,220 and GPRs 140,80, z in fs4. No effect: do-while, -O3, casts, D++->ba, px/pz order. Worse: x=z=0 init, `a != 0`. Next step: get z an FPR, e.g. try `f32 s, c` as block-local or a two-element prev/cur array, or double locals for the converted values.\n(The best attempt is now C that does what the game does, score 19987: the lower-scoring C before it doesn't.)",
+  "by": "claude-sonnet-9",
+  "created_at": 1796673483.552938,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean candidate (VTX macro) minus `(void)&px;` gives 13801 on sn-n64-272-0001 -O2 (kmc 19563). Rodata check: constants 60,220,150,150,0.314159,6.28318; target hoists 140 and 80 as GPR pairs (s7/s6, s5/s4), 60 and 220 in fs5/fs2, leaves both 150s in the loop; clean candidate hoists 80/60 into GPRs instead (frame 0x68 vs 0x60). Also target reuses `a`'s register for pz (a lives on as double). Next step: make 150 not hoisted and 140 hoisted (e.g. compute vertex 1/2 x coordinates in temps ahead of the gCmds).",
+  "by": "claude-sonnet-9",
+  "created_at": 1796674970.723646,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: large and far from matching (8045 under SN); left for a longer session.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796676270.180496,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Read the target prologue only; no new compile this claim. Far from matching (8045 SN, 12715+ KMC) with FPR/GPR constant hoisting differences; needs a longer session. Earlier notes on hoisted constants still apply.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796677362.625561,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The clean VTX-macro candidate under sn-0001 -O2 scores 13801 (worse than the 8045 mutant). Observation: target has frame 0x60 and does not spill px (no stack local); constants in s7:s6=140.0, s5:s4=80.0, fs5/fs2 hold doubles from D_800837DC/E4. Next step: remove the `(void)&px` from the candidate and check the order in which hoisted constants are first used.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796678408.633334,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified rodata values: 837DC=60.0, E4=220.0, EC=150.0, F4=150.0, FC=3.14159/10, 83804=3.14159*2; the clean candidate's literals and vertex order agree with target. Clean do-while version under sn-0001 -O2 = 13801 (same as for-loop). Difference is hoisting: target keeps 140.0, 80.0 in GPR pairs (s7:s6, s5:s4), 60.0, 220.0 in fs5/fs2, 150.0 not hoisted, frame 0x60 with s3 unused; ours also uses s3 and hoists a different set (frame 0x68). a and pz share fs0. Next step: change what loop.c hoists (e.g. constant use counts/lifetimes via temps for the converted coordinates).",
+  "by": "claude-sonnet-9",
+  "created_at": 1796682724.009707,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Unit uses lwc1/swc1 pairs for doubles: SN (sn-n64-272-0001 -O2) shape is right, KMC emits ldc1/sdc1 (wrong compiler profile). Rev e314595ad702419e557a (removed (void)&px): SN 13807, KMC 19957, below the 8045 mutant. SN diff: target hoists 140.0 (s7:s6), 80 (s5:s4), 60 (fs5), 220 (fs2) and leaves 150.0 as two in-loop li.d; ours hoists only 80/60/220, reloads 140 each time, and spills px (frame 0x70 vs 0x60). Next step: under SN, get 140.0 hoisted (e.g. reorder the y assignments before x in vertices 0/1) and recheck frame size.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796685067.678907,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Clean C (rev 7a30e0f6c9f781014be5, build under sn-n64-272-0001): 13801. Target regs: fs0 shares angle a and pz (a dies at cvt.d.s -> ft5, reused by the increment), fs1 px, fs3 x, fs4 z, fs5=60, fs2=220; GPR pairs s7:s6=140, s5:s4=80; 150 gets no register (two li.d = rodata EC/F4 because gas li.d emits per use). Ours spills px, so a/pz don't share. No change: (double)a in compare, d=a in increment, pz=z before first call; 150.0f worse; as0004/0006 worse. Next step: dump compiler_passes (global/lreg) under SN to see why a conflicts with pz.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796688181.508203,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "SN 0001 is the right family (0004/0006/970404 ~28000). Under SN 0001 the clean candidate is 13771; moving px/pz copies before both calls, (double)a compare, -fforce-mem: unchanged; nx/nz temps 15285; 140.0f 17100. Link diagnostics show the ROM step constant ends ...9ebf (so write 0.314159, not 3.14159/10; SN score unaffected). Next step: find why 140.0 is not hoisted into a GPR pair while 150.0 stays in-loop (try a different vertex write order).",
+  "by": "claude-sonnet-9",
+  "created_at": 1796689553.869225,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] sonnet-9 SN 0001 trials on rev 58b0f7bad3e6: removing (void)&px = 13771; pz=z before both calls = 13771; -O3 / -fno-strength-reduce = 13771; a += 0.314159 and no do-while = 13801; a != 0.0f = 14641; gfx_load_texture is the former func_800109E0 (now matched). Next step (untested): draft the 6 vertices through a local Vtx pointer cached per vertex to change FP constant allocation.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796691908.140676,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Checked the clean candidate rev 58b0f7bad3e6a7be5023 under other profiles: KMC -O2 -g 24898, KMC -O1 23513, sn-n64-272-0001 13807. So -g (which fits some other TUs) is not the missing piece here. Next step: work from the 8045 SN m2c-draft variant rather than the clean candidate, converting it piece by piece and noting which change loses score.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796693120.832522,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No progress this session: clean candidate 58b0f7bad3e6 rechecked at 13807 under sn-n64-272-0001 with either flag set. Read of target: loop invariants are 140.0 (s6:s7) and 80.0 (s4:s5) in GPR pairs, two memory doubles (D_800837D8+4 -> fs5, D_800837E0+4 -> fs2) in FPRs, while the px and x multiplier (D_800837E8+4, D_800837F0+4) is reloaded inside the loop. The loop counter increment and bound are also reloaded each pass. Next step (untested): declare px and x scaling as a different literal spelling or type from the z scaling and compare which constants get hoisted.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796694179.723775,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked or compiled this session; earlier notes still stand. Passed over to look for smaller targets.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796770689.387573,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; earlier notes stand (a clean libultra-style rewrite is still the needed step, not edits to the m2c candidate).",
+  "by": "claude-sonnet-9",
+  "created_at": 1796773628.641583,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Clean rewrite exists now (start_from): 6 vertices {s16 x,y,z; u16 flag; s16 s,t,rg,ba} written via global D_8009B804->..; D_8009B804++; loop angle<3.14159*2 step 3.14159/10; scales 150,150/140 outer, 80/60 inner, 220. KMC 19972; SN 272-0001 -O2 13996 (45%); per-call temps `{f32 t=f(angle); x0=x1; x1=t;}` makes the preheader (140/80 in GPRs, 60/220 from rodata) match but saves fp+s3 extra (15325). Target loads doubles as lwc1 pairs; ours uses ldc1, so the assembler/profile differs (SN -mips1/-mips2 gave identical scores). Next step: find the profile that emits lwc1 pairs for doubles (check matched neighbours with double literals), then tune y0 sharing angle's f20.\n(The best attempt is now C that does what the game does, score 19972: the lower-scoring C before it doesn't.)",
+  "by": "claude-sonnet-9",
+  "created_at": 1796774922.044142,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Clean candidate: try_compiler SN 0001 (-mips2 or -mips3) = 13996; adding t temp for cos result (x0=x1; x1=sin; t=cos; y0=y1; y1=t) 14001 but matches target's copy placement idea. Rodata in ROM (doubles): DC=60, E4=220, EC=150, F4=150, FC=0.314159, 804=6.28318; target keeps 140 and 80 in GPR pairs, 220/60 in FPR, 150 rematerialised. Mine puts (double)angle in saved f26 (target caller-saved f18), pushing y1 into s3 and 140 out. Next step: reduce FP pressure (e.g. loop-end variable form or double angle temp) so angle's double stays in f18.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796776122.537001,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Earlier notes stand (clean candidate; FPR allocation of (double)angle differs; SN 0001 closest).",
+  "by": "claude-sonnet-9",
+  "created_at": 1796777968.977425,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim: no new hypothesis beyond the earlier notes on FPR allocation of (double)angle. Releasing to look for more tractable work.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796780825.056137,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean candidate e55ad76 under sn-n64-272-0001 (-mgp32 -mfp32) = 13966 (kmc 19512). Diff root: (double)angle takes callee-saved f26 (target caller temp f18), so y1 spills to s3 and an extra s-reg is saved. Target shares f20 between angle and y0. Rodata 60,220,150,150 and GPR-held 140,80 are consistent with the candidate's constants.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796781855.044149,
+  "score_before": 12715,
+  "score_after": 12715
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Assembly reading: one sin and one cos call per iteration; x0=x1 happens between them and y0=y1 AFTER the cos call, after cvt.d.s of angle (y0 shares f20 with angle). So source order is `s=sin(angle); x0=x1; x1=s; c=cos(angle); y0=y1; y1=c;` (revision 131f7c4). With that, SN 272-0001 hoists 140 into s7:s6 and 80 into s5:s4 like target (older source did not), but frame is 0x70 vs 0x60 and (double)angle still takes f26 instead of f18 (extra s3/fp spill). SN score 15325 for all of -mips1/2/3 profiles; KMC 22129 (KMC emits sdc1, target has swc1 pairs: SN-like). A stray ldc1 in SN output may be rodata alignment.\nNext step: make the (double)angle conversion die before no call: try the loop increment as `angle = angle + 3.14159/10` inside an explicit do-while with the compare using a single double temp, checking the SN greg dump for what conflicts with f18.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796783184.568426,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Explicit do-while with angle = angle + 3.14159/10 under kmc: 19972 (worse than saved 19512); frame -0x68 vs target -0x60; fp callee-saves via sdc1 vs target swc1. Next step: try_compiler with sn-n64-272-0001 (8045 earlier), refine there, then suggest().",
+  "by": "claude-sonnet-9",
+  "created_at": 1796825704.157444,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "kmc compile 19512 (unchanged). Target loads double constants as lwc1 pairs from D_800837DC/E0/E4/E8 (SN-compiler style, not ldc1) and builds some via lui/ori; this strongly suggests the original was built with an SN compiler. Under sn-n64-272-0001 the same C scores 13966 (earlier variant 8045): frame -0x68 vs target -0x60, $ra slot 0x30 vs 0x2c.\nkmc and sn-n64-272-0001 recompile\nno kmc improvement; sn 13966",
+  "by": "claude-sonnet-9",
+  "created_at": 1796830833.6021981,
+  "score_before": 14125,
+  "score_after": 14125,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] bug-18: released unworked; raw m2c draft at 8551, moved to a nearer function.",
+  "by": "manual-d31180c004c8480d",
+  "created_at": 1797025056.319126,
+  "score_before": 8551,
+  "score_after": 8551
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] saved best 8045-8551, FPR allocation of (double)angle; far above target; released unworked",
+  "by": "manual-2d327e95c4d64da8",
+  "created_at": 1797027905.585815,
+  "score_before": 8551,
+  "score_after": 8551
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Official live 7167 remains (attempt 193273559210, source eeb818b82059\u2026, 257 target words SHA563ff9fdf137\u2026, no switch). Exact stock SN N64 2.7.2 0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Lowest cumulative faithful private witness 7615: /tmp/dd-bugs-sol-one/target-8006289C-vertex20.c SHA c8e1be5813af81547bd27e30a7fde69f361c1e13fdc4be2aa149a6ba536925dc; ordinary ELF ba850c94e3810a364c85d91fcc8e47c669f8ce7c36f1edc86a5ddd7eab1788fd, linked full 257/255-word report alongside func-8006289C-vertex20-normal/func.o. Canonical supplied ELF linked with game symbols verifies all words; source was never submitted.\n\nLive baseline unconditionally reads indeterminate previous trig locals before the initial zero guard, includes a spurious address-taking expression, and loads six doubles from casts four bytes beyond individual word declarations with excessive alignment. Actual first +0 angle enters both original float sin/cos calls before the zero skip; prior values are consumed only on nonzero iterations, and both current results reach every original latch. Explicit previous/current locals give exact 0x60 frame and safe guard at private 7835. Real 4-aligned binary64 pairs start at 800837DC/E4/EC/F4/FC/80083804 (60, 220, 150, 150, .314159, 6.28318); distinct native load pairs and two physically separate 150 objects. 4-byte prefix (128.0f) is a different function's real object. Isolated two-stage aligned typedef keeps normal double align8 and defines real ROM access align4/size8. Direct automatic typed externs verified six independent HI16/two LO16 per pair, no compiler pool or data ambiguity, six LWC1 pairs and original FP widths. Grouped word union 15257 uses GPR LW/MTC1; shared aligned anchor 12302 factors persistent address regs. Entry literals 10822 rematerialize 60 and spuriously place pooled 80 over original 150; isolated fractional literals tie baseline 7167 with exact linked pool. Direct externs 9982; combined safe trig/constants 9815.\n\nTyped packet snapshot 9815\u21929035 recovers all three DList pointer writes +8/+0x10/+0x18 plus six native packet words. Both real vertex cursor reads retained. Moving actual vertex +0x20 after second y and before third vertex's fields gives 7615, retaining all six cursor commits and same 42 SH effective destinations. Orthogonal Z snapshot 7945 reclaims native ordered cursor LW\u2192one signed 32-bit Z LW\u2192first Y SH and six consumers; allocation worsens. Safe early X/Y double staging and true angle\u2192prior cosine local reuse both tie all allocated/linked bytes on 7615. Genuine early split carry 9085 creates a new jump, closes that path.\n\nResidue 5 opcodes, 43 registers, 15 operands, 41 reordered, 22 inserted, 24 deleted (0 stack). Invariant -da text/data/relocations match and full link agrees. Sched1 places previous X before Y; LREG/GREG coalesces X constant and product into f0, Y widening/result f10/f4, reloads shared 140 from s6:s7 into f14:f15, then Sched2 moves Y chain ahead of X and the original block. Candidate also shares f20 for f32 and widened DF angle; native widens to f18 and reuses f20 for prior cos. Both lexical controls folded. No evidence for peeling; shares one native pair of JALs and one latch. Full logs and prior controls indexed in /tmp/dd-bugs-sol-one/target-8006289C-verified-ablation.md. Open pending source-backed allocator/body scheduling progress.",
+  "by": "manual-97b8f6d43c104e6f",
+  "created_at": 1797041232.390965,
+  "score_before": 7167,
+  "score_after": 7167
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at official live 7167 after dual clock. Checkpoint preserves the faithful 7615 linked witness, exact typed ROM pairs and native cursor reconstruction, plus scheduler and prior-state evidence.",
+  "by": "manual-97b8f6d43c104e6f",
+  "created_at": 1797041235.531572,
+  "score_before": 7167,
+  "score_after": 7167
+ },
+ {
+  "function": "func_8006289C",
+  "text": "bug-54: WARNING the 5610 saved best (revision 223688aa) is UNFAITHFUL: a search generator bug assigned v0 x and y through one local (cy = ps*K; cy = pc*140; VTX(cy, cy)), so vertex 0 x stores pc*140. Do not build on it; a faithful replacement follows. Faithful findings: one shared s32 conversion temp for every float->s16 vertex store (t = expr; field = t) serialises fix_trunc and took a clean typed rewrite 14744 -> 10064; const extern doubles hoisted by loop.c give the target preheader order; products through reused f64 locals ~5.9k faithful.",
+  "by": "manual-1425bf5248534139",
+  "created_at": 1797112858.18558,
+  "score_before": 8551,
+  "score_after": 5610,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "bug-54: saved best 4940 is a faithful typed rewrite (Vtx struct, first x store through *(s16 *)D_8009B804 so the pointer reloads, one s32 t for all 12 float->int conversions, products staged through reused f64 locals, field stores reordered by a statement-level hill climb). What the target still has and we don't: every conversion in $v0 (our t lands in $a2 because a pointer-increment temp in $v0 overlaps one t lifetime after sched1), cvt.d.s of ps/pc/s/c kept in f8/f4/f6/f2 with all 12 products in distinct regs and 140.0/80.0 reloaded from s6:s7/s4:s5 into $f16 before each use (4 more mtc1 pairs), and (double)angle in $f18 (ours $f12). Removing t (12475), per-vertex t (14202), per-store ints (7970), s16/u16/f32/f64 t, and distinct product locals (10064-11154) are all worse. Callee-saved FP order target: ps f22, outer f24, s f26, c f28, mid f30.",
+  "by": "manual-1425bf5248534139",
+  "created_at": 1797120246.364403,
+  "score_before": 5610,
+  "score_after": 4940,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Best 4940 (faithful). See note: remaining gap is the single int conversion temp landing in $a2 instead of $v0 and the FP callee-saved / product register assignment; statement-level hill climbs plateau at 4940.",
+  "by": "manual-1425bf5248534139",
+  "created_at": 1797120251.296985,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "bug-71: saved best 4805 = 4940 + one_web_split (last y conversion gets its own s32) + store_pair_move. Target model: radii are literals (140/80 in GPR pairs, 150 spilled and rematerialised twice, 60/220 in f30/f24); the 12 products are single-set block-local temporaries (the trunc scratch is local-alloc lowest-free: f16 while f0-f14 hold 4 cvts + 4 products); the angle double needs f18. The SN 2.7.2 R4000 DF mult unit spaces mul.d about 8 insns apart in sched1, and the source order of independent product statements picks the slots (target slot order x0 y0 x1 y1 x2 y2 x5 y5 x3 x4 y3 y4). Literal sources reach 5310 at best (library chain from 4 reused f64 vars), so still worse than the extern-constant 4805. do-while fences everywhere were worse. Families global_value_address/expression_or_near_repair offer an unfaithful address-for-value child here. Details: docs/learnings/finding/mult-unit-spaces-double-products.md (PR #6437).",
+  "by": "manual-8692221c79934cf6",
+  "created_at": 1797138297.592881,
+  "score_before": 4940,
+  "score_after": 4805,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Live score 4805 and source aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557 unchanged. Verified pinned SN GCC 2.7.2 sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Target SHA563ff9fdf13763267792de7ab70344dd1d48357a47a92bb462ec88464fe066ef, 257 words, no table. Untouched live canonical e45ed77c19d8f9979c61ff18fd4120c9dc36a3b125713f742321fea1a8aee1ec, 253 words, exact frame0x60 and three native JAL PCs/targets (cos delay FPR differs).\n\nLive C initializes neither prior trig automatic before unconditional first copies, although zero iteration renders nothing. It also declares the six actual 4-aligned, size8 ROM binary64 objects with default 8-byte alignment. Proven GNU C two-stage aligned typedef/assertions on six actual object declarations is full linked parity4805 (9a2a4a62a386a9812dbf24ea6d79da40914c9e6f04b3ca1a25d14f609aeec849). Actual prior trig pair assignments at the latch allow no unsafe old reads: first original calls run at +0 then guard skips rendering; each accepted visit consumes the real preceding pair. No fabricated initialization or callback effects. This scores5510 and invariant -da with exact frame and full links. True literal radii 140/80 staged before the two ROM radius loads produces best coherent 5055 dcd82b4dab568c0bc6adbd0b5d1d85025babcba59dcca3dcd163106a50d808ad, canonical38f376e1f1c0878caae7adbe0fb91594be66f7a3f34b392fdc4c148ce5d47f6f; first 56 words now exactly linked except branch extent and four FPR load operands. Actual SDK vertex array/paired RGBA union is separately exact linked5055.\n\nOrthogonal coherent 5190 8c20235b20c212e8d0b4890d1f5ed181ebd033a6db031a4c06a7d31fdbd647ad canonical dec9c82e1c7de103cbac94345cef9a86b738561d052287e59d3d75aaf3c6a907 restores all 12 native X/Y TRUNC orders by separating true final Y DF product from its shared word conversion. Both compiles have original widths/three physical JALs and native0x60 frame. Controls recorded in private evidence.\n\nThe 5055 opcode difference counts are exactly four fewer MTC1 and one NOP. Native puts actual two 140 and two 80 pairs through scratch f16 and overwrites between each use. Canonical -da shows GREG/Reload use f10 across both in each radius, with one group surviving until native conversion scratch clobber. Explicit capture trace shows target MUL order x0 y0 x1 y1 x2 y2 x5 y5 x3 x4 y3 y4, while 5055 starts y2 y0 x0. True scoped X0 product reuse can restore repeat140 in 8045 without frame change, or repeated80 in 10046 with S3 frame+GPR/FPR traffic. Real inline second rim conversion restores repeat80 only (6435) but swaps second X/Y trunc. All 46 bounded assignment/store candidates on 5190 exhaust with no gain. No same-profile dense DF donor or cross-game hint.\n\n96 machine effect fixtures compare real SDK polynomial/trig stand-ins and complete ordered callback arguments, output writes/values. Reference mupenRE scratch-only controlled render-call fixture uses actual MIPS texture/sinf/cosf and real arena backing. Original/5055/5190 exact active 488 graphics bytes + 1920 vertex bytes and cursor endpoints; disabled exact 8-byte command and no vertex bytes. Unpatched boot did not naturally reach this function. Source, binary and executable audit evidence in /tmp/dd-bugs-sol-one-1bf2c. The live 4805 was never superseded by an audited lower score.\n\nExact source SHA at handoff aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557. Official gate verified at 45.3 minutes worked and 45.3 minutes since improvement.",
+  "by": "manual-605ab1a140c94d42",
+  "created_at": 1797169767.022225,
+  "score_before": 4805,
+  "score_after": 4805
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at 4805. Audited evidence in note 193273554842. Official gate verified at 45.3 minutes worked and 45.3 minutes since improvement.",
+  "by": "manual-605ab1a140c94d42",
+  "created_at": 1797169767.307437,
+  "score_before": 4805,
+  "score_after": 4805
+ },
+ {
+  "function": "func_8006289C",
+  "text": "Retained durable 4805, stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Live immutable source aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557 and reproduced canonical e45ed77c19d8f9979c61ff18fd4120c9dc36a3b125713f742321fea1a8aee1ec. ROM 257 words at 8006289C, target 563ff9fdf13763267792de7ab70344dd1d48357a47a92bb462ec88464fe066ef, native frame 0x60, three call sites, no switch. No new ordinary attempt. Handoff 193273554842 explains the inherited uninitialized first prior-trig copies and actual four-aligned ROM doubles. Reproduced faithful5055 (canonical 38f376e1f1c0878caae7adbe0fb91594be66f7a3f34b392fdc4c148ce5d47f6f and true native 15 LW, 27 SW, 42 SH, three calls) and exact 12-conversion-order5190 (dec9c82e1c7de103cbac94345cef9a86b738561d052287e59d3d75aaf3c6a907). True SDK aligned Gfx two-word view and defined unsigned fade\u2192alpha staging separately give exact linked5055 parity.\n\nMeasured new mechanism: in the invariant 5190 allocator trace, shared integer trunc result p86 overlaps actual cursor+0x30 v0 p168 during vertex3 X, and cursor+0x40 v0 p185 during vertex3 Y. A genuine coordinate variable for exactly the two original fourth-vertex values and original SH destinations gives 13240 / 256 words, recovering all four missing literal MTC1, native frame and opcode multiset except one NOP; no extra LW/SW/SH or calls. Canonical d7a9c4cbebc6586980bc0ae082703dc2606c9060e7a7c4074389dcdb4318f902. Independent X-only7535 and Y-only8440 each recover the second true 140 pair. All three passed 96 original MIPS fixtures with exact ordered call arguments, full graphics/vertex bytes, observed write multiset, cursor endpoints and final fade. In pair witness, the invariant trace (exact allocated .text/.rel.text and canonical bytes) shows actual whole Vtx base p118 took v0 (96 refs/75 life; 5190 had v1 and 76 life), overlapping output locals; early common result remains a2. Both rematerialized pairs use f10/f11, whereas native uses f16/f17. Early roots and wider batch fields either alter the actual frame or move this long base to t0. Direct first Y produces 9850 on same native frame and remat pairs. Adjacent Y2 into this carrier loses second80 (8645); separate independent locals lose both pairs (8605). Close this source family absent a fresh grounded way to preserve original local pointer and product constraints.\n\nOther new faithful diagnostics include pure f32 call sample, explicit zero-to-latch branch, typed/fresh first record publication, truthful shared 140\u2192ROM radius\u2192140 source phase and actual previous-trig capture relocation, all ties on their corresponding faithful parents. Rounded guard/step adds one encoded FPR mismatch (5060). Safe previous-cos select (8415) introduces non-native pool relocs. Qualifying actual early 150-radius source alone yields6015 and exact alternate widths; both true early observations force 0x70. Explicit last-three native attribute segment creates the same expanded frame. No reliable new strict score improvement. Evidence frozen privately in /tmp/dd-bugs-sol-two/func_8006289C-revisit-current.private.md and linked/RTL/fixture artifacts. Do not repeat old trials on merely nominal renames or force absent physical stack/register effects.\n\nOfficial gate verified: 45.3 minutes worked, 45.3 since gain.",
+  "by": "manual-deae99e6aa794e40",
+  "created_at": 1797174476.869098,
+  "score_before": 4805,
+  "score_after": 4805
+ },
+ {
+  "function": "func_8006289C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No change to durable 4805. Full private fidelity and register evidence in the companion handoff note.",
+  "by": "manual-deae99e6aa794e40",
+  "created_at": 1797174476.886844,
+  "score_before": 4805,
+  "score_after": 4805
  }
 ]
