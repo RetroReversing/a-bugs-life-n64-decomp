@@ -17,31 +17,47 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { s32 x, y, z; } Raw14Vector;
+typedef struct { s32 x, y, w, h; } Raw14GroundInput;
+typedef char Raw14GroundInputLayout[
+    (sizeof(Raw14GroundInput) == 16 && __alignof__(Raw14GroundInput) == 4 &&
+     (u32)&((Raw14GroundInput *)0)->h == 12) ? 1 : -1];
 
-M2C_UNK advanceMenuScroll();                /* extern */
+void advanceMenuScroll(void);
 s32 intSqrt(u32 squareLength);
 s32 vecToAngle(s32 x, s32 z);
 void normalizeVec3Fixed(void *input, void *output);
-M2C_UNK clampTurnRate(M2C_UNK *);                   /* extern */
+void clampTurnRate(s16 *turnRate);
 void playSoundEvent(s32 sound, void *position);
 void triggerObjectDialogue(s32 sound, void *actor);
 M2C_UNK noopTableHook(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK snapshotPlayerPos(M2C_UNK *);                   /* extern */
-M2C_UNK setTrailSegment(s32, s32, s32, s32, s32, s32); /* extern */
+void snapshotPlayerPos(void *obj);
+void setTrailSegment(s32 x, s32 y, s32 z, s16 angle, s16 length, u16 color);
 void updateOrbitPoint(s16 angle, s16 magnitude);
 void updatePlayerInput(s32 x, s32 z, Raw14Vector *position, s32 mode);
 void setObjectAnim(void *actor, s32 state, s32 animation);
 void spawnDeathBurst(void *actor);
 void *spawnEffectSlot(s32 x, s32 y, s32 z, s32 vx, s32 vy, s32 vz, s32 scale, s32 type);
-s32 findGroundHeightWithEffect(void *position, s32 range);
-M2C_UNK setSlotOffsetRotation(s32, s32, M2C_UNK, s32);      /* extern */
-M2C_UNK setSceneSlotParams(s32, s32, s32, s32);          /* extern */
+s32 findGroundHeightWithEffect(Raw14GroundInput *position, s32 range);
+void setSlotOffsetRotation(s32 slotIndex, s32 dx, s32 dy, s32 dz);
+void setSceneSlotParams(s32, s32, s32, s32);
 extern u16 sinTable[];
 extern s32 D_80092734;
-extern M2C_UNK D_8009BB20;
-extern s32 gOrbitCenterX;
-extern s32 D_8009BBE8;
-extern s32 orbitCenterY;
+typedef struct {
+    s32 x, y, z;
+    s32 playerState;
+    s32 initialRange;
+} Raw14PlayerSnapshot;
+typedef char Raw14PlayerSnapshotLayout[
+    (sizeof(Raw14PlayerSnapshot) == 20 && __alignof__(Raw14PlayerSnapshot) == 4 &&
+     (u32)&((Raw14PlayerSnapshot *)0)->playerState == 12 &&
+     (u32)&((Raw14PlayerSnapshot *)0)->initialRange == 16) ? 1 : -1];
+extern Raw14PlayerSnapshot D_8009BB20;
+typedef struct { s32 x, height, z; } Raw14OrbitCenter;
+typedef char Raw14OrbitCenterLayout[
+    (sizeof(Raw14OrbitCenter) == 12 && __alignof__(Raw14OrbitCenter) == 4 &&
+     (u32)&((Raw14OrbitCenter *)0)->height == 4 &&
+     (u32)&((Raw14OrbitCenter *)0)->z == 8) ? 1 : -1];
+extern Raw14OrbitCenter gOrbitCenterX;
 extern s32 D_8009BBF4;
 extern u8 D_801BE0D3;
 extern u8 *effectRandPtr;
@@ -55,8 +71,6 @@ extern Raw14PathHeader *sceneChunkTable[64];
 extern s32 sceneExitMode;
 extern s16 sceneExitStarted;
 extern s16 sceneTimer;
-extern s32 playerPosY;
-extern s32 playerPosZ;
 extern s32 D_801E19C4;
 extern s32 D_801E19C8;
 extern s32 D_801E19CC;
@@ -72,30 +86,11 @@ extern u8 sceneFrameCounter;
 extern u8 D_801E1A3A;
 extern s32 clearObjectsOnExit;
 extern s32 sceneExitRequested;
-extern M2C_UNK D_801EA260;
+extern s16 D_801EA260;
 
-typedef struct {
-    char pad0[0x2CC];
-    s32 m2CC;
-    s32 m2D0;
-    char pad2D4[0x28];
-    s32 m2FC;
-    char pad300[0x1C];
-    s32 m31C;
-    char pad320[0x1C];
-    s32 m33C;
-    s32 m340;
-    s32 m344;
-    s32 m348;
-    s32 m34C;
-    s32 m350;
-    s32 m354;
-    s32 m358;
-    s32 m35C;
-    s32 m360;
-    s32 m364;
-} Rec_func_800006D8_raw_slot_14_func_80001674_raw_slot_20;
-extern Rec_func_800006D8_raw_slot_14_func_80001674_raw_slot_20 runMenuSequence;
+extern s8 D_80001934[];
+extern s32 D_800019B0;
+extern s32 D_800019C8;
 typedef struct {
     u8 m0;
 } Rec_func_800006D8_raw_slot_14_temp_v1;
@@ -103,14 +98,9 @@ typedef struct {
     u8 m0;
     u8 m1;
 } Rec_func_800006D8_raw_slot_14_temp_a2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-    s32 m8;
-    char padC[0x86];
-    s16 m92;
-} Rec_func_800006D8_raw_slot_14_D_801E1998;
-extern Rec_func_800006D8_raw_slot_14_D_801E1998 playerPosX;
+extern s32 playerPosX;
+extern s32 playerPosY;
+extern volatile s32 playerPosZ;
 extern u16 D_800018EC[10];
 extern s32 D_80001948[10];
 extern s32 D_80001990;
@@ -125,7 +115,7 @@ extern s32 D_80001924[4];
 extern s32 D_800019B4;
 extern s32 D_800019B8;
 extern s32 D_800019BC;
-extern s32 D_800019C0;
+extern volatile s32 D_800019C0;
 extern s32 D_800019C4;
 extern s32 D_800019CC;
 extern s32 D_800019D8;
@@ -161,16 +151,15 @@ typedef struct {
 extern Raw14Actor activeObjectPool[64];
 
 void func_800006D8_raw_slot_14(void) {
-    u32 actorOrCounterAddress;
+    s32 canClearOnEntry;
+    union { Raw14Actor *actor; s32 *counter; } actorOrCounter;
     s32 actorEvent;
     s32 spawnCountdown;
     s32 animationTimer;
-    u8 dead_count_0 = 0;
-    u8 dead_count_1 = 0;
-    u8 dead_count_2 = 0;
-    u8 dead_count_3 = 0;
-    u8 dead_count_4 = 0;
-    Raw14Vector sp20;
+    union {
+        Raw14Vector position;
+        Raw14GroundInput groundInput;
+    } sp20;
     s32 sp34;
     s32 sp3C;
     s32 sp44;
@@ -187,19 +176,19 @@ void func_800006D8_raw_slot_14(void) {
     s32 wakeDuration;
     s32 temp_s1_2;
     s32 temp_s2;
-    s32 temp_s2_2;
+    u16 normalizedBearing;
     s32 spawnZOrPhaseBaseOrWaypointZ;
-    s32 spawnYOrTerminalOrWaypointY;
+    s32 spawnYOrWaypointY;
     s32 temp_s3_3;
     s32 temp_s4_2;
     s32 temp_s5;
     s32 distanceOrXDelta;
     u32 triggerDistance;
+    u32 triggerPlayerAddress;
     s32 cooldown;
     s32 temp_s7;
     s32 temp_s7_2;
     s32 temp_v0;
-    s32 temp_v0_2;
     s32 temp_v0_3;
     
     s32 temp_v1_4;
@@ -224,10 +213,10 @@ void func_800006D8_raw_slot_14(void) {
     u8 *temp_v1;
     u8 *temp_v1_2;
     u8 *temp_v1_3;
-    u8 temp_a1;
     u8 temp_a1_2;
 
-    if ((clearObjectsOnExit != 0) && (sceneExitMode == 1) && ((u8) sceneFrameCounter >= 0x14U) && (sceneExitStarted == 0)) {
+    canClearOnEntry = clearObjectsOnExit != 0;
+    if (canClearOnEntry && (sceneExitMode == 1) && ((u8) sceneFrameCounter >= 0x14U) && (sceneExitStarted == 0)) {
         sceneExitStarted = 1;
         sceneExitRequested = sceneExitMode;
         (*(u16 *)&sceneTimer) = 0x78;
@@ -242,7 +231,7 @@ void func_800006D8_raw_slot_14(void) {
     } else {
 block_10:
         if (sceneExitStarted == 0) {
-            noopTableHook((s8 *)&runMenuSequence + 0x2C0, 0, 4);
+            noopTableHook(D_80001934, 0, 4);
         }
     }
     if (D_80001944 == 0 && sceneExitStarted == 0) {
@@ -253,7 +242,7 @@ block_10:
     } else {
         D_80001944 = (s32)((u32)D_80001944 - 1U);
     }
-    actorOrCounterAddress = (u32)&activeObjectPool[0];
+    actorOrCounter.actor = &activeObjectPool[0];
     actorEvent = activeObjectPool[0].m6E;
     if (D_80001970 == actorEvent) {
         goto eventDone;
@@ -262,11 +251,11 @@ block_10:
         goto eventDone;
     }
     {
-        triggerObjectDialogue(0x5D, ((Raw14Actor *)actorOrCounterAddress));
-        setObjectAnim(((Raw14Actor *)actorOrCounterAddress), 2, 0x12);
-        if (((runMenuSequence.m33C == -0x291E0) | (runMenuSequence.m33C == 0x26E20)) != 0) {
-            temp_v0 = runMenuSequence.m354 + 1;
-            runMenuSequence.m354 = temp_v0;
+        triggerObjectDialogue(0x5D, actorOrCounter.actor);
+        setObjectAnim(actorOrCounter.actor, 2, 0x12);
+        if (((D_800019B0 == -0x291E0) | (D_800019B0 == 0x26E20)) != 0) {
+            temp_v0 = (s32)((u32)D_800019C8 + 1U);
+            D_800019C8 = temp_v0;
             if (temp_v0 == 8) {
                 s32 projectedTrig;
                 u32 launchYaw;
@@ -289,20 +278,20 @@ block_10:
                 }
                 (*(u16 *)&sceneTimer) = 0x12C;
             } else {
-                s32 countdown = 0xA;
                 u8 meter = sceneFrameCounter;
 
-                if (meter >= 0x28U) {
-                    countdown = 0x32 - meter;
+                if (meter < 0x28U) {
+                    D_800019B4 = 0xA;
+                } else {
+                    D_800019B4 = 0x32 - meter;
                 }
-                D_800019B4 = countdown;
             }
         }
-        (((Raw14Actor *)actorOrCounterAddress)->m6E) = (s16) D_80001970;
+        (actorOrCounter.actor->m6E) = (s16) D_80001970;
     }
 eventDone:
-    if ((u32) ((((Raw14Actor *)actorOrCounterAddress)->m7A) - 3) < 2U) {
-        setObjectAnim(((Raw14Actor *)actorOrCounterAddress), 0, 2);
+    if ((u32) ((actorOrCounter.actor->m7A) - 3) < 2U) {
+        setObjectAnim(actorOrCounter.actor, 0, 2);
     }
     spawnCountdown = D_800019B4;
     if (spawnCountdown > 0) {
@@ -311,7 +300,7 @@ eventDone:
             Raw14Actor *actor;
 
             D_800019B4 = temp_a3;
-            actor = ((Raw14Actor *)actorOrCounterAddress);
+            actor = actorOrCounter.actor;
             if (temp_a3 == 5) {
                 s32 x = actor->m4;
                 s32 y = actor->m8;
@@ -334,7 +323,7 @@ eventDone:
                               (s32)((u32)sinTable[((halfAngleIndex << 1) + 0x400U) & 0xFFFU] << 16) >> 21,
                               0x80, 0x67);
             }
-            playSoundEvent(-0xE, &((Raw14Actor *)actorOrCounterAddress)->m4);
+            playSoundEvent(-0xE, &actorOrCounter.actor->m4);
         }
     }
     {
@@ -348,8 +337,8 @@ eventDone:
     if (animationTimer > 0) {
         D_800019C4 = animationTimer - 1;
     }
-    if (D_800019C4 == 0 && ((Raw14Actor *)actorOrCounterAddress)->m44 == 0) {
-        setObjectAnim(((Raw14Actor *)actorOrCounterAddress), 1, 0x13);
+    if (D_800019C4 == 0 && actorOrCounter.actor->m44 == 0) {
+        setObjectAnim(actorOrCounter.actor, 1, 0x13);
         if (D_801E1A2F == 3) {
             u8 tickByte;
             s32 previousEffect;
@@ -370,36 +359,38 @@ eventDone:
             D_800019C4 = ((tickByte & 0x1F) + 0x78) * 2;
         }
     }
-    if (((s16) (((Raw14Actor *)actorOrCounterAddress)->m7A) == 2) && ((((Raw14Actor *)actorOrCounterAddress)->m5C) & 0x4000)) {
-        u32 yaw = (u32)((Raw14Actor *)actorOrCounterAddress)->m14;
+    if (((s16) (actorOrCounter.actor->m7A) == 2) && ((actorOrCounter.actor->m5C) & 0x4000)) {
+        u32 yaw = (u32)actorOrCounter.actor->m14;
+        s32 actorX;
         s32 playerX;
         s32 scaledX;
-        s32 offsetX;
+        s32 xCoefficientOrJitterByte;
         u32 offsetXAddress;
         s32 offsetZ;
         u32 offsetZAddress;
         s32 actorZ;
         s32 playerZ;
         s32 scaledZ;
+        u32 firstBearingAddress;
 
-        temp_s7 = ((Raw14Actor *)actorOrCounterAddress)->m8;
+        temp_s7 = actorOrCounter.actor->m8;
         temp_a2 = effectRandPtr;
-        signedPhaseOrWaypointX = ((Raw14Actor *)actorOrCounterAddress)->m4;
+        actorX = actorOrCounter.actor->m4;
         offsetXAddress = (u32)sinTable + (((yaw + 0x400U) & 0xFFFU) << 1);
-        offsetX = *(s16 *)offsetXAddress;
-        spawnYOrTerminalOrWaypointY = (s32)((u32)temp_s7 - 0x5000U);
+        xCoefficientOrJitterByte = *(s16 *)offsetXAddress;
+        spawnYOrWaypointY = (s32)((u32)temp_s7 - 0x5000U);
         effectRandPtr = temp_a2 + 1;
-        playerX = playerPosX.m0;
-        signedPhaseOrWaypointX = (s32)((u32)signedPhaseOrWaypointX + (u32)offsetX);
+        playerX = playerPosX;
+        signedPhaseOrWaypointX = (s32)((u32)actorX + (u32)xCoefficientOrJitterByte);
         offsetZAddress = (u32)sinTable + (((yaw + 0x800U) & 0xFFFU) << 1);
         offsetZ = *(s16 *)offsetZAddress;
-        actorZ = ((Raw14Actor *)actorOrCounterAddress)->mC;
-        temp_a1 = temp_a2[0];
+        actorZ = actorOrCounter.actor->mC;
+        xCoefficientOrJitterByte = temp_a2[0];
         spawnZOrPhaseBaseOrWaypointZ = (s32)((u32)actorZ + (u32)offsetZ);
         scaledX = (s32)((u32)signedPhaseOrWaypointX - (u32)playerX) >> 8;
-        var_v1 = temp_a1 - 0x80;
+        var_v1 = xCoefficientOrJitterByte - 0x80;
         if (var_v1 < 0) {
-            var_v1 = temp_a1 - 0x79;
+            var_v1 = xCoefficientOrJitterByte - 0x79;
         }
         effectRandPtr = temp_a2 + 2;
         temp_a1_2 = temp_a2[1];
@@ -411,12 +402,19 @@ eventDone:
             zDelta = temp_a1_2 - 0x79;
         }
         zDelta >>= 3;
-        zDelta += scaledZ;
-        temp_s2_2 = (vecToAngle(temp_s2, zDelta) - 0x800) & 0xFFF;
+        scaledZ += zDelta;
+        zDelta = scaledZ;
         {
+            s32 rawBearing = vecToAngle(temp_s2, zDelta);
             s32 actorYReference;
+            u32 squareLength;
 
-            distanceOrXDelta = (s32)((u32)intSqrt((u32)temp_s2 * (u32)temp_s2 + (u32)zDelta * (u32)zDelta) << 12) / 3072;
+            squareLength = (u32)temp_s2 * (u32)temp_s2;
+            zDelta = (s32)((u32)zDelta * (u32)zDelta);
+            rawBearing = (s32)((u32)rawBearing - 0x800U);
+            normalizedBearing = (u16)((u32)rawBearing & 0xFFFU);
+            squareLength += (u32)zDelta;
+            distanceOrXDelta = (s32)((u32)intSqrt(squareLength) << 12) / 3072;
             actorYReference = (s32)((u32)temp_s7 - 0x3000U);
 
             if (distanceOrXDelta <= 0) {
@@ -430,25 +428,29 @@ eventDone:
         if (var_v1_2 >= 0xC01) {
             var_v1_2 = 0xC00;
         }
-        spawnEffectSlot(signedPhaseOrWaypointX, spawnYOrTerminalOrWaypointY, spawnZOrPhaseBaseOrWaypointZ, ((s32) (sinTable[temp_s2_2] << 0x10) >> 0x14) * 3, var_v1_2, ((s32) (sinTable[((temp_s2_2 + 0x400) & 0xFFF)] << 0x10) >> 0x14) * 3, 0x80, D_800019CC);
-        playSoundEvent(0x19, &((Raw14Actor *)actorOrCounterAddress)->m4);
+        firstBearingAddress = (u32)sinTable + (u32)(u16)(normalizedBearing << 1);
+        spawnEffectSlot(signedPhaseOrWaypointX, spawnYOrWaypointY, spawnZOrPhaseBaseOrWaypointZ, ((s32)((u32)*(u16 *)firstBearingAddress << 16) >> 20) * 3, var_v1_2,
+                        ((s32)((u32)sinTable[(normalizedBearing + 0x400) & 0xFFF] << 16) >> 20) * 3, 0x80, D_800019CC);
+        playSoundEvent(0x19, &actorOrCounter.actor->m4);
     }
-    if ((((Raw14Actor *)actorOrCounterAddress)->m6E) >= 0x15) {
+    if ((actorOrCounter.actor->m6E) >= 0x15) {
         signedPhaseOrWaypointX = 0xFFFD6E20;
-        if (runMenuSequence.m354 & 1) {
+        if (D_800019C8 & 1) {
             signedPhaseOrWaypointX = 0x26E20;
         }
-        if (runMenuSequence.m33C < signedPhaseOrWaypointX) {
-            runMenuSequence.m33C = (s32) (runMenuSequence.m33C + 0x500);
+        if (D_800019B0 < signedPhaseOrWaypointX) {
+            D_800019B0 = (s32) (D_800019B0 + 0x500);
         }
-        if (signedPhaseOrWaypointX < runMenuSequence.m33C) {
-            runMenuSequence.m33C = (s32) (runMenuSequence.m33C - 0x500);
+        if (signedPhaseOrWaypointX < D_800019B0) {
+            D_800019B0 = (s32) (D_800019B0 - 0x500);
         }
-        currentRotation = runMenuSequence.m33C;
-        ((Raw14Actor *)actorOrCounterAddress)->m28 = currentRotation;
-        ((Raw14Actor *)actorOrCounterAddress)->m34 = currentRotation;
+        currentRotation = D_800019B0;
+        actorOrCounter.actor->m28 = currentRotation;
+        actorOrCounter.actor->m34 = currentRotation;
     }
-    var_s2 = ((vecToAngle((((Raw14Actor *)actorOrCounterAddress)->m4) - playerPosX.m0, (((Raw14Actor *)actorOrCounterAddress)->mC) - playerPosZ) - (((Raw14Actor *)actorOrCounterAddress)->m14)) + 0x800) & 0xFFF;
+    var_s2 = (s32)(((u32)vecToAngle((s32)((u32)actorOrCounter.actor->m4 - (u32)playerPosX),
+                                   (s32)((u32)actorOrCounter.actor->mC - (u32)playerPosZ))
+                    - (u32)actorOrCounter.actor->m14 + 0x800U) & 0xFFFU);
     if (var_s2 >= 0x800) {
         var_s2 -= 0x1000;
     }
@@ -456,58 +458,70 @@ eventDone:
         s32 yawNudge = (s32)((u32)(var_s2 >> 5) + ((u32)var_s2 >> 31)) >> 1;
 
         wakeDuration = D_800019D8;
-        ((Raw14Actor *)actorOrCounterAddress)->m14 = (s32)(((u32)((Raw14Actor *)actorOrCounterAddress)->m14 + (u32)yawNudge) & 0xFFFU);
+        actorOrCounter.actor->m14 = (s32)(((u32)actorOrCounter.actor->m14 + (u32)yawNudge) & 0xFFFU);
     }
     if (wakeDuration > 0) {
         Raw14Actor *actor;
         s32 x;
+        s32 yawSample;
         s32 y;
         u32 trigIndex;
         s32 z;
-        u16 yawSample;
+        s32 decrementedDuration;
         u32 yawOrigin;
 
-        actor = ((Raw14Actor *)actorOrCounterAddress);
+        actor = actorOrCounter.actor;
         x = actor->m4;
         y = actor->m8;
         trigIndex = (u32)D_800019D0;
         z = actor->mC;
-        gOrbitCenterX = x;
-        D_8009BBE8 = (s32)((u32)y - 0x3000U);
-        orbitCenterY = z;
+        gOrbitCenterX.x = x;
+        gOrbitCenterX.height = (s32)((u32)y - 0x3000U);
+        gOrbitCenterX.z = z;
         yawSample = *(u16 *)((u32)sinTable + trigIndex * 2U);
-        D_800019D8 = wakeDuration - 1;
-        yawOrigin = (u32)actor->m14 - 0x800U;
-        updateOrbitPoint((s16)(((u32)((s32)((u32)yawSample << 16) >> 22) - yawOrigin) & 0xFFFU), 0x3E8);
-        D_8009BBF4 = D_8009BBE8;
+        decrementedDuration = wakeDuration - 1;
+        D_800019D8 = decrementedDuration;
+        yawOrigin = (u32)*(volatile s32 *)&actor->m14;
+        yawSample = (s32)((u32)yawSample << 16);
+        yawSample >>= 22;
+        yawOrigin -= 0x800U;
+        yawSample = (s32)(((u32)yawSample - yawOrigin) & 0xFFFU);
+        updateOrbitPoint((s16)yawSample, 0x3E8);
+        D_8009BBF4 = gOrbitCenterX.height;
         D_800019D0 = (s32)(((u32)D_800019D0 + 0x10U) & 0xFFFU);
         if (D_800019D8 == 0x118) {
-            setObjectAnim(((Raw14Actor *)actorOrCounterAddress), 2, 0x12);
-            (((Raw14Actor *)actorOrCounterAddress)->m48) = 0xF0;
-            (((Raw14Actor *)actorOrCounterAddress)->m49) = 0xF0;
+            setObjectAnim(actorOrCounter.actor, 2, 0x12);
+            (actorOrCounter.actor->m48) = 0xF0;
+            (actorOrCounter.actor->m49) = 0xF0;
         }
         temp_v1_4 = D_800019D8;
         if (temp_v1_4 == 0xC8) {
-            triggerObjectDialogue(0x5D, ((Raw14Actor *)actorOrCounterAddress));
+            triggerObjectDialogue(0x5D, actorOrCounter.actor);
             temp_v1_4 = D_800019D8;
         }
         if (temp_v1_4 == 0x8C) {
-            spawnDeathBurst(((Raw14Actor *)actorOrCounterAddress));
-            (((Raw14Actor *)actorOrCounterAddress)->m62) = 0x4E20;
-            (((Raw14Actor *)actorOrCounterAddress)->m6E) = 0;
+            spawnDeathBurst(actorOrCounter.actor);
+            (actorOrCounter.actor->m62) = 0x4E20;
+            (actorOrCounter.actor->m6E) = 0;
         }
     }
     setSceneSlotParams(9, (s32) D_800019B8 >> 5, (s32) D_800019BC >> 5, (s32) D_800019C0 >> 5);
-    distanceOrXDelta = (s32)((u32)playerPosX.m0 - (u32)D_800019B8) >> 5;
+    triggerPlayerAddress = (u32)&playerPosX;
+    distanceOrXDelta = (s32)((u32)*(s32 *)triggerPlayerAddress - (u32)D_800019B8) >> 5;
     triggerDistance = (u32)distanceOrXDelta * (u32)distanceOrXDelta;
-    temp_v0_2 = (s32)((u32)playerPosY - (u32)D_800019BC) >> 5;
-    triggerDistance += (u32)temp_v0_2 * (u32)temp_v0_2;
-    zDelta = playerPosZ;
-    zDelta = (s32)((u32)zDelta - (u32)D_800019C0) >> 5;
+    currentRotation = (s32)((u32)playerPosY - (u32)D_800019BC) >> 5;
+    triggerDistance += (u32)currentRotation * (u32)currentRotation;
+    {
+        s32 sampledPlayerZ = playerPosZ;
+        s32 sampledAnchorZ = D_800019C0;
+        s32 rawCenteredZ = (s32)((u32)sampledPlayerZ - (u32)sampledAnchorZ);
+
+        zDelta = rawCenteredZ >> 5;
+    }
     triggerDistance += (u32)zDelta * (u32)zDelta;
     if (((s32)triggerDistance <= 0x15F8F) && (D_80001990 == 0)) {
         D_80001990 = 0x1E;
-        playSoundEvent(0xF, &playerPosX);
+        playSoundEvent(0xF, (void *)triggerPlayerAddress);
         if (playerPosY < (s32)((u32)D_800019BC + 0x800U)) {
             D_801E19C8 = -0x700;
             (*(u16 *)&D_801E1A18) = 5;
@@ -522,15 +536,15 @@ eventDone:
             s32 scenarioX;
             s32 scenarioDistance;
 
-            sp20.y = 0;
-            sp20.x = D_801E19C4;
-            sp20.z = D_801E19CC;
-            normalizeVec3Fixed(&sp20, &sp20);
-            normalizedX = sp20.x;
+            sp20.position.y = 0;
+            sp20.position.x = D_801E19C4;
+            sp20.position.z = D_801E19CC;
+            normalizeVec3Fixed(&sp20.position, &sp20.position);
+            normalizedX = sp20.position.x;
             D_801E19C8 = -0x380;
             (*(u16 *)&D_801E1A18) = 5;
             (*(u16 *)&D_801E1A20) = 3;
-            normalizedZ = sp20.z;
+            normalizedZ = sp20.position.z;
             currentIndex = D_80001940;
             scenarioX = D_800019B8;
             (*(u16 *)&D_801E1A12) = 0;
@@ -543,7 +557,7 @@ eventDone:
                 scenarioDistance = (s32)(0U - (u32)scenarioDistance);
             }
             if (scenarioDistance < 0x1000 && (s32)((u32)D_801E19E0 - (u32)playerPosY) < 0x400) {
-                if (scenarioX < playerPosX.m0) {
+                if (scenarioX < *(s32 *)triggerPlayerAddress) {
                     if (currentIndex < 3) {
                         D_80001940 = currentIndex + 1;
                     }
@@ -568,18 +582,20 @@ eventDone:
         D_80001990 = cooldown - 1;
     }
     {
+        s32 terminalOrdinal;
+
         var_s2 = 0;
-        spawnYOrTerminalOrWaypointY = 9;
+        terminalOrdinal = 9;
         spawnZOrPhaseBaseOrWaypointZ = (s32)(u32)D_80001948;
         var_s0_2 = (s32 *)(u32)spawnZOrPhaseBaseOrWaypointZ;
         var_s1_3 = D_800018EC;
-        sp20.x = 0;
-        sp20.y = 0;
-        sp20.z = 0;
-        loop_0: {
+        sp20.position.x = 0;
+        sp20.position.y = 0;
+        sp20.position.z = 0;
+        do {
             s32 phase = ((u32)*var_s0_2 + (u32)((s16)*var_s1_3 / 2)) & 0xFFFU;
             *var_s0_2 = phase;
-            if (var_s2 == spawnYOrTerminalOrWaypointY) {
+            if (var_s2 == terminalOrdinal) {
                 s32 finalPhase = ((s32 *)(u32)spawnZOrPhaseBaseOrWaypointZ)[9];
                 s32 finalDelta = D_800019D4;
                 setSlotOffsetRotation(9, finalPhase, 0, finalDelta);
@@ -589,35 +605,35 @@ eventDone:
             var_s0_2++;
             var_s2 += 1;
             var_s1_3++;
-        } if (var_s2 < 0xA) { goto loop_0; }
+        } while (var_s2 < 0xA);
     }
     {
-        Rec_func_800006D8_raw_slot_14_D_801E1998 *player;
+        u32 playerAddress;
 
         sp34 = 0;
         var_s2 = 0;
-        player = &playerPosX;
-        actorOrCounterAddress = (u32)D_80001978;
+        playerAddress = (u32)&playerPosX;
+        actorOrCounter.counter = D_80001978;
         do {
             u32 rampByteOffset;
             s32 rampLimit;
             s32 contactY;
             s32 currentWaypoint;
+            u32 nextPointOrigin;
             s32 xProduct;
+            s32 indexMaskOrNextY;
             s32 yProduct;
             s32 zProduct;
 
             rampByteOffset = (u32)var_s2 * 2U;
             rampLimit = *(s16 *)((u8 *)&D_80001900 + rampByteOffset);
-            temp_v1_6 = *(s32 *)actorOrCounterAddress;
+            temp_v1_6 = *actorOrCounter.counter;
             temp_s7_2 = var_s2 * 4;
             if (temp_v1_6 < rampLimit) {
-                *(s32 *)actorOrCounterAddress = temp_v1_6 + 2;
-            } else {
-                dead_count_0++;
+                *actorOrCounter.counter = temp_v1_6 + 2;
             }
             temp_a2_3 = (s32 *)((u32)D_80001998 + (u32)temp_s7_2);
-            temp_a0 = (s32)((u32)*temp_a2_3 + (u32)(*(s32 *)actorOrCounterAddress / 2));
+            temp_a0 = (s32)((u32)*temp_a2_3 + (u32)(*actorOrCounter.counter / 2));
             pathEntry = (Raw14PathHeader **)((u32)sceneChunkTable + (u32)temp_s7_2);
             *temp_a2_3 = temp_a0;
             temp_v1_7 = (u16)(*pathEntry)->count << 8;
@@ -629,47 +645,48 @@ eventDone:
             currentWaypoint = temp_a2_4 >> 8;
             signedPhaseOrWaypointX = path->points[currentWaypoint].x;
             temp_v1_8 = currentWaypoint + 1;
-            temp_v1_8 &= -(temp_v1_8 < (s32)(u16)path->header.count);
+            indexMaskOrNextY = temp_v1_8 < (s32)(u16)path->header.count;
+            indexMaskOrNextY = -indexMaskOrNextY;
+            temp_v1_8 &= indexMaskOrNextY;
+            nextPointOrigin = (u32)path + (u32)temp_v1_8 * sizeof(Raw14Waypoint);
             temp_a2_5 = temp_a2_4 & 0xFF;
-            distanceOrXDelta = (s32)((u32)path->points[temp_v1_8].x - (u32)signedPhaseOrWaypointX);
+            distanceOrXDelta = (s32)((u32)*(s32 *)(nextPointOrigin + 4U) - (u32)signedPhaseOrWaypointX);
             xProduct = (s32)((u32)distanceOrXDelta * (u32)temp_a2_5);
-            spawnYOrTerminalOrWaypointY = path->points[currentWaypoint].y;
-            yProduct = (s32)(((u32)path->points[temp_v1_8].y - (u32)spawnYOrTerminalOrWaypointY)
-                             * (u32)temp_a2_5);
+            spawnYOrWaypointY = path->points[currentWaypoint].y;
+            indexMaskOrNextY = *(s32 *)(nextPointOrigin + 8U);
+            indexMaskOrNextY = (s32)((u32)indexMaskOrNextY - (u32)spawnYOrWaypointY);
+            yProduct = (s32)((u32)indexMaskOrNextY * (u32)temp_a2_5);
             spawnZOrPhaseBaseOrWaypointZ = path->points[currentWaypoint].z;
-            zDelta = (s32)((u32)path->points[temp_v1_8].z - (u32)spawnZOrPhaseBaseOrWaypointZ);
+            zDelta = (s32)((u32)*(s32 *)(nextPointOrigin + 12U) - (u32)spawnZOrPhaseBaseOrWaypointZ);
             zProduct = (s32)((u32)zDelta * (u32)temp_a2_5);
             signedPhaseOrWaypointX = (s32)((u32)signedPhaseOrWaypointX + (u32)(xProduct >> 8));
-            spawnYOrTerminalOrWaypointY = (s32)((u32)spawnYOrTerminalOrWaypointY + (u32)(yProduct >> 8));
+            spawnYOrWaypointY = (s32)((u32)spawnYOrWaypointY + (u32)(yProduct >> 8));
             spawnZOrPhaseBaseOrWaypointZ = (s32)((u32)spawnZOrPhaseBaseOrWaypointZ + (u32)(zProduct >> 8));
-            setSceneSlotParams(var_s2, signedPhaseOrWaypointX, spawnYOrTerminalOrWaypointY, spawnZOrPhaseBaseOrWaypointZ);
-            sp20.x = (s32)((u32)signedPhaseOrWaypointX << 5);
-            sp20.y = (s32)((u32)spawnYOrTerminalOrWaypointY << 5);
-            sp20.z = (s32)((u32)spawnZOrPhaseBaseOrWaypointZ << 5);
-            findGroundHeightWithEffect(&sp20, 0x12C);
-            temp_a0_3 = (s32)((u32)(player->m0 >> 5) - (u32)signedPhaseOrWaypointX);
-            contactY = (s32)((u32)(player->m4 >> 5) - (u32)spawnYOrTerminalOrWaypointY);
-            temp_v0_3 = (s32)((u32)(player->m8 >> 5) - (u32)spawnZOrPhaseBaseOrWaypointZ);
-            var_s2 += 1;
+            setSceneSlotParams(var_s2, signedPhaseOrWaypointX, spawnYOrWaypointY, spawnZOrPhaseBaseOrWaypointZ);
+            sp20.position.x = (s32)((u32)signedPhaseOrWaypointX << 5);
+            sp20.position.y = (s32)((u32)spawnYOrWaypointY << 5);
+            sp20.position.z = (s32)((u32)spawnZOrPhaseBaseOrWaypointZ << 5);
+            findGroundHeightWithEffect(&sp20.groundInput, 0x12C);
+            temp_a0_3 = (s32)((u32)(*(s32 *)playerAddress >> 5) - (u32)signedPhaseOrWaypointX);
+            contactY = (s32)((u32)(*(s32 *)(playerAddress + 4U) >> 5) - (u32)spawnYOrWaypointY);
+            temp_v0_3 = (s32)((u32)(*(s32 *)(playerAddress + 8U) >> 5) - (u32)spawnZOrPhaseBaseOrWaypointZ);
             if ((s32)((u32)temp_a0_3 * (u32)temp_a0_3 + (u32)contactY * (u32)contactY
                       + (u32)temp_v0_3 * (u32)temp_v0_3) < *(s32 *)((u32)D_8000190C + (u32)temp_s7_2)
-                && player->m92 == 0) {
-                sp34 = 1;
-                *(s32 *)actorOrCounterAddress = 0;
-                temp_v1_11 = (u16 *)((u32)D_800018EC + (u32)rampByteOffset);
+                && *(s16 *)(playerAddress + 0x92U) == 0) {
+                temp_v1_11 = (u16 *)((u32)D_800018EC + rampByteOffset);
+                rampByteOffset = 1;
+                sp34 = (s32)rampByteOffset;
+                temp_s7_2 = 0;
+                *actorOrCounter.counter = temp_s7_2;
                 sp3C = distanceOrXDelta;
                 sp44 = zDelta;
                 *temp_v1_11 = (u16)(0U - (u32)*temp_v1_11);
             }
-            actorOrCounterAddress += 4U;
-            dead_count_1++;
-            dead_count_2++;
-            dead_count_3++;
-            dead_count_4++;
-        } while (var_s2 < 6);
+            actorOrCounter.counter++;
+        } while (++var_s2 < 6);
     }
     if (sp34 == 1) {
-        updatePlayerInput((s32)(0U - (u32)sp3C), (s32)(0U - (u32)sp44), &sp20, 0);
+        updatePlayerInput((s32)(0U - (u32)sp3C), (s32)(0U - (u32)sp44), &sp20.position, 0);
     }
     advanceMenuScroll();
 }

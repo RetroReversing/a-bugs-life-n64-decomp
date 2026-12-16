@@ -32,11 +32,13 @@ s32 func_800010B0_raw_slot_19(void) {
     s32 delay;
     char *text;
     char *msg;
+    Line_10B0 *lines;
 
     total = 0;
     result = 0;
     delay = 0;
     text = BUF;
+    lines = LINES;
     D_8009B80C = 0;
     showMessageInSlot(0x35, 0, 0, -0x68, -1, 0xFFC0FFFF);
     for (j = 0; j < 0x820; j++) {
@@ -54,24 +56,24 @@ s32 func_800010B0_raw_slot_19(void) {
     for (i = 0; i < 60; i++) {
         if (i < 12) {
             j = i + 1;
-            LINES[i].a = 0x10426C75;
-            LINES[i].b = 0x65202020;
-            LINES[i].c = 0x20202020;
+            lines[i].a = 0x10426C75;
+            lines[i].b = 0x65202020;
+            lines[i].c = 0x20202020;
         } else if (i < 28) {
             j = i - 11;
-            LINES[i].a = 0x1042726F;
-            LINES[i].b = 0x6E7A6520;
-            LINES[i].c = 0x20202020;
+            lines[i].a = 0x1042726F;
+            lines[i].b = 0x6E7A6520;
+            lines[i].c = 0x20202020;
         } else if (i < 44) {
             j = i - 27;
-            LINES[i].a = 0x1053696C;
-            LINES[i].b = 0x76657220;
-            LINES[i].c = 0x20202020;
+            lines[i].a = 0x1053696C;
+            lines[i].b = 0x76657220;
+            lines[i].c = 0x20202020;
         } else {
             j = i - 43;
-            LINES[i].a = 0x10476F6C;
-            LINES[i].b = 0x64202020;
-            LINES[i].c = 0x20202020;
+            lines[i].a = 0x10476F6C;
+            lines[i].b = 0x64202020;
+            lines[i].c = 0x20202020;
         }
         if (j < 10) {
             text[i * 0x20 + 9] = j % 10 + '0';
@@ -114,8 +116,8 @@ s32 func_800010B0_raw_slot_19(void) {
     }
     handle = hiScoreScreen;
     handle += 0x340;
-    text = BUF;
-    drawScrollingTextStrip(handle, text, D_801DDC8C);
+    msg = BUF;
+    drawScrollingTextStrip(handle, msg, D_801DDC8C);
     COUNT = 0;
     do {
         i = ((s8 *)(runOptionsMenu + 0x5D0))[COUNT++];
@@ -131,7 +133,7 @@ s32 func_800010B0_raw_slot_19(void) {
         stepFadeChannels();
         runFrameStep();
         D_8009B80C = 1;
-        drawScrollingTextStrip(handle, text, D_801DDC8C);
+        drawScrollingTextStrip(handle, msg, D_801DDC8C);
         if (delay == 0) {
             if ((D_801D87CA & 0x10) && D_801E001C > 0) {
                 D_801E001C--;
