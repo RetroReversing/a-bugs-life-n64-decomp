@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80080F08 in CARMAGEDDON64 (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007D2F8 in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* identical to func_800655A8 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -59,3 +59,4 @@ extern VoiceChannel *musChannels;
         }
     }
 }
+

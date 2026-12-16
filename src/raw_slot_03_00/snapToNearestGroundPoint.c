@@ -1,5 +1,5 @@
-#include "common_local_source_193273529352.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 findGroundHeightAndNormal(s32 *, s32, s32, u16 *);
 extern u16 *waypointTable;
 extern s32 savedPointX;
@@ -46,3 +46,4 @@ void snapToNearestGroundPoint(void) {
     }
     F(&runMenuSequence, s32 *, 0x3B4) = F(&runMenuSequence, s32 *, 0x36C);
 }
+

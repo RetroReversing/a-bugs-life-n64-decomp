@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Stores value in the word at offset 0x10 of a voice bank; called from initSoundDriver. */ void setVoiceBankField10(void *bank, s32 value) {
     M2C_FIELD(bank, s32 *, 0x10) = value;
 }
+

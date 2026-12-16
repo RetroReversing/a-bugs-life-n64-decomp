@@ -1,5 +1,5 @@
-#include "common_local_source_193273528497.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 refillFontBitBuf();
 extern char D_80084C00[];
 extern void *fontSrcPtr;
@@ -75,3 +75,4 @@ extern s32 D_801BEB28;
     D_801BE11C |= *((s32 *) (D_80084C00 + ((D_801BE134 & 0x1F) * 4)));
   }
 }
+

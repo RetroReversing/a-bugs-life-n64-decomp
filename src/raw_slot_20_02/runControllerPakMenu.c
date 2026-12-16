@@ -1,5 +1,5 @@
-#include "common_local_source_193273529385.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void runFrameStep();
 s32 findSaveFileOnPak();
 void loadSaveDataChecked();
@@ -208,3 +208,4 @@ extern u8 **messagePointerTable;
         runFrameStep();
     }
 }
+

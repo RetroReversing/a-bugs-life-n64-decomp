@@ -1,5 +1,5 @@
-#include "common_local_source_193273528425.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void loadDefaultLevel(void);
 s32 func_80001778(s32);
 s32 runSceneTransition(s32);
@@ -40,3 +40,4 @@ extern s32 gameState;
         return result;
     }
 }
+

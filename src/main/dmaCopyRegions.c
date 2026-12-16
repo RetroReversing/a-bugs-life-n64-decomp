@@ -1,5 +1,5 @@
-#include "common_local_source_193273528335.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to func_8006F844 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in dmaCopyRegions in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 u32 piReadWord(u32);
@@ -66,3 +66,4 @@ extern char D_8F08DD60[];
         ramAddr += chunkSize;
     }
 }
+

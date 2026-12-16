@@ -1,5 +1,5 @@
-#include "common_local_source_193273528362.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern unsigned char *terrainHeightMap;
 extern double D_800825A0;
 extern double D_800825A8;
@@ -20,3 +20,4 @@ extern double D_800825A8;
         return cornerHeight + (stepAlongX * fracX) / D_800825A8 + ((diagDelta - stepAlongX) * fracY) / D_800825A8;
     }
 }
+

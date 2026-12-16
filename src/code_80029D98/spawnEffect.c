@@ -1,5 +1,5 @@
-#include "common_local_source_193273528641.h"
-
+#include "decompdecomp_sync_4af6dacfc3eb0445daba.h"
+#line 1 "func.c"
 void setEffectDrawType();
 s32 randomJitter();
 extern char effectTemplateTable[];
@@ -97,3 +97,4 @@ loop_1:
     setEffectDrawType(slot);
     return slot;
 }
+

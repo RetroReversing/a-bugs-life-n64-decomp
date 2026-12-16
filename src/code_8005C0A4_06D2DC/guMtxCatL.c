@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to guMtxCatL in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in NBA Live 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80098340 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
@@ -64,3 +64,4 @@ M2C_UNK guMtxL2F(M2C_UNK *, s32);              /* extern */
     guMtxCatF(lhsFloat, rhsFloat, productFloat);
     guMtxF2L(productFloat, dstFixed);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to osScAddClient in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScAddClient in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osScAddClient in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ s32 osSetIntMask(s32);                             /* extern */
     M2C_FIELD(sched, void **, 0x260) = client;
     osSetIntMask(prevIntMask);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528724.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_5C3F0;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; s16 rg, ba; } Vtx_5C3F0;
 typedef struct { s16 x, y, z; u8 u, v; } Pt_5C3F0;
@@ -193,3 +193,4 @@ extern Scr_5C3F0 *gProjOut;
         prim = (Prim_5C3F0 *)((u8 *)prim + 4);
     } if (nextType == 1) { goto loop_0; }
 }
+

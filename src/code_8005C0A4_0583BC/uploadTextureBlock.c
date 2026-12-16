@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern u32 **gTexTable;
 
 /* Copies a rectangle of 16-bit pixels into the 64x64 block of the texture that contains (texX, texY), but only when that block uses format 7. */ void uploadTextureBlock(u8 *pixels, s32 textureIndex, s32 texX, s32 texY, s32 width, s32 height) {
@@ -24,3 +24,4 @@ extern u32 **gTexTable;
         }
     }
 }
+

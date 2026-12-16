@@ -1,5 +1,5 @@
-#include "common_local_source_193273529417.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -82,3 +82,4 @@ typedef struct { unsigned char pad_0[4]; int field_4; unsigned char pad_8[4]; in
         (((__repair_record_arg0*)actor)->field_C) = (s32) (((__repair_record_arg0*)actor)->field_30);
     }
 }
+

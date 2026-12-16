@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct VoiceChannel {
     u8 pad0[0x44];
     s32 soundId;        /* 0x44 sound playing on this channel */

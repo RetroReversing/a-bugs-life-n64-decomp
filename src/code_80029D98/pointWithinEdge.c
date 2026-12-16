@@ -1,5 +1,5 @@
-#include "common_local_source_193273528679.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 int abs(int);
 /* Returns 1 if point (px,py) lies within a 5-unit tolerance of the edge a-b, measured on the axis that is less steep, else 0. */ s32 pointWithinEdge(s32 px, s32 py, s32 ax, s32 ay, s32 bx, s32 by) {
     if (ay == by) {

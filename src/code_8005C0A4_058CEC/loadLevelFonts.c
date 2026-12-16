@@ -1,5 +1,5 @@
-#include "common_local_source_193273528733.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     u32 *unk0;
     u32 *unk4;
@@ -172,3 +172,4 @@ extern u32 *messagePointerTable;
     }
     return (s32)cursor - (s32)sharedWorkBuffer;
 }
+

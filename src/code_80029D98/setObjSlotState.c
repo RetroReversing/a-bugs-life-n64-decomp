@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -29,3 +29,4 @@ extern char objSlotRecords[];
         *(s16 *)(objSlotRecords + (slot * 0x30)) = 6;
     }
 }
+

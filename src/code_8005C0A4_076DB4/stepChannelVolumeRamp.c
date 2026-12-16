@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* Steps a channel's volume ramp (up or down, per the flag at +0xDA) and advances its time counter at +0x94 until it reaches the target at +0x0C. */
 void stepChannelVolumeRamp(void *chan)
 {

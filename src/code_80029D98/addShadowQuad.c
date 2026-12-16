@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s16 lastGroundNormal;
 extern s16 D_801C1BAA;
 extern s16 D_801C1BAC;
@@ -45,3 +45,4 @@ extern s16 D_80099356[];
         }
     }
 }
+

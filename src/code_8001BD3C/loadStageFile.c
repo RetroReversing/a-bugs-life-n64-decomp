@@ -1,5 +1,5 @@
-#include "common_local_source_193273528545.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void loadFontFile(s8 *, void *);
 extern s8 stageFileName[];
 extern s32 stageDataBuffer;
@@ -9,3 +9,4 @@ extern s32 gameState;
     stageFileName[1] = (gameState % 10) + 0x30;
     loadFontFile(stageFileName - 8, &stageDataBuffer);
 }
+

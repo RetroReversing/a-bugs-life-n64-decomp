@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8008D6E4 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqHandleChannelCommand in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -52,3 +52,4 @@ extern Rec *musChannels;
     }
     return script;
 }
+

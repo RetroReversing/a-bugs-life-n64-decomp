@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8006551C in SPACE INVADERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F3EC in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006913C in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
@@ -122,3 +122,4 @@ typedef s32 ParamWord;
     }
     return 0;
 }
+

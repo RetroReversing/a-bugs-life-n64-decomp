@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to osCreateMesgQueue in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1450 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern M2C_UNK D_8008C800;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

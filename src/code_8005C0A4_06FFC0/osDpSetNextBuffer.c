@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8009A630 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001F070 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80061F40 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
@@ -578,3 +578,4 @@ extern void* __printfunc;
     (*(vu32*)((u32)((0x04100000 + 0x04))|0xA0000000)=(u32)(osVirtualToPhysical(bufPtr) + size));
     return 0;
 }
+

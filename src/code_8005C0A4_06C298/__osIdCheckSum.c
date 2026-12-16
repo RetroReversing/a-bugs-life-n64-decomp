@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to __osIdCheckSum in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osIdCheckSum in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80055D14 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -39,3 +39,4 @@ typedef s32 M2C_UNK32;
     } while ((u32) cursor < endPtr);
     return 0;
 }
+

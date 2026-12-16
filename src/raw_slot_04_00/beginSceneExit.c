@@ -1,5 +1,5 @@
-#include "common_local_source_193273529354.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x12]; s16 flags; } Obj;
 typedef struct {
     s32 active;
@@ -68,3 +68,4 @@ void clearObjectsOutsideTypeRange(void);
         }
     }
 }
+

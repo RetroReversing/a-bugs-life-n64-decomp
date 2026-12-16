@@ -1,5 +1,5 @@
-#include "common_local_source_193273528361.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 float sinf(float); /* matched callee */
 float cosf(float); /* matched callee */
@@ -16,3 +16,4 @@ extern f32 orbitRadius;
     orbitOffsetX = orbitRadius * sinAngle;
     orbitOffsetZ = cosOffset;
 }
+

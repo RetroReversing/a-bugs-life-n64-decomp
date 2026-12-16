@@ -1,5 +1,5 @@
-#include "common_local_source_193273528381.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void dmaRomToRam();
 void initTextureInfoTable();
 void resetSpriteSlotTable();
@@ -156,3 +156,4 @@ extern s32 menuScrollMode;
         D_801DDC7C = D_801DCFFC;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529437.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define CH(o) (((u8 **)messagePointerTable)[(o)/4][1])
 #define F(a,b,c,d) showMessageInSlot(a,b,c,d,m1,m1)
 void storeWithCacheFlush();
@@ -139,3 +139,4 @@ inline static u8 inline_fn2(struct T *arg0) { return arg0->h; }
   runFadeSteps();
   return choice;
 }
+

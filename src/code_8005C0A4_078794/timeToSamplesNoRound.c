@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,3 +20,4 @@ extern f64 roundingBias;
 s32 timeToSamplesNoRound(void *obj, s32 time) {
     return (s32) (f32) (((f64) ((f32) time * (f32) M2C_FIELD(obj, s32 *, 0x44)) / microsPerSecond) + roundingBias);
 }
+

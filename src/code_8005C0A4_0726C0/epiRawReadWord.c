@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to pi_read_word in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad00[5];
@@ -63,3 +63,4 @@ void siAssertStub(void *, void *, s32);
     *dst = *(volatile s32 *)((dev->addr | addrOffset) | 0xA0000000);
     return 0;
 }
+

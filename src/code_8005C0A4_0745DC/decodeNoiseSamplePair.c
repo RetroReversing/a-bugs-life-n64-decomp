@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008E8D0 in EARTHWORM JIM 3D (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readNoiseNoteBytesB in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #317827580863 in project #74; rechecked locally. */
@@ -18,3 +18,4 @@ s32 scaleByNoiseState(s32 scale);
     channel[185] = value;
     return data + 1;
 }
+

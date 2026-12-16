@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 s32 func_8000052C(u32);
 s32 func_80000530_raw_slot_14(u32);
 s32 func_800005A0(u32);
@@ -80,3 +80,4 @@ void dispatchSlotCommand(s32 command) {
         }
     }
 }
+

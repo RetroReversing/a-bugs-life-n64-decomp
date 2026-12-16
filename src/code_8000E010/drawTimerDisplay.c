@@ -1,5 +1,5 @@
-#include "common_local_source_193273528415.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern void drawHudGlyph(int, int, int, int);
 
 /* Draws value at x,y. asClock 0: plain decimal digits. Otherwise M:SS.t, value in tenths of a second. */

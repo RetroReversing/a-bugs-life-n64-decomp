@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to collectPVoices in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to collectPVoices in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045120 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ s32 alUnlink();
         } while (voice != 0);
     }
 }
+

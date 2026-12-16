@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s32 setLightSource();
 extern s32 spawnEffectSlot();
 extern u16 sinTable[];
@@ -26,3 +26,4 @@ static inline u32 PackRGB(s32 r, s32 g, s32 b) { return ((b << 16) + (g << 8)) |
     }
     setLightSource(obj->x, obj->y, obj->z, RGB(effectColors[obj->info->type]), 0x14);
 }
+

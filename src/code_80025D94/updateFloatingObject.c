@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad00[0xE];
     u8 type;
@@ -262,3 +262,4 @@ s32 __repair_phase_c;
         obj->unk62 = 4;
     }
 }
+

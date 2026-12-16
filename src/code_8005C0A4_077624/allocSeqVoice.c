@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct Voice {
     /* 0x000 */ s32 f0;
     /* 0x004 */ s32 active;

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528458.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 updateRumblePak();
 s32 resetPadRumble();
 s32 rumbleReadStatus();
@@ -59,3 +59,4 @@ extern s32 D_801EB9A8;
     }
     return D_80091DE0;
 }
+

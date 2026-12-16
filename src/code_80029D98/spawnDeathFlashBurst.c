@@ -1,5 +1,5 @@
-#include "common_local_source_193273528630.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 type;
     s32 x, y, z;
@@ -22,3 +22,4 @@ void spawnDeathFlashBurst(ObjPos *obj)
     setLightSource(obj->x, obj->y, obj->z, 0x80C0, 0x1E);
     playSoundEvent(0xD, &obj->x);
 }
+

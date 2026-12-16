@@ -1,5 +1,5 @@
-#include "common_local_source_193273528465.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 sinTable[];
 
 #define SIN(a) (sinTable[(a) & 0xFFF] / 4)
@@ -27,3 +27,4 @@ typedef struct { s16 m[3][3]; } Mtx3_8001554C;
     outMtx->m[2][2] = (cosX * cosY) >> 12;
     return outMtx;
 }
+

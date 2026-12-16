@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8006BF00 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005AD90 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091250 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@
 /* Reads the audio interface length register (AI_LEN) and returns the DMA bytes still pending. */ s32 getAudioDmaRemaining(void) {
     return *(volatile s32 *)0xA4500004;
 }
+

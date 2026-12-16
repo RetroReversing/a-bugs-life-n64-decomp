@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern void romDmaRead(s32, s32, s32);
 extern s32 *bootAssetTable[];
 
@@ -41,3 +41,4 @@ extern s32 *bootAssetTable[];
         dead_count_4++;
     } while (slotPtr != (s32 *)-1);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to alSynNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80044C60 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C668 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -4337,3 +4337,4 @@ s32 timeToSamples(ALSynth *synth, s32 micros);
 
     drvr->heap = heap;
 }
+

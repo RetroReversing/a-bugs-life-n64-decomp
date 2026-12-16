@@ -1,5 +1,5 @@
-#include "common_local_source_193273528576.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { unsigned m0; unsigned m4; } __attribute__((packed)) U8x;
 extern void strcpy();
 extern void strcat(void *, void *);
@@ -56,3 +56,4 @@ extern char D_801ECDB8[];
         remapAnimPartMeshes(*(short *)((char *)s0 + 4));
     }
 }
+

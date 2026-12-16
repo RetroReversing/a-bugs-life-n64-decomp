@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to envMixerPullSubFrame in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 typedef struct ALFilter_s {
     struct ALFilter_s *source;
@@ -113,3 +113,4 @@ extern u8 D_80083E24[];
     e->delta += outCount;
     return ptr;
 }
+

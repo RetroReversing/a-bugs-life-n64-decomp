@@ -1,5 +1,5 @@
-#include "common_local_source_193273528405.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ extern s32 gTexTable;
     *(D_80092386 + dstSlot) = *(D_800923B0 + srcSlot);
     M2C_FIELD(((dstSlot * 2) + gClutTpageOffset), u16 *, 0xC) = (u16) M2C_FIELD(((srcSlot * 2) + gClutTpageOffset), u16 *, 0x60);
 }
+

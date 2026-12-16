@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s16 time[60]; u8 name[60][3]; } Records_10B0;
 typedef struct { u32 a, b, c; u32 rest[5]; } Line_10B0;
 
@@ -163,3 +163,4 @@ s32 func_800010B0_raw_slot_19(void) {
     } while (result == 0);
     return result;
 }
+

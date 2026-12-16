@@ -1,5 +1,5 @@
-#include "common_local_source_193273529111.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void alSynSetPan(void *synth, void *voice, s32 pan);
 void alSynSetVol(void *synth, void *voice, s16 vol, s32 t);
 extern u8 *musVoicePool;
@@ -38,3 +38,4 @@ void updateChannelVolumePan(u8 *channel, s32 voiceIndex) {
         alSynSetPan(gMusSynth, musVoicePool + voiceIndex * 0x1C, volume);
     }
 }
+

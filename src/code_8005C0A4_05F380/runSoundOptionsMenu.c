@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct {
     s16 x;
     s16 y;
@@ -416,3 +416,4 @@ extern s32 transitionFrames;
     initTextureInfoTable();
     D_801D1A78 = 0;
 }
+

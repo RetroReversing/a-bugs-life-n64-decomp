@@ -1,5 +1,5 @@
-#include "common_local_source_193273528704.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 vx, vy, vz, pad; } ShortVec;
 typedef struct { s32 vx, vy, vz, pad; } LongVec;
 typedef struct { s16 m[3][3]; s32 t[3]; } Transform;
@@ -78,3 +78,4 @@ void queueSpriteQuad(s32 x, s32 y, s32 z, s32 halfW, s32 halfH, s32 id, s32 fram
         frameQuadCount++;
     }
 }
+

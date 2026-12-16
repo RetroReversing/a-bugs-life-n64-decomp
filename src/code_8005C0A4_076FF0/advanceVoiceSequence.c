@@ -1,5 +1,5 @@
-#include "common_local_source_193273529120.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Advances an audio voice's sequence: reads the next volume step from its byte stream and sets how many ticks it lasts, looping until the voice is past its end position. */
 void advanceVoiceSequence(s8 *voice)
 {
@@ -35,3 +35,4 @@ void advanceVoiceSequence(s8 *voice)
         }
     } while (*(s32 *)(voice + 0x18) - *(s32 *)(voice + 0xC) < 0);
 }
+

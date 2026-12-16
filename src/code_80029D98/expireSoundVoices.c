@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 s32 musicTick();
 s32 setVoiceChannelsForOwner(s32, s32);
 extern s32 voiceHandles;
@@ -46,3 +46,4 @@ extern s32 D_801E043C;
         recOffset += 0x10;
     } while ((s32) voice < (s32) (voiceBase + 0x100));
 }
+

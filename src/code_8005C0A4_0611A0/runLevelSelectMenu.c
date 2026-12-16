@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s16 x, id; } Txt_661A0;
 typedef struct { s16 x, y; } Pos_661A0;
 typedef struct { u16 m0; s16 m2, m4, m6; } Row_661A0;
@@ -419,3 +419,4 @@ loop_4:
         }
     }
 }
+

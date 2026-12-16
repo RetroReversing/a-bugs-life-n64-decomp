@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s32 gameState;
 extern u8 D_801C2310[];
 extern s32 playerPosX, playerPosY, playerPosZ, D_801E19A8, D_801E19AC, D_801E19B0;
@@ -118,3 +118,4 @@ void fillBytes(s8 *arg0, s8 arg1, s32 arg2);
     D_801DCFD0 = 0;
     D_801EA2E8 = 0;
 }
+

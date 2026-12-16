@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w; } Vec4S32;
 typedef struct { s16 x, y, z, pad; } Vec4S16;
 typedef struct {
@@ -51,3 +51,4 @@ void initPathObject(s32 idx, s32 count, s16 type, Vec4S32 *pos, Vec4S32 *dir, s3
     }
     ropePool[idx].pts[0].w = firstW;
 }
+

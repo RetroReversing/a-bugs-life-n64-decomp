@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to __scYield in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scYield in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scYield in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ M2C_UNK setRspSignal(void *);                      /* extern */
         setRspSignal(task);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528436.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 initLevel(s32 *, s32);
 s32 loadLevelFonts(s32);
 s32 showMessageInSlotDefault(s32, s32, s32, s32);
@@ -233,3 +233,4 @@ extern s8 D_801E0416;
 
   showMessageInSlotDefault(-1, 0x1A, 0, -0x64);
 }
+

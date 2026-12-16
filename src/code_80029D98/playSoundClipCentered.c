@@ -1,5 +1,5 @@
-#include "common_local_source_193273528660.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ s32 playSoundClip();
         playSoundClip(clipIndex, volume, volume, 0, 0, volumeLevel);
     }
 }
+

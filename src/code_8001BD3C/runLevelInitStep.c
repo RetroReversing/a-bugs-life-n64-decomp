@@ -1,5 +1,5 @@
-#include "common_local_source_193273528532.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void noopLevelInitHook(void);
 void spawnExitPathObjects(void);
 void advanceMenuScroll(void);
@@ -40,3 +40,4 @@ void setupLevelObjects(void);
     case 17: setupLevelObjects(); break;
     }
 }
+

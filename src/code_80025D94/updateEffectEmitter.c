@@ -1,5 +1,5 @@
-#include "common_local_source_193273528596.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 vecToAngle();
 s32 playSoundEvent();
 s32 spawnEffectSlot();
@@ -43,3 +43,4 @@ void updateEffectEmitter(s8 *actor) {
         }
     }
 }
+

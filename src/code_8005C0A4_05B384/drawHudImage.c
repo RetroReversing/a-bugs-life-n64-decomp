@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_60384;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; u16 rg, ba; } Vtx_60384;
 typedef struct { u8 pad0[4]; u16 hinfo; u8 wmask; u8 fmt; u16 pal[256]; u8 pix[1]; } Img_60384;
@@ -171,3 +171,4 @@ extern Gfx_60384 *gfxDlCursor;
         }
     }
 }
+

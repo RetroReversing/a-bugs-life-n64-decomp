@@ -1,5 +1,5 @@
-#include "common_local_source_193273528621.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 spawnEffectSlot();
 extern void playSoundEvent(s32, void *);
 extern void *spawnEffect(s32, s32, s32, s32, s32);
@@ -39,3 +39,4 @@ typedef struct {
     o->m2A = b;
     playSoundEvent(0x69, obj);
 }
+

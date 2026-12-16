@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* Returns the signed shortest difference from fromAngle to toAngle on a 12-bit circle (0x1000 per turn), in the range -0x800..0x800. */ s16 angleDiff(s16 *fromAngle, s16 *toAngle) {
     s16 wrapped;
     s16 result;
@@ -18,3 +18,4 @@
     result = (result < -0x800) ? result + 0x1000 : result;
     return result;
 }
+

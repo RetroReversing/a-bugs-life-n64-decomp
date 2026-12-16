@@ -1,5 +1,5 @@
-#include "common_local_source_193273529399.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void spawnSpriteParticle(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void noopStepHook(void);
 extern s32 animFrameStep;
@@ -15,3 +15,4 @@ extern s32 D_801EA6B8;
         noopStepHook();
     }
 }
+

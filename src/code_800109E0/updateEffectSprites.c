@@ -1,5 +1,5 @@
-#include "common_local_source_193273528522.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w, angle; } Obj_A170;
 typedef struct { s32 x, y, z; } Vec3_A3CC;
 void updateRisingEffect(Obj_A170 *, s32, s32);

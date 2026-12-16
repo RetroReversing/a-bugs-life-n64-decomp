@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in guScaleF in HARVESTMOON64 (matched), with its names changed by decompdecomp */
 /* identical to guScaleF in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000D5A0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
@@ -27,3 +27,4 @@ s32 guMtxIdentF();
     M2C_FIELD(mf, f32 *, 0x28) = zScale;
     M2C_FIELD(mf, f32 *, 0x3C) = 1.0f;
 }
+

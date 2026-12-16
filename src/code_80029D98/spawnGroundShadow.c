@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s16 groundNormal;
 extern s16 gGroundLimitValue;
 extern s16 D_801D878C;

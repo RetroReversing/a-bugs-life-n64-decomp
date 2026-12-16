@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008DEB8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in playVoiceClip in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Entry {
@@ -55,3 +55,4 @@ s32 playDynVoice(u8 *obj, s32 a, s32 b, s32 c, s32 d);
     gVoiceBankTag = 0;
     return result;
 }
+

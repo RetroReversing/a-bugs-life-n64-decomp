@@ -1,5 +1,5 @@
-#include "common_local_source_193273528635.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void spawnEffect(s32, s32, s32, s32, s32);
 extern u8 *effectRandPtr;
 
@@ -11,3 +11,4 @@ extern u8 *effectRandPtr;
         spawnEffect(basePos[0] + jitterX * 8, basePos[1], basePos[2] + jitterZ * 8, 1, 1);
     }
 }
+

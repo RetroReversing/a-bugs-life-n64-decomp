@@ -1,5 +1,5 @@
-#include "common_local_source_193273528491.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 playSoundClip(s32, s32, s32, s32, s32, s32);
 
 typedef struct {
@@ -48,3 +48,4 @@ extern Slot_800180B0 soundVoices[];
     }
     return id;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to alAdpcmPull in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084640 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FCB0 in NUCLEARSTRIKE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8148,3 +8148,4 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
 
     return cmd;
 }
+

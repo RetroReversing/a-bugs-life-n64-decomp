@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct {
     u8 unk0;
     u8 unk1;
@@ -63,3 +63,4 @@ extern struct { u8 v; } D_801E1A38;
     byteSum += record->unk288[6];
     record->checksum = byteSum;
 }
+

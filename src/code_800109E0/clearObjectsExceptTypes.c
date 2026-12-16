@@ -1,5 +1,5 @@
-#include "common_local_source_193273529388.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Walks the 64 object slots (0x84 bytes each) and clears the kind of every object that is none of the four given types. */
 extern s32 activeObjectPool;
 

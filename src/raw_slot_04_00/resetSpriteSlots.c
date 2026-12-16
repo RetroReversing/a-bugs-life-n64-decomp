@@ -1,5 +1,5 @@
-#include "common_local_source_193273529353.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -68,3 +68,4 @@ if (srcRow != srcRowEnd) goto __repair_rows;
     } while (count < 0x80);
     finishTextureSlots(slot, count, srcRow, dstRow);
 }
+

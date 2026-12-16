@@ -1,5 +1,5 @@
-#include "common_local_source_193273529112.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern int alSynSetPitch(void *, int, float);
 extern float exp2Approx(float);
 extern double D_80083978;
@@ -54,3 +54,4 @@ void updateMusicVoicePitch(S *voice, int voiceIdx, float pitchDelta) {
         alSynSetPitch(gMusSynth, musVoicePool + voiceIdx * 0x1C, pitch);
     }
 }
+

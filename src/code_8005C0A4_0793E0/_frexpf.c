@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to _frexpf in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046F98 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _frexpf in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -7579,3 +7579,4 @@ _frexpf(f64 value, s32 *exponent)
         --*exponent;
     return (value > 0.0 ? magnitude : -magnitude);
 }
+

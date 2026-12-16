@@ -1,5 +1,5 @@
-#include "common_local_source_193273529067.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* identical to readActorScriptCmd in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 extern void (*actorCommandCallback)(s32, u8);
 

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529356.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 s32 setObjectAnim();
 extern s32 D_80086C10;
@@ -21,3 +21,4 @@ extern s32 D_801DEFC4;
     M2C_FIELD(obj, u16 *, 0x5C) &= 0xFFFD;
     M2C_FIELD(obj, u8 *, 0x48) = 0xE0;
 }
+

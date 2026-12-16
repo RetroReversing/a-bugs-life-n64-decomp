@@ -1,5 +1,5 @@
-#include "common_local_source_193273529355.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,3 +33,4 @@ extern u8 D_801E1A28[];
         gSavedPointY = findGroundHeightAndNormal(D_801E1A28 - 0x40, D_801E1A28) - 0x100;
     }
 }
+

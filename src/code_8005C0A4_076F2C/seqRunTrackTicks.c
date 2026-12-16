@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_80066274 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008D2C0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003D374 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -65,3 +65,4 @@
         }
     } while (*(s32 *)(track + 0x14) - *(s32 *)(track + 0xC) < 0);
 }
+

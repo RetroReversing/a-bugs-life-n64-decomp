@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8009019C in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in playDynVoice in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct DynVoice {
@@ -43,3 +43,4 @@ s32 playDynVoice(u8 *seqData, s32 entryIdx, s32 layerIndex, s32 voiceParam, s32 
     }
     return 0;
 }
+

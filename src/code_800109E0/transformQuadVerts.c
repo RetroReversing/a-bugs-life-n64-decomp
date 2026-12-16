@@ -1,5 +1,5 @@
-#include "common_local_source_193273528467.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { short x, y, z, w; } V3;
 typedef struct { short x, y, z, w; char pad[0x20]; } V3L;
 typedef struct { short x, y, z, w; } __attribute__((packed)) PV3;
@@ -33,3 +33,4 @@ extern void projectToScreen(V3 *);
     D_801ECDD8->d = v3.x; D_801ECDD8->e = v3.y;
     return (triVertex0->c + triVertex1->c + triVertex2->c + D_801ECDD8->c) / 16;
 }
+

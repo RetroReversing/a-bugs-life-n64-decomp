@@ -1,5 +1,5 @@
-#include "common_local_source_193273528644.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -264,3 +264,4 @@ s32 findGroundHeightWithEffect();
         }
     }
 }
+

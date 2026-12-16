@@ -1,5 +1,5 @@
-#include "common_local_source_193273529381.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void runFrameStep(void);
 void servicePakFrame(void);
 void controllerPakInit(void);
@@ -75,3 +75,4 @@ done:
     controllerPakInit();
     return promptShown;
 }
+

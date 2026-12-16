@@ -1,5 +1,5 @@
-#include "common_local_source_193273529415.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 f0, x, y, z, f10, ang; u8 pad18[0x44]; u16 buttons; u8 pad5E[0x26]; } Player930;
 typedef struct { s32 x, y, z; } Vec930;
 
@@ -134,3 +134,4 @@ extern s32 cutsceneActive, D_80001548, D_8000154C, D_80001550, D_80001578;
         D_801BE0EA = 1;
     }
 }
+

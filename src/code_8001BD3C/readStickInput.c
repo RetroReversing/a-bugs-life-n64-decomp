@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 s32 intSqrt();
 s32 vecToAngle();
 extern char D_80085C50[];
@@ -74,3 +74,4 @@ extern s32 gameState;
   }
   *outMagnitude = radius;
 }
+

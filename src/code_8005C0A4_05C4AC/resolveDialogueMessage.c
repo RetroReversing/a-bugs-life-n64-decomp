@@ -1,5 +1,5 @@
-#include "common_local_source_193273528748.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 D_8008A744;
 extern s32 localDialogueCount;
 extern u8 *localDialogueTable[];
@@ -36,3 +36,4 @@ fail:
     }
     return index;
 }
+

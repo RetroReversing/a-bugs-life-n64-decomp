@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_80067504 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008E5C0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003E604 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -69,3 +69,4 @@ typedef struct Unk8008C864 {
     track->uDB++;
     return data;
 }
+

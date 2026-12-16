@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_36BF0;
 typedef struct { s16 x, y, z; u16 flag; s16 s, t; s16 rg, ba; } Vtx_36BF0;
 typedef struct { s16 vx, vy, vz, pad; } SVec_36BF0;
@@ -244,3 +244,4 @@ extern Prim_36BF0 *gProjOut;
     }
     GFX(gfxDlCursor++, 0xE7000000, 0);
 }
+

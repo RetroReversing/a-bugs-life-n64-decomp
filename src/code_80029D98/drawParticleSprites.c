@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_;
 typedef struct { s16 x, y, z, pad; } SVec;
 typedef struct { s32 x, y, z, pad; } LVec;
@@ -278,3 +278,4 @@ gfx_load_texture(ta >> 4, ta & 0xF, (tb) >> 4, (tb) & 0xF);
         g->w1 = 0;
     }
 }
+

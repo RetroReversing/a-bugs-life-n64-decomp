@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct {
     u8 map[0x340];
     u8 glyphs[1][64];
@@ -43,3 +43,4 @@ extern s32 D_801E001C;
         }
     }
 }
+

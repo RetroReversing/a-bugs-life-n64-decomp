@@ -1,5 +1,5 @@
-#include "common_local_source_193273528601.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ s32 unk0;
     /* 0x04 */ s32 x;
@@ -73,3 +73,4 @@ void normalizeVec3Fixed(Vec *, Vec *);
         }
     }
 }
+

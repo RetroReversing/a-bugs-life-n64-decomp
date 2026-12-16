@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
 
@@ -97,3 +97,4 @@ void osViSetSpecialFeatures(u32 features) {
 
     __osRestoreInt(saveMask);
 }
+

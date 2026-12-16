@@ -1,5 +1,5 @@
-#include "common_local_source_193273528598.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u16 value; } Flags;
 typedef struct { s32 x, y, z; } Vec;
 typedef struct { s32 pad0[2]; s32 z; s32 padC[5]; s32 unk20; s32 pad24[5]; s32 unk38; } Obj;
@@ -105,3 +105,4 @@ extern s32 D_801EA258;
         }
     }
 }
+

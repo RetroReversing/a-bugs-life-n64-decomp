@@ -1,5 +1,5 @@
-#include "common_local_source_193273528781.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void runTimedScene(s32, s32, s32);
 void runIntroCountdown(void);
 void showRunResults(void);
@@ -51,3 +51,4 @@ extern s16 D_801E1A44;
         break;
     }
 }
+

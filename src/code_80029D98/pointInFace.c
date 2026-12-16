@@ -1,5 +1,5 @@
-#include "common_local_source_193273528681.h"
-
+#include "decompdecomp_sync_64a8a2c51a69e839b4fe.h"
+#line 1 "func.c"
 int abs(int);
 s32 pointWithinEdge(s32 x, s32 y, s32 x1, s32 y1, s32 x2, s32 y2);
 

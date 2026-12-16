@@ -1,5 +1,5 @@
-#include "common_local_source_193273528562.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern unsigned short gTransitionFlags;
 extern struct { short value; } gTransitionState;
 extern int D_8009BBDC, D_8009BBE0;

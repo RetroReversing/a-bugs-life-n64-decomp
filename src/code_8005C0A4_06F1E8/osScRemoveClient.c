@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800378DC in CyberTiger (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in osScRemoveClient in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
 /* identical to osScRemoveClient in HERCULES (local match library) (matched), with its names changed by decompdecomp */
@@ -49,3 +49,5 @@ s32 osSetIntMask(s32);
   }
   osSetIntMask(savedMask);
 }
+
+

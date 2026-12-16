@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } Sxy_67610;
 typedef struct { s16 x, y, z; } Xyz_67610;
 typedef struct { u8 pad[0x18]; Sxy_67610 sxy[4]; Xyz_67610 v[4]; } Scr_67610;
@@ -160,3 +160,4 @@ extern Scr_67610 *gProjOut;
         }
     }
 }
+

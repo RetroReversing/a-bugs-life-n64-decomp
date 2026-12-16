@@ -1,5 +1,5 @@
-#include "common_local_source_193273528391.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void guPerspective(void *, u16 *, f32, f32, f32, f32, f32);
 extern f32 D_800827B4;
 extern u8 D_8008416B;
@@ -38,3 +38,4 @@ extern Gfx *gfxDlCursor;
   gRawWords(gfxDlCursor++, 0xBC001404, 0xFFFE);
   gRawWords(gfxDlCursor++, 0xBC001C04, 0xFFFE);
 }
+

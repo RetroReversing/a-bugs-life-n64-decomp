@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3_890;
 typedef struct { s32 x, y, w, h; } TerrainInput_890;
 typedef struct {
@@ -306,3 +306,4 @@ extern s32 D_80001A2C;
         D_801BE0E9 = 1;
     }
 }
+

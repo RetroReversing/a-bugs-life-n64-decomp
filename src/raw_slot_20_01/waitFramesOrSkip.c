@@ -1,5 +1,5 @@
-#include "common_local_source_193273529325.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void runFrameStep(void);
 void stepFadeChannels(void);
 extern u16 padButtonsPrev;
@@ -15,3 +15,4 @@ extern u16 D_801D87CA;
         runFrameStep();
     }
 }
+

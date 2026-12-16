@@ -1,5 +1,5 @@
-#include "common_local_source_193273529377.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 D_801DD414;
 extern s32 D_801E001C;
 extern s32 D_80003480;
@@ -137,3 +137,4 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
     } while (0);
   }
 }
+

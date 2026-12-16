@@ -1,5 +1,5 @@
-#include "common_local_source_193273528551.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3_1E68C;
 typedef struct { char pad0[0xE]; u8 cur; u8 next; char pad10[8]; u8 timer; } Info;
 typedef struct {
@@ -269,3 +269,4 @@ static inline void ClearXZ(s32 *p) {
         }
     }
 }
+

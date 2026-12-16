@@ -1,5 +1,5 @@
-#include "common_local_source_193273528416.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void drawTimerDisplay(s32, s32, s32, s32);
 void playSoundClip(s32, s32, s32, s32, s32, s32);
 extern s32 D_800842E4;

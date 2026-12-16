@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef union { u32 l; u16 w[2]; u8 b[4]; } Reg68;
 extern Reg68 fontBitBuf;
 extern Reg68 D_801BEB1C;
@@ -30,3 +30,4 @@ void refillFontBitBuf(void) {
     buf->l = (buf->l << 16) | (buf->l >> 16);
     *countByte -= *stepByte;
 }
+

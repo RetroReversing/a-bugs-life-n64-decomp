@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_80099630 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in initDmaPool in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct DmaBuf {
@@ -47,3 +47,4 @@ extern s32 D_800919B4;
     osCreateMesgQueue(dmaDoneMesgQueue, dmaMesgBuf, blockCount * 2);
     return getDmaRomAddrToRamPtr;
 }
+

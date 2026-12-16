@@ -1,5 +1,5 @@
-#include "common_local_source_193273528729.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void romDmaRead();
 extern u8 *D_80092350;
 extern u8 D_00000000[];

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528775.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void setWaitTimer(s32);
 void runFrameStep(void);
 void setScreenFadeTarget(s8, s8, s8, s8);
@@ -27,3 +27,4 @@ extern s16 D_801D87CA;
         } while (durationFrames != 0);
     }
 }
+

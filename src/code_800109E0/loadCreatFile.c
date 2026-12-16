@@ -1,5 +1,5 @@
-#include "common_local_source_193273528428.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern void loadFontFile(char *, void *);
 extern char D_801C1BE0[];
 extern s32 gameState;
@@ -12,3 +12,4 @@ extern s32 gameState;
     path[0xC] = state % 10 + 0x30;
     loadFontFile(path, D_801C1BE0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528747.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0, w1; } Gfx_61204;
 void gfx_load_texture(s32, s32, s32, s32);
 extern f32 D_8008A720;

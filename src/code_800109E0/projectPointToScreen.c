@@ -1,5 +1,5 @@
-#include "common_local_source_193273528469.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { short x, y, z, p; } SV;
 extern int projectionMatrix, D_801DCB8C, D_801DCB90, D_801DCB98, D_801DCB9C, D_801DCBA0, D_801DCBA8, D_801DCBAC, D_801DCBB0, gMatrixTransX, gMatrixTransY, gMatrixTransZ;
 extern unsigned short *perspScaleTable;
@@ -20,3 +20,4 @@ extern unsigned short *perspScaleTable;
     *screenXY = (loc[0].y << 16) + loc[0].x;
     return loc[0].z / 4;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to guMtxXFMF in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxXFMF in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ typedef s32 M2C_UNK32;
     *outY = (M2C_FIELD(mtx, f32 *, 4) * x) + (M2C_FIELD(mtx, f32 *, 0x14) * y) + (M2C_FIELD(mtx, f32 *, 0x24) * z) + M2C_FIELD(mtx, f32 *, 0x34);
     *outZ = (M2C_FIELD(mtx, f32 *, 8) * x) + (M2C_FIELD(mtx, f32 *, 0x18) * y) + (M2C_FIELD(mtx, f32 *, 0x28) * z) + M2C_FIELD(mtx, f32 *, 0x38);
 }
+

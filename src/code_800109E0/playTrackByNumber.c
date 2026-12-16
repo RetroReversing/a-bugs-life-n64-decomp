@@ -1,5 +1,5 @@
-#include "common_local_source_193273528486.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern char D_80082960[];
 extern char D_80082974[];
 extern char D_80082984[];
@@ -68,3 +68,4 @@ struct B { char c[17]; };
         nextTrackNum = 0;
     }
 }
+

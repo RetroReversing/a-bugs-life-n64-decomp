@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8037EA68 in SUPER MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80097BE0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B334C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@
 /* Empty hook called from drawFrameLayers; intentionally does nothing. */ void noopDrawLayerHook(void)
 {
 }
+

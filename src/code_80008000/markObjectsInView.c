@@ -1,5 +1,5 @@
-#include "common_local_source_193273528378.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct 
 {
   s32 type;
@@ -32,3 +32,4 @@ int abs(int);
   s32 i;
  do { do { for (i = 0; activeObjects[i] != 0; i++) { obj = activeObjects[i]; obj->flags &= ~1; if ((*objTypeDataTable[obj->type]) != 0) { rel.x = (obj->x - camPos->x) / 32; rel.y = ((obj->y + obj->yOffset) - camPos->y) / 32; rel.z = (obj->z - camPos->z) / 32; viewPos.z = (((rel.x * viewMatrix[0]) + (rel.y * viewMatrix[1])) + (rel.z * viewMatrix[2])) / 4096; if ((-obj->radius) < viewPos.z) { viewPos.x = (((rel.x * viewMatrix[-6]) + (rel.y * viewMatrix[-5])) + (rel.z * viewMatrix[-4])) / 4096; if ((abs(viewPos.x) - obj->radius) < viewPos.z) { viewPos.y = (((rel.x * viewMatrix[-3]) + (rel.y * viewMatrix[-2])) + (rel.z * viewMatrix[-1])) / 4096; if ((abs(viewPos.y) - obj->radius) < viewPos.z) { obj->flags++; } } } } } } while (0); } while (0);
 }
+

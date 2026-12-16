@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005F060 in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
 /* identical to func_80039AD0 in PENNY RACERS (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(void);
@@ -15,3 +15,4 @@ extern s32 *__osViNext;
     __osRestoreInt(savedInt);
     return nextValue;
 }
+

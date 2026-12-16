@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -77,3 +77,4 @@ extern IndexedRow sceneObjects[];
     M2C_FIELD(arg0, s16 *, 4) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 4) - (var_v1_3 >> 0xC));
     return (pointInFace((sp28[0] >> 5) - M2C_FIELD(face, s16 *, 6), (sp28[1] >> 5) - M2C_FIELD(face, s16 *, 8), (sp28[2] >> 5) - M2C_FIELD(face, s16 *, 0xA), M2C_FIELD(face, s16 *, 0xC), (s32) M2C_FIELD(face, s16 *, 0xE), (s32) M2C_FIELD(face, s16 *, 0x10), (s32) M2C_FIELD(face, s16 *, 0x12), (s32) M2C_FIELD(face, s16 *, 0x14), (s32) M2C_FIELD(face, s16 *, 0x16), face) << 0x10) != 0;
 }
+

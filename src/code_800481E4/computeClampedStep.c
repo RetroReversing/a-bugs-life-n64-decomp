@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 /* Converts value to a 0x80-based step with 0x10000 divided by a biased value, clamped at zero, and returns 0 when the divisor is zero. */ s32 computeClampedStep(s32 value) {
     s32 result;
@@ -24,3 +24,4 @@
     }
     return result;
 }
+

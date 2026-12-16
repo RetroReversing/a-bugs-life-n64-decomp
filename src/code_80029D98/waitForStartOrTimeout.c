@@ -1,5 +1,5 @@
-#include "common_local_source_193273528609.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void runFrameStep(void);
 void setScreenFadeTarget(s32, s32, s32, s32);
 void initLevelIntroMessages(s32, s32);
@@ -69,3 +69,4 @@ extern s32 menuDirtyFlags;
     menuDirtyFlags = 0;
     return timedOut;
 }
+

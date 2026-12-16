@@ -1,5 +1,5 @@
-#include "common_local_source_193273528535.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern u8 fadeLevelTarget;
 extern s16 screenFadeLevel;
 extern u8 D_801D87D8;

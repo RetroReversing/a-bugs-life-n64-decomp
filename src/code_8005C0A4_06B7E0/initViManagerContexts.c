@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s32 unk0; s32 unk4; } ViTiming;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; ViTiming *unk8; s32 unkC; } ViContext;
 extern s32 osTvType;
@@ -39,3 +39,4 @@ void initViManagerContexts(void) {
     *(volatile u32 *)0xA4400000 = 0;
     __osViSwapContext();
 }
+

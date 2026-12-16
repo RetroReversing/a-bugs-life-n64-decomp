@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_800901F4 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FEEBC in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080B2C in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
@@ -41,3 +41,4 @@ extern void *delayFxPresetList;
     }
     return maxValue;
 }
+

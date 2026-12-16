@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct {
 	int		status;
 	void	*queue;
@@ -81,3 +81,4 @@ s32 pfsCountInodePageCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cac
     }
     return hits;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx_C1C0;
 typedef struct { s16 x, y, z, flag, s, t; u16 rg, ba; } Vtx_C1C0;
 typedef struct { s16 x, y, id, frame; u8 pad8[2]; u8 r, g, b; u8 padD[3]; s16 scaleX, scaleY; } Item_C1C0;
@@ -167,3 +167,4 @@ void gfx_load_texture();
     gSpriteParticleCount = 0;
     GFX(0xE7000000, 0);
 }
+

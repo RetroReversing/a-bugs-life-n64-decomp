@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_801018C0 in NFL QBC '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_801087E0 in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80108EC0 in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -125,3 +125,4 @@ extern s32 osVirtualToPhysical(void *);
     *lenRegPtr = size - 1;
     return 0;
 }
+

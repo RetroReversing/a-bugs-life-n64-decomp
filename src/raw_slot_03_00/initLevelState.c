@@ -1,5 +1,5 @@
-#include "common_local_source_193273529351.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 type; char pad4[0x66]; u16 x6A; char pad6C[0x18]; } Obj4B0;
 typedef struct { char pad0[0xC]; u8 type; char padD[3]; } Rec4B0;
 void fillBytes(void *, s32, s32);
@@ -77,3 +77,4 @@ extern s32 D_80001A2C;
         }
     }
 }
+

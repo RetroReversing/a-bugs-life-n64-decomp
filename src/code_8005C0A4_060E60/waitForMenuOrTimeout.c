@@ -1,5 +1,5 @@
-#include "common_local_source_193273528778.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 setWaitTimer(s32);
 s32 runFrameStep();
 s32 setScreenFadeTarget(s32, s32, s32, s32);
@@ -76,3 +76,4 @@ extern s32 transitionFrames;
     }
     return waitState - 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_80090314 in PUZZLE LEAGUE N64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800914F4 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80099CFC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -24,3 +24,4 @@ extern s32 audioHeapEnd;
 /* Returns the number of bytes left between the audio heap pointer and the end of the audio heap. */ s32 audioHeapFreeBytes(void) {
     return audioHeapEnd - audioHeap;
 }
+

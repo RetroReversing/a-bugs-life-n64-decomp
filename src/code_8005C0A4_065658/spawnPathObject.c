@@ -1,5 +1,5 @@
-#include "common_local_source_193273528793.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern char ropePool[];
 void initPathObject();
 
@@ -23,3 +23,4 @@ void spawnPathObject(int flagB, int flagA, int x, int y, int z, int size, int fi
         }
     }
 }
+

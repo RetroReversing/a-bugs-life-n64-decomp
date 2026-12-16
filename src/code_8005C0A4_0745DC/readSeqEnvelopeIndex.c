@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8008D2D8 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in readSeqEnvelopeIndex in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct H8C7C8B { u8 pad0[0x18]; s32 f18; } H8C7C8B;
@@ -18,3 +18,5 @@ extern s32 readSeqEnvelopeHeader();
     readSeqEnvelopeHeader(seqState, seqState->f74->f18 + envIndex * 7);
     return cursor;
 }
+
+

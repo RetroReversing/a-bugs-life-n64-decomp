@@ -1,5 +1,5 @@
-#include "common_local_source_193273529121.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Returns 2^x for a pitch ratio: a polynomial in |x| (exp of x*ln2), inverted for negative x. */
 static __inline__ f64 exp2Poly(f32 x, f32 xSquared) {
     f32 xFourth;

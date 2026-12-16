@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to alMainBusNew in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to alMainBusNew in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045A2C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 appendSynFxEntry;
     M2C_FIELD(bus, s32 *, 0x18) = arg2;
     M2C_FIELD(bus, s32 *, 0x1C) = arg1;
 }
+

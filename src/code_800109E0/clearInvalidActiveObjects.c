@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s32 activeObjectPool;
 /* Clears the kind of every active object slot that holds an unused kind (0x0B) or a kind past the table (>= 0x68). */
 void clearInvalidActiveObjects(void) {

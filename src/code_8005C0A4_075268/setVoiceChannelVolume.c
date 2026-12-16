@@ -1,5 +1,5 @@
-#include "common_local_source_193273529082.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800960F0 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in setVoiceChannelVolume in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -41,3 +41,4 @@ extern Rec *musChannels;
     }
     return matchCount;
 }
+

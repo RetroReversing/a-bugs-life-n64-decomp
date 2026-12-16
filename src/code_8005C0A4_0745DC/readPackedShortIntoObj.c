@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008C714 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad[0xAC]; s16 fAC; } ObjW;
 
@@ -13,3 +13,4 @@ typedef struct { u8 pad[0xAC]; s16 fAC; } ObjW;
     obj->fAC = value;
     return stream;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s16 m[3][3]; s32 t[3]; } FMat;
 typedef union {
     long m[4][4];
@@ -305,3 +305,4 @@ extern u16 D_801E1E5A;
         } while (++i < arg1);
     }
 }
+

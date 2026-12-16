@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8002F768 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80090CFC in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FF9F0 in BATTLETANXGA (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@ typedef s32 M2C_UNK32;
         } while (var_v0 != -1);
     }
 }
+

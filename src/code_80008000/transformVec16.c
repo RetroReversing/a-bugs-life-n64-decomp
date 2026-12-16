@@ -1,5 +1,5 @@
-#include "common_local_source_193273528407.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533066843 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -42,3 +42,4 @@ extern f32 m2c_fbits;
     M2C_FIELD(dstVec, s16 *, 4) = (s16) ((zScaled >> 0xD) - M2C_FIELD(basis, s32 *, 8));
     return 1;
 }
+

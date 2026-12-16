@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef union { GfxW words; long long force_structure_alignment; } Gfx;
 typedef struct { Gfx *head; s32 count; } BucketE;
@@ -514,3 +514,5 @@ extern ScrE *gProjOut;
         }
     }
 }
+
+

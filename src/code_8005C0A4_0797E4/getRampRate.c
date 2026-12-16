@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in computeRampRate in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* identical to _getRate in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern double D_80083ED0,D_80083ED8,D_80083EE0,D_80083EE8,D_80083EF0,D_80083EF8,D_80083F00,D_80083F08,D_80083F10,D_80083F18;

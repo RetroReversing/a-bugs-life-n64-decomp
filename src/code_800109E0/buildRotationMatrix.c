@@ -1,5 +1,5 @@
-#include "common_local_source_193273528474.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 sinTable[];
 extern s32 D_8009BB90;
 extern s32 D_8009BB94;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,3 +52,4 @@ typedef struct { unsigned char pad_0[4]; int field_4; int field_8; int field_C; 
     setLightSource(playerPosX + *(s16 *)(sinTable + (((D_801D8B76 + 0x800) & 0xFFF) * 2)), playerPosY[0], playerPosZ + *(s16 *)(sinTable + (((D_801D8B76 + 0xC00) & 0xFFF) * 2)), *(u32 *)(burstLightLevels + (randIndex * 4)), 0x10);
     playSoundEvent(0x11, source + 4);
 }
+

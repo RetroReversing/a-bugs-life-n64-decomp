@@ -1,5 +1,5 @@
-#include "common_local_source_193273528718.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[2]; u8 w; u8 h; s16 tex; u8 pad6[2]; u8 uv[1][2]; } Sprite;
 typedef struct { u16 w; u16 h; u8 data[1]; } Image;
 
@@ -48,3 +48,4 @@ extern s32 gameState;
         }
     }
 }
+

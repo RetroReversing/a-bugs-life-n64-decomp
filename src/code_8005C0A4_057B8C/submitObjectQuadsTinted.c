@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s16 x, y; } DVec;
 typedef struct { s16 x, y, z; } Vec3;
 typedef struct {
@@ -163,3 +163,4 @@ void submitObjectQuadsTinted(Obj *obj, s32 tintR, s32 tintG, s32 tintB) {
         prim = (Prim *)((u8 *)prim + 4);
     } while (nextType == 1);
 }
+

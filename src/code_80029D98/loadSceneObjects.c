@@ -1,5 +1,5 @@
-#include "common_local_source_193273528677.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void strcpy();
 s32 strcat();
 s32 loadFontFile();

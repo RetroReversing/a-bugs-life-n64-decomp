@@ -1,5 +1,5 @@
-#include "common_local_source_193273528777.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void doNothing();
 void setWaitTimer();
 void runFrameStep();
@@ -217,3 +217,4 @@ extern u8 D_801E1A3A;
     initTextureInfoTable();
     playRequestedTrackAlt(0x13);
 }
+

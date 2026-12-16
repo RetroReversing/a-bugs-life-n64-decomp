@@ -1,9 +1,5 @@
-#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
-#define DECOMP_MIPS_DEBUG_BREAK_CODES
-#define __builtin_mips_debug_break_1_7() __asm__ volatile("break 1031" : : : "memory")
-#endif
-#include "common.h"
-
+#include "decompdecomp_sync_be91afa2914a54d6605a.h"
+#line 1 "func.c"
 extern s32 romArchive_findFile(u8 *name, s32 *outOffset, s32 *outSize);
 extern void romDmaRead(s32 arg0, s32 arg1, s32 arg2);
 extern void decompressFontData(u8 *arg0, u8 *arg1);
@@ -91,3 +87,4 @@ extern u8 *sharedWorkBuffer;
     }
     return fileSize;
 }
+

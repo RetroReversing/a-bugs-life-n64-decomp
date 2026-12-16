@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to loadBufferCmds in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to loadBufferCmds in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to loadBufferCmds in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -8238,3 +8238,4 @@ f32 updateModulator(ALDelay *d, s32 count);
 
     return ptr;
 }
+

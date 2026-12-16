@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 s32 copySpriteInfoSlot(s32, s32);
 void finishTextureSlots();
 typedef struct { s16 start; s16 end; s16 cur; s16 count; } Anim;

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528435.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 extern s32 **gTexTable;
 
@@ -121,3 +121,4 @@ Gfx *fixupDisplayList(Gfx *dl, s32 segBase, s32 palOverride) {
     }
     return dl + 1;
 }
+

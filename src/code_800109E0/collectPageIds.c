@@ -1,5 +1,5 @@
-#include "common_local_source_193273528524.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s8 pageIdTable;
 extern u16 *pageSpecTable[];
 extern s8 activeObjectPool[];
@@ -71,3 +71,4 @@ void collectPageIds(s32 *ids) {
     }
     *out = -1;
 }
+

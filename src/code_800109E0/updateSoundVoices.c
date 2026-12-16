@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 s32 updateSoundPanning();
 extern s16 sndChannelFade;
 extern char sndVoiceSlots[];
@@ -53,3 +53,4 @@ extern char sndVoiceSlots[];
         fade += 2;
     } while (i < 0x14);
 }
+

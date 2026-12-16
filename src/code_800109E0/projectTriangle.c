@@ -1,5 +1,5 @@
-#include "common_local_source_193273528466.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -74,3 +74,4 @@ s32 projectTriangle(s32 vertIndex0, s32 vertIndex1, s32 vertIndex2, s32 vertTabl
     M2C_FIELD(triVertex2, u16 *, 0xA) = vertFrame.verts[2].y;
     return ((s16)(*(u16 *)((s8 *)tri0 + 6)) + (s16)(*(u16 *)((s8 *)tri1 + 6)) + (s16)(*(u16 *)((s8 *)tri2 + 6))) / 12;
 }
+

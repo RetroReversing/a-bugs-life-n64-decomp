@@ -1,5 +1,5 @@
-#include "common_local_source_193273528617.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 spawnEffectSlot();
 extern u16 sinTable[];
 
@@ -12,3 +12,4 @@ void spawnRingEffects(s32 *pos) {
                       (s16)sinTable[(angle + 0x400) & 0xFFF] >> 6, 0x40, 0x2C);
     }
 }
+

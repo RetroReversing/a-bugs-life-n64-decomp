@@ -1,5 +1,5 @@
-#include "common_local_source_193273528638.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, pad6, sx, sy, sz, r; } HitBox;
 typedef struct { u8 pad0[0x11]; u8 unk11; } ActorInfo;
 typedef struct {

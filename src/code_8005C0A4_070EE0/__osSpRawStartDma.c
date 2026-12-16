@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8003B460 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to sp_dma_start in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8009B4F0 in V-RALLY (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern char D_80083CA4[];
     }
     return 0;
 }
+

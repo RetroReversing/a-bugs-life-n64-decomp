@@ -1,5 +1,5 @@
-#include "common_local_source_193273528636.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,3 +30,4 @@ M2C_UNK spawnEffect(s32, s32, s32, s32, s32);     /* extern */
     setLightSource(M2C_FIELD(pos, s32 *, 0), M2C_FIELD(pos, s32 *, 4), M2C_FIELD(pos, s32 *, 8), 0xF00000, 0x10);
     playSoundEvent(6, pos);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_800365B8 in CruisnExotica (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8007FFBC in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* identical to func_80098A1C in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
@@ -21,3 +21,5 @@ typedef struct N8C9ECA { u8 pad0[0x74]; N8C9ECB *f74; u8 pad78[0xC]; s32 f84; } 
     track->f84 = track->f74->f1C + index * 6;
     return stream;
 }
+
+

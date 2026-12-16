@@ -1,5 +1,5 @@
-#include "common_local_source_193273528526.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,3 +22,4 @@ typedef s32 M2C_UNK32;
     dz = (s32) (M2C_FIELD(posA, s32 *, 8) - M2C_FIELD(posB, s32 *, 8)) >> 8;
     return ((dx * dx) + (dz * dz)) < (radius * radius);
 }
+

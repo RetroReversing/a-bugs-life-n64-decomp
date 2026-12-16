@@ -1,5 +1,5 @@
-#include "common_local_source_193273528738.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 layoutAndDrawText(s32, s32, s32, s32);
 extern s32 localDialogueCount;
 extern s32 lastTextStr;
@@ -61,3 +61,4 @@ extern s32 *messagePointerTable;
     V->unk2 -= V->unk6;
     V->unk0 -= V->unk8 / 2;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528709.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s32 vx, vy, vz, pad; } AVec;
 typedef struct { s16 vx, vy, vz, pad; } ASVec;
 typedef struct { s16 m[3][3]; s32 t[3]; } AMat;
@@ -181,3 +181,4 @@ int abs(int);
         }
     }
 }
+

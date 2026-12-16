@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8008FDB8 in HERCULES (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in resetSeqChannel in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 extern s32 musFrameRate;
@@ -53,3 +53,4 @@ extern s32 soundBankHandle;
     *(s32 *) (channel + 0x7C) = bank;
     channel[0xC9] = keptByte;
 }
+

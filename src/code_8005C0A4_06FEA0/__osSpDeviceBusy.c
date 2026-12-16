@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_80077D30 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CEE0 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A07A0 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
@@ -35,3 +35,4 @@
 /* Returns nonzero while the RSP is busy (SP status DMA/IO/busy bits set). */ s32 __osSpDeviceBusy(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
+

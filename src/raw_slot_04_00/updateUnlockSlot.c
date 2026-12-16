@@ -1,5 +1,5 @@
-#include "common_local_source_193273529357.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void playVoiceLine(s32, s32);
 void triggerAmbientCue(s32, s32);
 s32 isPointInRadius(void *, void *, s32);
@@ -41,3 +41,4 @@ extern s32 D_80001560[];
         setSlotOffsetRotation(layerB, 0, D_80001560[layerB], 0);
     }
 }
+

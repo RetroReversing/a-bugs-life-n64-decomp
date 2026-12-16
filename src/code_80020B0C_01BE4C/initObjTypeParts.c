@@ -1,5 +1,5 @@
-#include "common_local_source_193273528578.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -47,3 +47,4 @@ s32 loadObjTypeFiles(s32, s32);
         }
     }
 }
+

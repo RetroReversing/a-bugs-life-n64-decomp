@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_800517A0 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005F810 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to scTaskComplete in NASCAR 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -58,3 +58,4 @@ extern s32 scViBlackOn;
     }
     return 0;
 }
+

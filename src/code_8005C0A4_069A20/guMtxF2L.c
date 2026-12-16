@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to guMtxF2L in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxF2L in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -3430,3 +3430,4 @@ void guMtxF2L(float src[4][4], Mtx *dst)
 		*(fracHalf++) = ((fixedEven << 16) & 0xffff0000) | (fixedOdd & 0xffff);
 	}
 }
+

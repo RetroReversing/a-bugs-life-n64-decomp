@@ -1,5 +1,5 @@
-#include "common_local_source_193273528547.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define F(expr, type, offset) (((struct { __typeof__(*(type *)0) v; } *)((s8 *)(expr) + (offset)))->v)
 void fillBytes();
 s32 findGroundHeightAndNormal();
@@ -60,3 +60,4 @@ extern s32 D_801EA628;
     D_801DCFD0 = 0;
     D_801EA628 = 0;
 }
+

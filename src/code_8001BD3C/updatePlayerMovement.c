@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct Player {
     /* 0x00 */ s32 x, y, z;
     /* 0x0C */ s32 pad0C;
@@ -737,3 +737,4 @@ moved:
     }
     updatePathObjects();
 }
+

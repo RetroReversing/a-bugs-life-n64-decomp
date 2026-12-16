@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, w; } Pos34978;
 
 typedef struct {
@@ -381,3 +381,4 @@ s1 = playerPosZ + ((sinTable[(cam->target.components.rotY + 0x400) & 0xFFF] * ca
         cam->target.components.rotX += sinTable[((D_801E1A1C.value + 0x1800) * 2) & 0xFFE] >> 10;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8008E758 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in findVoiceChannelValue in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct { u8 pad0[8]; s32 val; } Inner;
@@ -32,3 +32,4 @@ extern Ent *musChannels;
     }
     return 0;
 }
+

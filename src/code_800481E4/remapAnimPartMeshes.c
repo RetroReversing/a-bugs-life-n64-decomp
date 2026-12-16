@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 void *memcpy(void *, const void *, u32);
 int abs(int);
 
@@ -261,3 +261,4 @@ extern s16 D_801EB4C0;
     D_801EB4C0 = count;
     D_8009915C = animRefCount;
 }
+

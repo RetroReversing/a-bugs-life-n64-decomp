@@ -1,5 +1,5 @@
-#include "common_local_source_193273528613.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void setLightSource(s32, s32, s32, s32, s32);
 void spawnEffect(s32, s32, s32, s32, s32);
 extern u8 *effectRandPtr;
@@ -14,3 +14,4 @@ extern u8 *effectRandPtr;
     }
     setLightSource(x, y, z, 0x4060, 0x10);
 }
+

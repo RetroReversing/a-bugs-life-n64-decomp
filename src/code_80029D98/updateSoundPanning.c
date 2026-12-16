@@ -1,5 +1,5 @@
-#include "common_local_source_193273528662.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 x, y, z, pad;
 } Vec;
@@ -37,3 +37,4 @@ void playSoundClip(s32, s32, s32, s32, s32, s32);
     playSoundClip(voice, left, right, 0, 0, arg1);
     return (left + right) / 2;
 }
+

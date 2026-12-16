@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z, r; } Pt_960C;
 typedef struct {
     s16 n; s16 pad2; s16 active; s16 pad6; s32 speed;
@@ -111,3 +111,4 @@ int abs(int);
         }
     }
 }
+

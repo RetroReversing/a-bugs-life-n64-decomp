@@ -1,5 +1,5 @@
-#include "common_local_source_193273529373.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 void drawHudImage(s32, s32, s32, s32, s32);
@@ -24,3 +24,4 @@ extern s32 controllerPakCheckAndPrompt;
     }
     gRawWords(gfxDlCursor++, 0xBA000C02, 0);
 }
+

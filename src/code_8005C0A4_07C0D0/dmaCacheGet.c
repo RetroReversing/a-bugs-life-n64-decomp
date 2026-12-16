@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_80091080 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in dmaCacheGet in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue OSMesgQueue;

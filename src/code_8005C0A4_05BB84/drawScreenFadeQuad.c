@@ -1,5 +1,5 @@
-#include "common_local_source_193273528745.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #define GFX_CMD(a, b) { GfxCmd *_g = gfxDlCursor++; _g->w0 = (a); _g->w1 = (b); }
 #define FADE_VTX_SET(Y) v->y = (Y); v->z = -0x9D; v->s = 0; v->t = 0; v->rg = 0xFFFF; v->ba = 0xFF00 | alpha;
 typedef struct

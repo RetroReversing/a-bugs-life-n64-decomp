@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8005E010 in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
 
 
@@ -597,3 +597,4 @@ extern OSDevMgr D_80079990;
     __osRestoreInt(savedInt);
     return baseTime + elapsedCount;
 }
+

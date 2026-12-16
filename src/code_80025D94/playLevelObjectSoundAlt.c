@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK playSoundEvent(M2C_UNK, s32);                /* extern */
 /* Plays sound event 0x2A for a level object, using the offset stored at its +4 record field (plus 4) as the sound argument. */ void playLevelObjectSoundAlt(void *obj) {
     playSoundEvent(0x2A, M2C_FIELD(obj, s32 *, 4) + 4);
 }
+

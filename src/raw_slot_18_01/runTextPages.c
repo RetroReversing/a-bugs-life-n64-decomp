@@ -1,5 +1,5 @@
-#include "common_local_source_193273529375.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void storeWithCacheFlush(void *);
 void runFrameStep(void);
 s32 initRumblePak(void);
@@ -97,3 +97,4 @@ extern s32 noopHook;
     runFrameStep();
     runFrameStep();
 }
+

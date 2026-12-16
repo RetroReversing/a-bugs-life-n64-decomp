@@ -1,5 +1,5 @@
-#include "common_local_source_193273528544.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct {
     s32 x, y, z;
     u8 pad0C[0x20 - 0x0C];
@@ -101,3 +101,4 @@ extern s32 gameState;
         part->h = ABS(P.vy * 2) >> 6;
     }
 }
+

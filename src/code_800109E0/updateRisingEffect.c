@@ -1,5 +1,5 @@
-#include "common_local_source_193273528521.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 spawnEffect(s32, s32, s32, s32, s32);
 s32 queueSpriteQuadWhite(s32, s32, s32, s32, s32, s32, s32, s32);
 extern s16 sinTable[];

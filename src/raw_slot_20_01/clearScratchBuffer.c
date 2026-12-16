@@ -1,5 +1,5 @@
-#include "common_local_source_193273529323.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s32 D_801DDC8C;
 
 /* Zeroes the 0xE000-byte scratch area that starts 0x208 bytes into D_801DDC8C. */

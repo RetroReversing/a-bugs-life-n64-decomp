@@ -1,5 +1,5 @@
-#include "common_local_source_193273529449.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -65,3 +65,4 @@ loop_9:
         } while (*cursor != 0);
     }
 }
+

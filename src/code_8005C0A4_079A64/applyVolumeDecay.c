@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to func_8003A044 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to applyVolumeDecay in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004731C in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -52,3 +52,4 @@ loop_3:
     }
     return baseVol * result;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528713.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, w, h; u8 pad8[2]; u8 r, g, b, flag; u8 padE[2]; s16 sx, sy; } P;
 extern s32 gSpriteParticleCount;
 extern P *spriteParticlePool;
@@ -17,3 +17,4 @@ extern P *spriteParticlePool;
     spriteParticlePool[gSpriteParticleCount].sy = 0x1000;
     gSpriteParticleCount++;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_193273528504.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -167,3 +167,6 @@ struct __rows_D_800857E0_2 { struct { s16 m0; } e[1]; };
     }
   }
 }
+
+
+

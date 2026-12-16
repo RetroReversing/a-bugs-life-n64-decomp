@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern u8 *piDomainLastRecord[]; extern s32 D_A4600000; extern s32 osVirtualToPhysical(void*);
 
 /* Starts a PI DMA for the device record dev. dev[9] is the domain; dev[5..8] are the

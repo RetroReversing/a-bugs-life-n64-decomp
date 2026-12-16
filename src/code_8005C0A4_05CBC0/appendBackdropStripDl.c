@@ -1,5 +1,5 @@
-#include "common_local_source_193273528753.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } GfxW;
 typedef struct { s16 x, y, z, flag, s, t, u, v; } VtxW;
 
@@ -161,3 +161,4 @@ extern s16 D_801E1E5A;
     }
     appendRdpStateDl();
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 typedef struct Obj80 {
     u8 pad0[0x14];
     s16 f14;
@@ -524,3 +524,4 @@ void uploadTextureFrame();
         D_801BE0ED = 1;
     }
 }
+

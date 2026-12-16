@@ -1,5 +1,5 @@
-#include "common_local_source_193273528473.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 extern s16 atanAngleTable[];
 
 /* Returns the angle of the vector (x, y) as a 16-bit circle value (0x10000 = a full turn), folding into one octant and looking the rest up in atanAngleTable. */ int atan2Angle16(s32 x, s32 y) {
@@ -48,3 +48,4 @@ extern s16 atanAngleTable[];
         return angle + 0x4000;
     }
 }
+

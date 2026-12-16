@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* identical to guScale in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80049EE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guScale in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -21,3 +21,4 @@ void guMtxF2L(f32 *, void *);
     m[15] = 1.0f;
     guMtxF2L(m, out);
 }
+

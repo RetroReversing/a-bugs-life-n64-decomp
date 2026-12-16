@@ -1,5 +1,5 @@
-#include "common_local_source_193273528746.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { s16 x; s16 y; s16 z; s16 flag; s16 s; s16 t; u16 rg; u16 ba; } Vtx;
 
@@ -87,3 +87,4 @@ extern s16 D_801EA248;
     gCmd(gfxDlCursor++, 0xB2180004, 0x00000A00);
     gCmd(gfxDlCursor++, 0xBF000000, 0x204);
 }
+

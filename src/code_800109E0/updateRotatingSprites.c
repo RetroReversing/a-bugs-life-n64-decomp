@@ -1,5 +1,5 @@
-#include "common_local_source_193273528528.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 s32 setSpriteFrame();
 extern u8 D_801BE0CA;
 extern u8 D_801BE0CC;

@@ -1,5 +1,5 @@
-#include "common_local_source_193273529107.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8007DC04 in Army Men Sarge (matched), with its names changed by decompdecomp */
 /* identical to func_80096664 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80034214 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -34,3 +34,4 @@ extern s32 eventQueueBase;
     eventWriteIndex = nextTail;
     return 1;
 }
+

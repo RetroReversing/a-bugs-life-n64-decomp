@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 /* Partial candidate from function #910533066895 in project #212; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -42,3 +42,5 @@ extern void *gfxDlCursor;
         gfxDlCursor += 8;
     } while (foundEnd == 0);
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 extern s32 frameBufferIndex;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern Gfx *gfxDlCursor;
@@ -17,3 +17,4 @@ extern Gfx *gfxDlCursor;
     gRaw(gfxDlCursor++, 0xB7000000, 1);
     gRaw(gfxDlCursor++, 0xFF10013F, frameBufferIndex ? 0x281000 : 0x2A6800);
 }
+

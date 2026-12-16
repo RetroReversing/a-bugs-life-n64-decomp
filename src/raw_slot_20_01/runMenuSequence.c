@@ -1,5 +1,5 @@
-#include "common_local_source_193273529382.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 void storeWithCacheFlush(s32);
 s32 deleteSaveFileFromPak(void);
 void fadeOutScreenIfActive(void);
@@ -154,3 +154,4 @@ extern s32 drawMenuHudOverlay;
         return 0;
     }
 }
+

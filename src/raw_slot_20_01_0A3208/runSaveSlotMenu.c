@@ -1,5 +1,5 @@
-#include "common_local_source_193273529438.h"
-
+#include "decompdecomp_sync_8f14abd49563af6036b6.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -203,3 +203,4 @@ extern Rec_func_80001D88_raw_slot_20_D_801E002C slotX;
     } while (var_s4 == 0);
     return var_s4;
 }
+

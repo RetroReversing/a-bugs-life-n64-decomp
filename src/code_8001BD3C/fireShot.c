@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_238a5dff092c142cdd41.h"
+#line 1 "func.c"
 void playSoundEvent(s32, s32);
 void aimAtNearestTarget(s32, s32, s32, s32, void *, s32);
 void spawnEffectSlot(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -68,3 +68,4 @@ void fireShot(R *shooter) {
     spawnEffectSlot(muzzleX, muzzleY, muzzleZ, (sinTable[aimYaw] >> 4) * 3, aimPitch, (sinTable[(aimYaw + 0x400) & 0xFFF] >> 4) * 3, 0x80, effectKind);
     playSoundEvent(2, 0);
 }
+
