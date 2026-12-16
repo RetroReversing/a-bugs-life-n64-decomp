@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSpTaskStartGo in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800511FC in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ void __osSpSetStatus(u32 value);
     } while (__osSpDeviceBusy() != 0);
     __osSpSetStatus(0x125);
 }
-

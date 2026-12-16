@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8006FF54 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in piReadChunked in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
@@ -45,4 +45,3 @@ s32 issueDiskCommand(s32, s32, u32, s32);
     osRestoreInt(savedState);
     return totalRead;
 }
-

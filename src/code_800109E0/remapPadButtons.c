@@ -1,0 +1,44 @@
+#include "common_local_source_193273528517.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern u16 padMapTable;
+extern u16 D_801D87CA;
+extern u8 padMapProfile;
+extern u16 padButtons;
+
+/* Builds padButtons from the raw pad state: keeps the low 12 bits, then sets the B, A and Start bits when the profile's alias masks are held. */ void remapPadButtons(void) {
+  s32 rowOffset;
+  u16 rawButtons;
+  rowOffset = (padMapProfile & 0x7F) * 3;
+  rawButtons = D_801D87CA & 0xFFF;
+  padButtons = rawButtons;
+  if (*(&padMapTable + rowOffset) & D_801D87CA)
+  {
+    padButtons = rawButtons | 0x4000;
+  }
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 2)) & D_801D87CA)
+  {
+    padButtons |= 0x8000;
+  }
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 4)) & D_801D87CA)
+  {
+    padButtons |= 0x1000;
+  }
+}

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 __osCheckId(void *pfs);
 s32 __osPfsRWInode(void *pfs, u16 *buf, s32 arg2, s32 arg3);
 typedef struct {
@@ -44,4 +44,3 @@ s32 osPfsFreeBlocks(S0A900 *pfs, s32 *freeBytes) {
     *freeBytes = freeCount << 8;
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to _loadOutputBuffer in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047D58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to _loadOutputBuffer in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -8244,4 +8244,3 @@ f32 updateModulator(ALDelay *d, s32 count);
 
     return ptr;
 }
-

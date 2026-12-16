@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80095970 in ARMYMENAIRCOMBAT (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqRunUntilMarker in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Chan {

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __osPackReadData in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPackReadData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_801E03F0[];
@@ -48,4 +48,3 @@ typedef struct {
     }
     *packetOut = 0xFE;
 }
-

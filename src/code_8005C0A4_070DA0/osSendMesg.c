@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osSendMesg in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSendMesg in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -52,4 +52,3 @@ extern void osStartThread(OSThread *);
     __osRestoreInt(saveMask);
     return 0;
 }
-

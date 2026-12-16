@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
-#line 1 "func.c"
+#include "common_local_source_193273529118.h"
+
 /* identical to func_8008F7C8 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in computeSpinOffset in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -33,4 +33,3 @@ f32 sinf(f32);
     }
     return spinOffset;
 }
-

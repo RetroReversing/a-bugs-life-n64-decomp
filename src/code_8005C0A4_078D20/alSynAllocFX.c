@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to alSynAllocFX in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048BE0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C934 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ M2C_UNK alFxDefaultSetParam(s32, M2C_UNK, s32);           /* extern */
     appendSynFxEntry(M2C_FIELD(arg0, s32 *, 0x30), 2, M2C_FIELD(arg0, s32 *, 0x34) + slotOffset + 0x20);
     return M2C_FIELD(arg0, s32 *, 0x34) + slotOffset + 0x20;
 }
-

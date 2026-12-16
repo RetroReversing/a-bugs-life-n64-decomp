@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guMtxIdent in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxIdent in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -39,4 +39,3 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
   identF(mf);
   f2l(mf, m);
 }
-

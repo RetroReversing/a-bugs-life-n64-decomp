@@ -1,0 +1,28 @@
+#include "common_local_source_193273529389.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern M2C_UNK activeObjectPool;
+
+/* Zeroes the first field of four entries in activeObjectPool, each entry being 0x21 bytes. */ void clearFourObjectEntries(s32 index0, s32 index1, s32 index2, s32 index3) {
+    *(&activeObjectPool + index0 * 0x21) = 0;
+    *(&activeObjectPool + index1 * 0x21) = 0;
+    *(&activeObjectPool + index2 * 0x21) = 0;
+    *(&activeObjectPool + index3 * 0x21) = 0;
+}

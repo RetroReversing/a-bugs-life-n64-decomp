@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osContGetQuery in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80048F40 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetQuery in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -15,4 +15,3 @@ s32 osContGetInitData(s32 *, s32);
 
     osContGetInitData(&initData, (s32)queryBuf);
 }
-

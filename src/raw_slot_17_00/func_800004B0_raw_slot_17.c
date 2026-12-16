@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 setSpriteFrame();
 unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
 {
@@ -66,5 +66,3 @@ unsigned int func_800004B0_raw_slot_17(s32 arg0, s32 arg1, s32 arg3)
     setSpriteFrame(var_a0, 0, var_a2);
   }
 }
-
-

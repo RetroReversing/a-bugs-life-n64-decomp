@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
-#line 1 "func.c"
+#include "common_local_source_193273528337.h"
+
 /* identical to func_8006FA60 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in serviceMailboxCommands in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 s32 piWriteWord(u32, u32);
@@ -73,4 +73,3 @@ extern u8 D_8008E082;
         }
     } while (keepRunning != 0 || D_8008E082 == 0);
 }
-

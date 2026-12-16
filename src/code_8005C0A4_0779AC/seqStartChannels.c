@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80090270 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in seqStartChannels in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct Voice8F {
@@ -80,4 +80,3 @@ s32 seqStartChannels(Seq8F *seq) {
     gVoiceBankTag = 0;
     return seqId;
 }
-

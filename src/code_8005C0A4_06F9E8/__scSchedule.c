@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __scSchedule in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scSchedule in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8004AEEC in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
@@ -152,4 +152,3 @@ block_24:
     }
     return var_s2;
 }
-

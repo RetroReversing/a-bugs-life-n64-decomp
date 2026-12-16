@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80078B30 in ARMYMEN SARGE 2 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -26,4 +26,3 @@ s32 osDisableInt(void) {
     writeCop0Status(status & ~1);
     return status & 1;
 }
-

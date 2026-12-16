@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osPfsInitPak in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsInitPak in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008B5F0 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
@@ -711,4 +711,3 @@ void func_80062C60(void);
     pfs->status |= 0x1;
     return ret;
 }
-

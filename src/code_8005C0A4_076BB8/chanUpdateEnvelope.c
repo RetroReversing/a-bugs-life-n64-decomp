@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
-#line 1 "func.c"
+#include "common_local_source_193273529114.h"
+
 /* identical to func_8008F4BC in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in chanUpdateEnvelope in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 typedef struct {
@@ -73,4 +73,3 @@ typedef struct {
         }
     }
 }
-

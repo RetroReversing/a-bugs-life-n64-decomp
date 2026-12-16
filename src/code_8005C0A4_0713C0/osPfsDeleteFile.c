@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osPfsDeleteFile in NFL Quarterback Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsDeleteFile in NFL QBC 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008A460 in NIGHTMARE CREATURES (local match library) (matched), with its names changed by decompdecomp */
@@ -720,4 +720,3 @@ extern u8 D_800E81C8;
     ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
     return ret;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Computes the controller-pak data CRC over 33 bytes (32 data bytes plus a zero tail) with polynomial 0x85; returns the low byte. */
 s32 __osContDataCrc(u8 *data)
 {

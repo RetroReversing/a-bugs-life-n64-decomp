@@ -1,0 +1,12 @@
+#include "common.h"
+
+/* adapted from similar verified C in piWriteWord in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
+/* Waits until the PI controller is idle, then writes one word to the given address. */ void piWriteWord(u32 *dst, u32 value) {
+    register u32 piStatus;
+
+    piStatus = *(volatile u32 *)0xA4600010;
+    while (piStatus & 3) {
+        piStatus = *(volatile u32 *)0xA4600010;
+    }
+    *dst = value;
+}

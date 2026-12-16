@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_8f14abd49563af6036b6.h"
-#line 1 "func.c"
+#include "common_local_source_193273528419.h"
+
 typedef struct { u32 w0; u32 w1; } Gwords;
 typedef union { Gwords words; long long force_align; } Gfx;
 
@@ -137,4 +137,3 @@ void gfx_load_texture(s16 setIndex, s16 texIndex, s16 palSetIndex, s16 palSlot) 
         }
     }
 }
-

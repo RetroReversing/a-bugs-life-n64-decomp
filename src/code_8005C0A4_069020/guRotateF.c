@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_238a5dff092c142cdd41.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 f32 cosf(f32);
 extern void guNormalize(float *x, float *y, float *z);
@@ -42,4 +42,3 @@ extern float cosf(float angle);
 	mf[1][0] = ab - (z * sine);
 	mf[0][1] = ab + (z * sine);
 }
-
