@@ -8474,6 +8474,20 @@
     "-mfp32",
     "-O2"
    ]
+  },
+  "650256:2147487920": {
+   "toolchain": "sn-n64-272-0001",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "function": "func_800010B0_raw_slot_19",
+   "vram": 2147487920
   }
  },
  "instructions": "",
@@ -8759,7 +8773,8 @@
   "local_source_193273529448": "common_local_source_193273529448.h",
   "local_source_193273529449": "common_local_source_193273529449.h",
   "local_source_193273529450": "common_local_source_193273529450.h",
-  "local_source_193273529451": "common_local_source_193273529451.h"
+  "local_source_193273529451": "common_local_source_193273529451.h",
+  "raw_slot_19_01": "common_raw_slot_19_01.h"
  },
  "functions": {
   "initMenuSpriteTable": {
