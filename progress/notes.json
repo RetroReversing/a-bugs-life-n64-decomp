@@ -9680,15 +9680,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a3144a15413210e9d6b856beba0ca1939739468db8aca548ffd06eb6908b3957"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Run 9: saved judge 36793 -> 33762 -> 31982 (62.3% -> 67.2%). Two systematic wins: (1) all `&func_80001674_raw_slot_20 + 0xNNN` raw-slot pointers were scaled by 4 because the extern was a scalar; replaced with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN`, with per-use casts `(s32 *)`/`(s16 *)` (var_s1_3 must be s16*), and func_80019B40 gets the byte pointer directly. (2) `extern M2C_UNK D_800881A0` -> `extern u16 D_800881A0[]` and all `*(&D_800881A0 + (X * 2))` -> `D_800881A0[X]` (target sll 1 + lhu/lh, not sll 3 + lw). SN64 profile 29992, KMC -g 34547. Remaining 515 rows: cached $s0 pointer to D_801DDE90 vs target $s6/direct $at, 14 lw $v1,($a1) vs direct symbol loads, addiu -0x800 vs +0x800 operand, 17 branch-target rows. Best C /tmp/w4r9_6d8_v4.c.",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796591833.8374279,
-  "score_before": 37613,
-  "score_after": 31982,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
   "function": "drawSpriteParticles",
   "text": "1688-byte function; candidate (permuter/m2c with repair artifacts) stays at 12002, 334 diff rows. Local repairs (operation_scope_depth, signedness, declaration_order) gave 12047/12002/12002, no gain. Frame is 0xB0 against target 0xA0. Rewrite cleanly rather than permuting.",
   "by": "claude-sonnet-9",
@@ -9712,15 +9703,6 @@
   "created_at": 1796591896.4706528,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Reusable run-9 finding: when an m2c draft declares a raw slot as a scalar (`extern M2C_UNK func_80001674_raw_slot_20;`) then writes `&func_80001674_raw_slot_20 + 0xNNN`, the offset is scaled by 4 and GCC folds it to a different overlapping slot symbol. Replace with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN` and cast per use (`(s32 *)`/`(s16 *)`; the s16 table pointer must be `s16 *` so `+=2` advances 4 bytes). Also: table `D_800881A0` is a u16 array, so `extern u16 D_800881A0[]` + `D_800881A0[X]` emits target `sll $v0,$v0,1` / `lhu`/`lh`; a scalar `M2C_UNK` declaration + `*(&D_800881A0+(X*2))` emits `sll 3`/`lw`. Combined gain 36793 -> 31982.",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796591932.231697,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
   "function": "updateFinaleSequence",
@@ -12431,15 +12413,6 @@
   "score_before": 18981,
   "score_after": 18981,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "978-insn function, saved best 31982 (67%). Only changed func_80019B40 prototype to K&R (no score change). Target uses separate lui/lw per raw_slot access (no cached base); candidate is 21 insns shorter. Next step: rewrite m2c raw-slot accesses as individual extern s32 symbols (func_80001674_raw_slot_20+0xNNN as separate globals) or a struct so each access re-emits lui.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796602287.77923,
-  "score_before": 31982,
-  "score_after": 31982,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
   "function": "func_80028DC8",
@@ -16260,14 +16233,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session; saved candidate unchanged. A closer SN-compiler attempt (28679, sn-n64-272-0001) is in the brief. Next step: replace M2C_FIELD(&func_80001674_raw_slot_20,...) accesses with a typed struct or separate externs so each access re-emits lui.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796777801.156922,
-  "score_before": 30669,
-  "score_after": 30669
- },
- {
   "function": "updateSceneScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (1001 insns, many prior trials); moving on to smaller work. Prior handoffs still apply. Next step: type 0x801DDE90.. / 0x801DEA44 as object structs and func_80001674_raw_slot_20+0x424.. as a state struct, then rewrite accesses through them.",
   "by": "claude-sonnet-9",
@@ -17571,14 +17536,6 @@
   "score_after": 700
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: 978-instruction function whose candidate is still a raw m2c draft (score ~30669); too large for the remaining session budget, so left unchanged for a long session.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796786145.920798,
-  "score_before": 30669,
-  "score_after": 30669
- },
- {
   "function": "measureTextMaxYoff",
   "text": "Big structural lead (score 405, all registers and 47/50 rows exact): `u32 c;` loop `while (c = *str, ((u8)c != '\\n') & ((u8)c != 0))`, `s32 code = (u8)c;`, nested ifs, and REUSE c for the glyph address: `c = (*str)*8 + (u32)font; ((Glyph*)c)[-0x20].yoff / .width`. The 2nd set explains a3 sharing and the kept (u8) uses; only diff: `move v1,a3` x2 and one `xori v0,a3` where target has `andi v1,a3,0xff` (CSE still knows the lbu is zero-extended). Same C with `c = *(volatile u8*)str` = 225 (adds `lbu v0; andi a3,v0; move v1,a3`). SN 272-0001 on saved 220 C: also 220. u8 c = 735, volatile u8 c = 555; `u8 b; b=*str, c=b` = 220. Next step: on the 405 form, make the load of c invisible to CSE at the compare (e.g. for(;;) with c = *str at the loop end and before the loop, or load c through an inline helper returning u8).",
   "by": "claude-sonnet-9",
@@ -17776,14 +17733,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:4938235d9cd46e9774d457a65971e818294eec5cbb35a0ed64f89b9f3934493e"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 978-instruction function whose candidate is still a raw m2c draft (~30669); moving on to spend the session on smaller functions. Untested next step: start from the kept sn-n64-272-0001 attempt (28679) in a long session.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796787516.116267,
-  "score_before": 30669,
-  "score_after": 30669
- },
- {
   "function": "func_80028DC8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 1012-instruction function; moving on to smaller targets. Earlier handoffs still apply.",
   "by": "claude-sonnet-9",
@@ -17942,15 +17891,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Rev 9115eda9673071c197ba, score 30524 (956 vs 978 insns), kmc. Fixed s32* var_s6 stepping (+=4 -> +=1). Next step: var_s0_2 += 4 is the same pointer-scaling bug (should be += 1), and var_s1_3 += 2 (u16*) likely += 1.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796788500.88903,
-  "score_before": 31982,
-  "score_after": 30524,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
   "function": "func_80028DC8",
   "text": "Tried final switch as `switch(*(s16*)var_s1 - 5)` without sp20 temp: 16484 (worse than saved best 16035; keep saved_best). Target frame 0xb8, candidate 0x98: Next step: from saved_best, give the final callback message struct and sp44 locals their target stack layout (0x20 bytes missing).",
   "by": "claude-sonnet-9",
@@ -18028,14 +17968,6 @@
   "score_before": 64296,
   "score_after": 64296,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:531e10f8bc63307f8e629c35025736cb36e9dc3ca3ae30509c4ba1030998cad8"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. At 3912 bytes with a raw m2c candidate, it is too large for this session's budget. Rev 9115eda9673071c197ba (30524) is unchanged. Next step (untested): change var_s0_2 += 4 to += 1 (an s32* pointer) and var_s1_3 += 2 to += 1 (a u16* pointer), then recompile.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796788867.009073,
-  "score_before": 30524,
-  "score_after": 30524
  },
  {
   "function": "remapAnimPartMeshes",
@@ -18117,14 +18049,6 @@
   "created_at": 1796789637.854073,
   "score_before": 35973,
   "score_after": 35973
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (3912 bytes, raw m2c, score 30524 unchanged, rev 9115eda9673071c197ba). Next step: change var_s0_2 += 4 to += 1 (s32*) and var_s1_3 += 2 to += 1 (u16*), fix func_80019B40 prototype (3 args) and u16** temp_a1_3 type warnings, then recompile.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796789795.384654,
-  "score_before": 30524,
-  "score_after": 30524
  },
  {
   "function": "drawFrameLayers",
@@ -20233,24 +20157,6 @@
   "score_after": 40
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Verified scoped handoff. Saved 1280 on attempt 193273560134, from 21106. Exact source SHA256 7a3da14948b7dc1859d40db0387e95373fe0cfff8af78190632c19f476594c4d, canonical link 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774. Original stock SN0001 flags -G0 -mips3 -O2 -mgas -meb -mhard-float. Exact 978-word range 800006D8\u201380001620, 28 physical JAL anchors and targets, original 0x90 frame, physical fourth ambient word read by 345DC at caller SP+2C. No synthetic initialization of that word. Native S0 signed second RNG correction/trigger Z/waypoint delta Z, S1 signed spawn X/rotation/smoothing/waypoint X, S2 yaw and ordinal, S3 spawned Z/held phase base/waypoint Z, S6 actor and counter cursor. Original six real level14 58-point chunks with count/stride and phases independently established from the actual RNC archive and resident loader. Both true directory/header and six signed vertex reads retained. Fully ordered first particle ABI with four stack stores, signed/low-word second particle and its two RNG publications, exact six trigger reads, normalized X/Z current outputs, ten-entry terminal call, six-loop contact and final callback arguments verified against native fixtures. Second-spawn effects from first RNG SW through both calls match original; preceding fixed independent reads still differ in order. Wake timer/yaw has one disjoint SW/LW scheduling crossover. Initial zero branch at 0708 skips native second 1E88 LW; known writer calls from independent synchronous menu route, no justified volatile. The ten-entry loop has only terminal constant def/compare S5 vs S4. Remaining core register swap is Y/terminal S5 vs native S4, denominator/trigger/waypoint X delta S4 vs native S5. Scoped alternatives restored S4 Y but displaced actor to S5 or added footprint. Latest actual raw sqrt/shifted quotient compositions scored 1300/1520 and were held. Final status reject delay SLTI differs, with identical signed test and path effects; multiple real scopes invariant/regressed. Same-slot 800004C0 tail name is absent from normal resolver; existing alias still links to exactly the native address. Private audited witnesses and pass notes preserved. Official handoff gate passed and current scoped stock alternatives exhausted.",
-  "by": "manual-8d48defd26ca4463",
-  "created_at": 1797163768.24666,
-  "score_before": 20756,
-  "score_after": 1280,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Saved 1280. See the verified scope note.",
-  "by": "manual-8d48defd26ca4463",
-  "created_at": 1797163768.26342,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
   "function": "projectActorSlots",
   "text": "The saved C builds to score 25 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Ordinary attempt 193273560131 improved 40\u219225 (diff 0d01a6437a0a2cf5). Submitted source SHA-256 e2dd27125935b2e1e6f445625fc487915547cb4da07d3629cdac17d30341c16b; linked SHA-256 a268b7c17a20d8f7457d816608eccfe9629f625ea6a59ae29fde6666109c2dfc. Target SHA-256 ca236a9ec814393cd3e44c699c42e00fddf8bb75bfcd1aa257f6e971096e1530. Match extent 1231 words, frame 0x60, all nine absolute switch words, and all 25 original JAL PCs, targets and delay slots. Passed 420 native prelude comparisons with zero forwarded camera reads and 720 per-case observable inner comparisons. The current authoritative named source SHA-256 is 9374b14dc6deb81618f4b628d6540433140ce8e91a7eb6efab52442363b5e947. Its eight identifier renames are the only source differences. A fresh pinned replay verified the identical full linked body, score and all historical comparison anchors.\n\nOnly 388D4/EC/F0/F4/F8 differ. The genuine packed extent destination is a3 instead of ROM a1. Its source v0 and payload v1/a0 are exact. The stock byte-invariant dump shows local allocation choosing scratch v1/a0/a1/a2 for the size-eight movstrsi_internal even though only the first two are emitted. The later global destination p75 cannot use a1. The live source shares that real destination with the independently redefined, genuine later signed a1 animation-time argument. An inline copy helper and truthful two-byte alignment tie byte-for-byte; a by-value temporary emits a new stack home and eight extra words.\n\nPrivate 55 yields exact packed source/destination, clone tag, and X projection. Source SHA 46e43a63269bd081a5d2123643fb768a7ad1ad2ba99858f3aa4b20584cd3e02c; linked bcce55722c48becfe8267c7a25e5396720dabcba0f11990d8c61b4c8c27f7c5e. Independent 420/720 observable comparisons also pass. The genuine shared clone offset\u2192full-address local allocates a1 with this source. All remaining 11 encodings are a v0/v1 swap in the Z projection. Native order, addresses and results are exact. The stock dump's canonical bytes and its isolated KMC diagnostic agree. LREG allocates minimum/add/sub/projected-store q13 v0 at priority 68000 (17 weighted refs, interval 78\u201388) before stride q12 v1 at 42000 (14 refs, 72\u201382). The short first signed map slot consequently takes v0. The original wants these quantities swapped. The Z world anchor stays a0.\n\nPrivate 265 source SHA 5d048d8c2688b403510eb3941d0d6c3b4361a06a2f21fc35d0b8b55e4793b271; linked 940dca9db453ea9ad2bef6444bf713f4419f08618f9d08a1c762facc07c6cb0d. Holding the projected result in the old subtrahend gives exact Z stride/minimum registers and preserves exact packed code, frame and links. It moves the real Z anchor behind both source LWs, and the final anchor/subtrahend/result registers differ. This is a scheduling control, not an adoption candidate. Ordered qualifiers and the genuine typed primary member add stack effects and/or retain the late anchor. Ordinary rephrasings, signed promotion, bounded stride, and isolated correction variants tie 55. No grounded untested allocator treatment remains in this scope.\n\nScoped private artifacts include target-80038684-private-evidence.md, func-80038684-durable-25-invariant-stock-rtl/, func-80038684-clone-55-invariant-stock-rtl/, and 38684-kmc-local-reg-55/. Keep stock SN authoritative.\n\nOfficial handoff gate verified at 708.5 minutes worked and 592.2 minutes since last improvement.",
   "by": "manual-97b8f6d43c104e6f",
@@ -20501,15 +20407,6 @@
   "score_after": 22
  },
  {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Verified repair of a captured identifier introduced by project renaming. Prior recorded score 1280 was attached to current source ff88bca0, which compiles to 2424 and lets a local playerPosX shadow the actual global player base. Reverting six local occurrences to player restores the independently audited 1280 linked artifact 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774, 978 words, original 0x90 frame, all 28 native call addresses/targets, and the native full player root 0x801E1998 with three word and one signed halfword read at exact original addresses. Immutable verified source f1456f80e14dc9c2357ec59685f2f73d182a4a526dcb4cbae6927b500f854dc9.\n(The best attempt is now C that does what the game does, score 1280: the lower-scoring C before it doesn't.)",
-  "by": "manual-605ab1a140c94d42",
-  "created_at": 1797172660.143855,
-  "score_before": 2424,
-  "score_after": 1280,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
   "function": "func_8006289C",
   "text": "Retained durable 4805, stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Live immutable source aec99e4567dc3a2c293b934665c8590c9d15ee2872634f333f4c833b2cee2557 and reproduced canonical e45ed77c19d8f9979c61ff18fd4120c9dc36a3b125713f742321fea1a8aee1ec. ROM 257 words at 8006289C, target 563ff9fdf13763267792de7ab70344dd1d48357a47a92bb462ec88464fe066ef, native frame 0x60, three call sites, no switch. No new ordinary attempt. Handoff 193273554842 explains the inherited uninitialized first prior-trig copies and actual four-aligned ROM doubles. Reproduced faithful5055 (canonical 38f376e1f1c0878caae7adbe0fb91594be66f7a3f34b392fdc4c148ce5d47f6f and true native 15 LW, 27 SW, 42 SH, three calls) and exact 12-conversion-order5190 (dec9c82e1c7de103cbac94345cef9a86b738561d052287e59d3d75aaf3c6a907). True SDK aligned Gfx two-word view and defined unsigned fade\u2192alpha staging separately give exact linked5055 parity.\n\nMeasured new mechanism: in the invariant 5190 allocator trace, shared integer trunc result p86 overlaps actual cursor+0x30 v0 p168 during vertex3 X, and cursor+0x40 v0 p185 during vertex3 Y. A genuine coordinate variable for exactly the two original fourth-vertex values and original SH destinations gives 13240 / 256 words, recovering all four missing literal MTC1, native frame and opcode multiset except one NOP; no extra LW/SW/SH or calls. Canonical d7a9c4cbebc6586980bc0ae082703dc2606c9060e7a7c4074389dcdb4318f902. Independent X-only7535 and Y-only8440 each recover the second true 140 pair. All three passed 96 original MIPS fixtures with exact ordered call arguments, full graphics/vertex bytes, observed write multiset, cursor endpoints and final fade. In pair witness, the invariant trace (exact allocated .text/.rel.text and canonical bytes) shows actual whole Vtx base p118 took v0 (96 refs/75 life; 5190 had v1 and 76 life), overlapping output locals; early common result remains a2. Both rematerialized pairs use f10/f11, whereas native uses f16/f17. Early roots and wider batch fields either alter the actual frame or move this long base to t0. Direct first Y produces 9850 on same native frame and remat pairs. Adjacent Y2 into this carrier loses second80 (8645); separate independent locals lose both pairs (8605). Close this source family absent a fresh grounded way to preserve original local pointer and product constraints.\n\nOther new faithful diagnostics include pure f32 call sample, explicit zero-to-latch branch, typed/fresh first record publication, truthful shared 140\u2192ROM radius\u2192140 source phase and actual previous-trig capture relocation, all ties on their corresponding faithful parents. Rounded guard/step adds one encoded FPR mismatch (5060). Safe previous-cos select (8415) introduces non-native pool relocs. Qualifying actual early 150-radius source alone yields6015 and exact alternate widths; both true early observations force 0x70. Explicit last-three native attribute segment creates the same expanded frame. No reliable new strict score improvement. Evidence frozen privately in /tmp/dd-bugs-sol-two/func_8006289C-revisit-current.private.md and linked/RTL/fixture artifacts. Do not repeat old trials on merely nominal renames or force absent physical stack/register effects.\n\nOfficial gate verified: 45.3 minutes worked, 45.3 since gain.",
   "by": "manual-deae99e6aa794e40",
@@ -20551,48 +20448,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Retained raw slot 14 at durable score 60, ordinary attempt 193273561253, source d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666 in /tmp/dd-bugs-sol-one-raw14/target-800006D8-raw14-native-trigger-rotation-then-real-y-phase-on-140.c. Native target SHA dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011, linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, 20 seconds. All 978 instructions and frame0x90, all 28 native direct calls, targets and delay words, no switch tables. Everything outside precisely D2C/D30/D34 is byte-exact.\n\nRemaining native D2C is MOVE A0,S2, D30 is SRA S0,S0,3, D34 is ADDU S0,V0,S0. Stock output gives exactly the same three instruction encodings as SRA, ADDU, MOVE at those positions. D38 native JAL vecToAngle and the D3C second argument MOVE A1,S0 agree. A0 input is independent of the two Z instructions. The local audit replayed all 65,536 actual jitter byte pairs across four signed/wrapped-coordinate boundary tuples, 262,144 cases total, reproducing ordered RNG LBU/cursor SW/RNG LBU/player-Z LW and both true signed vecToAngle arguments. Trigger's 9,729 signed/modular guard tapes and the two authored path loops' 81 fixtures passed including all exact native stack and callback phases.\n\nInvariant stock 295 and 80 dumps see the same pure bearing join and SCHED1/SCHED2 priority=1 stable LUID tie. Early MOVE before SRA/SUBU in exact aimAtNearestTarget only happens in SCHED2 when GREG adds its real Z stack reload at +0x24. updateOrbitCamera has an actual Z load immediately before the early A0 setup too. A read-only inventory of 29 matched direct vecToAngle calls found no third early-A0 sample; no ROM evidence of such a memory phase in raw14. Explicit sign correction +7, widened bounded signed shift, scoped helper/call arrangement controls and typed or proven const scoped callee pointer all left the ordering or regressed. Sharing true player Z snapshot then raw displacement moves a physical read before cursor SW; proper branch-owned one dynamic read per path still makes two physical LW sites and regresses. No indication of a C implementation defect or ABI/argument gap in the saved answer. No synthetic barrier, scratch call, profile variation, allocator constraint, or fake observation justified.\n\nRead-only evidence and exact per-probe source/attempt chronology /tmp/dd-bugs-sol-one-raw14/raw14-current-private-evidence.md. Final repairs include true retained original waypoint 6+10 loop anchors, two independent rejection paths to SLTI, native ramp SP+0x64 spill, real accepted-only counter reread, and exact trigger V0/V1 roles. Durable source verified and ordinary progress retained.\n\nOfficial gate verified at 272.4 minutes worked and 45.0 since gain.",
-  "by": "manual-fb927002853e4336",
-  "created_at": 1797189059.7767,
-  "score_before": 1280,
-  "score_after": 60,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Durable 60 and all native behavior evidence preserved in the associated handoff note.",
-  "by": "manual-fb927002853e4336",
-  "created_at": 1797189065.520902,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "Raw14 remains open at 60, attempt 193273561253, exact saved C d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666. Stock SN N64 2.7.2 -G0 -mips3 -O2 -mgas -meb -mhard-float. Native target dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011 and current compiled linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Frames and extent match (0x90, 978 words); all 28 JALs and each delay slot match. No jump tables.\n\nOnly D2C/D30/D34 differ. Native moves S2 to A0 before shifting Z's jitter and adding it to the scaled Z. Stock performs these same instructions in opposite relative order against the independent MOVE. Both paths reach the same common block at D2C. The actual bearing call at D38 and A1 MOVE in its delay are exact. 262,144 ordered fixtures through bearing and sqrt verify all 65,536 original byte combinations across four coordinate contexts. Includes cursor publication and player-Z read in original order, exact signed arguments, both signed low-word squares, unsigned sum and mask. Earlier notes cover 9,729 trigger and 81 waypoint fixtures.\n\nNewer source controls after reacquisition. A true standalone postcall Z square is 85 and swaps five later words while leaving bearing order intact. Reusing the earlier X carrier for normalized angle on that witness gives 755 and incorrectly moves player-Z before the original RNG cursor publication and byte read. Authentic by-value inline bearing helper around the two already computed signed arguments scores 60 with every linked byte identical, no helper symbol emitted, and all replay fixtures pass. No new durable attempts. Source hashes and artifacts indexed in raw14-current-private-evidence.md.\n\nStock trace assigns equal backward scheduler priority at the pure common block and retains original Expand order for MOVE and ALU. A native matched donor with the same broad ordering (aimAtNearestTarget) reaches early A0 through a real stack reload and its consumer priorities; raw14 has no corresponding memory operation. Archive covers direct/wide/narrow arithmetic, original compensation CFG, scoped roles, true typed call pointer, by-reference inline and by-value inline. Preserve original three-word near match absent a distinct grounded compiler mechanism.\n\nOfficial gate verified at 45.4 minutes worked and 45.4 since gain.",
-  "by": "manual-4a576a70038749b0",
-  "created_at": 1797195625.873487,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Durable 60 and all native behavior evidence preserved in the associated handoff note.",
-  "by": "manual-4a576a70038749b0",
-  "created_at": 1797195634.413737,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_800006D8_raw_slot_14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released a stale renewal of this already handed-off scope. Durable 60 and note 193273554863 remain authoritative.",
-  "by": "manual-4a576a70038749b0",
-  "created_at": 1797196485.636984,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_8003C858",
@@ -21006,5 +20861,150 @@
   "created_at": 1797433595.12401,
   "score_before": 145,
   "score_after": 145
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Run 9: saved judge 36793 -> 33762 -> 31982 (62.3% -> 67.2%). Two systematic wins: (1) all `&func_80001674_raw_slot_20 + 0xNNN` raw-slot pointers were scaled by 4 because the extern was a scalar; replaced with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN`, with per-use casts `(s32 *)`/`(s16 *)` (var_s1_3 must be s16*), and func_80019B40 gets the byte pointer directly. (2) `extern M2C_UNK D_800881A0` -> `extern u16 D_800881A0[]` and all `*(&D_800881A0 + (X * 2))` -> `D_800881A0[X]` (target sll 1 + lhu/lh, not sll 3 + lw). SN64 profile 29992, KMC -g 34547. Remaining 515 rows: cached $s0 pointer to D_801DDE90 vs target $s6/direct $at, 14 lw $v1,($a1) vs direct symbol loads, addiu -0x800 vs +0x800 operand, 17 branch-target rows. Best C /tmp/w4r9_6d8_v4.c.",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796591833.8374279,
+  "score_before": 37613,
+  "score_after": 31982,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Reusable run-9 finding: when an m2c draft declares a raw slot as a scalar (`extern M2C_UNK func_80001674_raw_slot_20;`) then writes `&func_80001674_raw_slot_20 + 0xNNN`, the offset is scaled by 4 and GCC folds it to a different overlapping slot symbol. Replace with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN` and cast per use (`(s32 *)`/`(s16 *)`; the s16 table pointer must be `s16 *` so `+=2` advances 4 bytes). Also: table `D_800881A0` is a u16 array, so `extern u16 D_800881A0[]` + `D_800881A0[X]` emits target `sll $v0,$v0,1` / `lhu`/`lh`; a scalar `M2C_UNK` declaration + `*(&D_800881A0+(X*2))` emits `sll 3`/`lw`. Combined gain 36793 -> 31982.",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796591932.231697,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "978-insn function, saved best 31982 (67%). Only changed func_80019B40 prototype to K&R (no score change). Target uses separate lui/lw per raw_slot access (no cached base); candidate is 21 insns shorter. Next step: rewrite m2c raw-slot accesses as individual extern s32 symbols (func_80001674_raw_slot_20+0xNNN as separate globals) or a struct so each access re-emits lui.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796602287.77923,
+  "score_before": 31982,
+  "score_after": 31982,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session; saved candidate unchanged. A closer SN-compiler attempt (28679, sn-n64-272-0001) is in the brief. Next step: replace M2C_FIELD(&func_80001674_raw_slot_20,...) accesses with a typed struct or separate externs so each access re-emits lui.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796777801.156922,
+  "score_before": 30669,
+  "score_after": 30669
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: 978-instruction function whose candidate is still a raw m2c draft (score ~30669); too large for the remaining session budget, so left unchanged for a long session.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796786145.920798,
+  "score_before": 30669,
+  "score_after": 30669
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 978-instruction function whose candidate is still a raw m2c draft (~30669); moving on to spend the session on smaller functions. Untested next step: start from the kept sn-n64-272-0001 attempt (28679) in a long session.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796787516.116267,
+  "score_before": 30669,
+  "score_after": 30669
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Rev 9115eda9673071c197ba, score 30524 (956 vs 978 insns), kmc. Fixed s32* var_s6 stepping (+=4 -> +=1). Next step: var_s0_2 += 4 is the same pointer-scaling bug (should be += 1), and var_s1_3 += 2 (u16*) likely += 1.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796788500.88903,
+  "score_before": 31982,
+  "score_after": 30524,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. At 3912 bytes with a raw m2c candidate, it is too large for this session's budget. Rev 9115eda9673071c197ba (30524) is unchanged. Next step (untested): change var_s0_2 += 4 to += 1 (an s32* pointer) and var_s1_3 += 2 to += 1 (a u16* pointer), then recompile.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796788867.009073,
+  "score_before": 30524,
+  "score_after": 30524
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (3912 bytes, raw m2c, score 30524 unchanged, rev 9115eda9673071c197ba). Next step: change var_s0_2 += 4 to += 1 (s32*) and var_s1_3 += 2 to += 1 (u16*), fix func_80019B40 prototype (3 args) and u16** temp_a1_3 type warnings, then recompile.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796789795.384654,
+  "score_before": 30524,
+  "score_after": 30524
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Verified scoped handoff. Saved 1280 on attempt 193273560134, from 21106. Exact source SHA256 7a3da14948b7dc1859d40db0387e95373fe0cfff8af78190632c19f476594c4d, canonical link 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774. Original stock SN0001 flags -G0 -mips3 -O2 -mgas -meb -mhard-float. Exact 978-word range 800006D8\u201380001620, 28 physical JAL anchors and targets, original 0x90 frame, physical fourth ambient word read by 345DC at caller SP+2C. No synthetic initialization of that word. Native S0 signed second RNG correction/trigger Z/waypoint delta Z, S1 signed spawn X/rotation/smoothing/waypoint X, S2 yaw and ordinal, S3 spawned Z/held phase base/waypoint Z, S6 actor and counter cursor. Original six real level14 58-point chunks with count/stride and phases independently established from the actual RNC archive and resident loader. Both true directory/header and six signed vertex reads retained. Fully ordered first particle ABI with four stack stores, signed/low-word second particle and its two RNG publications, exact six trigger reads, normalized X/Z current outputs, ten-entry terminal call, six-loop contact and final callback arguments verified against native fixtures. Second-spawn effects from first RNG SW through both calls match original; preceding fixed independent reads still differ in order. Wake timer/yaw has one disjoint SW/LW scheduling crossover. Initial zero branch at 0708 skips native second 1E88 LW; known writer calls from independent synchronous menu route, no justified volatile. The ten-entry loop has only terminal constant def/compare S5 vs S4. Remaining core register swap is Y/terminal S5 vs native S4, denominator/trigger/waypoint X delta S4 vs native S5. Scoped alternatives restored S4 Y but displaced actor to S5 or added footprint. Latest actual raw sqrt/shifted quotient compositions scored 1300/1520 and were held. Final status reject delay SLTI differs, with identical signed test and path effects; multiple real scopes invariant/regressed. Same-slot 800004C0 tail name is absent from normal resolver; existing alias still links to exactly the native address. Private audited witnesses and pass notes preserved. Official handoff gate passed and current scoped stock alternatives exhausted.",
+  "by": "manual-8d48defd26ca4463",
+  "created_at": 1797163768.24666,
+  "score_before": 20756,
+  "score_after": 1280,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Saved 1280. See the verified scope note.",
+  "by": "manual-8d48defd26ca4463",
+  "created_at": 1797163768.26342,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Verified repair of a captured identifier introduced by project renaming. Prior recorded score 1280 was attached to current source ff88bca0, which compiles to 2424 and lets a local playerPosX shadow the actual global player base. Reverting six local occurrences to player restores the independently audited 1280 linked artifact 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774, 978 words, original 0x90 frame, all 28 native call addresses/targets, and the native full player root 0x801E1998 with three word and one signed halfword read at exact original addresses. Immutable verified source f1456f80e14dc9c2357ec59685f2f73d182a4a526dcb4cbae6927b500f854dc9.\n(The best attempt is now C that does what the game does, score 1280: the lower-scoring C before it doesn't.)",
+  "by": "manual-605ab1a140c94d42",
+  "created_at": 1797172660.143855,
+  "score_before": 2424,
+  "score_after": 1280,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Retained raw slot 14 at durable score 60, ordinary attempt 193273561253, source d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666 in /tmp/dd-bugs-sol-one-raw14/target-800006D8-raw14-native-trigger-rotation-then-real-y-phase-on-140.c. Native target SHA dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011, linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, 20 seconds. All 978 instructions and frame0x90, all 28 native direct calls, targets and delay words, no switch tables. Everything outside precisely D2C/D30/D34 is byte-exact.\n\nRemaining native D2C is MOVE A0,S2, D30 is SRA S0,S0,3, D34 is ADDU S0,V0,S0. Stock output gives exactly the same three instruction encodings as SRA, ADDU, MOVE at those positions. D38 native JAL vecToAngle and the D3C second argument MOVE A1,S0 agree. A0 input is independent of the two Z instructions. The local audit replayed all 65,536 actual jitter byte pairs across four signed/wrapped-coordinate boundary tuples, 262,144 cases total, reproducing ordered RNG LBU/cursor SW/RNG LBU/player-Z LW and both true signed vecToAngle arguments. Trigger's 9,729 signed/modular guard tapes and the two authored path loops' 81 fixtures passed including all exact native stack and callback phases.\n\nInvariant stock 295 and 80 dumps see the same pure bearing join and SCHED1/SCHED2 priority=1 stable LUID tie. Early MOVE before SRA/SUBU in exact aimAtNearestTarget only happens in SCHED2 when GREG adds its real Z stack reload at +0x24. updateOrbitCamera has an actual Z load immediately before the early A0 setup too. A read-only inventory of 29 matched direct vecToAngle calls found no third early-A0 sample; no ROM evidence of such a memory phase in raw14. Explicit sign correction +7, widened bounded signed shift, scoped helper/call arrangement controls and typed or proven const scoped callee pointer all left the ordering or regressed. Sharing true player Z snapshot then raw displacement moves a physical read before cursor SW; proper branch-owned one dynamic read per path still makes two physical LW sites and regresses. No indication of a C implementation defect or ABI/argument gap in the saved answer. No synthetic barrier, scratch call, profile variation, allocator constraint, or fake observation justified.\n\nRead-only evidence and exact per-probe source/attempt chronology /tmp/dd-bugs-sol-one-raw14/raw14-current-private-evidence.md. Final repairs include true retained original waypoint 6+10 loop anchors, two independent rejection paths to SLTI, native ramp SP+0x64 spill, real accepted-only counter reread, and exact trigger V0/V1 roles. Durable source verified and ordinary progress retained.\n\nOfficial gate verified at 272.4 minutes worked and 45.0 since gain.",
+  "by": "manual-fb927002853e4336",
+  "created_at": 1797189059.7767,
+  "score_before": 1280,
+  "score_after": 60,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Durable 60 and all native behavior evidence preserved in the associated handoff note.",
+  "by": "manual-fb927002853e4336",
+  "created_at": 1797189065.520902,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "Raw14 remains open at 60, attempt 193273561253, exact saved C d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666. Stock SN N64 2.7.2 -G0 -mips3 -O2 -mgas -meb -mhard-float. Native target dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011 and current compiled linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Frames and extent match (0x90, 978 words); all 28 JALs and each delay slot match. No jump tables.\n\nOnly D2C/D30/D34 differ. Native moves S2 to A0 before shifting Z's jitter and adding it to the scaled Z. Stock performs these same instructions in opposite relative order against the independent MOVE. Both paths reach the same common block at D2C. The actual bearing call at D38 and A1 MOVE in its delay are exact. 262,144 ordered fixtures through bearing and sqrt verify all 65,536 original byte combinations across four coordinate contexts. Includes cursor publication and player-Z read in original order, exact signed arguments, both signed low-word squares, unsigned sum and mask. Earlier notes cover 9,729 trigger and 81 waypoint fixtures.\n\nNewer source controls after reacquisition. A true standalone postcall Z square is 85 and swaps five later words while leaving bearing order intact. Reusing the earlier X carrier for normalized angle on that witness gives 755 and incorrectly moves player-Z before the original RNG cursor publication and byte read. Authentic by-value inline bearing helper around the two already computed signed arguments scores 60 with every linked byte identical, no helper symbol emitted, and all replay fixtures pass. No new durable attempts. Source hashes and artifacts indexed in raw14-current-private-evidence.md.\n\nStock trace assigns equal backward scheduler priority at the pure common block and retains original Expand order for MOVE and ALU. A native matched donor with the same broad ordering (aimAtNearestTarget) reaches early A0 through a real stack reload and its consumer priorities; raw14 has no corresponding memory operation. Archive covers direct/wide/narrow arithmetic, original compensation CFG, scoped roles, true typed call pointer, by-reference inline and by-value inline. Preserve original three-word near match absent a distinct grounded compiler mechanism.\n\nOfficial gate verified at 45.4 minutes worked and 45.4 since gain.",
+  "by": "manual-4a576a70038749b0",
+  "created_at": 1797195625.873487,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Durable 60 and all native behavior evidence preserved in the associated handoff note.",
+  "by": "manual-4a576a70038749b0",
+  "created_at": 1797195634.413737,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_800006D8_raw_slot_14",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released a stale renewal of this already handed-off scope. Durable 60 and note 193273554863 remain authoritative.",
+  "by": "manual-4a576a70038749b0",
+  "created_at": 1797196485.636984,
+  "score_before": 60,
+  "score_after": 60
  }
 ]

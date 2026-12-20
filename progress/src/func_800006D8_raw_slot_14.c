@@ -401,16 +401,14 @@ eventDone:
         if (zDelta < 0) {
             zDelta = temp_a1_2 - 0x79;
         }
-        zDelta >>= 3;
-        scaledZ += zDelta;
-        zDelta = scaledZ;
         {
-            s32 rawBearing = vecToAngle(temp_s2, zDelta);
+            s32 zSum = scaledZ + (zDelta >> 3);
+            s32 rawBearing = vecToAngle(temp_s2, zSum);
             s32 actorYReference;
             u32 squareLength;
 
             squareLength = (u32)temp_s2 * (u32)temp_s2;
-            zDelta = (s32)((u32)zDelta * (u32)zDelta);
+            zDelta = (s32)((u32)zSum * (u32)zSum);
             rawBearing = (s32)((u32)rawBearing - 0x800U);
             normalizedBearing = (u16)((u32)rawBearing & 0xFFFU);
             squareLength += (u32)zDelta;
