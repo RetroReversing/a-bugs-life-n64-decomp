@@ -13878,6 +13878,20 @@
    "timeout": 20,
    "vram": 2148017308,
    "function": "findMaxDelayFxPresetParam"
+  },
+  "622584:2147485400": {
+   "toolchain": "sn-n64-272-0001",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-O2",
+    "-mgas",
+    "-meb",
+    "-mhard-float"
+   ],
+   "timeout": 20,
+   "vram": 2147485400,
+   "function": "func_800006D8_raw_slot_14"
   }
  },
  "gp": 0,
@@ -15341,7 +15355,9 @@
    "seg": "raw_slot_14_01",
    "vram": 2147485400,
    "rom": 622584,
-   "asm": "asm/nonmatchings/raw_slot_14_01/func_800006D8_raw_slot_14.s"
+   "asm": "asm/nonmatchings/raw_slot_14_01/func_800006D8_raw_slot_14.s",
+   "c": "src/raw_slot_14_01/func_800006D8_raw_slot_14.c",
+   "own": {}
   },
   {
    "name": "initPhysicsDefaults",

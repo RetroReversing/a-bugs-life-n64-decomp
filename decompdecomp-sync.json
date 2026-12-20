@@ -870,7 +870,8 @@
     "src/code_8005C0A4_070C70/__osInsertTimer.c": "b98d44099e0d1ed0c163aae5f32b694a18b8c7035aec8e31ce8401cc372063fc",
     "src/code_8005C0A4_06A2E0/controllerReadStatus.c": "4e494e50857ba1e7e6dfcf79c34f507973923efa130bb6a8e0dbcde41a57c3bf",
     "src/code_8005C0A4_06A2E0/osPiGetCmdQueue.c": "2156e4d99f0689db9de1c2fa7fc49fbc75e4871dd3aa4130af9c14208e6a144b",
-    "src/code_8005C0A4_06A2E0/controllerReadStatusAlt.c": "9669a49d47b69cde3b8f109cdc6828ad8fd50005f4295bc0594bddef646fef90"
+    "src/code_8005C0A4_06A2E0/controllerReadStatusAlt.c": "9669a49d47b69cde3b8f109cdc6828ad8fd50005f4295bc0594bddef646fef90",
+    "src/raw_slot_14_01/func_800006D8_raw_slot_14.c": "e6e2da97ce885bcf76111ee9d8ece0bad82cc6cc34e375b5ea9adcfa27c3e0eb"
   },
   "accepted": [
     "__osCheckId",
@@ -1130,6 +1131,7 @@
     "func_800004B0_raw_slot_17",
     "func_800004C0_raw_slot_14",
     "func_800004C8_raw_slot_20",
+    "func_800006D8_raw_slot_14",
     "func_800010B0_raw_slot_19",
     "func_80028DC8",
     "func_8006289C",
@@ -1739,10 +1741,6 @@
   ],
   "skipped": [
     {
-      "function": "runOptionsMenu",
-      "reason": "Function is not yet byte-identical."
-    },
-    {
       "function": "alFxNew",
       "reason": "Function is not yet byte-identical."
     },
@@ -1759,6 +1757,10 @@
       "reason": "setupLevelObjects: Overlapping image mappings disagree about constant 0x80001D80 (4 bytes)."
     },
     {
+      "function": "runOptionsMenu",
+      "reason": "runOptionsMenu: not identical yet\n  - your data for jtbl_80005CE0 differs from the ROM: yours 80 00 34 5c 80 00 32 f4 80 00 32 f4 80 00 33 14 80 00 33 14 80 00 33 a8\u2026, ROM 0f 01 86 10 08 80 48 01 40 0a 00 50 02 80 14 10 90 48 81 43 0c 07 90 7f\u2026; differing range 0x80005CE0-0x80005CFC (end exclusive)\n"
+    },
+    {
       "function": "drawFrameLayers",
       "reason": "drawFrameLayers: Overlapping image mappings disagree about constant 0x800018E8 (4 bytes)."
     },
@@ -1768,7 +1770,7 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 870,
+  "matched_app": 871,
   "build_tools": {
     "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
     "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"

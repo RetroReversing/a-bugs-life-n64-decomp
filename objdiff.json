@@ -465,9 +465,10 @@
       "name": "raw_slot_14_01/func_800006D8_raw_slot_14",
       "target_path": "build/asm/nonmatchings/raw_slot_14_01/func_800006D8_raw_slot_14.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/raw_slot_14_01/func_800006D8_raw_slot_14.c"
+      },
+      "base_path": "build/src/raw_slot_14_01/func_800006D8_raw_slot_14.o"
     },
     {
       "name": "raw_slot_07_00/initPhysicsDefaults",
