@@ -17,7 +17,7 @@ typedef struct {
     u8 border;
 } TextBox;
 
-void gfx_load_texture(s16, s16, s16, s16);
+void gfx_load_texture();
 extern s32 D_8008A644;
 extern s32 D_8008A6FC;
 extern s32 D_8008A700;
@@ -62,27 +62,36 @@ extern s32 D_801EA630[];
     gCmd(gfxDlCursor++, 0xF2000000, _SHIFTL(0, 24, 3) | _SHIFTL((u32)((width) - 1) << 2, 12, 12) | _SHIFTL(((height) - 1) << 2, 0, 12))
 
 void func_8005F2C8(void) {
-  s32 wide_800;
-    s32 held;
     u8 *buf;
+    u16 size;
+    s32 held;
     s32 tlut;
     s32 r0, g0, b0;
+    
     s32 dr, dg, db, da;
     s32 h;
     s32 colorHeight;
     s32 i;
     s32 a0;
+    s32 height;
     s32 shift;
     Glyph *font;
-    s32 x, y;
+    s32  y;
     s32 border;
     s32 g, a;
-    s32 ba, rg0, ba0;
+    u16 ba0;
+    u16 rg0;
     u16 rg;
     
     s32 n;
     s32 rows;
+    u32 sy0, sy1;
     s32 alpha;
+    s32 row;
+    s32 page;
+    s16 top, bottom;
+    s32 b;
+    u16 ba;
 
     gCmd(gfxDlCursor++, 0xBA000E02, 0x8000);
     gCmd(gfxDlCursor++, 0xB9000201, 4);
@@ -97,106 +106,107 @@ void func_8005F2C8(void) {
     if (!(menuDirtyFlags & 1)) {
         lastTextStr = 0;
     }
-    for (i = 0; i < 32; i++) {
+    {
+    {
+    {
+    { for (i = 0; i < 32; i++) {
         if (menuDirtyFlags & 1) {
-            do { do { switch (textSlots[i].pitch) {
+            {
+ switch (textSlots[i].pitch) {
             case 0x80:
-                shift = 0xE;
+                { shift = 0xE; }
                 break;
             case 0x40:
-                shift = 0xF;
+                { shift = 0xF; }
                 break;
             case 0x20:
-                shift = 0;
+                { shift = 0; }
                 break;
             default:
-                shift = 0xD;
+                { shift = 0xD; }
                 break;
-            } } while (0); } while (0);
+            }
+            }
             font = textSlots[i].font;
             D_801E1EEC = font;
-            r0 = textSlots[i].startColor[0];
-            colorHeight = textSlots[i].height;
-            dr = ((textSlots[i].endColor[0] - r0) * 256 / colorHeight) * 16;
-            g0 = textSlots[i].startColor[1];
-            dg = ((textSlots[i].endColor[1] - g0) * 256 / colorHeight) * 16;
-            b0 = textSlots[i].startColor[2];
-            db = ((textSlots[i].endColor[2] - b0) * 256 / colorHeight) * 16;
+            {
+        r0 = textSlots[i].startColor[0]; height = textSlots[i].height;
+            }
             a0 = textSlots[i].startColor[3];
-            da = ((textSlots[i].endColor[3] - a0) * 256 / colorHeight) * 16;
+            dr = ((textSlots[i].endColor[0] - r0) * 256 / height) * 16;
+            g0 = textSlots[i].startColor[1];
+            dg = ((textSlots[i].endColor[1] - g0) * 256 / height) * 16;
+            tlut = (s32)&font[D_8008A644];
+            b0 = textSlots[i].startColor[2];
+            db = ((textSlots[i].endColor[2] - b0) * 256 / height) * 16;
+            da = ((textSlots[i].endColor[3] - a0) * 256 / height) * 16;
             {
                 Gfx *setupPacket;
-                y = textSlots[i].y;
-                buf = *(u8 *const volatile *)&textSlots[i].buffer;
+                s32 off;
+                off = i * (s32)sizeof(TextBox);
+                y = *&(*(TextBox *)((char *)(textSlots) + off)).y;
+                buf = *(u8 *const volatile *)&(*(TextBox *)((char *)(textSlots) + off)).buffer;
+                colorHeight = (*(TextBox *)((char *)(textSlots) + off)).x;
+                h = (*(TextBox *)((char *)(textSlots) + off)).usedHeight;
                 setupPacket = D_801BE558;
-                x = textSlots[i].x;
-                h = textSlots[i].usedHeight;
                 gfxDlCursor = setupPacket + 1;
                 gCmd(setupPacket, 0xBA000C02, 0x2000);
             }
             border = textSlots[i].border;
-            tlut = (s32)&font[D_8008A644];
             if (border != 0) {
                 alpha = a0 * 7 / 8;
                 gfx_load_texture(0x65, 4, 0x65, 4);
+                b = y + 0xE;
+                g = y + 0x32;
                 gCmd(gfxDlCursor++, 0xB9000002, 0);
                 gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
                 gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
-                *(s16 *)gVtxCursor = x - 0x22;
-                gVtxCursor->y = y + 0xE;
+                *(s16 *)gVtxCursor = colorHeight - 0x22;
+                gVtxCursor->y = b;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
                 gVtxCursor->ba = alpha;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = x + (textSlots[i].usedWidth + 6);
-                gVtxCursor->y = y + 0xE;
+                *(s16 *)gVtxCursor = colorHeight + (textSlots[i].usedWidth + 6);
+                gVtxCursor->y = b;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
                 gVtxCursor->ba = alpha;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = x + (textSlots[i].usedWidth + 6);
-                gVtxCursor->y = y + 0x32;
+                *(s16 *)gVtxCursor = colorHeight + (textSlots[i].usedWidth + 6);
+                gVtxCursor->y = g;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
                 gVtxCursor->ba = alpha + 0x8000;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = x - 0x22;
+                *(s16 *)gVtxCursor = colorHeight - 0x22;
+                gVtxCursor->y = g;
                 gVtxCursor->z = D_8008A6FC;
-                gVtxCursor->y = y + 0x32;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
                 gVtxCursor->ba = alpha;
                 gVtxCursor++;
                 gCmd(gfxDlCursor++, 0xB9000002, 1);
-                {
-                    s16 borderIndex = border - 1;
-                    s32 atlasColumn = borderIndex / 16;
-                    s32 page;
-                    s32 tile;
-
-                    ba0 = x;
-                    page = 0x7E - atlasColumn;
-                    tile = borderIndex & 0xF;
-                    gfx_load_texture(page, tile, page, tile);
-                }
+                gfx_load_texture(0x7E - (border - 1) / 16, (border - 1) & 0xF, 0x7E - (border - 1) / 16, (border - 1) & 0xF);
                 gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
-                gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
-                *(s16 *)gVtxCursor = x - 0x20;
+                    gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
+                b = 0x20;
+                *(s16 *)gVtxCursor = colorHeight - b;
                 gVtxCursor->y = y + 0xE;
-                gVtxCursor->s = 0;
                 gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->s = 0;
                 gVtxCursor->t = 0x400;
                 gVtxCursor->rg = 0xDFDF;
                 gVtxCursor->ba = 0xDF00 + a0;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = ba0;
+                *(s16 *)gVtxCursor = colorHeight;
                 gVtxCursor->y = y + 0xE;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0x400;
@@ -204,7 +214,7 @@ void func_8005F2C8(void) {
                 gVtxCursor->rg = 0xDFDF;
                 gVtxCursor->ba = 0xDF00 + a0;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = ba0;
+                *(s16 *)gVtxCursor = colorHeight;
                 gVtxCursor->y = y + 0x2E;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0x400;
@@ -212,7 +222,7 @@ void func_8005F2C8(void) {
                 gVtxCursor->rg = 0xDFDF;
                 gVtxCursor->ba = 0xDF00 + a0;
                 gVtxCursor++;
-                *(s16 *)gVtxCursor = x - 0x20;
+                *(s16 *)gVtxCursor = colorHeight - b;
                 gVtxCursor->y = y + 0x2E;
                 gVtxCursor->z = D_8008A6FC;
                 gVtxCursor->s = 0;
@@ -224,105 +234,95 @@ void func_8005F2C8(void) {
                     y += 0xC;
                 }
             }
-            border = r0 << 8;
-            g = g0 << 8;
-            b0 = b0 << 8;
-            a = a0 << 8;
             gCmd(gfxDlCursor++, 0xFD100000, tlut);
             gCmd(gfxDlCursor++, 0xE8000000, 0);
             gCmd(gfxDlCursor++, 0xF5000100, 0x07000000);
             gCmd(gfxDlCursor++, 0xE6000000, 0);
             gCmd(gfxDlCursor++, 0xF0000000, 0x073FC000);
+            border = r0 << 8;
+            g = g0 << 8;
+            b = b0 << 8;
+            alpha = a0 << 8;
             gCmd(gfxDlCursor++, 0xE7000000, 0);
             rg0 = (border & ~0xFF) + g / 256;
-            ba0 = (b0 & ~0xFF) + a / 256;
+            ba0 = (b & ~0xFF) + alpha / 256;
             y += h;
-            alpha = 0;
-            if (alpha < h) {
-                do {
+            row = 0;
+            while (row < h) {
                     border += dr;
                     g += dg;
-                    b0 += db;
-                    a += da;
+                    b += db;
+                    alpha += da;
                     rg = (border & ~0xFF) + g / 256;
-                    ba = (b0 & ~0xFF) + a / 256;
-                    n = h - alpha;
+                    ba = (b & ~0xFF) + alpha / 256;
+                    n = h - row;
                     if (n >= 16) {
-                        s32 yy, sy0;
-                        u32 sy1, sx1;
+                        s32 yy;
+                        u32 sx1;
                         LOAD_TEX_4B(buf, textSlots[i].pitch, 16, shift, gFirstTextureWord, gSecondTextureWord);
-                        yy = y - alpha;
-                        sy0 = 0x78 - yy;
-                        sy1 = (u32)(0x78 - (yy + 16));
-                        sy1 <<= 2;
-                        buf += textSlots[i].pitch + (textSlots[i].pitch * 7);
+                        yy = y - row;
+                        sy0 = (u32)(0x78 - yy) << 2;
+                        sy1 = (u32)(0x68 - yy) << 2;
+                        buf += textSlots[i].pitch * 8;
                         gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
-                        *(s16 *)gVtxCursor = x;
-                        gVtxCursor->y = 0x78 - sy0;
+                        *(s16 *)gVtxCursor = colorHeight;
+                        gVtxCursor->y = yy;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0;
                         held = 0x800;
                         gVtxCursor->t = held;
+                    {
+
+                    }
                         gVtxCursor->rg = rg;
-                        gVtxCursor->ba = ba;
-                        gVtxCursor++;
-                        *(s16 *)gVtxCursor = x + textSlots[i].pitch + 1;
-                        gVtxCursor->y = yy;
-                        gVtxCursor->z = D_8008A6FC;
+                        {
+                          s16 x1;
+                          *(u16 *)&gVtxCursor->ba = ba;
+                          x1 = colorHeight + textSlots[i].pitch + 1;
+                          gVtxCursor++;
+                          *(s16 *)gVtxCursor = x1;
+                        }
+                        *(u16 *)&gVtxCursor->y = yy; gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = (0x800);
                         gVtxCursor->t = 0x800;
                         gVtxCursor->rg = rg;
                         gVtxCursor->ba = ba;
                         gVtxCursor++;
-                        *(s16 *)gVtxCursor = x + textSlots[i].pitch + 1;
-                        yy += 16;
-                        gVtxCursor->y = yy;
+                        *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
+                        gVtxCursor->y = yy + 16;
                         gVtxCursor->z = D_8008A6FC;
-                        wide_800 = 0x800;
-                        gVtxCursor->s = wide_800;
+                        
+                        gVtxCursor->s = 0x800;
                         gVtxCursor->t = 0;
                         gVtxCursor->rg = rg0;
                         gVtxCursor->ba = ba0;
                         gVtxCursor++;
-                        *(s16 *)gVtxCursor = x;
-                        gVtxCursor->y = yy;
+                        *(s16 *)gVtxCursor = colorHeight;
+                        gVtxCursor->y = yy + 16;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0;
                         gVtxCursor->t = 0;
                         gVtxCursor->rg = rg0;
                         gVtxCursor->ba = ba0;
                         gVtxCursor++;
-                        sx1 = (u32)(x + textSlots[i].pitch + 0xA0) << 18;
-                        sy0 *= 4;
-                        {
-                            Gfx *firstRect = gfxDlCursor++;
-                            Gfx *secondRect = firstRect + 1;
-                            Gfx *thirdRect = secondRect + 1;
-                            Gfx *fourthRect = thirdRect + 1;
-                            ((volatile Gfx *)firstRect)->words.w0 = 0xB2180000;
-                            ((volatile Gfx *)secondRect)->words.w0 = 0xB2180002;
-                            ((volatile Gfx *)firstRect)->words.w1 = ((u32)(x + 0xA0) << 18) + sy0;
-                            D_801BE558 = thirdRect;
-                            ((volatile Gfx *)secondRect)->words.w1 = (u32)sx1 + sy0;
-                            D_801BE558 = fourthRect;
-                            gfxDlCursor = fourthRect + 1;
-                            gCmd(thirdRect, 0xB2180004, (u32)sx1 + sy1);
-                            gCmd(fourthRect, 0xB2180006, ((u32)(x + 0xA0) << 18) + sy1);
-                        }
+                        sx1 = (u32)(colorHeight + textSlots[i].pitch + 0xA0) << 18;
+                        gCmd(gfxDlCursor++, 0xB2180000, ((u32)(colorHeight + 0xA0) << 18) + sy0);
+                        gCmd(gfxDlCursor++, 0xB2180002, sx1 + sy0);
+                        gCmd(gfxDlCursor++, 0xB2180004, sx1 + sy1);
+                        gCmd(gfxDlCursor++, 0xB2180006, ((u32)(colorHeight + 0xA0) << 18) + sy1);
                         gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
                     } else {
                         s32 yy, ybot;
-                        u32 sy0, sy1, sx1;
-                        alpha = alpha - 15 + n;
-                        rows = n + 1;
+                        u32 sx1;
+                        row += n - 15;
+                        { rows = n + 1; }
                         LOAD_TEX_4B(buf, textSlots[i].pitch, rows, shift, gCmd, gCmd);
-                        yy = y - alpha;
+                        yy = y - row;
                         ybot = yy + rows;
-                        sy0 = (u32)(0x78 - yy);
-                        sy0 <<= 2;
+                        sy0 = ((u32)(0x78 - yy)) << 2;
                         sy1 = (u32)(0x78 - ybot) << 2;
                         gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
-                        *(s16 *)gVtxCursor = x;
+                        *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = yy;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0;
@@ -330,7 +330,7 @@ void func_8005F2C8(void) {
                         gVtxCursor->rg = rg;
                         gVtxCursor->ba = ba;
                         gVtxCursor++;
-                        *(s16 *)gVtxCursor = x + textSlots[i].pitch + 1;
+                        *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
                         gVtxCursor->y = yy;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0x800;
@@ -338,7 +338,7 @@ void func_8005F2C8(void) {
                         gVtxCursor->rg = rg;
                         gVtxCursor->ba = ba;
                         gVtxCursor++;
-                        *(s16 *)gVtxCursor = x + textSlots[i].pitch + 1;
+                        *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
                         gVtxCursor->y = ybot;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0x800;
@@ -346,7 +346,7 @@ void func_8005F2C8(void) {
                         gVtxCursor->rg = rg0;
                         gVtxCursor->ba = ba0;
                         gVtxCursor++;
-                        *(s16 *)gVtxCursor = x;
+                        *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = ybot;
                         gVtxCursor->z = D_8008A6FC;
                         gVtxCursor->s = 0;
@@ -354,33 +354,24 @@ void func_8005F2C8(void) {
                         gVtxCursor->rg = rg0;
                         gVtxCursor->ba = ba0;
                         gVtxCursor++;
-                        sx1 = (u32)(x + textSlots[i].pitch + 0xA0) << 18;
-                        {
-                            Gfx *firstRect = gfxDlCursor++;
-                            Gfx *secondRect = firstRect + 1;
-                            Gfx *thirdRect = secondRect + 1;
-                            Gfx *fourthRect = thirdRect + 1;
-                            ((volatile Gfx *)firstRect)->words.w0 = 0xB2180000;
-                            ((volatile Gfx *)secondRect)->words.w0 = 0xB2180002;
-                            ((volatile Gfx *)firstRect)->words.w1 = ((u32)(x + 0xA0) << 18) + sy0;
-                            D_801BE558 = thirdRect;
-                            ((volatile Gfx *)secondRect)->words.w1 = (u32)sx1 + sy0;
-                            gfxDlCursor = fourthRect;
-                            gCmd(thirdRect, 0xB2180004, sx1 + sy1);
-                            gfxDlCursor = fourthRect + 1;
-                            gCmd(fourthRect, 0xB2180006, ((u32)(x + 0xA0) << 18) + sy1);
-                        }
+                        sx1 = (u32)(colorHeight + textSlots[i].pitch + 0xA0) << 18;
+                        gCmd(gfxDlCursor++, 0xB2180000, ((u32)(colorHeight + 0xA0) << 18) + sy0);
+                        gCmd(gfxDlCursor++, 0xB2180002, sx1 + sy0);
+                        gCmd(gfxDlCursor++, 0xB2180004, sx1 + sy1);
+                        gCmd(gfxDlCursor++, 0xB2180006, ((u32)(colorHeight + 0xA0) << 18) + sy1);
                         gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
                     }
                     rg0 = rg;
                     ba0 = ba;
-                    alpha += 16;
-                } while (alpha < h);
-            }
+                    row += 16;
+                }
         }
         menuDirtyFlags >>= 1;
     }
+    
+    
+    
     gCmd(gfxDlCursor++, 0xBA000C02, 0);
     D_801BEB54 = -1;
     textSlots[0].buffer = textSlots[0].baseBuffer;
-}
+}}}} }
