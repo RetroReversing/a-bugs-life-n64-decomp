@@ -152,7 +152,7 @@ typedef struct {
 } Raw14Actor;
 extern Raw14Actor activeObjectPool[64];
 
-void func_800006D8_raw_slot_14(void) {
+/* Per-frame scene timeline: runs the scene-exit countdown, the lead actor's cue events, the spawn and animation timers, the orbiting trail, the player-trigger check and the path followers. */ void func_800006D8_raw_slot_14(void) {
     s32 canClearOnEntry;
     union { Raw14Actor *actor; s32 *counter; } actorOrCounter;
     s32 actorEvent;

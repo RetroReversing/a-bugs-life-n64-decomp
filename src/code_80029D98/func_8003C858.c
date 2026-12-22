@@ -98,7 +98,7 @@ static __inline__ s32 isDistant(s32 z) { return z > D_801C55B0 - 0xA0; }
     func_800161A8(work, work); \
 }
 #define SCALE_SHADE(c) c = c * shadeScale / 4096; if (c >= 0x100) { c = 0xFF; }
-void func_8003C858(s32 *header, struct LongVecC858 *camera) {
+/* Transforms a mesh's vertices into screen space, culls off-screen faces and emits textured and shaded triangle and quad packets into the per-page draw buckets. */ void func_8003C858(s32 *header, struct LongVecC858 *camera) {
 s16 r0, g0, b0, r1, g1, b1, r2, g2, b2, r3, g3, b3;
 u16 palette;
 u8 fog0, fog1, fog2, fog3;

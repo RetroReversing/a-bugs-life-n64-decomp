@@ -98,7 +98,7 @@ typedef struct { s16 count; u16 type; AnimFrame frames[1]; } AnimFrames;
 typedef struct { unsigned char pad[112]; u16 *value; } __repair_field_70;
 typedef char ActorScriptO32Layout[(sizeof(u16) == 2 && sizeof(u16 *) == 4 &&
                                    sizeof(__repair_field_70) == 0x74) ? 1 : -1];
-void func_80028DC8(void *arg0) {
+/* Steps one object's animation script: runs opcodes until a wait, then moves the object along its animation frames and raises hud and sound events. */ void func_80028DC8(void *arg0) {
     void *__repair_hdr_arg0 = arg0;
     void *sp1C;
     int sp22 ;
