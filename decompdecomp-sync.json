@@ -871,7 +871,9 @@
     "src/code_8005C0A4_06A2E0/controllerReadStatus.c": "4e494e50857ba1e7e6dfcf79c34f507973923efa130bb6a8e0dbcde41a57c3bf",
     "src/code_8005C0A4_06A2E0/osPiGetCmdQueue.c": "2156e4d99f0689db9de1c2fa7fc49fbc75e4871dd3aa4130af9c14208e6a144b",
     "src/code_8005C0A4_06A2E0/controllerReadStatusAlt.c": "9669a49d47b69cde3b8f109cdc6828ad8fd50005f4295bc0594bddef646fef90",
-    "src/raw_slot_14_01/func_800006D8_raw_slot_14.c": "e6e2da97ce885bcf76111ee9d8ece0bad82cc6cc34e375b5ea9adcfa27c3e0eb"
+    "src/raw_slot_14_01/func_800006D8_raw_slot_14.c": "e6e2da97ce885bcf76111ee9d8ece0bad82cc6cc34e375b5ea9adcfa27c3e0eb",
+    "src/code_80029D98/func_8003C858.c": "70030e6a97988cacaa4a5c308e95114d4cc45f2d505579090d629484b92354b3",
+    "src/code_8005C0A4_05A2C8/func_8005F2C8.c": "5937bd0ac629661b2af2fe4ee1e410ccf277510945ce172c524192bf42f90b97"
   },
   "accepted": [
     "__osCheckId",
@@ -1134,6 +1136,8 @@
     "func_800006D8_raw_slot_14",
     "func_800010B0_raw_slot_19",
     "func_80028DC8",
+    "func_8003C858",
+    "func_8005F2C8",
     "func_8006289C",
     "getAudioDmaRemaining",
     "getAudioHeap",
@@ -1770,9 +1774,9 @@
     }
   ],
   "verified_build": true,
-  "matched_app": 871,
+  "matched_app": 873,
   "build_tools": {
-    "build.py": "8db51a15bf2e73556bfd308e209638a474821bab48cce2af26a6fbab4a3a2308",
-    "export_entry.py": "8ca66541360d51bd07a5e8266a610bc41ebb304e5f503a156a5ad0bb36a7c817"
+    "build.py": "113bc48c717b50803767b7143e9acbf4cfc1397d99bcad9f388220f96d98ba0b",
+    "export_entry.py": "b9a1d2bd6f68acdcd02e39216b566da1254bc6c2b4eb8e859d464434e7e19649"
   }
 }

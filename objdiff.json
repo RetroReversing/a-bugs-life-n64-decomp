@@ -4539,9 +4539,10 @@
       "name": "code_80029D98/func_8003C858",
       "target_path": "build/asm/nonmatchings/code_80029D98/func_8003C858.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80029D98/func_8003C858.c"
+      },
+      "base_path": "build/src/code_80029D98/func_8003C858.o"
     },
     {
       "name": "code_800481E4/setSlotOffsetRotation",
@@ -4859,9 +4860,10 @@
       "name": "code_8005C0A4_05A2C8/func_8005F2C8",
       "target_path": "build/asm/nonmatchings/code_8005C0A4_05A2C8/func_8005F2C8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_8005C0A4_05A2C8/func_8005F2C8.c"
+      },
+      "base_path": "build/src/code_8005C0A4_05A2C8/func_8005F2C8.o"
     },
     {
       "name": "code_8005C0A4_05B384/drawHudImage",
