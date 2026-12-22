@@ -20,15 +20,15 @@ M2C_UNK clearObjectsOutsideTypeRange();                            /* extern */
 M2C_UNK clearPageSpecsById(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 sceneExitMode;
 extern s32 clearObjectsOnExit;
-extern M2C_UNK func_800010B0_raw_slot_19;
+extern M2C_UNK runRecordsScreen;
 
 /* Resets the menu state block, then clears the object list on exit according to sceneExitMode when clearObjectsOnExit is set. */ void menuExitCleanupOverlay(void) {
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x130) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x13C) = 0x1F4;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x138) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x148) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x134) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x144) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x130) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x13C) = 0x1F4;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x138) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x148) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x134) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x144) = 0;
     if ((clearObjectsOnExit != 0) && (clearPageSpecsById(0x30, 0x30, 0x30, 0x30), (sceneExitMode != 1))) {
         if (sceneExitMode < 2) {
             if (sceneExitMode != 0) {

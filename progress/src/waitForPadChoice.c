@@ -20,7 +20,7 @@ void runFrameStep(void); /* matched callee */
 M2C_UNK stepFadeChannels();                            /* extern */
 extern s32 gFadeState;
 extern u16 padButtonsPrev;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 
 /* Waits out the fade (after a 4-frame hold-off), returning 1 when B is newly pressed or 2 when A is newly pressed. */ s32 waitForPadChoice(void) {
     s32 choice;
@@ -32,11 +32,11 @@ extern u16 D_801D87CA;
     do {
 loop_1:
         if (holdFrames == 0) {
-            bPressed = D_801D87CA & 0x4000;
+            bPressed = padButtonsCur & 0x4000;
             if (bPressed && !(padButtonsPrev & 0x4000)) {
                 choice = 1;
             }
-            if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+            if (((s16) padButtonsCur & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
                 choice = 2;
             }
         } else {

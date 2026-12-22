@@ -40,7 +40,7 @@ extern u8 D_801E1A31;
 extern s32 clearObjectsOnExit;
 extern s32 sceneExitRequested;
 extern u8 buildHiScoreScreen[];
-extern u8 func_800010B0_raw_slot_19[];
+extern u8 runRecordsScreen[];
 extern s32 pendingCmd;
 extern s32 D_800011E4;
 extern s32 D_800011E8;
@@ -76,7 +76,7 @@ extern s32 followTimer;
     } else {
         ambientCueCountdown--;
     }
-    noopTableHook(func_800010B0_raw_slot_19 + 0x120, 0, 4);
+    noopTableHook(runRecordsScreen + 0x120, 0, 4);
     clearFinishedDialoguePending();
     {
         s32 *p = &D_801D8B6C;

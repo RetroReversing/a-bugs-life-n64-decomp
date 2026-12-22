@@ -48,7 +48,7 @@ extern s32 stickY;
 extern s32 D_801C4A88;
 extern FrameInfo *curGfxTask;
 extern s32 D_801D1A90;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 D_801DD004;
 extern u16 D_801DDC80;
 extern s32 D_801E1788;
@@ -121,36 +121,36 @@ void pollFrameInput(s32 syncMode, s32 minRetraces) {
     }
     if (controllerPakState != 5) {
         D_80092330 = pollControllers(4);
-        padButtonsPrev = D_801D87CA;
+        padButtonsPrev = padButtonsCur;
         D_801C1BA4 = D_801DDC80;
-        D_801D87CA = 0;
+        padButtonsCur = 0;
         D_801DDC80 = 0;
         if ((*D_80092330)->button & 0x1000) {
-            D_801D87CA = 8;
+            padButtonsCur = 8;
         }
         if ((*D_80092330)->button & 0x8000) {
-            D_801D87CA |= 0x4000;
+            padButtonsCur |= 0x4000;
         }
         if ((*D_80092330)->button & 0x4000) {
-            D_801D87CA |= 0x8000;
+            padButtonsCur |= 0x8000;
         }
         if ((*D_80092330)->button & 0x2000) {
-            D_801D87CA |= 0x1000;
+            padButtonsCur |= 0x1000;
         }
         if ((*D_80092330)->button & 0x10) {
-            D_801D87CA |= 0x300;
+            padButtonsCur |= 0x300;
         }
         if ((*D_80092330)->button & 8) {
-            D_801D87CA |= 0x400;
+            padButtonsCur |= 0x400;
         }
         if ((*D_80092330)->button & 1) {
-            D_801D87CA |= 2;
+            padButtonsCur |= 2;
         }
         if ((*D_80092330)->button & 2) {
-            D_801D87CA |= 4;
+            padButtonsCur |= 4;
         }
         if ((*D_80092330)->button & 0x20) {
-            D_801D87CA |= 1;
+            padButtonsCur |= 1;
         }
         if (((*D_80092330)->button & 4) && D_801BE0E0 == 0) {
             D_801C235C = 1;
@@ -191,20 +191,20 @@ void pollFrameInput(s32 syncMode, s32 minRetraces) {
             stickY = stickYVal;
         }
         if (stickX < -0x1800) {
-            D_801D87CA |= 0x80;
+            padButtonsCur |= 0x80;
         }
         if (stickX > 0x1800) {
-            D_801D87CA |= 0x20;
+            padButtonsCur |= 0x20;
         }
         if (stickY < -0x1800) {
-            D_801D87CA |= 0x40;
+            padButtonsCur |= 0x40;
         }
         if (stickY > 0x1800) {
-            D_801D87CA |= 0x10;
+            padButtonsCur |= 0x10;
         }
         D_801DD004 = 1;
     } else {
-        D_801D87CA = 0;
+        padButtonsCur = 0;
         padButtonsPrev = 0;
         D_801DDC80 = 0;
         D_801C1BA4 = 0;

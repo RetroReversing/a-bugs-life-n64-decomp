@@ -28,7 +28,7 @@ extern s16 screenFadeLevel;
 extern s16 sceneExitStarted;
 extern s32 D_801D1A88;
 extern s32 D_801D2360;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern s32 D_801DCFE0;
 extern s32 D_801DCFE4;
 extern s32 D_801E19C4;
@@ -124,7 +124,7 @@ typedef struct {
         }
     }
     if (D_801EA6B8 > 0) {
-        if (((u32) (D_801EA6B8 - 0x1B) < 0x19DU) && (D_801D87CA & 0xF000)) {
+        if (((u32) (D_801EA6B8 - 0x1B) < 0x19DU) && (padButtonsCur & 0xF000)) {
             D_801EA6B8 = 0x1A;
         }
         if (sceneExitStarted == 0) {

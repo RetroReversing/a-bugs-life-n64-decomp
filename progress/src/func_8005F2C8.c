@@ -19,7 +19,7 @@ typedef struct {
 
 void gfx_load_texture();
 extern s32 D_8008A644;
-extern s32 D_8008A6FC;
+extern s32 glowZ;
 extern s32 D_8008A700;
 extern s32 D_80092CF0;
 extern s32 lastTextStr;
@@ -163,7 +163,7 @@ void func_8005F2C8(void) {
                 gCmd(gfxDlCursor++, 0xB1000204, 0x40600);
                 *(s16 *)gVtxCursor = colorHeight - 0x22;
                 gVtxCursor->y = b;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
@@ -171,7 +171,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight + (textSlots[i].usedWidth + 6);
                 gVtxCursor->y = b;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
@@ -179,7 +179,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight + (textSlots[i].usedWidth + 6);
                 gVtxCursor->y = g;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
@@ -187,7 +187,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight - 0x22;
                 gVtxCursor->y = g;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x200;
                 gVtxCursor->t = 0x300;
                 gVtxCursor->rg = 0;
@@ -200,7 +200,7 @@ void func_8005F2C8(void) {
                 b = 0x20;
                 *(s16 *)gVtxCursor = colorHeight - b;
                 gVtxCursor->y = y + 0xE;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0;
                 gVtxCursor->t = 0x400;
                 gVtxCursor->rg = 0xDFDF;
@@ -208,7 +208,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight;
                 gVtxCursor->y = y + 0xE;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x400;
                 gVtxCursor->t = 0x400;
                 gVtxCursor->rg = 0xDFDF;
@@ -216,7 +216,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight;
                 gVtxCursor->y = y + 0x2E;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0x400;
                 gVtxCursor->t = 0;
                 gVtxCursor->rg = 0xDFDF;
@@ -224,7 +224,7 @@ void func_8005F2C8(void) {
                 gVtxCursor++;
                 *(s16 *)gVtxCursor = colorHeight - b;
                 gVtxCursor->y = y + 0x2E;
-                gVtxCursor->z = D_8008A6FC;
+                gVtxCursor->z = glowZ;
                 gVtxCursor->s = 0;
                 gVtxCursor->t = 0;
                 gVtxCursor->rg = 0xDFDF;
@@ -267,7 +267,7 @@ void func_8005F2C8(void) {
                         gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
                         *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = yy;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0;
                         held = 0x800;
                         gVtxCursor->t = held;
@@ -282,7 +282,7 @@ void func_8005F2C8(void) {
                           gVtxCursor++;
                           *(s16 *)gVtxCursor = x1;
                         }
-                        *(u16 *)&gVtxCursor->y = yy; gVtxCursor->z = D_8008A6FC;
+                        *(u16 *)&gVtxCursor->y = yy; gVtxCursor->z = glowZ;
                         gVtxCursor->s = (0x800);
                         gVtxCursor->t = 0x800;
                         gVtxCursor->rg = rg;
@@ -290,7 +290,7 @@ void func_8005F2C8(void) {
                         gVtxCursor++;
                         *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
                         gVtxCursor->y = yy + 16;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         
                         gVtxCursor->s = 0x800;
                         gVtxCursor->t = 0;
@@ -299,7 +299,7 @@ void func_8005F2C8(void) {
                         gVtxCursor++;
                         *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = yy + 16;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0;
                         gVtxCursor->t = 0;
                         gVtxCursor->rg = rg0;
@@ -324,7 +324,7 @@ void func_8005F2C8(void) {
                         gCmd(gfxDlCursor++, 0x0400103F, gVtxCursor);
                         *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = yy;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0;
                         gVtxCursor->t = rows << 7;
                         gVtxCursor->rg = rg;
@@ -332,7 +332,7 @@ void func_8005F2C8(void) {
                         gVtxCursor++;
                         *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
                         gVtxCursor->y = yy;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0x800;
                         gVtxCursor->t = rows << 7;
                         gVtxCursor->rg = rg;
@@ -340,7 +340,7 @@ void func_8005F2C8(void) {
                         gVtxCursor++;
                         *(s16 *)gVtxCursor = colorHeight + textSlots[i].pitch + 1;
                         gVtxCursor->y = ybot;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0x800;
                         gVtxCursor->t = 0;
                         gVtxCursor->rg = rg0;
@@ -348,7 +348,7 @@ void func_8005F2C8(void) {
                         gVtxCursor++;
                         *(s16 *)gVtxCursor = colorHeight;
                         gVtxCursor->y = ybot;
-                        gVtxCursor->z = D_8008A6FC;
+                        gVtxCursor->z = glowZ;
                         gVtxCursor->s = 0;
                         gVtxCursor->t = 0;
                         gVtxCursor->rg = rg0;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern u16 padMapTable;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern u8 padMapProfile;
 extern u16 padButtons;
 
@@ -25,17 +25,17 @@ extern u16 padButtons;
   s32 rowOffset;
   u16 rawButtons;
   rowOffset = (padMapProfile & 0x7F) * 3;
-  rawButtons = D_801D87CA & 0xFFF;
+  rawButtons = padButtonsCur & 0xFFF;
   padButtons = rawButtons;
-  if (*(&padMapTable + rowOffset) & D_801D87CA)
+  if (*(&padMapTable + rowOffset) & padButtonsCur)
   {
     padButtons = rawButtons | 0x4000;
   }
-  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 2)) & D_801D87CA)
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 2)) & padButtonsCur)
   {
     padButtons |= 0x8000;
   }
-  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 4)) & D_801D87CA)
+  if ((*(u16 *)((s8 *)(&padMapTable + rowOffset) + 4)) & padButtonsCur)
   {
     padButtons |= 0x1000;
   }

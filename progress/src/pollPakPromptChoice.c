@@ -19,7 +19,7 @@ void runFrameStep(void); /* matched callee */
 M2C_UNK stepFadeChannels();                            /* extern */
 extern s32 gFadeState;
 extern u16 padButtonsPrev;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 
 /* Runs the pak prompt's fade loop until a button is pressed: returns 1, 2 or 3 for the first pressed choice, or 0 if the fade ends first. Holds off for a few frames before reading the pad. */
 s32 pollPakPromptChoice(void) {
@@ -32,14 +32,14 @@ s32 pollPakPromptChoice(void) {
     do {
 loop_1:
         if (inputDelay == 0) {
-            pressed = D_801D87CA & 0x4000;
+            pressed = padButtonsCur & 0x4000;
             if (pressed && !(padButtonsPrev & 0x4000)) {
                 choice = 1;
             }
-            if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+            if (((s16) padButtonsCur & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
                 choice = 2;
             }
-            if ((D_801D87CA & 8) && !(padButtonsPrev & 8)) {
+            if ((padButtonsCur & 8) && !(padButtonsPrev & 8)) {
                 choice = 3;
             }
         } else {

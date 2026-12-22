@@ -6,8 +6,8 @@
 - **Compiler:** sn-n64-272-0001
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 870 matching function(s), 34 best attempt(s)
-- **Completion:** 870 / 873 functions (99.7%). 81 set aside, excluded from completion.
+- **Progress:** 873 matching function(s), 40 best attempt(s)
+- **Completion:** 873 / 873 functions (100.0%). 81 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 <!-- decompdecomp:visuals:start -->
 ![Decompilation completion treemap](progress/decompdecomp-progress.svg)
@@ -23,7 +23,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 870 of 954 functions in C |
+| The game's code in C | ⬜ in progress | 873 of 954 functions in C |
 | Compiles for a PC | ⬜ in progress | not checked yet |
 | Links for a PC | ⬜ in progress | not checked yet |
 | Assets extracted | ⬜ in progress | 568 resources mapped |
@@ -32,7 +32,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 <!-- decompdecomp:port:end -->
 
 A matching decompilation of A Bug's Life for the Nintendo 64, started with [decompdecomp](https://github.com/RetroReversing/decompdecomp).
-844 of 1062 functions are C that compiles to exactly the original code; the rest are still assembly.
+870 of 1064 functions are C that compiles to exactly the original code; the rest are still assembly.
 `build.py` rebuilds the game from this tree and checks it against your original, byte for byte.
 
 Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 decompilation guide](https://www.retroreversing.com/ai-assisted-n64-decompilation).

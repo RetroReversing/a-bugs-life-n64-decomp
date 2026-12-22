@@ -15,7 +15,7 @@ extern s32 menuHighlightMask;
 extern s32 D_80005ECC;
 extern s32 controllerPakState;
 extern s32 pakChanged;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 waitTimer;
 extern s32 menuDirtyFlags;
 extern void func_800004C8_raw_slot_20();
@@ -38,7 +38,7 @@ extern void noopHook();
     if (result == 0 || controllerPakState == 4) {
         runFrameStep();
         runFrameStep();
-        if (D_801D87CA & 8) {
+        if (padButtonsCur & 8) {
             if (controllerPakState == 4) {
                 controllerPakPromptLoop();
                 result = controllerPakInit();

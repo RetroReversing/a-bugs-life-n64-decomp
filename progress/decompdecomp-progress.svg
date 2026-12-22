@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">870 / 873 functions matched (99.7%)</title>
+<title id="title">873 / 873 functions matched (100.0%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">A Bug&#x27;s Life</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.7%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">870 / 873 functions · 460,080 / 515,776 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#3fb950">100%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">873 / 873 functions · 515,776 / 515,776 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
 <rect x="12" y="80" width="856.00" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="853.06" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="856.00" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 870</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 873</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 3</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 0</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
 <text x="323" y="107" font-size="12" fill="#8b949e">Open: 0</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
@@ -26,9 +26,9 @@
 <text x="18.0" y="158.0" font-size="13" fill="#0d1117" pointer-events="none">code_800481E4</text>
 </g>
 <g><title>code_80029D98
-76.9 KB code, 98.4% matched
-61 of 62 functions matched, 1 attempted</title><rect x="15.0" y="374.9" width="248.2" height="224.1" fill="#238636" stroke="#161b22" stroke-width="1"/>
-<text x="18.0" y="389.9" font-size="13" fill="#e6edf3" pointer-events="none">code_80029D98</text>
+76.9 KB code, 100.0% matched
+62 of 62 functions matched</title><rect x="15.0" y="374.9" width="248.2" height="224.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
+<text x="18.0" y="389.9" font-size="13" fill="#0d1117" pointer-events="none">code_80029D98</text>
 </g>
 <g><title>code_800109E0
 18.3 KB code, 100.0% matched
@@ -72,8 +72,8 @@
 5 of 5 functions matched</title><rect x="352.2" y="398.5" width="61.3" height="56.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8005C0A4_05A2C8
-4.2 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="352.2" y="454.6" width="61.3" height="49.3" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+4.2 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="352.2" y="454.6" width="61.3" height="49.3" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>local_source_193273528709
 4.1 KB code, 100.0% matched
@@ -92,8 +92,8 @@
 1 of 1 functions matched</title><rect x="470.3" y="143.0" width="55.5" height="50.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>raw_slot_14_01
-3.8 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="525.8" y="143.0" width="55.1" height="50.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+3.8 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="525.8" y="143.0" width="55.1" height="50.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8005C0A4_05F380
 3.8 KB code, 100.0% matched

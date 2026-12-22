@@ -1,5 +1,5 @@
-extern s32 D_801DD414;
-extern s32 D_801E001C;
+extern s32 recordsScroll;
+extern s32 recordsCursor;
 extern s32 D_80003480;
 extern s8 D_80003485[];
 extern s32 D_800034C8;
@@ -34,7 +34,7 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
     else if (i == 2)
     {
       ch = 0x3C;
-      if (D_801DD414 != 0)
+      if (recordsScroll != 0)
       {
         ch = (D_80003480 & 8) ? (0x3F) : (0x3C);
       }
@@ -42,7 +42,7 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
     else if (i == 0x14)
     {
       ch = 0x3C;
-      if ((D_800034C8 >= 0x11) && ((D_801DD414 + 0x10) < ((long) D_800034C8)))
+      if ((D_800034C8 >= 0x11) && ((recordsScroll + 0x10) < ((long) D_800034C8)))
       {
         if (D_80003480 & 8)
         {
@@ -60,7 +60,7 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
     }
     else if (!done)
     {
-      ch = D_80003485[D_801DD414 + i];
+      ch = D_80003485[recordsScroll + i];
     }
     if (ch == (-1))
     {
@@ -83,8 +83,8 @@ inline static int inline_fn(int arg0, s32 arg1, s32 arg2)
     {
       color = ((-(ch >= 0x3C)) & 5) | 4;
     }
-    top = D_801DD414 - 3;
-    if (i == (D_801E001C - top))
+    top = recordsScroll - 3;
+    if (i == (recordsCursor - top))
     {
       do { do { color += 0x10; } while (0); } while (0);
     }

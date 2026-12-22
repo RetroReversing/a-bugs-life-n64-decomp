@@ -13,7 +13,7 @@ extern s32 optionCursor;
 extern s8 D_80005ED3[];
 extern s8 optionMenuValues[];
 extern s16 padButtonsPrev;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern u8 musicVolLeft;
 extern u8 musicVolRight;
 extern u8 D_801DCE50;
@@ -66,17 +66,17 @@ extern u8 D_801E003D[][0x20];
         menuHighlightMask = 0x200FF;
         confirmPressed = 0;
         if (repeatTimer == 0) {
-            if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000)) {
+            if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000)) {
                 confirmPressed = 1;
-            } else if ((D_801D87CA & 0x8000) && !(padButtonsPrev & 0x8000)) {
+            } else if ((padButtonsCur & 0x8000) && !(padButtonsPrev & 0x8000)) {
                 menuDone = 1;
-            } else if (optionCursor >= 2 && (D_801D87CA & 0x10) && !(padButtonsPrev & 0x10)) {
+            } else if (optionCursor >= 2 && (padButtonsCur & 0x10) && !(padButtonsPrev & 0x10)) {
                 optionCursor--;
                 repeatTimer = 8;
-            } else if (optionCursor < 7 && (D_801D87CA & 0x40) && !(padButtonsPrev & 0x40)) {
+            } else if (optionCursor < 7 && (padButtonsCur & 0x40) && !(padButtonsPrev & 0x40)) {
                 optionCursor++;
                 repeatTimer = 8;
-            } else if (!(D_801D87CA & 0x50) && (D_801D87CA & 0xA0)) {
+            } else if (!(padButtonsCur & 0x50) && (padButtonsCur & 0xA0)) {
                 if (optionCursor >= 2) {
                     playSoundClip(0xE, 0x80, 0x80, 0, 0, 0x1000);
                 }
@@ -90,11 +90,11 @@ extern u8 D_801E003D[][0x20];
                     break;
                 case 4:
                 case 5:
-                    if (optionMenuValues[optionCursor - 1] > 0 && (D_801D87CA & 0x80)) {
+                    if (optionMenuValues[optionCursor - 1] > 0 && (padButtonsCur & 0x80)) {
                         optionMenuValues[optionCursor - 1]--;
                         repeatTimer = 6;
                         setScaledVolumes(optionMenuValues[3], optionMenuValues[4]);
-                    } else if (optionMenuValues[optionCursor - 1] < D_80005ED3[optionCursor] && (D_801D87CA & 0x20)) {
+                    } else if (optionMenuValues[optionCursor - 1] < D_80005ED3[optionCursor] && (padButtonsCur & 0x20)) {
                         optionMenuValues[optionCursor - 1]++;
                         repeatTimer = 6;
                         setScaledVolumes(optionMenuValues[3], optionMenuValues[4]);
@@ -102,13 +102,13 @@ extern u8 D_801E003D[][0x20];
                     break;
                 case 6:
                 case 7:
-                    if (D_801D87CA & 0x80) {
+                    if (padButtonsCur & 0x80) {
                         optionMenuValues[optionCursor - 1]--;
                         if (optionMenuValues[optionCursor - 1] < 0) {
                             optionMenuValues[optionCursor - 1] = D_80005ED3[optionCursor];
                         }
                         repeatTimer = 6;
-                    } else if (D_801D87CA & 0x20) {
+                    } else if (padButtonsCur & 0x20) {
                         optionMenuValues[optionCursor - 1]++;
                         repeatTimer = 6;
                         if (optionMenuValues[optionCursor - 1] > D_80005ED3[optionCursor]) {

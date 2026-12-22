@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797861620.519677,
- "revision": 9582,
+ "saved_at": 1797946067.731438,
+ "revision": 9587,
  "title": "A Bug's Life",
  "platform": "n64",
  "game": {
@@ -8474,62 +8474,6 @@
     "-mfp32",
     "-O2"
    ]
-  },
-  "650256:2147487920": {
-   "toolchain": "sn-n64-272-0001",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mhard-float"
-   ],
-   "timeout": 20,
-   "function": "func_800010B0_raw_slot_19",
-   "vram": 2147487920
-  },
-  "622584:2147485400": {
-   "toolchain": "sn-n64-272-0001",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mhard-float"
-   ],
-   "timeout": 20,
-   "function": "func_800006D8_raw_slot_14",
-   "vram": 2147485400
-  },
-  "369352:2147873480": {
-   "toolchain": "sn-n64-272-0001",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mhard-float"
-   ],
-   "timeout": 20,
-   "function": "func_8005F2C8",
-   "vram": 2147873480
-  },
-  "227416:2147731544": {
-   "toolchain": "sn-n64-272-0001",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mhard-float"
-   ],
-   "timeout": 20,
-   "function": "func_8003C858",
-   "vram": 2147731544
   }
  },
  "instructions": "",
@@ -8815,67 +8759,74 @@
   "local_source_193273529448": "common_local_source_193273529448.h",
   "local_source_193273529449": "common_local_source_193273529449.h",
   "local_source_193273529450": "common_local_source_193273529450.h",
-  "local_source_193273529451": "common_local_source_193273529451.h",
-  "raw_slot_19_01": "common_raw_slot_19_01.h",
-  "raw_slot_14_01": "common_raw_slot_14_01.h",
-  "code_8005C0A4_05A2C8": "common_code_8005C0A4_05A2C8.h",
-  "code_80029D98": "common_code_80029D98.h"
+  "local_source_193273529451": "common_local_source_193273529451.h"
  },
  "functions": {
   "initMenuSpriteTable": {
    "vram": 2147484672,
    "matched_by": "manual-60e249ddf04e4091",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_03_00/initMenuSpriteTable.c"
   },
   "resetSpriteInfoTableFromRecords": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/resetSpriteInfoTableFromRecords.c"
   },
   "resetSpriteInfoTableAltRecords": {
    "vram": 2147484672,
    "matched_by": "manual-e15fb98955644c8e",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_10_00/resetSpriteInfoTableAltRecords.c"
   },
   "initMenuSpriteTableAlt": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_13_00/initMenuSpriteTableAlt.c"
   },
   "initMenuSpriteTableOverlayB": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_17_00/initMenuSpriteTableOverlayB.c"
   },
   "resetSpriteSlotTable": {
    "vram": 2147484672,
    "matched_by": "manual-7cb5c003a3f34762",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_00_00/resetSpriteSlotTable.c"
   },
   "resetSpriteSlotsFromBlock": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_01_00/resetSpriteSlotsFromBlock.c"
   },
   "resetSpriteSlotsFromRawCopy": {
    "vram": 2147484672,
    "matched_by": "manual-13c1dd9e71a945a9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_02_00/resetSpriteSlotsFromRawCopy.c"
   },
   "resetSpriteSlots": {
    "vram": 2147484672,
    "matched_by": "manual-30650a0bf1fb4454",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/resetSpriteSlots.c"
   },
   "resetHiScoreSpriteSlots": {
    "vram": 2147484672,
    "matched_by": "manual-4ece0fc2420146d3",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_05_00/resetHiScoreSpriteSlots.c"
   },
   "resetSpriteSlotTable2": {
    "vram": 2147484672,
    "matched_by": "manual-62aebbefb05d4022",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_06_00/resetSpriteSlotTable2.c"
   },
   "initSpriteInfoTableCopy": {
    "vram": 2147484672,
@@ -8885,7 +8836,8 @@
   "resetSpriteInfoTable": {
    "vram": 2147484672,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_09_00/resetSpriteInfoTable.c"
   },
   "resetSpriteInfoSlots": {
    "vram": 2147484672,
@@ -8895,57 +8847,68 @@
   "resetSpriteInfoTableFromMenu": {
    "vram": 2147484672,
    "matched_by": "manual-f0a679a52b024e15",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_12_00/resetSpriteInfoTableFromMenu.c"
   },
   "resetSpriteSlotTable3": {
    "vram": 2147484672,
    "matched_by": "manual-b7f106e63299422c",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_14_00/resetSpriteSlotTable3.c"
   },
   "resetSpriteInfoTableOverlay": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_15_00/resetSpriteInfoTableOverlay.c"
   },
   "resetSpriteSlotsFromTable": {
    "vram": 2147484672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_16_00/resetSpriteSlotsFromTable.c"
   },
   "drawTextPageOverlay": {
    "vram": 2147484672,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_18_00/drawTextPageOverlay.c"
   },
   "resetSpriteSlotTable4": {
    "vram": 2147484672,
    "matched_by": "manual-3b8cd39614f64fc3",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_19_00/resetSpriteSlotTable4.c"
   },
   "initSpriteInfoFromRomCopy": {
    "vram": 2147484672,
    "matched_by": "manual-12d83b9f61c6484b",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_00/initSpriteInfoFromRomCopy.c"
   },
   "resetSpriteSlotTable5": {
    "vram": 2147484672,
    "matched_by": "manual-4192ece226ea441d",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_21_00/resetSpriteSlotTable5.c"
   },
   "initLevelState": {
    "vram": 2147484848,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_03_00/initLevelState.c"
   },
   "resetSlotTable": {
    "vram": 2147484848,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/resetSlotTable.c"
   },
   "snapToNearestWaypoint": {
    "vram": 2147484848,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_10_00/snapToNearestWaypoint.c"
   },
   "func_800004B0_raw_slot_17": {
    "vram": 2147484848,
@@ -8956,17 +8919,20 @@
   "setDefaultSpawnPoint": {
    "vram": 2147484856,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_08_00/setDefaultSpawnPoint.c"
   },
   "resetAnimPartTable": {
    "vram": 2147484856,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_09_00/resetAnimPartTable.c"
   },
   "noopRawSlotHook": {
    "vram": 2147484856,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_12_00_095818/noopRawSlotHook.c"
   },
   "spawnExitPathObjects": {
    "vram": 2147484864,
@@ -8976,7 +8942,8 @@
   "resetRunMenuState": {
    "vram": 2147484864,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_12_01/resetRunMenuState.c"
   },
   "func_800004C0_raw_slot_14": {
    "vram": 2147484864,
@@ -8987,7 +8954,8 @@
   "beginSceneExit": {
    "vram": 2147484872,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/beginSceneExit.c"
   },
   "func_800004C8_raw_slot_20": {
    "vram": 2147484872,
@@ -9003,7 +8971,8 @@
   "drawMenuHudImages": {
    "vram": 2147484872,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_19_01/drawMenuHudImages.c"
   },
   "waitForPadChoiceOrTimeout": {
    "vram": 2147484924,
@@ -9013,7 +8982,8 @@
   "setAnimPartRunFlags": {
    "vram": 2147484944,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_09_00/setAnimPartRunFlags.c"
   },
   "initRunMenuState": {
    "vram": 2147484964,
@@ -9023,7 +8993,8 @@
   "resetSceneState": {
    "vram": 2147484996,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_14_01/resetSceneState.c"
   },
   "updateFollowActor": {
    "vram": 2147485040,
@@ -9033,12 +9004,14 @@
   "drawHudImages": {
    "vram": 2147485056,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_19_01/drawHudImages.c"
   },
   "runTextPages": {
    "vram": 2147485120,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_18_01/runTextPages.c"
   },
   "setupLevelObjects": {
    "vram": 2147485136,
@@ -9048,62 +9021,74 @@
   "setBaseSlotFlags": {
    "vram": 2147485144,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/setBaseSlotFlags.c"
   },
   "updatePathFollower": {
    "vram": 2147485244,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_01_00/updatePathFollower.c"
   },
   "snapSavedPointToGround": {
    "vram": 2147485264,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/snapSavedPointToGround.c"
   },
   "runSceneCameraFrame": {
    "vram": 2147485280,
    "matched_by": "manual-a8d8a29823604573",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_08_00/runSceneCameraFrame.c"
   },
   "snapToNearestGroundPoint": {
    "vram": 2147485296,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_03_00/snapToNearestGroundPoint.c"
   },
   "drawHudImageOverlay": {
    "vram": 2147485348,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_19_01/drawHudImageOverlay.c"
   },
   "initObjectAtBasePos": {
    "vram": 2147485384,
    "matched_by": "manual-553b25c09121463c",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/initObjectAtBasePos.c"
   },
   "func_800006D8_raw_slot_14": {
    "vram": 2147485400,
    "matched_by": "manual-e9ed00131cdf47ce",
-   "readable": false
+   "readable": false,
+   "build": "src/raw_slot_14_01/func_800006D8_raw_slot_14.c"
   },
   "initPhysicsDefaults": {
    "vram": 2147485440,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/initPhysicsDefaults.c"
   },
   "updateFocusMarkers": {
    "vram": 2147485464,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_12_01/updateFocusMarkers.c"
   },
   "runAnimPartFlagsSlot9": {
    "vram": 2147485476,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_09_01/runAnimPartFlagsSlot9.c"
   },
   "updateSceneScript": {
    "vram": 2147485508,
    "matched_by": "manual-050d2641fad74bb2",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_09_01/updateSceneScript.c"
   },
   "runLevelScoreScreen": {
    "vram": 2147485508,
@@ -9113,12 +9098,14 @@
   "updateUnlockSlot": {
    "vram": 2147485548,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/updateUnlockSlot.c"
   },
   "faceAndSpawnBurst": {
    "vram": 2147485576,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_03_00/faceAndSpawnBurst.c"
   },
   "updateFollowCamera": {
    "vram": 2147485584,
@@ -9128,27 +9115,32 @@
   "updateFinaleSequence": {
    "vram": 2147485840,
    "matched_by": "manual-06f443bbba9e4e94",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_03_00/updateFinaleSequence.c"
   },
   "refreshMeterSprites": {
    "vram": 2147485872,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_17_00/refreshMeterSprites.c"
   },
   "updateSceneDirector": {
    "vram": 2147485960,
    "matched_by": "manual-97b8f6d43c104e6f",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_12_01/updateSceneDirector.c"
   },
   "updateIntroSceneFrame": {
    "vram": 2147486000,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_04_00/updateIntroSceneFrame.c"
   },
   "updateProximityPickup": {
    "vram": 2147486036,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/updateProximityPickup.c"
   },
   "pollPakPromptChoice": {
    "vram": 2147486184,
@@ -9158,12 +9150,14 @@
   "controllerPakPromptLoop": {
    "vram": 2147486412,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/controllerPakPromptLoop.c"
   },
   "updateSceneEventScript": {
    "vram": 2147486780,
    "matched_by": "manual-e7e379ceb8484262",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_07_00/updateSceneEventScript.c"
   },
   "drawLetterGrid": {
    "vram": 2147486864,
@@ -9178,17 +9172,19 @@
   "clearScratchBuffer": {
    "vram": 2147487196,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/clearScratchBuffer.c"
   },
   "buildHiScoreScreen": {
    "vram": 2147487244,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/buildHiScoreScreen.c"
   },
-  "func_800010B0_raw_slot_19": {
+  "runRecordsScreen": {
    "vram": 2147487920,
    "matched_by": "manual-922ca108007d42eb",
-   "readable": false
+   "readable": true
   },
   "waitFramesOrSkip": {
    "vram": 2147488420,
@@ -9198,7 +9194,8 @@
   "showControllerPakScreen": {
    "vram": 2147488564,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/showControllerPakScreen.c"
   },
   "controllerPakCheckAndPrompt": {
    "vram": 2147488972,
@@ -9208,22 +9205,26 @@
   "runMenuSequence": {
    "vram": 2147489396,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/runMenuSequence.c"
   },
   "copySaveSector": {
    "vram": 2147490520,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/copySaveSector.c"
   },
   "copySectorToSaveSlot": {
    "vram": 2147490644,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/copySectorToSaveSlot.c"
   },
   "loadHiScoresFromPak": {
    "vram": 2147490708,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_01/loadHiScoresFromPak.c"
   },
   "runSaveSlotMenu": {
    "vram": 2147491208,
@@ -9233,12 +9234,14 @@
   "controllerPakMainLoop": {
    "vram": 2147493068,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_02/controllerPakMainLoop.c"
   },
   "runSaveMainMenu": {
    "vram": 2147493584,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_02/runSaveMainMenu.cpp"
   },
   "runOptionsMenu": {
    "vram": 2147495608,
@@ -9248,12 +9251,14 @@
   "runControllerPakMenu": {
    "vram": 2147497988,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_02/runControllerPakMenu.c"
   },
   "runSceneTransition": {
    "vram": 2147499708,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/raw_slot_20_02/runSceneTransition.c"
   },
   "runHiScoreEntry": {
    "vram": 2147503472,
@@ -9275,17 +9280,20 @@
   "piWriteWord": {
    "vram": 2147510440,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/main/piWriteWord.c"
   },
   "piReadWord": {
    "vram": 2147510496,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/main/piReadWord.c"
   },
   "spinDelay": {
    "vram": 2147510556,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/main/spinDelay.c"
   },
   "piReadByte": {
    "vram": 2147510628,
@@ -9302,7 +9310,8 @@
   "writeRamByte": {
    "vram": 2147510912,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/main/writeRamByte.c"
   },
   "dmaCopyBytes": {
    "vram": 2147510972,
@@ -9409,12 +9418,14 @@
   "noopHook": {
    "vram": 2147516416,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopHook.c"
   },
   "storeWithCacheFlush": {
    "vram": 2147516424,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/storeWithCacheFlush.c"
   },
   "main": {
    "vram": 2147516508,
@@ -9425,27 +9436,32 @@
   "bootThreadEntry": {
    "vram": 2147516616,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/bootThreadEntry.c"
   },
   "initBootSystems": {
    "vram": 2147516756,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/initBootSystems.c"
   },
   "setOrbitOffset": {
    "vram": 2147517052,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setOrbitOffset.c"
   },
   "getTerrainHeight": {
    "vram": 2147517148,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/getTerrainHeight.c"
   },
   "initGameSystems": {
    "vram": 2147517468,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/initGameSystems.c"
   },
   "pollFrameInput": {
    "vram": 2147518060,
@@ -9455,217 +9471,260 @@
   "fillBytes": {
    "vram": 2147520456,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/fillBytes.c"
   },
   "intSqrt": {
    "vram": 2147520500,
    "matched_by": "manual-e808cb8332134739",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/intSqrt.c"
   },
   "noopCallback": {
    "vram": 2147520596,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopCallback.c"
   },
   "noopStub": {
    "vram": 2147520604,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopStub.c"
   },
   "noopTickHook": {
    "vram": 2147520612,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopTickHook.c"
   },
   "noopLevelLoopHook": {
    "vram": 2147520620,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopLevelLoopHook.c"
   },
   "noopDefaultHook": {
    "vram": 2147520628,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopDefaultHook.c"
   },
   "noopLevelFrameHook": {
    "vram": 2147520636,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/noopLevelFrameHook.c"
   },
   "setEffectDrawType": {
    "vram": 2147520644,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setEffectDrawType.c"
   },
   "fixedToMtx": {
    "vram": 2147520684,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/fixedToMtx.c"
   },
   "resetLevelCounters": {
    "vram": 2147520928,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/resetLevelCounters.c"
   },
   "setCameraAndUpdateWaves": {
    "vram": 2147521056,
    "matched_by": "manual-bd83eb9995b64f6d",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setCameraAndUpdateWaves.c"
   },
   "resetFrameCounters": {
    "vram": 2147524844,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/resetFrameCounters.c"
   },
   "markObjectsInView": {
    "vram": 2147524868,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/markObjectsInView.c"
   },
   "clearLevelBuffers": {
    "vram": 2147525372,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/clearLevelBuffers.c"
   },
   "loadLevel": {
    "vram": 2147525520,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/loadLevel.c"
   },
   "initLevel": {
    "vram": 2147526308,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/initLevel.c"
   },
   "appendClearScreenDl": {
    "vram": 2147527568,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendClearScreenDl.c"
   },
   "buildViewSetupDl": {
    "vram": 2147527892,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/buildViewSetupDl.c"
   },
   "appendFillScreenColorDl": {
    "vram": 2147528892,
    "matched_by": "manual-73a885ed75f24107",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendFillScreenColorDl.c"
   },
   "appendRdpModeDl": {
    "vram": 2147529192,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendRdpModeDl.c"
   },
   "appendRdpDefaultModesDl": {
    "vram": 2147529340,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendRdpDefaultModesDl.c"
   },
   "appendRdpModeResetDl": {
    "vram": 2147529460,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendRdpModeResetDl.c"
   },
   "appendPaletteTextureDl": {
    "vram": 2147529560,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendPaletteTextureDl.c"
   },
   "appendRdpStateDl": {
    "vram": 2147529860,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendRdpStateDl.c"
   },
   "appendDefaultCombineDl": {
    "vram": 2147529980,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/appendDefaultCombineDl.c"
   },
   "buildViewDisplayList": {
    "vram": 2147530240,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/buildViewDisplayList.c"
   },
   "setDefaultRdpState": {
    "vram": 2147530980,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setDefaultRdpState.c"
   },
   "setPrimColorRdpState": {
    "vram": 2147531292,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setPrimColorRdpState.c"
   },
   "submitFrameDisplayList": {
    "vram": 2147531600,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/submitFrameDisplayList.c"
   },
   "setEffectFlags": {
    "vram": 2147533296,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setEffectFlags.c"
   },
   "strcpy": {
    "vram": 2147533316,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/strcpy.c"
   },
   "strcat": {
    "vram": 2147533384,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/strcat.c"
   },
   "vecToAngle": {
    "vram": 2147533476,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/vecToAngle.c"
   },
   "isObjectInView": {
    "vram": 2147533540,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/isObjectInView.c"
   },
   "buildLevelDirName": {
    "vram": 2147534000,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/buildLevelDirName.c"
   },
   "getScratchVecSlot": {
    "vram": 2147534192,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/getScratchVecSlot.c"
   },
   "setSlotScale": {
    "vram": 2147534212,
    "matched_by": "manual-b495604d3e91491e",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setSlotScale.c"
   },
   "doNothing": {
    "vram": 2147534468,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/doNothing.c"
   },
   "setWaitTimer": {
    "vram": 2147534476,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/setWaitTimer.c"
   },
   "copyMenuTileSlot": {
    "vram": 2147534492,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/copyMenuTileSlot.c"
   },
   "copySpriteInfoSlot": {
    "vram": 2147534584,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/copySpriteInfoSlot.c"
   },
   "transformVec16": {
    "vram": 2147534676,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80008000/transformVec16.c"
   },
   "drawFrameLayers": {
    "vram": 2147534860,
@@ -9675,52 +9734,62 @@
   "drawBoneQuadModel": {
    "vram": 2147541008,
    "matched_by": "manual-8d48defd26ca4463",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/drawBoneQuadModel.c"
   },
   "emitMeshQuads": {
    "vram": 2147542676,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/emitMeshQuads.c"
   },
   "finishTextureSlots": {
    "vram": 2147544300,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/finishTextureSlots.c"
   },
   "setSpriteInfoLevel": {
    "vram": 2147544804,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/setSpriteInfoLevel.c"
   },
   "noopGameFrameHook": {
    "vram": 2147544876,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/noopGameFrameHook.c"
   },
   "noopTableCallback": {
    "vram": 2147544884,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/noopTableCallback.c"
   },
   "drawTimerDisplay": {
    "vram": 2147544892,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/drawTimerDisplay.c"
   },
   "updateExitTimer": {
    "vram": 2147545480,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/updateExitTimer.c"
   },
   "buildAndSendFrameTask": {
    "vram": 2147545760,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/buildAndSendFrameTask.c"
   },
   "drawSceneNodeList": {
    "vram": 2147547436,
    "matched_by": "manual-7177f9aac66f4e76",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8000E010/drawSceneNodeList.c"
   },
   "gfx_load_texture": {
    "vram": 2147551712,
@@ -9731,317 +9800,390 @@
   "drawSpriteBatches": {
    "vram": 2147553620,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/drawSpriteBatches.c"
   },
   "renderFrameAfterWait": {
    "vram": 2147554216,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/renderFrameAfterWait.c"
   },
   "runFrameStep": {
    "vram": 2147554260,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/runFrameStep.c"
   },
   "loadDefaultLevel": {
    "vram": 2147554304,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadDefaultLevel.c"
   },
   "loadLevelKeepGameState": {
    "vram": 2147554360,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadLevelKeepGameState.c"
   },
   "runLevelTransition": {
    "vram": 2147554448,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/runLevelTransition.c"
   },
   "clearObjectsOfTypes": {
    "vram": 2147554724,
    "matched_by": "",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearObjectsOfTypes.c"
   },
   "clearObjectsExceptTypes": {
    "vram": 2147554800,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearObjectsExceptTypes.c"
   },
   "clearFourObjectEntries": {
    "vram": 2147554872,
    "matched_by": "",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearFourObjectEntries.c"
   },
   "clearObjectsOutsideTypeRange": {
    "vram": 2147554976,
    "matched_by": "",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearObjectsOutsideTypeRange.c"
   },
   "clearInvalidActiveObjects": {
    "vram": 2147555040,
    "matched_by": "",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearInvalidActiveObjects.c"
   },
   "resetPageSpecEntries": {
    "vram": 2147555108,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/resetPageSpecEntries.c"
   },
   "clearPageSpecsById": {
    "vram": 2147555196,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearPageSpecsById.c"
   },
   "invalidatePageSpecEntries": {
    "vram": 2147555320,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/invalidatePageSpecEntries.c"
   },
   "resetPlayerSpawn": {
    "vram": 2147555424,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/resetPlayerSpawn.c"
   },
   "runFadeSteps": {
    "vram": 2147555616,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/runFadeSteps.c"
+  },
+  "func_8001198C": {
+   "vram": 2147555724,
+   "best_score": 700,
+   "best_by": "autopilot"
   },
   "buildTerrainQuads": {
    "vram": 2147555744,
    "matched_by": "manual-5da4da2c56274d98",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/buildTerrainQuads.c"
+  },
+  "func_8001225C": {
+   "vram": 2147557980,
+   "best_score": 100,
+   "best_by": "autopilot"
   },
   "fixupDisplayListVertices": {
    "vram": 2147557984,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/fixupDisplayListVertices.c"
   },
   "loadBootAssetTable": {
    "vram": 2147558120,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadBootAssetTable.c"
   },
   "clearPairTable": {
    "vram": 2147558296,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearPairTable.c"
   },
   "loadCreatFile": {
    "vram": 2147558340,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadCreatFile.c"
   },
   "clearAudioTables": {
    "vram": 2147558536,
    "matched_by": "manual-1744127fd5914e2b",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearAudioTables.c"
   },
   "initPerspScaleTable": {
    "vram": 2147558668,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/initPerspScaleTable.c"
   },
   "loadSceneData": {
    "vram": 2147558788,
    "matched_by": "manual-585d7d90ce4042c2",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadSceneData.c"
   },
   "loadLevelAssetBundle": {
    "vram": 2147560064,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadLevelAssetBundle.c"
   },
   "relocateDisplayListBlock": {
    "vram": 2147561964,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/relocateDisplayListBlock.c"
   },
   "relocateDisplayListTable": {
    "vram": 2147562148,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/relocateDisplayListTable.c"
   },
   "fixupDisplayList": {
    "vram": 2147562276,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/fixupDisplayList.c"
   },
   "initLevelIntroMessages": {
    "vram": 2147563732,
    "matched_by": "manual-09d4c82460944ed9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/initLevelIntroMessages.c"
   },
   "loadLevelPicture": {
    "vram": 2147565884,
    "matched_by": "manual-328d2fc070784f99",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadLevelPicture.c"
   },
   "loadLevelIntro": {
    "vram": 2147566192,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadLevelIntro.c"
   },
   "updateRumblePak": {
    "vram": 2147566304,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateRumblePak.c"
   },
   "resetPadRumble": {
    "vram": 2147566504,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/resetPadRumble.c"
   },
   "rumbleReadStatus": {
    "vram": 2147566584,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/rumbleReadStatus.c"
   },
   "controllerPakCheckFreeBlocks": {
    "vram": 2147566656,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/controllerPakCheckFreeBlocks.c"
   },
   "checkPakFreeSpace": {
    "vram": 2147566744,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/checkPakFreeSpace.c"
   },
   "servicePakFrame": {
    "vram": 2147566976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/servicePakFrame.c"
   },
   "pollPakQuery": {
    "vram": 2147567032,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/pollPakQuery.c"
   },
   "startPakReadData": {
    "vram": 2147567184,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/startPakReadData.c"
   },
   "initRumblePak": {
    "vram": 2147567268,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/initRumblePak.c"
   },
   "controllerPakInit": {
    "vram": 2147567448,
    "matched_by": "manual-69c7a1b414034a5c",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/controllerPakInit.c"
   },
   "findSaveFileOnPak": {
    "vram": 2147567852,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/findSaveFileOnPak.c"
   },
   "findSaveFileIndex": {
    "vram": 2147567976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/findSaveFileIndex.c"
   },
   "readSaveFile": {
    "vram": 2147568112,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/readSaveFile.c"
   },
   "deleteSaveFileFromPak": {
    "vram": 2147568236,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/deleteSaveFileFromPak.c"
   },
   "deleteHiScoreFile": {
    "vram": 2147568352,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/deleteHiScoreFile.c"
   },
   "createSaveFile": {
    "vram": 2147568608,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/createSaveFile.c"
   },
   "validatePakSaveSlots": {
    "vram": 2147568980,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/validatePakSaveSlots.c"
   },
   "initControllerPaks": {
    "vram": 2147569268,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/initControllerPaks.c"
   },
   "pollControllers": {
    "vram": 2147569632,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/pollControllers.c"
   },
   "loadRotMatrix": {
    "vram": 2147570112,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadRotMatrix.c"
   },
   "loadTransVector": {
    "vram": 2147570228,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadTransVector.c"
   },
   "setTransVector": {
    "vram": 2147570272,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/setTransVector.c"
   },
   "setMatrixTranslation": {
    "vram": 2147570300,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/setMatrixTranslation.c"
   },
   "multiplyMatrix3x3": {
    "vram": 2147570344,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/multiplyMatrix3x3.c"
   },
   "rotMatrixFromAngles": {
    "vram": 2147571020,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/rotMatrixFromAngles.c"
   },
   "projectTriangle": {
    "vram": 2147571584,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/projectTriangle.c"
   },
   "transformQuadVerts": {
    "vram": 2147572076,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/transformQuadVerts.c"
   },
   "projectQuad": {
    "vram": 2147572700,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/projectQuad.c"
   },
   "projectPointToScreen": {
    "vram": 2147573652,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/projectPointToScreen.c"
   },
   "normalizeVec3Fixed": {
    "vram": 2147574184,
    "matched_by": "manual-90170b46a2694846",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/normalizeVec3Fixed.c"
   },
   "normalizeVec3s16": {
    "vram": 2147574500,
    "matched_by": "manual-6fbdbc885e96453c",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/normalizeVec3s16.c"
   },
   "countStepsWithinBudget": {
    "vram": 2147574816,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/countStepsWithinBudget.c"
   },
   "atan2Angle16": {
    "vram": 2147574924,
@@ -10052,202 +10194,242 @@
   "buildRotationMatrix": {
    "vram": 2147575248,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/buildRotationMatrix.c"
   },
   "transformVectorFixed": {
    "vram": 2147575828,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/transformVectorFixed.c"
   },
   "buildEulerMatrix": {
    "vram": 2147576108,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/buildEulerMatrix.c"
   },
   "multiplyMatrix3x3Global": {
    "vram": 2147576472,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/multiplyMatrix3x3Global.c"
   },
   "multiplyMatrix3x3Scaled": {
    "vram": 2147577092,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/multiplyMatrix3x3Scaled.c"
   },
   "setScaledVolumes": {
    "vram": 2147579712,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/setScaledVolumes.c"
   },
   "applyMusicVolume": {
    "vram": 2147579948,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/applyMusicVolume.c"
   },
   "clearSoundTables": {
    "vram": 2147579996,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearSoundTables.c"
   },
   "initSoundDriver": {
    "vram": 2147580056,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/initSoundDriver.c"
   },
   "releaseTrackVoices": {
    "vram": 2147580432,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/releaseTrackVoices.c"
   },
   "playTrackByNumber": {
    "vram": 2147580592,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/playTrackByNumber.c"
   },
   "stopAllVoiceHandles": {
    "vram": 2147581208,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/stopAllVoiceHandles.c"
   },
   "attenuationToGain": {
    "vram": 2147581308,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/attenuationToGain.c"
   },
   "setSoundVoiceVolume": {
    "vram": 2147581448,
    "matched_by": "manual-e005ce3d566b4158",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/setSoundVoiceVolume.c"
   },
   "playSoundClip": {
    "vram": 2147581660,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/playSoundClip.c"
   },
   "startSoundVoice": {
    "vram": 2147582128,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/startSoundVoice.c"
   },
   "musicTick": {
    "vram": 2147582448,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/musicTick.c"
   },
   "startMusicFadeOut": {
    "vram": 2147582776,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/startMusicFadeOut.c"
   },
   "startMusFadeOut": {
    "vram": 2147582796,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/startMusFadeOut.c"
   },
   "romDmaCopy": {
    "vram": 2147582852,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/romDmaCopy.c"
   },
   "decompressFontData": {
    "vram": 2147583040,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/decompressFontData.c"
   },
   "decompressFontChunk": {
    "vram": 2147584032,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/decompressFontChunk.c"
   },
   "consumeFontBits": {
    "vram": 2147584472,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/consumeFontBits.c"
   },
   "refillFontBitBuf": {
    "vram": 2147584604,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/refillFontBitBuf.c"
   },
   "primeFontBitBuffer": {
    "vram": 2147584816,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/primeFontBitBuffer.c"
   },
   "huffmanBuildTable": {
    "vram": 2147584928,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/huffmanBuildTable.c"
   },
   "clampTurnRate": {
    "vram": 2147586016,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clampTurnRate.c"
   },
   "playSoundEvent": {
    "vram": 2147586092,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/playSoundEvent.c"
   },
   "applyTablePairEntry": {
    "vram": 2147586988,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/applyTablePairEntry.c"
   },
   "playSoundBySlot": {
    "vram": 2147587052,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/playSoundBySlot.c"
   },
   "updateSoundVoices": {
    "vram": 2147587108,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateSoundVoices.c"
   },
   "playVoiceLine": {
    "vram": 2147587380,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/playVoiceLine.c"
   },
   "triggerAmbientCue": {
    "vram": 2147587996,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/triggerAmbientCue.c"
   },
   "triggerObjectDialogue": {
    "vram": 2147588156,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/triggerObjectDialogue.c"
   },
   "maybeRequestDialogue": {
    "vram": 2147588240,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/maybeRequestDialogue.c"
   },
   "requestDialogueIfIdle": {
    "vram": 2147588324,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/requestDialogueIfIdle.c"
   },
   "triggerVoiceEvent": {
    "vram": 2147588384,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/triggerVoiceEvent.c"
   },
   "clearFinishedDialoguePending": {
    "vram": 2147588436,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/clearFinishedDialoguePending.c"
   },
   "stepCutsceneScript": {
    "vram": 2147588504,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/stepCutsceneScript.c"
   },
   "noopTableHook": {
    "vram": 2147588928,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/noopTableHook.c"
   },
   "remapPadButtons": {
    "vram": 2147588936,
@@ -10257,57 +10439,68 @@
   "setLightSource": {
    "vram": 2147589116,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/setLightSource.c"
   },
   "updateLightSource": {
    "vram": 2147589424,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateLightSource.c"
   },
   "snapshotPlayerPos": {
    "vram": 2147590312,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/snapshotPlayerPos.c"
   },
   "updateRisingEffect": {
    "vram": 2147590512,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateRisingEffect.c"
   },
   "updateEffectSprites": {
    "vram": 2147591116,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateEffectSprites.c"
   },
   "updateCameraTrail": {
    "vram": 2147591724,
    "matched_by": "manual-99e585982ed64506",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateCameraTrail.c"
   },
   "collectPageIds": {
    "vram": 2147592332,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/collectPageIds.c"
   },
   "loadTransitionLevel": {
    "vram": 2147592708,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/loadTransitionLevel.c"
   },
   "isPointInRadius": {
    "vram": 2147592808,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/isPointInRadius.c"
   },
   "isWithinRadius": {
    "vram": 2147592884,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/isWithinRadius.c"
   },
   "updateRotatingSprites": {
    "vram": 2147592988,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800109E0/updateRotatingSprites.c"
   },
   "drawHudOverlay": {
    "vram": 2147593372,
@@ -10317,127 +10510,156 @@
   "drawCornerSparkles": {
    "vram": 2147597628,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/drawCornerSparkles.c"
   },
   "cycleWorldLevel": {
    "vram": 2147597936,
    "matched_by": "manual-2a4dd1ce95524dee",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/cycleWorldLevel.c"
   },
   "collectNearbyPickups": {
    "vram": 2147598124,
    "matched_by": "manual-a6d235e8ebca49ba",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/collectNearbyPickups.c"
   },
   "runLevelInitStep": {
    "vram": 2147600472,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/runLevelInitStep.c"
   },
   "dispatchSlotCommand": {
    "vram": 2147600808,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/dispatchSlotCommand.c"
   },
   "setScreenFadeTarget": {
    "vram": 2147601132,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/setScreenFadeTarget.c"
   },
   "stepFadeChannels": {
    "vram": 2147601188,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/stepFadeChannels.c"
   },
   "updateSafePoint": {
    "vram": 2147601596,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/updateSafePoint.c"
   },
   "tickAmbientEffects": {
    "vram": 2147602088,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/tickAmbientEffects.c"
   },
   "tickFrameCounters": {
    "vram": 2147602292,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/tickFrameCounters.c"
   },
   "initPaletteState": {
    "vram": 2147603048,
    "matched_by": "manual-7f7d716a71cb415d",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/initPaletteState.c"
   },
   "packSaveRecord": {
    "vram": 2147603252,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/packSaveRecord.c"
   },
   "loadSaveData": {
    "vram": 2147603640,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/loadSaveData.c"
   },
   "loadSaveDataChecked": {
    "vram": 2147604176,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/loadSaveDataChecked.c"
   },
   "loadSaveDataSkipChecksum": {
    "vram": 2147604208,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/loadSaveDataSkipChecksum.c"
   },
   "spawnPlayerEffects": {
    "vram": 2147604240,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/spawnPlayerEffects.c"
   },
   "loadStageFile": {
    "vram": 2147606048,
    "matched_by": "manual-ceafb50724cd49cc",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/loadStageFile.c"
   },
   "loadStageBinary": {
    "vram": 2147606168,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/loadStageBinary.c"
   },
   "initSpawnActor": {
    "vram": 2147606336,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/initSpawnActor.c"
   },
   "resetTrackedObject": {
    "vram": 2147606752,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/resetTrackedObject.c"
   },
   "aimAtNearestTarget": {
    "vram": 2147606868,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/aimAtNearestTarget.c"
   },
   "fireShot": {
    "vram": 2147607732,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/fireShot.c"
   },
   "updatePlayerTargeting": {
    "vram": 2147608204,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/updatePlayerTargeting.c"
   },
   "readStickInput": {
    "vram": 2147611192,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8001BD3C/readStickInput.c"
   },
   "updatePlayerMovement": {
    "vram": 2147611736,
    "matched_by": "manual-6c9720c10ede4d17",
    "readable": true
+  },
+  "func_80020B0C": {
+   "vram": 2147617548,
+   "best_score": 1165,
+   "best_by": "autopilot"
   },
   "updateIntroTimer": {
    "vram": 2147617568,
@@ -10447,37 +10669,44 @@
   "startCameraTrail": {
    "vram": 2147618380,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/startCameraTrail.c"
   },
   "setTrailSegment": {
    "vram": 2147618552,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/setTrailSegment.c"
   },
   "updateOrbitPoint": {
    "vram": 2147618780,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateOrbitPoint.c"
   },
   "placePlayerAtSpawn": {
    "vram": 2147618920,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/placePlayerAtSpawn.c"
   },
   "updateCameraFollow": {
    "vram": 2147619376,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateCameraFollow.c"
   },
   "updateOrbitCamera": {
    "vram": 2147619756,
    "matched_by": "manual-df33c6fa5931405a",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateOrbitCamera.c"
   },
   "updateFadeAndCameraState": {
    "vram": 2147622852,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateFadeAndCameraState.c"
   },
   "runGameFrame": {
    "vram": 2147623424,
@@ -10497,37 +10726,44 @@
   "checkSlotCompletion": {
    "vram": 2147629112,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/checkSlotCompletion.c"
   },
   "runMenuWithLevelLoad": {
    "vram": 2147629316,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/runMenuWithLevelLoad.c"
   },
   "updatePlayerAnimState": {
    "vram": 2147629472,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updatePlayerAnimState.c"
   },
   "updateIdleChatter": {
    "vram": 2147632388,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateIdleChatter.c"
   },
   "startHudFlash": {
    "vram": 2147632964,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/startHudFlash.c"
   },
   "setHudMode": {
    "vram": 2147633028,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/setHudMode.c"
   },
   "updateEffectSlots": {
    "vram": 2147633092,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/updateEffectSlots.c"
   },
   "func_8002495C": {
    "vram": 2147633500,
@@ -10537,152 +10773,187 @@
   "setAnimScaleBitsFromHeader": {
    "vram": 2147633524,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/setAnimScaleBitsFromHeader.c"
   },
   "relocAnimHeader": {
    "vram": 2147633556,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/relocAnimHeader.c"
   },
   "loadObjTypeData": {
    "vram": 2147633844,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/loadObjTypeData.c"
   },
   "registerObjTypeSlot": {
    "vram": 2147634348,
    "matched_by": "manual-849150d037d345f9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/registerObjTypeSlot.c"
   },
   "initObjTypeParts": {
    "vram": 2147634420,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/initObjTypeParts.c"
   },
   "loadObjectTypeTable": {
    "vram": 2147634792,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80020B0C_01BE4C/loadObjectTypeTable.c"
   },
   "angleDiff": {
    "vram": 2147638676,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/angleDiff.c"
   },
   "sampleAnimParts": {
    "vram": 2147638772,
    "matched_by": "manual-8b6ea4badaf74d4b",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/sampleAnimParts.c"
   },
   "blendAnimParts": {
    "vram": 2147639744,
    "matched_by": "manual-3f00a5858dc0498e",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/blendAnimParts.c"
   },
   "clearObjectAnimParts": {
    "vram": 2147640568,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/clearObjectAnimParts.c"
   },
   "initObjectAnimParts": {
    "vram": 2147640772,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/initObjectAnimParts.c"
+  },
+  "func_80026698": {
+   "vram": 2147640984,
+   "best_score": 110,
+   "best_by": "autopilot"
   },
   "killObject": {
    "vram": 2147640992,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/killObject.c"
   },
   "initActiveObject": {
    "vram": 2147641844,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/initActiveObject.c"
   },
   "updateActorLean": {
    "vram": 2147642384,
    "matched_by": "manual-e00bdefcbedb418d",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateActorLean.c"
   },
   "playObjectStateSound": {
    "vram": 2147642788,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/playObjectStateSound.c"
   },
   "updateSoundCueObject": {
    "vram": 2147642900,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateSoundCueObject.c"
   },
   "playLevelObjectSound": {
    "vram": 2147642980,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/playLevelObjectSound.c"
   },
   "updateSoundPosObject": {
    "vram": 2147643020,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateSoundPosObject.c"
   },
   "playSoundIfCountBelowTwo": {
    "vram": 2147643060,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/playSoundIfCountBelowTwo.c"
   },
   "updateSoundEventObject": {
    "vram": 2147643112,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateSoundEventObject.c"
   },
   "playLevelObjectSoundAlt": {
    "vram": 2147643244,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/playLevelObjectSoundAlt.c"
   },
   "turnObjectTowardPlayer": {
    "vram": 2147643284,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/turnObjectTowardPlayer.c"
   },
   "updateEffectEmitter": {
    "vram": 2147643412,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateEffectEmitter.c"
   },
   "initLevelObjects": {
    "vram": 2147643760,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/initLevelObjects.c"
   },
   "updatePlayerInput": {
    "vram": 2147644456,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updatePlayerInput.c"
   },
   "updatePartTransform": {
    "vram": 2147645276,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updatePartTransform.c"
   },
   "updateNearbyObjectInteractions": {
    "vram": 2147645668,
    "matched_by": "manual-7611d90d8f2e4900",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateNearbyObjectInteractions.c"
   },
   "pushApartCollidingObjects": {
    "vram": 2147648412,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/pushApartCollidingObjects.c"
   },
   "updateFloatingObject": {
    "vram": 2147649032,
    "matched_by": "manual-b3d80924cf7e4513",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/updateFloatingObject.c"
   },
   "setObjectAnim": {
    "vram": 2147650976,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80025D94/setObjectAnim.c"
   },
   "func_80028DC8": {
    "vram": 2147651016,
@@ -10693,17 +10964,25 @@
   "updateActiveObjects": {
    "vram": 2147655064,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateActiveObjects.c"
+  },
+  "func_8002A1C4": {
+   "vram": 2147656132,
+   "best_score": 925,
+   "best_by": "autopilot"
   },
   "resetLevelVars": {
    "vram": 2147656160,
    "matched_by": "manual-141843d4dfa24a94",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/resetLevelVars.c"
   },
   "runScreenFadeSequence": {
    "vram": 2147656948,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/runScreenFadeSequence.c"
   },
   "waitForStartOrTimeout": {
    "vram": 2147657128,
@@ -10713,197 +10992,236 @@
   "resetLevelState": {
    "vram": 2147657588,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/resetLevelState.c"
   },
   "clearItemList": {
    "vram": 2147658848,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/clearItemList.c"
   },
   "spawnEffectAtNearestTarget": {
    "vram": 2147658908,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectAtNearestTarget.c"
   },
   "spawnSparkBurstAt": {
    "vram": 2147659376,
    "matched_by": "manual-3860bab7c30b4c08",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnSparkBurstAt.c"
   },
   "spawnEffectCluster": {
    "vram": 2147659608,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectCluster.c"
   },
   "spawnSparkRing": {
    "vram": 2147659828,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnSparkRing.c"
   },
   "spawnEffectRing": {
    "vram": 2147660144,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectRing.c"
   },
   "spawnRingEffects": {
    "vram": 2147660352,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnRingEffects.c"
   },
   "spawnHitSparks": {
    "vram": 2147660556,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnHitSparks.c"
   },
   "burstObjectEffects": {
    "vram": 2147660776,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/burstObjectEffects.c"
   },
   "updateObjectOriginFlags": {
    "vram": 2147661004,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateObjectOriginFlags.c"
   },
   "spawnObjectBurst": {
    "vram": 2147661044,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnObjectBurst.c"
   },
   "spawnDeathBurst": {
    "vram": 2147661356,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnDeathBurst.c"
   },
   "spawnEffectRandomBurst": {
    "vram": 2147661576,
    "matched_by": "manual-b0f82522a5f848a7",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectRandomBurst.c"
   },
   "spawnLightBurst": {
    "vram": 2147661728,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnLightBurst.c"
   },
   "spawnAlternatingEffects": {
    "vram": 2147662024,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnAlternatingEffects.c"
   },
   "spawnAlternatingEffectBurst": {
    "vram": 2147662140,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnAlternatingEffectBurst.c"
   },
   "spawnBurstWithSoundAtPos": {
    "vram": 2147662256,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnBurstWithSoundAtPos.c"
   },
   "spawnBurstEffects": {
    "vram": 2147662368,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnBurstEffects.c"
   },
   "spawnBurstAtPos": {
    "vram": 2147662508,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnBurstAtPos.c"
   },
   "spawnDeathFlashBurst": {
    "vram": 2147662652,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnDeathFlashBurst.c"
   },
   "spawnEffectBurst": {
    "vram": 2147662796,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectBurst.c"
   },
   "spawnLargeBurstAtPos": {
    "vram": 2147662920,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnLargeBurstAtPos.c"
   },
   "spawnAlternatingEffectsB": {
    "vram": 2147663064,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnAlternatingEffectsB.c"
   },
   "spawnFlashAtPos": {
    "vram": 2147663180,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnFlashAtPos.c"
   },
   "spawnEffectJitteredTrio": {
    "vram": 2147663324,
    "matched_by": "manual-544f3204c2ca4d7c",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectJitteredTrio.c"
   },
   "spawnSmallBurstAtPos": {
    "vram": 2147663480,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnSmallBurstAtPos.c"
   },
   "checkItemPickups": {
    "vram": 2147663624,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/checkItemPickups.c"
   },
   "checkShotActorHits": {
    "vram": 2147664724,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/checkShotActorHits.c"
   },
   "randomJitter": {
    "vram": 2147666828,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/randomJitter.c"
   },
   "updateObjectByType": {
    "vram": 2147667132,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateObjectByType.c"
   },
   "spawnEffect": {
    "vram": 2147668056,
    "matched_by": "manual-53c26a2350c84b94",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffect.c"
   },
   "spawnEffectSlot": {
    "vram": 2147668720,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectSlot.c"
   },
   "spawnEffectFromTemplate": {
    "vram": 2147669268,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnEffectFromTemplate.c"
   },
   "updateEffectList": {
    "vram": 2147669768,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateEffectList.c"
   },
   "resetAnimSlots": {
    "vram": 2147672448,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/resetAnimSlots.c"
   },
   "spawnAnimSlot": {
    "vram": 2147672816,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnAnimSlot.c"
   },
   "updateSpecialObjectSlots": {
    "vram": 2147673300,
    "matched_by": "manual-45ac539a24b54e91",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateSpecialObjectSlots.c"
   },
   "updateAnimSlots": {
    "vram": 2147676616,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateAnimSlots.c"
   },
   "func_8002F950": {
    "vram": 2147678544,
@@ -10918,437 +11236,524 @@
   "noopIndexedCallback": {
    "vram": 2147678568,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopIndexedCallback.c"
   },
   "noopReturnZero": {
    "vram": 2147678576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopReturnZero.c"
   },
   "returnZeroCallback": {
    "vram": 2147678584,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/returnZeroCallback.c"
   },
   "noopPairCallback": {
    "vram": 2147678592,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopPairCallback.c"
   },
   "playSelectedTrack": {
    "vram": 2147678600,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playSelectedTrack.c"
   },
   "playRequestedTrack": {
    "vram": 2147678632,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playRequestedTrack.c"
   },
   "playMenuTrack": {
    "vram": 2147678664,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playMenuTrack.c"
   },
   "playRequestedTrackAlt": {
    "vram": 2147678696,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playRequestedTrackAlt.c"
   },
   "noopReturnZeroHook": {
    "vram": 2147678728,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopReturnZeroHook.c"
   },
   "playSoundClipCentered": {
    "vram": 2147678736,
    "matched_by": "manual-85a9237f65cb40db",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playSoundClipCentered.c"
   },
   "playSoundForOwner": {
    "vram": 2147678788,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playSoundForOwner.c"
   },
   "updateSoundPanning": {
    "vram": 2147679572,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateSoundPanning.c"
   },
   "playPositionalSound": {
    "vram": 2147680248,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/playPositionalSound.c"
   },
   "returnZeroHook": {
    "vram": 2147681448,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/returnZeroHook.c"
   },
   "noopVoidHook": {
    "vram": 2147681456,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopVoidHook.c"
   },
   "resetSoundVoices": {
    "vram": 2147681464,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/resetSoundVoices.c"
   },
   "expireSoundVoices": {
    "vram": 2147681504,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/expireSoundVoices.c"
   },
   "noopPairEntryHook": {
    "vram": 2147681748,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopPairEntryHook.c"
   },
   "noopReturnZeroCallback": {
    "vram": 2147681756,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopReturnZeroCallback.c"
   },
   "updateDialogueActive": {
    "vram": 2147681764,
    "matched_by": "manual-3ea8cf68c6734e53",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateDialogueActive.c"
   },
   "noopTailCallback": {
    "vram": 2147681988,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopTailCallback.c"
   },
   "slidePointAlongDir": {
    "vram": 2147682016,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/slidePointAlongDir.c"
   },
   "deflectVelocityAlongNormal": {
    "vram": 2147682236,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/deflectVelocityAlongNormal.c"
   },
   "projectPointOntoPlane": {
    "vram": 2147682472,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/projectPointOntoPlane.c"
   },
   "reflectVelocityOffFace": {
    "vram": 2147682692,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/reflectVelocityOffFace.c"
   },
   "loadSceneObjects": {
    "vram": 2147682928,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/loadSceneObjects.c"
   },
   "buildSceneCollisionGrid": {
    "vram": 2147684328,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/buildSceneCollisionGrid.c"
   },
   "pointWithinEdge": {
    "vram": 2147687104,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/pointWithinEdge.c"
   },
   "findWallHit": {
    "vram": 2147687572,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/findWallHit.c"
   },
   "pointInFace": {
    "vram": 2147688424,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/pointInFace.c"
   },
   "sweepMoveAgainstGround": {
    "vram": 2147689312,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/sweepMoveAgainstGround.c"
   },
   "moveWithGroundCollision": {
    "vram": 2147691468,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/moveWithGroundCollision.c"
   },
   "collideWithSceneFace": {
    "vram": 2147693612,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/collideWithSceneFace.c"
   },
   "moveObjectWithCollision": {
    "vram": 2147694252,
    "matched_by": "manual-97b8f6d43c104e6f",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/moveObjectWithCollision.c"
   },
   "spawnGroundShadow": {
    "vram": 2147696996,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnGroundShadow.c"
   },
   "addShadowQuad": {
    "vram": 2147697568,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/addShadowQuad.c"
   },
   "findGroundHeightWithEffect": {
    "vram": 2147698140,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/findGroundHeightWithEffect.c"
   },
   "findGroundHeight": {
    "vram": 2147699064,
    "matched_by": "manual-e0bc1db982cb4ba2",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/findGroundHeight.c"
   },
   "findGroundHeightAndNormal": {
    "vram": 2147700016,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/findGroundHeightAndNormal.c"
   },
   "sampleGroundHeight": {
    "vram": 2147700924,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/sampleGroundHeight.c"
   },
   "snapPosToSurface": {
    "vram": 2147701708,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/snapPosToSurface.c"
   },
   "findTrackedSlot": {
    "vram": 2147702892,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/findTrackedSlot.c"
   },
   "setObjSlotState": {
    "vram": 2147702980,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/setObjSlotState.c"
   },
   "clearObjSlotState": {
    "vram": 2147703036,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/clearObjSlotState.c"
   },
   "isAboveGroundLimit": {
    "vram": 2147703088,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/isAboveGroundLimit.c"
   },
   "getEntryValueIfEnabled": {
    "vram": 2147703108,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/getEntryValueIfEnabled.c"
   },
   "isSafePointEntryLow": {
    "vram": 2147703180,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/isSafePointEntryLow.c"
   },
   "drawGroundShadows": {
    "vram": 2147703264,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawGroundShadows.c"
   },
   "drawParticleSprites": {
    "vram": 2147704996,
    "matched_by": "manual-182d8e2c8f2649c7",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawParticleSprites.c"
   },
   "snapPageSpecsToGround": {
    "vram": 2147707568,
    "matched_by": "manual-2741c4f2a3a8439f",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/snapPageSpecsToGround.c"
   },
   "renderSpriteEntities": {
    "vram": 2147707888,
    "matched_by": "manual-c71d57098f394cbf",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/renderSpriteEntities.c"
   },
   "queueSpriteQuad": {
    "vram": 2147711452,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/queueSpriteQuad.c"
   },
   "queueSpriteQuadWhite": {
    "vram": 2147713052,
    "matched_by": "manual-75a941e9c9794b63",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/queueSpriteQuadWhite.c"
   },
   "drawQuadList": {
    "vram": 2147713128,
    "matched_by": "manual-97b8f6d43c104e6f",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawQuadList.c"
   },
   "projectActorSlots": {
    "vram": 2147714692,
    "matched_by": "manual-4e406afcf61c4c5c",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/projectActorSlots.c"
   },
   "drawActiveObjects": {
    "vram": 2147719616,
    "matched_by": "manual-94c8226ae3c94a2a",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawActiveObjects.c"
   },
   "renderAnimPartsForCamera": {
    "vram": 2147723948,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/renderAnimPartsForCamera.c"
   },
   "addSpriteParticleRect": {
    "vram": 2147728140,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/addSpriteParticleRect.c"
   },
   "pushSpriteParticle": {
    "vram": 2147728224,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/pushSpriteParticle.c"
   },
   "drawHudGlyph": {
    "vram": 2147728452,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawHudGlyph.c"
   },
   "addSpriteParticle": {
    "vram": 2147728512,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/addSpriteParticle.c"
   },
   "addSpriteParticleRectAlt": {
    "vram": 2147728752,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/addSpriteParticleRectAlt.c"
   },
   "spawnSpriteParticle": {
    "vram": 2147728836,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/spawnSpriteParticle.c"
   },
   "noopStepHook": {
    "vram": 2147729080,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/noopStepHook.c"
   },
   "updateAnimatedSpriteFrames": {
    "vram": 2147729088,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/updateAnimatedSpriteFrames.c"
   },
   "setSpriteFrame": {
    "vram": 2147729364,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/setSpriteFrame.c"
   },
   "drawSpriteParticles": {
    "vram": 2147729856,
    "matched_by": "manual-29b9c1d163e84195",
-   "readable": true
+   "readable": true,
+   "build": "src/code_80029D98/drawSpriteParticles.c"
   },
   "func_8003C858": {
    "vram": 2147731544,
    "matched_by": "manual-5602af2b7b7b4c38",
-   "readable": false
+   "readable": false,
+   "build": "src/code_80029D98/func_8003C858.c"
   },
   "setSlotOffsetRotation": {
    "vram": 2147779044,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/setSlotOffsetRotation.c"
   },
   "setSceneSlotParams": {
    "vram": 2147779280,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/setSceneSlotParams.c"
   },
   "resetSceneIdTable": {
    "vram": 2147779384,
    "matched_by": "manual-830911e6e69c46b6",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/resetSceneIdTable.c"
   },
   "noopDrawLayerHook": {
    "vram": 2147779460,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/noopDrawLayerHook.c"
   },
   "computeClampedStep": {
    "vram": 2147779488,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/computeClampedStep.c"
   },
   "submitObjectPrimitives": {
    "vram": 2147779592,
    "matched_by": "manual-e18e2ddd710a412d",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/submitObjectPrimitives.c"
   },
   "transformLitObjectQuads": {
    "vram": 2147797664,
    "matched_by": "manual-375b7888045e4da2",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/transformLitObjectQuads.c"
   },
   "resetAnimState": {
    "vram": 2147819740,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/resetAnimState.c"
   },
   "remapAnimPartMeshes": {
    "vram": 2147819772,
    "matched_by": "manual-760812fe91d14628",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/remapAnimPartMeshes.c"
   },
   "emitObjectQuads": {
    "vram": 2147826844,
    "matched_by": "manual-3c6d70b3d3c64576",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/emitObjectQuads.c"
   },
   "transformObjectQuads": {
    "vram": 2147841720,
    "matched_by": "manual-bef9857565ed4165",
-   "readable": true
+   "readable": true,
+   "build": "src/code_800481E4/transformObjectQuads.c"
   },
   "skipAnimPartRecords": {
    "vram": 2147860644,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4/skipAnimPartRecords.c"
   },
   "loadAnimParts": {
    "vram": 2147860704,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0570E0/loadAnimParts.c"
   },
   "loadObjTypeFiles": {
    "vram": 2147861384,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_057388/loadObjTypeFiles.c"
   },
   "submitObjectQuads": {
    "vram": 2147861488,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0573F0/submitObjectQuads.c"
   },
   "submitObjectQuadsTinted": {
    "vram": 2147863436,
    "matched_by": "manual-52cc53c8266e419b",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_057B8C/submitObjectQuadsTinted.c"
   },
   "uploadTextureBlock": {
    "vram": 2147865532,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0583BC/uploadTextureBlock.c"
   },
   "uploadTextureFrame": {
    "vram": 2147865812,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0584D4/uploadTextureFrame.c"
   },
   "loadFontFile": {
    "vram": 2147865952,
    "matched_by": "manual-8d48defd26ca4463",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_058560/loadFontFile.c"
   },
   "romArchive_findFile": {
    "vram": 2147866676,
@@ -11359,32 +11764,38 @@
   "romDmaRead": {
    "vram": 2147867220,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_058A54/romDmaRead.c"
   },
   "dmaRomToRam": {
    "vram": 2147867428,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_058B24/dmaRomToRam.c"
   },
   "buildLocalDialogueIndex": {
    "vram": 2147867648,
    "matched_by": "manual-80513e2504d142a1",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_058BF8/buildLocalDialogueIndex.c"
   },
   "loadLevelFonts": {
    "vram": 2147867884,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_058CEC/loadLevelFonts.c"
   },
   "measureTextWidth": {
    "vram": 2147869384,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0592C8/measureTextWidth.c"
   },
   "measureTextMaxYoff": {
    "vram": 2147869752,
    "matched_by": "manual-97b8f6d43c104e6f",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_059438/measureTextMaxYoff.c"
   },
   "drawDialogueMessage": {
    "vram": 2147869952,
@@ -11394,27 +11805,32 @@
   "showMessageInSlotDefault": {
    "vram": 2147870304,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_059660/showMessageInSlotDefault.c"
   },
   "showMessageInSlot": {
    "vram": 2147870716,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0597FC/showMessageInSlot.c"
   },
   "showTextSlot": {
    "vram": 2147871160,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0599B8/showTextSlot.c"
   },
   "formatNumberedMessage": {
    "vram": 2147871548,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_059B3C/formatNumberedMessage.c"
   },
   "layoutAndDrawText": {
    "vram": 2147871800,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_059C38/layoutAndDrawText.c"
   },
   "func_8005F2C8": {
    "vram": 2147873480,
@@ -11424,83 +11840,101 @@
   "drawHudImage": {
    "vram": 2147877764,
    "matched_by": "manual-b6abe332931f457b",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05B384/drawHudImage.c"
   },
   "startScreenFade": {
    "vram": 2147879688,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05BB08/startScreenFade.c"
   },
   "drawScreenFadeQuad": {
    "vram": 2147879812,
    "matched_by": "manual-bb3b85f275194ccc",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05BB84/drawScreenFadeQuad.c"
   },
   "drawScreenFade": {
    "vram": 2147880420,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05BDE4/drawScreenFade.c"
   },
   "drawTileGrid": {
    "vram": 2147881476,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C204/drawTileGrid.c"
   },
   "resolveDialogueMessage": {
    "vram": 2147882156,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C4AC/resolveDialogueMessage.c"
   },
   "requestDialogueMessage": {
    "vram": 2147882348,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C56C/requestDialogueMessage.c"
   },
   "showCutsceneDialogue": {
    "vram": 2147882492,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C5FC/showCutsceneDialogue.c"
   },
   "resetDialogueState": {
    "vram": 2147882524,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C61C/resetDialogueState.c"
   },
   "updateDialogueScroll": {
    "vram": 2147882556,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05C63C/updateDialogueScroll.c"
   },
   "appendBackdropStripDl": {
    "vram": 2147883968,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05CBC0/appendBackdropStripDl.c"
   },
-  "func_8006289C": {
+  "drawRadialGlow": {
    "vram": 2147887260,
    "matched_by": "manual-5d948a2470794a4e",
-   "readable": false,
-   "build": "src/code_8005C0A4_05D89C/func_8006289C.c"
+   "readable": true
   },
   "fadeOutScreenIfActive": {
    "vram": 2147888288,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05DCA0/fadeOutScreenIfActive.c"
   },
   "startGreyScreenFade": {
    "vram": 2147888384,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05DD00/startGreyScreenFade.c"
   },
   "fadeToNeutralGray": {
    "vram": 2147888436,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05DD34/fadeToNeutralGray.c"
   },
   "waitForPadChoice": {
    "vram": 2147888480,
    "matched_by": "autopilot",
    "readable": true
+  },
+  "func_80062E1C": {
+   "vram": 2147888668,
+   "best_score": 300,
+   "best_by": "autopilot"
   },
   "func_80062E20": {
    "vram": 2147888672,
@@ -11510,27 +11944,32 @@
   "edgeCrossXZ": {
    "vram": 2147892128,
    "matched_by": "manual-cfa8fb68e2024387",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05EBA0/edgeCrossXZ.c"
   },
   "initTextureInfoTable": {
    "vram": 2147893120,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05EF80/initTextureInfoTable.c"
   },
   "resetSpriteSlotsFromData": {
    "vram": 2147893660,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05F19C/resetSpriteSlotsFromData.c"
   },
   "initSpriteInfoTable": {
    "vram": 2147893852,
    "matched_by": "manual-56902e573fe34586",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05F25C/initSpriteInfoTable.c"
   },
   "drawMenuHudImage": {
    "vram": 2147894068,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05F25C/drawMenuHudImage.c"
   },
   "resetPadAndFadeOut": {
    "vram": 2147894144,
@@ -11540,7 +11979,8 @@
   "noopLevelInitHook": {
    "vram": 2147894232,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_05F380/noopLevelInitHook.c"
   },
   "runSoundOptionsMenu": {
    "vram": 2147894240,
@@ -11580,77 +12020,92 @@
   "runMenuPhase": {
    "vram": 2147905920,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0611A0/runMenuPhase.c"
   },
   "vectorLength": {
    "vram": 2147906240,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0622C0/vectorLength.c"
   },
   "clearPathObjectFlags": {
    "vram": 2147906316,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0622C0/clearPathObjectFlags.c"
   },
   "initPathObject": {
    "vram": 2147906352,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_062330/initPathObject.c"
   },
   "noopVoidCallback": {
    "vram": 2147907064,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_062330/noopVoidCallback.c"
   },
   "noopUnlinkedHook": {
    "vram": 2147907072,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_062330/noopUnlinkedHook.c"
   },
   "noopVoidTableHook": {
    "vram": 2147907080,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_062330/noopVoidTableHook.c"
   },
   "drawRopeSegments": {
    "vram": 2147907088,
    "matched_by": "manual-bc8a1ff090da4e89",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_062330/drawRopeSegments.c"
   },
   "updateRopePhysics": {
    "vram": 2147911260,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06365C/updateRopePhysics.c"
   },
   "clearTrackedRow": {
    "vram": 2147915200,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0645C0/clearTrackedRow.c"
   },
   "updateRopeSwing": {
    "vram": 2147915276,
    "matched_by": "manual-38ada35d06e84f51",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06460C/updateRopeSwing.c"
   },
   "updatePathObjects": {
    "vram": 2147917536,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_064EE0/updatePathObjects.c"
   },
   "spawnPathObject": {
    "vram": 2147919448,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_065658/spawnPathObject.c"
   },
   "getCurrentRowValues": {
    "vram": 2147919800,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0657B8/getCurrentRowValues.c"
   },
   "unsignedDiv64": {
    "vram": 2147934208,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_069000/unsignedDiv64.c"
   },
   "unsignedDivMod64": {
    "vram": 2147934240,
@@ -11659,7 +12114,7 @@
   },
   "func_8006E65C": {
    "vram": 2147935836,
-   "best_score": 3001,
+   "best_score": 300,
    "best_by": "autopilot"
   },
   "guScaleF": {
@@ -11719,7 +12174,8 @@
   "floatSqrt": {
    "vram": 2147937728,
    "matched_by": "you",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_069DC0/floatSqrt.c"
   },
   "osStartThread": {
    "vram": 2147937760,
@@ -11754,27 +12210,32 @@
   "controllerReadStatus": {
    "vram": 2147939072,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06A2E0/controllerReadStatus.c"
   },
   "controllerReadStatusAlt": {
    "vram": 2147939520,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06A2E0/controllerReadStatusAlt.c"
   },
   "initPiAccess": {
    "vram": 2147941216,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06AB60/initPiAccess.c"
   },
   "piAccessWait": {
    "vram": 2147941300,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06ABB4/piAccessWait.c"
   },
   "wakePiAccessThread": {
    "vram": 2147941408,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06AC20/wakePiAccessThread.c"
   },
   "__osPfsGetStatus": {
    "vram": 2147942464,
@@ -11797,7 +12258,8 @@
   "contAddressCrc": {
    "vram": 2147942976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06B240/contAddressCrc.c"
   },
   "__osContDataCrc": {
    "vram": 2147943048,
@@ -11988,6 +12450,11 @@
    "readable": true,
    "build": "src/code_8005C0A4_06ED40/guTranslate.c"
   },
+  "func_80073EB0": {
+   "vram": 2147958448,
+   "best_score": 600,
+   "best_by": "autopilot"
+  },
   "osLeoDiskInit": {
    "vram": 2147958464,
    "best_score": 1875,
@@ -12020,7 +12487,8 @@
   "getSchedMsgQueue": {
    "vram": 2147959504,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06F2D0/getSchedMsgQueue.c"
   },
   "__scMain": {
    "vram": 2147959512,
@@ -12055,7 +12523,8 @@
   "scTaskComplete": {
    "vram": 2147960608,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06F720/scTaskComplete.c"
   },
   "__scAppendList": {
    "vram": 2147960784,
@@ -12101,7 +12570,8 @@
   "__osSpDeviceBusy": {
    "vram": 2147962528,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06FEA0/__osSpDeviceBusy.c"
   },
   "osSpTaskYielded": {
    "vram": 2147962560,
@@ -12112,7 +12582,8 @@
   "__osSpGetStatus": {
    "vram": 2147962656,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06FF20/__osSpGetStatus.c"
   },
   "__osSpSetPc": {
    "vram": 2147962688,
@@ -12123,12 +12594,14 @@
   "__osSpSetStatus": {
    "vram": 2147962752,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06FF80/__osSpSetStatus.c"
   },
   "siAssertStub": {
    "vram": 2147962784,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_06FFA0/siAssertStub.c"
   },
   "osDpSetNextBuffer": {
    "vram": 2147962816,
@@ -12139,7 +12612,8 @@
   "osDpIsDmaBusy": {
    "vram": 2147962976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_070060/osDpIsDmaBusy.c"
   },
   "osViBlack": {
    "vram": 2147963008,
@@ -12150,12 +12624,14 @@
   "sinf": {
    "vram": 2147963104,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0700E0/sinf.c"
   },
   "getViCurrSecondWord": {
    "vram": 2147963520,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_070280/getViCurrSecondWord.c"
   },
   "osCreateMesgQueue": {
    "vram": 2147963584,
@@ -12172,7 +12648,8 @@
   "siDeviceBusy": {
    "vram": 2147963840,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0703C0/siDeviceBusy.c"
   },
   "osSetEventMesg": {
    "vram": 2147963872,
@@ -12183,12 +12660,14 @@
   "setRspSignal": {
    "vram": 2147963968,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_070440/setRspSignal.c"
   },
   "siRawReadWord": {
    "vram": 2147964000,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_070460/siRawReadWord.c"
   },
   "osPiRawReadIo": {
    "vram": 2147964160,
@@ -12222,7 +12701,8 @@
   "osContGetInitData": {
    "vram": 2147965020,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07085C/osContGetInitData.c"
   },
   "__osPackRequestData": {
    "vram": 2147965200,
@@ -12289,7 +12769,8 @@
   "__osContGetInitData": {
    "vram": 2147967488,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071200/__osContGetInitData.c"
   },
   "osPfsNumFiles": {
    "vram": 2147967680,
@@ -12299,7 +12780,8 @@
   "fpuExchangeControl": {
    "vram": 2147967936,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0713C0/fpuExchangeControl.c"
   },
   "osPfsDeleteFile": {
    "vram": 2147967968,
@@ -12322,12 +12804,14 @@
   "osGetThreadPri": {
    "vram": 2147970400,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071D60/osGetThreadPri.c"
   },
   "getViNextContext": {
    "vram": 2147970432,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071D80/getViNextContext.c"
   },
   "osCreatePiManager": {
    "vram": 2147970464,
@@ -12337,22 +12821,26 @@
   "initPiManagerLock": {
    "vram": 2147970880,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071F40/initPiManagerLock.c"
   },
   "piAccessWaitCopy": {
    "vram": 2147970964,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071F40/piAccessWaitCopy.c"
   },
   "wakePiManagerThread": {
    "vram": 2147971072,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071F40/wakePiManagerThread.c"
   },
   "piRawStartDma": {
    "vram": 2147971136,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_071F40/piRawStartDma.c"
   },
   "__osSetGlobalIntMask": {
    "vram": 2147972544,
@@ -12369,12 +12857,14 @@
   "resetGlobalIntMask": {
    "vram": 2147972704,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_072660/resetGlobalIntMask.c"
   },
   "epiRawReadWord": {
    "vram": 2147972800,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0726C0/epiRawReadWord.c"
   },
   "osViSwapBuffer": {
    "vram": 2147973216,
@@ -12402,12 +12892,14 @@
   "initPfsInodeCache": {
    "vram": 2147977164,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0737CC/initPfsInodeCache.c"
   },
   "pfsCountInodePageCopies": {
    "vram": 2147977508,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_073924/pfsCountInodePageCopies.c"
   },
   "func_80078A90": {
    "vram": 2147977872,
@@ -12440,12 +12932,14 @@
   "getViNextAtomic": {
    "vram": 2147978784,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_073E20/getViNextAtomic.c"
   },
   "piStartAccess": {
    "vram": 2147978848,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_073E60/piStartAccess.c"
   },
   "osGetTime": {
    "vram": 2147979200,
@@ -12456,7 +12950,8 @@
   "cosf": {
    "vram": 2147980160,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_074380/cosf.c"
   },
   "siWriteWordChecked": {
    "vram": 2147980512,
@@ -12467,27 +12962,32 @@
   "clearMusicChannelState": {
    "vram": 2147980640,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_074560/clearMusicChannelState.c"
   },
   "readPackedValueField": {
    "vram": 2147980672,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_074560/readPackedValueField.c"
   },
   "readObjFlagByte": {
    "vram": 2147980720,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_074560/readObjFlagByte.c"
   },
   "clearObjFlagB8AndReturn": {
    "vram": 2147980752,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_074560/clearObjFlagB8AndReturn.c"
   },
   "readSeqEnvelopeHeader": {
    "vram": 2147980764,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readSeqEnvelopeHeader.c"
   },
   "seqCmdChannelVolume": {
    "vram": 2147981044,
@@ -12498,52 +12998,62 @@
   "readObjByteAndClear": {
    "vram": 2147981276,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjByteAndClear.c"
   },
   "readObjShortAndClear": {
    "vram": 2147981296,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjShortAndClear.c"
   },
   "readActorTimingBytes": {
    "vram": 2147981332,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readActorTimingBytes.c"
   },
   "readEmitterSpinParams": {
    "vram": 2147981444,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readEmitterSpinParams.cpp"
   },
   "clearObjStateAndReturn": {
    "vram": 2147981560,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjStateAndReturn.c"
   },
   "readPackedShortIntoObj": {
    "vram": 2147981576,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readPackedShortIntoObj.c"
   },
   "setObjFlagAndReturn": {
    "vram": 2147981624,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setObjFlagAndReturn.c"
   },
   "readObjByteAdvance": {
    "vram": 2147981640,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjByteAdvance.c"
   },
   "setObjFlagBAndReturn": {
    "vram": 2147981656,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setObjFlagBAndReturn.c"
   },
   "readDeltaSample": {
    "vram": 2147981672,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readDeltaSample.c"
   },
   "readSeqEnvelopeIndex": {
    "vram": 2147981760,
@@ -12554,112 +13064,134 @@
   "setObjFlagD6AndReturn": {
    "vram": 2147981860,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setObjFlagD6AndReturn.c"
   },
   "clearObjFlagD6AndReturn": {
    "vram": 2147981876,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjFlagD6AndReturn.c"
   },
   "setObjFlagD7AndReturn": {
    "vram": 2147981888,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setObjFlagD7AndReturn.c"
   },
   "clearObjByteD7AndReturn": {
    "vram": 2147981904,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjByteD7AndReturn.c"
   },
   "pushMotionSlot": {
    "vram": 2147981916,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/pushMotionSlot.c"
   },
   "stepActorSegment": {
    "vram": 2147982024,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/stepActorSegment.c"
   },
   "readObjectThreeBytes": {
    "vram": 2147982180,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjectThreeBytes.c"
   },
   "clearObjFlagCEAndReturn": {
    "vram": 2147982220,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjFlagCEAndReturn.c"
   },
   "setObjFlagD2AndReturn": {
    "vram": 2147982232,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setObjFlagD2AndReturn.c"
   },
   "clearObjFlagD2AndReturn": {
    "vram": 2147982248,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjFlagD2AndReturn.c"
   },
   "readObjUByteAndClear": {
    "vram": 2147982260,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjUByteAndClear.c"
   },
   "readObjHalvedByte": {
    "vram": 2147982280,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjHalvedByte.c"
   },
   "addTwoToArg1": {
    "vram": 2147982300,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/addTwoToArg1.c"
   },
   "setTrackEntryFromStream": {
    "vram": 2147982308,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/setTrackEntryFromStream.c"
   },
   "clearObjWord84AndReturn": {
    "vram": 2147982380,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjWord84AndReturn.c"
   },
   "incrementSecondArg": {
    "vram": 2147982392,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/incrementSecondArg.c"
   },
   "decodePackedObjPosition": {
    "vram": 2147982400,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/decodePackedObjPosition.c"
   },
   "readObjByteIntoCaAdvance": {
    "vram": 2147982512,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjByteIntoCaAdvance.c"
   },
   "decodeNoiseSamplePair": {
    "vram": 2147982528,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/decodeNoiseSamplePair.c"
   },
   "readNoiseNoteBytes": {
    "vram": 2147982612,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readNoiseNoteBytes.c"
   },
   "decodeNoiseSamplePairAlt": {
    "vram": 2147982696,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/decodeNoiseSamplePairAlt.c"
   },
   "readObjByteBCAdvance": {
    "vram": 2147982780,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjByteBCAdvance.c"
   },
   "seqHandleChannelCommand": {
    "vram": 2147982796,
@@ -12670,12 +13202,14 @@
   "readScaleByte": {
    "vram": 2147983012,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readScaleByte.c"
   },
   "readObjByteIntoD4Advance": {
    "vram": 2147983072,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readObjByteIntoD4Advance.c"
   },
   "seqCmdDelayFxPreset": {
    "vram": 2147983088,
@@ -12686,12 +13220,14 @@
   "readActorScriptCmd": {
    "vram": 2147983160,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/readActorScriptCmd.c"
   },
   "clearObjShortACAndReturn": {
    "vram": 2147983276,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0745DC/clearObjShortACAndReturn.c"
   },
   "musDriverInit": {
    "vram": 2147983288,
@@ -12702,12 +13238,14 @@
   "setMasterVolume": {
    "vram": 2147983976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075268/setMasterVolume.c"
   },
   "startSeqAndQueueEvent": {
    "vram": 2147984020,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075268/startSeqAndQueueEvent.c"
   },
   "seqRunUntilMarker": {
    "vram": 2147984072,
@@ -12730,7 +13268,8 @@
   "fadeVoiceChannels": {
    "vram": 2147985092,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075268/fadeVoiceChannels.c"
   },
   "countActiveVoices": {
    "vram": 2147985296,
@@ -12795,12 +13334,14 @@
   "storeSoundBankHandle": {
    "vram": 2147986424,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075B8C/storeSoundBankHandle.c"
   },
   "getSoundBankHandle": {
    "vram": 2147986460,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075B8C/getSoundBankHandle.c"
   },
   "lookupVoiceChannelId": {
    "vram": 2147986476,
@@ -12811,12 +13352,14 @@
   "queueMusicEvent": {
    "vram": 2147986572,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075B8C/queueMusicEvent.c"
   },
   "queueSeqStartEvent": {
    "vram": 2147986612,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075CB4/queueSeqStartEvent.c"
   },
   "pushValueEvent": {
    "vram": 2147986656,
@@ -12833,42 +13376,50 @@
   "relocateVoiceBank": {
    "vram": 2147986784,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/relocateVoiceBank.c"
   },
   "getVoiceBankField4": {
    "vram": 2147986916,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/getVoiceBankField4.c"
   },
   "setCurrentVoiceBank": {
    "vram": 2147986928,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/setCurrentVoiceBank.c"
   },
   "setPendingVoiceBank": {
    "vram": 2147986944,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/setPendingVoiceBank.c"
   },
   "getCurrentVoiceBank": {
    "vram": 2147986960,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/getCurrentVoiceBank.c"
   },
   "setVoiceBankField10": {
    "vram": 2147986976,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/setVoiceBankField10.c"
   },
   "getObjField10": {
    "vram": 2147986984,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/getObjField10.c"
   },
   "setVoiceFadeCurve": {
    "vram": 2147986996,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/setVoiceFadeCurve.c"
   },
   "findVoiceChannelValue": {
    "vram": 2147987012,
@@ -12885,7 +13436,8 @@
   "setActorCommandCallback": {
    "vram": 2147987248,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_075D60/setActorCommandCallback.c"
   },
   "initEventQueue": {
    "vram": 2147987264,
@@ -12902,7 +13454,8 @@
   "handleAudioEvent": {
    "vram": 2147987508,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076034/handleAudioEvent.c"
   },
   "pushEventQueue": {
    "vram": 2147987644,
@@ -12913,7 +13466,8 @@
   "musFrameTick": {
    "vram": 2147987800,
    "matched_by": "manual-d71f18c3eec74326",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0760BC/musFrameTick.c"
   },
   "playSeqChannelNote": {
    "vram": 2147988452,
@@ -12936,12 +13490,14 @@
   "updateMusicVoicePitch": {
    "vram": 2147990072,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076A38/updateMusicVoicePitch.c"
   },
   "updateSeqChannelTarget": {
    "vram": 2147990344,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076B48/updateSeqChannelTarget.c"
   },
   "chanUpdateEnvelope": {
    "vram": 2147990456,
@@ -12952,17 +13508,20 @@
   "resetSeqChannelVoice": {
    "vram": 2147990936,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076D98/resetSeqChannelVoice.c"
   },
   "stepChannelVolumeRamp": {
    "vram": 2147990964,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076DB4/stepChannelVolumeRamp.c"
   },
   "stepPulseModulator": {
    "vram": 2147991148,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076E6C/stepPulseModulator.c"
   },
   "computeSpinOffset": {
    "vram": 2147991236,
@@ -12973,22 +13532,26 @@
   "seqRunTrackTicks": {
    "vram": 2147991340,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076F2C/seqRunTrackTicks.c"
   },
   "advanceVoiceSequence": {
    "vram": 2147991536,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_076FF0/advanceVoiceSequence.c"
   },
   "exp2Approx": {
    "vram": 2147991808,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_077100/exp2Approx.c"
   },
   "relocateSoundBank": {
    "vram": 2147992268,
    "matched_by": "permuter",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0772CC/relocateSoundBank.c"
   },
   "scaleByNoiseState": {
    "vram": 2147992676,
@@ -13005,12 +13568,14 @@
   "allocSeqVoice": {
    "vram": 2147993124,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_077624/allocSeqVoice.c"
   },
   "rebaseNonZeroWords": {
    "vram": 2147993580,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0777EC/rebaseNonZeroWords.c"
   },
   "startVoiceSeq": {
    "vram": 2147993636,
@@ -13033,7 +13598,13 @@
   "setMusChannelFlags": {
    "vram": 2147994512,
    "matched_by": "manual-f796dba22c9f4ddb",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_077B90/setMusChannelFlags.c"
+  },
+  "boundary_tail_8007CBE4": {
+   "vram": 2147994596,
+   "best_score": 2300,
+   "best_by": "autopilot"
   },
   "alSynAllocVoice": {
    "vram": 2147994624,
@@ -13044,7 +13615,8 @@
   "allocatePVoice": {
    "vram": 2147994920,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_077D28/allocatePVoice.c"
   },
   "alInit": {
    "vram": 2147995104,
@@ -13096,7 +13668,8 @@
   "clearIntAtPointer": {
    "vram": 2147996192,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078220/clearIntAtPointer.c"
   },
   "alSynNew": {
    "vram": 2147996224,
@@ -13113,17 +13686,20 @@
   "allocParam": {
    "vram": 2147997372,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0786BC/allocParam.c"
   },
   "pushSynthNode": {
    "vram": 2147997416,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0786E8/pushSynthNode.c"
   },
   "collectPVoices": {
    "vram": 2147997440,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078700/collectPVoices.c"
   },
   "_freePVoice": {
    "vram": 2147997524,
@@ -13134,17 +13710,25 @@
   "timeToSamplesNoRound": {
    "vram": 2147997588,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078794/timeToSamplesNoRound.c"
   },
   "timeToSamples": {
    "vram": 2147997660,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0787DC/timeToSamples.c"
   },
   "nextSampleTime": {
    "vram": 2147997736,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078828/nextSampleTime.c"
+  },
+  "pad_8007D8D0": {
+   "vram": 2147997904,
+   "best_score": 400,
+   "best_by": "autopilot"
   },
   "alSavePull": {
    "vram": 2147997920,
@@ -13166,12 +13750,14 @@
   "alBusAddSource": {
    "vram": 2147998556,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078B5C/alBusAddSource.c"
   },
   "appendSynFxEntry": {
    "vram": 2147998944,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_078CE0/appendSynFxEntry.c"
   },
   "alSynAllocFX": {
    "vram": 2147999008,
@@ -13188,7 +13774,8 @@
   "envMixerPullSubFrame": {
    "vram": 2148000736,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0793E0/envMixerPullSubFrame.c"
   },
   "_frexpf": {
    "vram": 2148001504,
@@ -13205,12 +13792,14 @@
   "getRampRate": {
    "vram": 2148001764,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_0797E4/getRampRate.c"
   },
   "applyVolumeDecay": {
    "vram": 2148002404,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_079A64/applyVolumeDecay.c"
   },
   "alFxPull": {
    "vram": 2148002560,
@@ -13221,7 +13810,8 @@
   "alFxDefaultSetParam": {
    "vram": 2148003504,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_079EB0/alFxDefaultSetParam.c"
   },
   "alFxParamHdl": {
    "vram": 2148003524,
@@ -13237,12 +13827,14 @@
   "loadBufferCmds": {
    "vram": 2148004556,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07A2CC/loadBufferCmds.c"
   },
   "saveBufferCmds": {
    "vram": 2148004924,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07A43C/saveBufferCmds.c"
   },
   "_filterBuffer": {
    "vram": 2148005292,
@@ -13253,7 +13845,8 @@
   "updateModulator": {
    "vram": 2148005448,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07A648/updateModulator.c"
   },
   "alResamplePull": {
    "vram": 2148005600,
@@ -13270,7 +13863,8 @@
   "initLowPassFilter": {
    "vram": 2148006304,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07A9A0/initLowPassFilter.c"
   },
   "alFxNew": {
    "vram": 2148006468,
@@ -13316,7 +13910,8 @@
   "alFilterInit": {
    "vram": 2148008416,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07B1E0/alFilterInit.c"
   },
   "alSynSetPan": {
    "vram": 2148008448,
@@ -13368,12 +13963,14 @@
   "getDmaRomAddrToRamPtr": {
    "vram": 2148012112,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07BF78/getDmaRomAddrToRamPtr.c"
   },
   "dmaRomAddrToRam": {
    "vram": 2148012128,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07BF78/dmaRomAddrToRam.c"
   },
   "dmaCacheGet": {
    "vram": 2148012240,
@@ -13402,22 +13999,26 @@
   "getAudioDmaRemaining": {
    "vram": 2148013536,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C5E0/getAudioDmaRemaining.c"
   },
   "audioDmaStart": {
    "vram": 2148013568,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C600/audioDmaStart.c"
   },
   "aiFifoIsFull": {
    "vram": 2148013728,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C6A0/aiFifoIsFull.c"
   },
   "readAiStatus": {
    "vram": 2148013760,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C6C0/readAiStatus.c"
   },
   "osAiSetFrequency": {
    "vram": 2148013792,
@@ -13433,12 +14034,14 @@
   "calcAudioFillBytes": {
    "vram": 2148014228,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C894/calcAudioFillBytes.c"
   },
   "setMusicScheduler": {
    "vram": 2148014304,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07C8E0/setMusicScheduler.c"
   },
   "initMusicSchedClient": {
    "vram": 2148014320,
@@ -13461,7 +14064,8 @@
   "initAudioHeap": {
    "vram": 2148014752,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07CAA0/initAudioHeap.c"
   },
   "audioHeapAlloc": {
    "vram": 2148014832,
@@ -13472,22 +14076,26 @@
   "audioHeapFreeBytes": {
    "vram": 2148014884,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07CB24/audioHeapFreeBytes.c"
   },
   "getAudioHeap": {
    "vram": 2148014908,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07CB3C/getAudioHeap.c"
   },
   "fillMemory": {
    "vram": 2148014924,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07CB4C/fillMemory.c"
   },
   "memmoveBytes": {
    "vram": 2148014968,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07CB78/memmoveBytes.c"
   },
   "alHeapInit": {
    "vram": 2148015104,
@@ -13522,22 +14130,26 @@
   "loadDelayFxParams": {
    "vram": 2148016476,
    "matched_by": "claude-sonnet-9",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07D15C/loadDelayFxParams.c"
   },
   "initSynthNode": {
    "vram": 2148017216,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07D440/initSynthNode.c"
   },
   "findMaxDelayFxPresetValue": {
    "vram": 2148017240,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07D458/findMaxDelayFxPresetValue.c"
   },
   "findMaxDelayFxPresetParam": {
    "vram": 2148017308,
    "matched_by": "autopilot",
-   "readable": true
+   "readable": true,
+   "build": "src/code_8005C0A4_07D49C/findMaxDelayFxPresetParam.c"
   },
   "applyDelayFxPreset": {
    "vram": 2148017376,
@@ -14255,7 +14867,7 @@
    "status": "open"
   },
   {
-   "name": "func_800010B0_raw_slot_19",
+   "name": "runRecordsScreen",
    "vram": 2147487920,
    "size": 1736,
    "status": "open"
@@ -17071,7 +17683,7 @@
    "status": "open"
   },
   {
-   "name": "func_8006289C",
+   "name": "drawRadialGlow",
    "vram": 2147887260,
    "size": 1028,
    "status": "open"
@@ -20317,7 +20929,7 @@
    "kind": "func"
   },
   {
-   "name": "func_800010B0_raw_slot_19",
+   "name": "runRecordsScreen",
    "address": 2147487920,
    "size": 1736,
    "kind": "func"
@@ -23209,6 +23821,12 @@
    "kind": "func"
   },
   {
+   "name": "drawRadialGlow",
+   "address": 2147887260,
+   "size": 1028,
+   "kind": "func"
+  },
+  {
    "name": "fadeOutScreenIfActive",
    "address": 2147888288,
    "size": 96,
@@ -26053,6 +26671,12 @@
    "kind": "data"
   },
   {
+   "name": "glowZ",
+   "address": 2148050684,
+   "size": 4,
+   "kind": "data"
+  },
+  {
    "name": "fadeActive",
    "address": 2148050692,
    "size": 4,
@@ -26085,6 +26709,12 @@
   {
    "name": "fadeEndAlpha",
    "address": 2148050712,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "glowFade",
+   "address": 2148050760,
    "size": 4,
    "kind": "data"
   },
@@ -27241,6 +27871,12 @@
    "kind": "data"
   },
   {
+   "name": "padButtonsCur",
+   "address": 2149418954,
+   "size": 2,
+   "kind": "data"
+  },
+  {
    "name": "gMessagePointerCount",
    "address": 2149418956,
    "size": 4,
@@ -27307,6 +27943,12 @@
    "kind": "data"
   },
   {
+   "name": "gRecords",
+   "address": 2149436708,
+   "size": 0,
+   "kind": "data"
+  },
+  {
    "name": "waitState",
    "address": 2149437440,
    "size": 4,
@@ -27315,6 +27957,12 @@
   {
    "name": "fixupListHead",
    "address": 2149437476,
+   "size": 4,
+   "kind": "data"
+  },
+  {
+   "name": "recordsScroll",
+   "address": 2149438484,
    "size": 4,
    "kind": "data"
   },
@@ -27460,6 +28108,12 @@
    "name": "objSlotIndexTable",
    "address": 2149449624,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "recordsCursor",
+   "address": 2149449756,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -28317,7 +28971,7 @@
   },
   {
    "address": 2148041120,
-   "type": "char[]",
+   "type": "u16[]",
    "source": "match"
   },
   {
@@ -28356,6 +29010,11 @@
    "source": "match"
   },
   {
+   "address": 2148050684,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148050692,
    "type": "s32",
    "source": "match"
@@ -28382,6 +29041,11 @@
   },
   {
    "address": 2148050712,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2148050760,
    "type": "s32",
    "source": "match"
   },
@@ -28867,7 +29531,7 @@
   },
   {
    "address": 2148120296,
-   "type": "u8 *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -28912,7 +29576,7 @@
   },
   {
    "address": 2148121572,
-   "type": "GlobBBE4",
+   "type": "Raw14OrbitCenter",
    "source": "match"
   },
   {
@@ -29336,6 +30000,11 @@
    "source": "match"
   },
   {
+   "address": 2149418954,
+   "type": "u16",
+   "source": "match"
+  },
+  {
    "address": 2149418956,
    "type": "s32",
    "source": "match"
@@ -29391,12 +30060,22 @@
    "source": "match"
   },
   {
+   "address": 2149436708,
+   "type": "Records_10B0",
+   "source": "match"
+  },
+  {
    "address": 2149437440,
    "type": "s32",
    "source": "match"
   },
   {
    "address": 2149437476,
+   "type": "s32",
+   "source": "match"
+  },
+  {
+   "address": 2149438484,
    "type": "s32",
    "source": "match"
   },
@@ -29521,8 +30200,13 @@
    "source": "match"
   },
   {
+   "address": 2149449756,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2149449760,
-   "type": "TextBox[]",
+   "type": "TextBox[32]",
    "source": "match"
   },
   {
@@ -29582,7 +30266,7 @@
   },
   {
    "address": 2149451316,
-   "type": "s32",
+   "type": "u32",
    "source": "match"
   },
   {
@@ -29617,7 +30301,7 @@
   },
   {
    "address": 2149456280,
-   "type": "s32",
+   "type": "Player",
    "source": "match"
   },
   {
@@ -31955,7 +32639,7 @@
    "name": "osMotorInit",
    "vram": 2147939968,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -31972,7 +32656,7 @@
     "fingerprint": "20c75e126cf402948912b1c3619d8aa42bddac75f03c4eb2f14a08d4648d7ef3",
     "target_sha256": "90fe2b3f7dd0dd625dfd0f2885e25474e35a6ae69c645435f5852eea846ac4c9",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170859.876307
+    "at": 1797743536.61107
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -31980,9 +32664,9 @@
    "name": "__osContRamRead",
    "vram": 2147941472,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osContRamRead",
     "names": [
@@ -31996,16 +32680,16 @@
     "signature": null,
     "fingerprint": "1209d7fa4207800ccdc54d6aab8165b26d7dba8f791e68f4ad8014c92a12cbc5",
     "target_sha256": "abda56e0f2142210e46420da10fb4ccefd1a28bbd853849c0d0f3790e8b3b8ca",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.628993
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.618294
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osPackRamReadData",
    "vram": 2147942036,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32022,7 +32706,7 @@
     "fingerprint": "694189a81e70175618bd3f1c144f3b9e04d40dd2e6091d78973053dd37b7902a",
     "target_sha256": "47ef25bb0e7eadeb2723d11a6baf41074129b94010ba749194bf1beed2da77b6",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170859.879519
+    "at": 1797743536.620053
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32030,7 +32714,7 @@
    "name": "osPfsFindFile",
    "vram": 2147943616,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32047,7 +32731,7 @@
     "fingerprint": "0340a64a1fc964977913e18011dcfe98b1b02b4505a52e17e8bf53adb78db092",
     "target_sha256": "e34b8b801ef58fe412cba871348a1119d27bde860036094edc35aff2daeb4542",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170859.8819609
+    "at": 1797743536.621546
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32078,7 +32762,7 @@
    "name": "guPerspectiveF",
    "vram": 2147945408,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32095,7 +32779,7 @@
     "fingerprint": "1a1e3058adb89f9f1bf393813186a7a3f282fe86a2c2a5ed52a4a8785d42390d",
     "target_sha256": "8ab573e441fc2fd1528b4d9bef645e4aa71e5413cb5f68eeeaca3459bc9831b3",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.087609,
+    "at": 1797743536.8013928,
     "port_source": {
      "ultralib": "src/gu/perspective.c",
      "build": "2.0I/libgultra"
@@ -32107,9 +32791,9 @@
    "name": "guPerspective",
    "vram": 2147945840,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "guPerspective",
     "names": [
@@ -32123,16 +32807,20 @@
     "signature": null,
     "fingerprint": "954acf936a108734c1223be56b8bcd46d25c4ea7cac3e793e24b2b19abd61b58",
     "target_sha256": "3d5156e06c874eb431819d04d917a0192a574ca653754161709f6d878990b3d9",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.6320362
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.803222,
+    "port_source": {
+     "ultralib": "src/gu/perspective.c",
+     "build": "2.0I/libgultra"
+    }
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "func_80070F40",
    "vram": 2147946304,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32149,7 +32837,7 @@
     "fingerprint": "71e122c026fd6b7b2266677e6a19ccaabeb19d1b2c09a0a771b2f6870d501940",
     "target_sha256": "bdb4af93897b9f5b9a823fd50936885fc76f736690461bf8cae7ccda89106c58",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.63479
+    "at": 1797743536.805349
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32203,7 +32891,7 @@
    "name": "guNormalize",
    "vram": 2147946912,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32224,7 +32912,7 @@
     "fingerprint": "cccef4c9c5229f3fdaae42df653bfab49e610625d9f8b0968aaa34c9836e466e",
     "target_sha256": "4045d2d3d493789285fe75058643e2ac1a84539e485f8a20368273c1ee0a0a6d",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.7931268,
+    "at": 1797743536.80742,
     "port_source": {
      "ultralib": "src/gu/normalize.c",
      "build": "2.0I/libgultra"
@@ -32236,9 +32924,9 @@
    "name": "__osRepairPackId",
    "vram": 2147947228,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osRepairPackId",
     "names": [
@@ -32252,18 +32940,18 @@
     "signature": null,
     "fingerprint": "cae8978d70d13bfe0f3e0e13981109262d5b0baa9dbc28d8f0e18a71f5b54c5e",
     "target_sha256": "170b29345b5500614f4624faa4ebb8d4913bf2c4b2035af7956b42b21dde082a",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.8446012
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.809023
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osCheckPackId",
    "vram": 2147947964,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osCheckPackId",
     "names": [
@@ -32277,18 +32965,18 @@
     "signature": null,
     "fingerprint": "9bc0ea9f052a6279a88792ddd98e02613628676d042ea263604d087d48cb8fe7",
     "target_sha256": "42e847d540d5ba3d0d7d8922a255d6f656df7b889bfea9c56b7aa840e61c69ee",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.8483489
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.810625
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osGetId",
    "vram": 2147948320,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osGetId",
     "names": [
@@ -32302,18 +32990,18 @@
     "signature": null,
     "fingerprint": "d9f58e4aab551cef8baf7f29ad41c5ef3c389428a8ee268b92d0f7008e90a314",
     "target_sha256": "7ab49bdf623a530f4556f26ebbe7d87f210ca3018986f1afb0253c906c72ab24",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.861203
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.812245
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osPfsRWInode",
    "vram": 2147948996,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osPfsRWInode",
     "names": [
@@ -32327,10 +33015,10 @@
     "signature": null,
     "fingerprint": "adf8e84ad7604d97e686ef208b3dbdc7a0d0c586b06d60a5a1533da511ba96c6",
     "target_sha256": "4df01c7152820c39508facce1fe84d7437985bd30a408b6662467c7efef2e0f8",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.864367
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.8137732
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "osWritebackDCache",
@@ -32359,9 +33047,9 @@
    "name": "osPfsAllocateFile",
    "vram": 2147949952,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "osPfsAllocateFile",
     "names": [
@@ -32375,18 +33063,18 @@
     "signature": null,
     "fingerprint": "a8f8e75f03deef4148a55dca8f0f4ea457cdbc3c54c7d6b32e888e45cd3e4ee5",
     "target_sha256": "889842630f747856a71e661e00612c31e44528aa082d4833ebb5ff3c7b0a471f",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.8675442
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.815348
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "osPfsFileState",
    "vram": 2147952928,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "osPfsFileState",
     "names": [
@@ -32400,10 +33088,10 @@
     "signature": null,
     "fingerprint": "d153cce8744db1f8e5941f9f8ee8786d8b36f6297dd1f3b3e744e2dce09e7ac7",
     "target_sha256": "474dcf38b713bc8a5e16d3920913f9513a70c3ab0f78c161200218fe43661ff4",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.870089
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.817018
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "func_80072B60",
@@ -32604,7 +33292,7 @@
    "name": "__osLeoInterrupt",
    "vram": 2147955904,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -32628,7 +33316,7 @@
     "target_sha256": "0481e38267b3a829edd5dcf8c55a0c95ce9cebbb45cdccb49422835eb80f889a",
     "bytes": 1292,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797168997.6462889,
+    "at": 1797743539.3914518,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -32661,7 +33349,7 @@
    "name": "osLeoDiskInit",
    "vram": 2147958464,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32678,7 +33366,7 @@
     "fingerprint": "72c26d6ba9ed4e04b3d621681a99204618a2f3acb4b016b7a8a8bda7ef9b9db8",
     "target_sha256": "6398c014a8015a540360f75aa95f3f52f47d73cd3225715e2b7f31a7a4e6a21e",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.136496
+    "at": 1797743539.407416
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32686,9 +33374,9 @@
    "name": "__scExec",
    "vram": 2147960956,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__scExec",
     "names": [
@@ -32702,10 +33390,10 @@
     "signature": null,
     "fingerprint": "38906793badab55f435f349c129e21d698417a7cc9e796a319d8823adfc72f31",
     "target_sha256": "c1c2a0021b4657a2600ddbf24c9fc7edd1c75fa4d1b09a2f027c15c9264a0eb7",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.874183
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.818552
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osGetCount",
@@ -32734,7 +33422,7 @@
    "name": "osContInit",
    "vram": 2147964608,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32751,7 +33439,7 @@
     "fingerprint": "2650a75a8ab7c594ac5a62f5d7b0da6fa9f129ab9106cacc4f5f9fce0fa47ec4",
     "target_sha256": "58a355d74915e96711f50ea5d772bc41773734296f0852e86405084bb874d23e",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.877592
+    "at": 1797743536.820142
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32759,7 +33447,7 @@
    "name": "__osTimerServicesInit",
    "vram": 2147965568,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32780,7 +33468,7 @@
     "fingerprint": "a01a6b503d5a86eec4c587cfdf456a36587efeb82a7f81045418f9eccd138578",
     "target_sha256": "5414b5365a79c953f66c4fff62fd7889245e47328a12847a5c1c9fa0c9fc0e03",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.880296
+    "at": 1797743536.821655
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32788,7 +33476,7 @@
    "name": "__osTimerInterrupt",
    "vram": 2147965652,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32806,7 +33494,7 @@
     "fingerprint": "a6fa088b28855488b700c9d20e520fc264afabfbdf4d459275b7d8c47682e34c",
     "target_sha256": "cbc0601a45cb56d676dcccb41f83999c29f1c14109bb8907d99a21b673805f11",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.882679
+    "at": 1797743536.823199
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32837,7 +33525,7 @@
    "name": "__osPfsRequestData",
    "vram": 2147967324,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32854,7 +33542,7 @@
     "fingerprint": "efff2101c56efecdfd2c99ead6d92d7279051517cdf8fb5309dae9c295670ec6",
     "target_sha256": "bc9f25761370c28fba8b20e19f2ad1a47ac19b0ef7fd0f7173013c8aa05d42ff",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.885046
+    "at": 1797743536.824685
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32862,9 +33550,9 @@
    "name": "osPfsNumFiles",
    "vram": 2147967680,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "osPfsNumFiles",
     "names": [
@@ -32878,16 +33566,16 @@
     "signature": null,
     "fingerprint": "366ad2fcdbfc586a8c8da52b036d130adc5272a2826d32b7199f36aed3296f10",
     "target_sha256": "20d18fd35a942b6cb2d9464808afefef58edd6f51d405b29094d0ada6f2e4425",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.88814
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.826187
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osPfsReleasePages",
    "vram": 2147968524,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32904,7 +33592,7 @@
     "fingerprint": "ba8fc25bdce07272176413f1f410d709cd6c593b234d7e1d1328398b4a5ba1a3",
     "target_sha256": "a64500ca0095d20fcb008abd66203608fed7ba13154668febe79db5deaae7063",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.1203442
+    "at": 1797743536.827722
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -32912,7 +33600,7 @@
    "name": "__osBlockSum",
    "vram": 2147968940,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -32929,7 +33617,7 @@
     "fingerprint": "eaacad6926af5ed6fef2cf2f8b0d6d3f5a7a1ec00536f3ffc3ca0544d17e26f9",
     "target_sha256": "55ff8e558cef46a69178e12ab497c15727b9742a25470760bb113b64ec250f77",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.122905
+    "at": 1797743536.82925
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33006,7 +33694,7 @@
    "name": "osCreatePiManager",
    "vram": 2147970464,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33030,7 +33718,7 @@
     "target_sha256": "ccb699aced68144a92c4dc80aa7f17c7bf99d68a6da03cd2fd94455873f99071",
     "bytes": 400,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797172335.586793,
+    "at": 1797743539.306409,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33039,7 +33727,7 @@
    "name": "osCartRomInit",
    "vram": 2147971360,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33056,7 +33744,7 @@
     "fingerprint": "835beb1a66fc234e7c5750b495ddc8f69e9491bb8d3037ab5486470088c6ebd3",
     "target_sha256": "d26762d576fd3a9b28d2cb825c3da72a4be10b11e16ddca2b99cc50d39ab06fa",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.125226
+    "at": 1797743536.8308322
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33064,9 +33752,9 @@
    "name": "__osDevMgrMain",
    "vram": 2147971584,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osDevMgrMain",
     "names": [
@@ -33080,18 +33768,18 @@
     "signature": null,
     "fingerprint": "d4c9ea5f5b63c776bb33c42500cbc1ae0e3582d5f42e9353badcc7577783846f",
     "target_sha256": "ebddfc86ae48ec3519807fa23bddb42bef8d2441520a05a733ac4d2b4e1cf468",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.890825
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.832351
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osContRamWrite",
    "vram": 2147973312,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "__osContRamWrite",
     "names": [
@@ -33105,16 +33793,16 @@
     "signature": null,
     "fingerprint": "4c8a46550df03d86b833bac229e35c8b1a86c59876264af0231d3eff67ef6bb0",
     "target_sha256": "4edfebd6b09f6867a503f5f2734ddb54c18a7be16c33ca0b3a9d9fa967057058",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.893215
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.833856
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "__osPackRamWriteData",
    "vram": 2147973856,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33131,7 +33819,7 @@
     "fingerprint": "035b410daf423898e3c66f775e134c20baa9b7572fb9354833fe53523b49103c",
     "target_sha256": "30ab41e09bc79ba3a6cf1b3e711eb40e1210617375eff8fd8512c63d5830afc4",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.127512
+    "at": 1797743536.835386
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33139,7 +33827,7 @@
    "name": "osPfsReadWriteFile",
    "vram": 2147974272,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33156,7 +33844,7 @@
     "fingerprint": "93f0fdda2e566dfd0a56a547b08ad140146aa43a97e61fb52f6f15b21b41209d",
     "target_sha256": "a9384c7e2c2ed88c0252f398dc1adfc27b14a86cee86cb89240b8ee549f2b9c4",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.129632
+    "at": 1797743536.836886
    },
    "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
@@ -33164,9 +33852,9 @@
    "name": "osPfsChecker",
    "vram": 2147976064,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
-    "from_c": false,
+    "from_c": true,
     "alias_schema": 1,
     "name": "osPfsChecker",
     "names": [
@@ -33180,16 +33868,16 @@
     "signature": null,
     "fingerprint": "8f44a440b1307105065b98792ce0fa8b1e25851f4f3b3c3838bf0295cc35648d",
     "target_sha256": "0b19544ffdb649d1bf9923ed20600703543cbb8c34a44e004eb6178550e358a2",
-    "evidence": "recorded SDK signature; SDK assembly found by library detection. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.941756
+    "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
+    "at": 1797743536.838382
    },
-   "asm_code": "Verified SDK assembly; excluded from C matching."
+   "asm_code": "Library code found by library detection; set aside from C matching by this project's library setting."
   },
   {
    "name": "func_80078AA0",
    "vram": 2147977888,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33213,7 +33901,7 @@
     "target_sha256": "76f23b36add33e8929bebc3a95e514b0c5ef4f98c04d87206581948435aee30b",
     "bytes": 200,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797172335.651969,
+    "at": 1797743539.331914,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33273,7 +33961,7 @@
    "name": "alSynSetFXMix",
    "vram": 2147995296,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33290,7 +33978,7 @@
     "fingerprint": "6ce9a684d35b57a36552bcf9f70a4d1165cf64b2c91c0046f23b11106b56b1f0",
     "target_sha256": "e05562fd70bd298b3299cbd7689c27203fe14c6b99e3e1f35a82c37324876e05",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.132066,
+    "at": 1797743536.840322,
     "port_source": {
      "ultralib": "src/audio/synsetfxmix.c",
      "build": "2.0I/libgultra"
@@ -33302,7 +33990,7 @@
    "name": "alSynAddPlayer",
    "vram": 2147995456,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33319,7 +34007,7 @@
     "fingerprint": "6e72e4377bdba64dbc180554588b557856fa6d89fbc75e820f9f46b510f49595",
     "target_sha256": "0a4908df45fb7ce34e273d43601a31bd589f43e3177305e1a014e8d0f32ba726",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.134387,
+    "at": 1797743536.8422909,
     "port_source": {
      "ultralib": "src/audio/synaddplayer.c",
      "build": "2.0I/libgultra"
@@ -33331,7 +34019,7 @@
    "name": "alSynSetPitch",
    "vram": 2147996032,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33352,7 +34040,7 @@
     "fingerprint": "14382312d8f66e424451b495eadbb52fdf0644236dd618f3781957854c27b9ab",
     "target_sha256": "bac3c3e84d61bd6a3a07d3589432e16e8790b9006dbc1be38257308ddee3d28a",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.9461582,
+    "at": 1797743536.844125,
     "port_source": {
      "ultralib": "src/audio/synsetpitch.c",
      "build": "2.0I/libgultra"
@@ -33364,7 +34052,7 @@
    "name": "alSavePull",
    "vram": 2147997920,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33381,7 +34069,7 @@
     "fingerprint": "d74a192962f810f3a5a03093170da9adc36847cdc264270e31913c402fccd086",
     "target_sha256": "3985d532e5d2aa60a637b9b37452c370e51a3f6ad11a513fa7a24498abc311e6",
     "evidence": "recorded SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797170860.138848,
+    "at": 1797743539.409677,
     "port_source": {
      "ultralib": "src/audio/save.c",
      "build": "2.0I/libgultra_rom"
@@ -33441,7 +34129,7 @@
    "name": "alEnvmixerPull",
    "vram": 2147999168,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "from_c": true,
     "alias_schema": 1,
@@ -33458,7 +34146,7 @@
     "fingerprint": "7ca2916aa08d5f99c255387f6399714c8cf3ab1477d02f48773a488fb5da3394",
     "target_sha256": "2e73d5da95201a13e4a7158b26ecbde1db47bc1d7f6aed59aabf42734b3af497",
     "evidence": "exact relocation-normalized SDK signature; set aside from C matching by this project's library setting. Bytes not linked against an SDK archive; not matching C.",
-    "at": 1797171564.949544,
+    "at": 1797743536.8459709,
     "port_source": {
      "ultralib": "src/audio/env.c",
      "build": "2.0I/libgultra_rom"
@@ -33470,7 +34158,7 @@
    "name": "alFxParamHdl",
    "vram": 2148003524,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33494,7 +34182,7 @@
     "target_sha256": "28ab1a4f3361cd506ba0c4fc73b050d9b06944c3adc988ad830ecd269e25cd27",
     "bytes": 496,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797171568.9486651,
+    "at": 1797743536.872271,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."
@@ -33503,7 +34191,7 @@
    "name": "osAiSetFrequency",
    "vram": 2148013792,
    "verified_assembly": {
-    "verified": false,
+    "verified": true,
     "kind": "sdk",
     "alias_schema": 1,
     "names": [
@@ -33527,7 +34215,7 @@
     "target_sha256": "f1fc4d22500e66d4a336e84cbc913298b37d964c01cea37c506a6460c271b0ab",
     "bytes": 296,
     "evidence": "Exact linked SDK code and referenced data; not matching C.",
-    "at": 1797172334.58481,
+    "at": 1797743536.902473,
     "alias_note": ""
    },
    "asm_code": "Verified SDK assembly; excluded from C matching."

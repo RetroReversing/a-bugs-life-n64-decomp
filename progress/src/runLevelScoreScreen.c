@@ -16,8 +16,8 @@ extern s32 D_8009B80C;
 extern s16 padButtonsPrev;
 extern s32 sceneExitMode;
 extern s32 D_801D1B0C;
-extern s16 D_801D87CA;
-extern s16 D_801DCD24[];
+extern s16 padButtonsCur;
+extern s16 gRecords[];
 extern s32 waitTimer;
 extern s32 D_801EA374;
 extern s32 **messagePointerTable;
@@ -76,7 +76,7 @@ inline static u8 inline_fn2(struct T *arg0) { return arg0->h; }
   do { } while (0);
   F(id + 0x13, 1, 0, 0x28);
   F(3, 3, 0x32, -0x36);
-  t = D_801DCD24[D_801D1B0C];
+  t = gRecords[D_801D1B0C];
   if (t == 0)
   {
     t = b2->e[D_801D1B0C].d * 10;
@@ -122,11 +122,11 @@ inline static u8 inline_fn2(struct T *arg0) { return arg0->h; }
     runFrameStep();
     if (frames >= 0x10)
     {
-      if ((D_801D87CA & 0x4000) && (!(padButtonsPrev & 0x4000)))
+      if ((padButtonsCur & 0x4000) && (!(padButtonsPrev & 0x4000)))
       {
         choice = 1;
       }
-      if ((D_801D87CA & 0x8000) && (!(padButtonsPrev & 0x8000)))
+      if ((padButtonsCur & 0x8000) && (!(padButtonsPrev & 0x8000)))
       {
         choice = 2;
       }

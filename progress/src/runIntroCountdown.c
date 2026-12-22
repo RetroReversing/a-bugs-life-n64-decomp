@@ -22,7 +22,7 @@ M2C_UNK drawHudGlyph(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK noopStepHook();                            /* extern */
 M2C_UNK resetPadAndFadeOut();                            /* extern */
 extern s16 padButtonsPrev;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
 
@@ -57,7 +57,7 @@ extern s32 D_801DCFE8;
                 setScreenFadeTarget(0, 0, 0, 6);
             } } while (0);
 join_0:
-            if ((D_801D87CA & 0xF000) && (!(padButtonsPrev & 0xF000) & (framesLeft < skipFrameLimit)) && (framesLeft >= 0x18)) {
+            if ((padButtonsCur & 0xF000) && (!(padButtonsPrev & 0xF000) & (framesLeft < skipFrameLimit)) && (framesLeft >= 0x18)) {
                 framesLeft = 0x18;
             }
         } while (framesLeft != 0);

@@ -18,7 +18,7 @@ extern s16 padButtonsPrev;
 extern s16 sceneExitStarted;
 extern u8 slotValues[];
 extern s32 D_801D2158;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
 extern s16 currentSlotIndex;
@@ -199,7 +199,7 @@ extern u8 D_801E1A3A;
         if (timer == 0x17) {
             setScreenFadeTarget(0, 0, 0, 6);
         }
-        if ((D_801D87CA & 0xF000) && (!(padButtonsPrev & 0xF000) & (timer < 0x2E4)) && timer >= 0x19) {
+        if ((padButtonsCur & 0xF000) && (!(padButtonsPrev & 0xF000) & (timer < 0x2E4)) && timer >= 0x19) {
             if (countA == sceneFrameCounter && ((countB == D_8008B2B4[D_801E1A3A]) & (countC == goal))) {
                 timer = 0x18;
                 playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);

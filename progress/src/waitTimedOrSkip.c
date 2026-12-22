@@ -19,7 +19,7 @@ M2C_UNK stepFadeChannels();                            /* extern */
 M2C_UNK playRequestedTrackAlt(s32);                         /* extern */
 M2C_UNK noopStepHook();                            /* extern */
 M2C_UNK resetPadAndFadeOut();                            /* extern */
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
 extern s32 waitState;
@@ -54,7 +54,7 @@ block_4:
 block_6:
     frames += 1;
     noopStepHook();
-    if (!(D_801D87CA & 1)) {
+    if (!(padButtonsCur & 1)) {
         goto block_9;
     }
     skipPressed = (waitState == 0) & (frames >= 0x3D);

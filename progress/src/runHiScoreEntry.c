@@ -33,8 +33,8 @@ extern s32 controllerPakState;
 extern u16 padButtonsPrev;
 extern s32 totalPlayTime;
 extern u8 hiScores[];
-extern u16 D_801D87CA;
-extern s32 D_801E001C;
+extern u16 padButtonsCur;
+extern s32 recordsCursor;
 
 /* Hi-score name entry screen: lets the playerPosX move between the score slots and pick the letters, and returns when the entry is confirmed or cancelled. */
 void runHiScoreEntry(void) {
@@ -47,7 +47,7 @@ void runHiScoreEntry(void) {
 
     done = 0;
 loop_1:
-    D_801E001C = 0;
+    recordsCursor = 0;
     hiScoreLanguage = 0;
     wasPressed = 0;
     fadeOutScreenIfActive();
@@ -75,54 +75,54 @@ for (;;)
         if (controllerPakCheckFreeBlocks() != 2) {
             buildHiScoreScreen();
             drawLetterGrid();
-            if ((D_801D87CA & 8) && !(padButtonsPrev & 8)) {
+            if ((padButtonsCur & 8) && !(padButtonsPrev & 8)) {
                 done = 1;
             }
-            if (D_801D87CA & 0x4000) {
-                if (!(padButtonsPrev & 0x4000) && (D_801E001C == 1)) {
+            if (padButtonsCur & 0x4000) {
+                if (!(padButtonsPrev & 0x4000) && (recordsCursor == 1)) {
                     hiScoreLanguage = 0x200;
                 }
-                if (D_801D87CA & 0x4000) {
-                    if (!(padButtonsPrev & 0x4000) && (D_801E001C == 2)) {
+                if (padButtonsCur & 0x4000) {
+                    if (!(padButtonsPrev & 0x4000) && (recordsCursor == 2)) {
                         hiScoreLanguage = 0x400;
                     }
-                    if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && (D_801E001C == 3)) {
+                    if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000) && (recordsCursor == 3)) {
                         hiScoreLanguage = 0x800;
                     }
                 }
             }
             if (repeatTimer == 0) {
-                if ((D_801D87CA & 0x10) && (D_801E001C > 0)) {
-                    D_801E001C -= 1;
+                if ((padButtonsCur & 0x10) && (recordsCursor > 0)) {
+                    recordsCursor -= 1;
                     repeatTimer = 8;
                     wasPressed = 0;
                 }
-                if ((D_801D87CA & 0x40) && (D_801E001C < 0xF)) {
-                    D_801E001C += 1;
+                if ((padButtonsCur & 0x40) && (recordsCursor < 0xF)) {
+                    recordsCursor += 1;
                     repeatTimer = 8;
                     wasPressed = 0;
                 }
             } else {
                 repeatTimer -= 1;
             }
-            temp_v1_2 = *((M2C_UNK *)((s8 *)hiScores + (D_801E001C << 5)));
+            temp_v1_2 = *((M2C_UNK *)((s8 *)hiScores + (recordsCursor << 5)));
             if (temp_v1_2 == 0) {
                 hiScoreLanguage = 0x800;
                 goto block_44;
             }
             if (wasPressed == 0) {
-                if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000)) {
+                if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000)) {
                     wasPressed = 1;
                 }
                 hiScoreLanguage = 0x200;
                 goto block_44;
             }
             if (hiScoreLanguage == 0x400) {
-                if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+                if (((s16) padButtonsCur & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
                     totalPlayTime += temp_v1_2;
-                    if (deleteHiScoreFile(D_801E001C) == 0) {
+                    if (deleteHiScoreFile(recordsCursor) == 0) {
                         wasPressed = 0;
-                        *((M2C_UNK *)((s8 *)hiScores + (D_801E001C << 5))) = 0;
+                        *((M2C_UNK *)((s8 *)hiScores + (recordsCursor << 5))) = 0;
                         repeatTimer = 0;
                         buildHiScoreScreen();
                         goto block_44;
@@ -135,7 +135,7 @@ for (;;)
 block_44:
             if (done != 0) {
                 fadeOutScreenIfActive();
-                D_801E001C = 0;
+                recordsCursor = 0;
             } else {
                 continue;
             }

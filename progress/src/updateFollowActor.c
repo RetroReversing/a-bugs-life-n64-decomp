@@ -27,7 +27,7 @@ extern s32 playerPosX;
 extern s32 playerPosZ;
 extern char D_801BE0E8[];
 extern u16 D_801E1A28;
-extern s32 func_800010B0_raw_slot_19;
+extern s32 runRecordsScreen;
 
 typedef struct { unsigned char pad_0[4]; int field_4; unsigned char pad_8[4]; int field_C; unsigned char pad_10[4]; int field_14; unsigned char pad_18[4]; int field_1C; int field_20; int field_24; int field_28; unsigned char pad_2C[4]; int field_30; unsigned char pad_34[20]; unsigned char field_48; unsigned char pad_49[19]; unsigned short field_5C; unsigned char pad_5E[2]; short field_60; unsigned char pad_62[14]; int field_70; } __repair_record_arg0;
 /* Per-frame update for a follower actor: when its trigger flag is set it starts the follow animation and sound, otherwise it turns the actor toward the playerPosX and restores its saved x/z position. */ /* Per-frame update for an actor that follows the playerPosX: on a trigger flag it starts the follow animation and sound, otherwise it turns the actor toward the playerPosX and moves its position to the stored follow point. */ void updateFollowActor(void *actor, s32 animIndex, s32 cameraSlot, s32 tableIndex, s32 flagIndex) {
@@ -47,21 +47,21 @@ typedef struct { unsigned char pad_0[4]; int field_4; unsigned char pad_8[4]; in
             if (animIndex != 0) {
                 (((__repair_record_arg0*)actor)->field_48) = 0xE0;
             }
-            temp = (s8 *)&func_800010B0_raw_slot_19;
+            temp = (s8 *)&runRecordsScreen;
             (*(s32 *)(temp + 0x138)) += 1;
             *(D_801BE0E8 + flagIndex) = 1;
             playSoundEvent(-0xD, actor + 4);
-            (*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x130)) = 1;
-            (*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x148)) = 0x190;
-            (*(s32 **)((s8 *)&func_800010B0_raw_slot_19 + 0x140)) = actor;
-            if ((*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x138)) != 4) {
+            (*(s32 *)((s8 *)&runRecordsScreen + 0x130)) = 1;
+            (*(s32 *)((s8 *)&runRecordsScreen + 0x148)) = 0x190;
+            (*(s32 **)((s8 *)&runRecordsScreen + 0x140)) = actor;
+            if ((*(s32 *)((s8 *)&runRecordsScreen + 0x138)) != 4) {
                 s32 idx0 = tableIndex * 4;
-                (*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x144)) = (s32) *(s32 *)((u8 *)&func_800010B0_raw_slot_19 + 0x100 + idx0);
+                (*(s32 *)((s8 *)&runRecordsScreen + 0x144)) = (s32) *(s32 *)((u8 *)&runRecordsScreen + 0x100 + idx0);
             } else {
                 s32 idx1 = tableIndex * 4;
-                (*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x144)) = (s32) *(s32 *)((u8 *)&func_800010B0_raw_slot_19 + 0x104 + idx1);
+                (*(s32 *)((s8 *)&runRecordsScreen + 0x144)) = (s32) *(s32 *)((u8 *)&runRecordsScreen + 0x104 + idx1);
             }
-        } else if (((*(s32 *)((s8 *)&func_800010B0_raw_slot_19 + 0x148)) == 0) && (updateDialogueActive((void *)((s8 *)actor + 4)) == 0)) {
+        } else if (((*(s32 *)((s8 *)&runRecordsScreen + 0x148)) == 0) && (updateDialogueActive((void *)((s8 *)actor + 4)) == 0)) {
             triggerObjectDialogue(cameraSlot, actor);
             triggerVoiceEvent((s32) actor);
         }

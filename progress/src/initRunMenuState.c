@@ -28,7 +28,7 @@ extern s32 D_801DF2F8;
 extern s16 runMenuTimer;
 extern u8 sceneFrameCounter;
 extern s32 clearObjectsOnExit;
-extern M2C_UNK func_800010B0_raw_slot_19;
+extern M2C_UNK runRecordsScreen;
 extern M2C_UNK runMenuSequence;
 
 /* Resets the run menu state: sets its timers and counters, copies a table of menu entries into the menu object, and initialises the active object. */ void initRunMenuState(void) {
@@ -45,23 +45,23 @@ extern M2C_UNK runMenuSequence;
     if ((*__base_D_801E1A26) == 0x39) {
         (*__base_D_801E1A26) = 0x38;
     }
-    dst = (u8 *)&func_800010B0_raw_slot_19 + 0x1E8;
+    dst = (u8 *)&runRecordsScreen + 0x1E8;
     dstOff = 0;
     entryEnd = dst + 0x190;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x1D4) = 0xB4;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x1D4) = 0xB4;
     M2C_FIELD(&runMenuSequence, s32 *, 0x264) = 0x3C;
     M2C_FIELD(&runMenuSequence, s32 *, 0x270) = 0xF;
     M2C_FIELD(&runMenuSequence, s32 *, 0x26C) = 0;
     M2C_FIELD(&runMenuSequence, s32 *, 0x274) = 0x1E;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x1D0) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x1D8) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x1DC) = 0;
-    M2C_FIELD(&func_800010B0_raw_slot_19, s32 *, 0x1E0) = (s32) sceneFrameCounter;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x1D0) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x1D8) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x1DC) = 0;
+    M2C_FIELD(&runRecordsScreen, s32 *, 0x1E0) = (s32) sceneFrameCounter;
     do {
         *dst = M2C_FIELD(entry, s32 *, 0);
         *dst = M2C_FIELD(entry, s32 *, 4);
         dst += 4;
-        *((M2C_UNK *)((s8 *)&func_800010B0_raw_slot_19 + 0x1F0 + dstOff)) = M2C_FIELD(entry, s32 *, 8);
+        *((M2C_UNK *)((s8 *)&runRecordsScreen + 0x1F0 + dstOff)) = M2C_FIELD(entry, s32 *, 8);
         dstOff += 0x10;
     } while ((s32) dst < (s32) entryEnd);
     initActiveObject(&D_801DF228, dstOff, entry, entryEnd);

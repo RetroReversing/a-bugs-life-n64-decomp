@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 finishTextureSlots();
 extern void *spriteInfoTable;
 extern s32 D_801C489C;
-extern s32 func_800010B0_raw_slot_19;
+extern s32 runRecordsScreen;
 
 /* Clears the sprite flag array, copies the sprite record template into spriteInfoTable, and zeroes per-entry fields. */ void initSpriteInfoTableCopy(void) {
     char *flagPtr;
@@ -39,7 +39,7 @@ extern s32 func_800010B0_raw_slot_19;
         flagPtr -= 4;
     } while (i >= 0);
     dst = &spriteInfoTable;
-    src = ((s8 *)&func_800010B0_raw_slot_19 + 0xD4);
+    src = ((s8 *)&runRecordsScreen + 0xD4);
     srcEnd = (s8 *) src + 0xD0;
     __repair_rows: {
         M2C_FIELD(dst, s32 **, 0) = M2C_FIELD(src, s32 **, 0);

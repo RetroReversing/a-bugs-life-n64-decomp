@@ -8,7 +8,7 @@ s32 noopStepHook();
 s32 resetPadAndFadeOut();
 extern u16 padButtonsPrev;
 extern s32 D_801BE0E0;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
 extern s32 waitState;
@@ -44,7 +44,7 @@ extern s32 transitionFrames;
         }
         noopStepHook();
         if ((D_801DCFE4 >= 0) & (frames >= 0x3D)) {
-            if (D_801D87CA & 1) {
+            if (padButtonsCur & 1) {
                 goto hit;
             }
             if (frames != D_801DCFE4 * 2) {
@@ -62,7 +62,7 @@ extern s32 transitionFrames;
             setScreenFadeTarget(0, 0, 0, 6);
         }
     after:
-        if ((D_801D87CA & 8) && !(padButtonsPrev & 8)) {
+        if ((padButtonsCur & 8) && !(padButtonsPrev & 8)) {
             if (waitState != 0) {
                 continue;
             }

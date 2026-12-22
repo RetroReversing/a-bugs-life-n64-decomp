@@ -15,7 +15,7 @@ typedef struct {
 
 extern Player_22200 playerPosX;
 extern s32 D_80001F0C;
-extern s32 D_8008A748;
+extern s32 glowFade;
 extern u16 gAnimFramesPaused;
 extern s32 animFrameStep;
 extern u16 blinkTimer;
@@ -27,7 +27,7 @@ extern u16 D_801C4978;
 extern s16 screenFadeLevel;
 extern s16 sceneExitStarted;
 extern s32 D_801D2360;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern u8 playerPos[];
 extern s32 D_801DCFD8;
 extern s32 D_801DCFE0;
@@ -55,7 +55,7 @@ extern s32 gameState;
     if (D_801BE0E0 == 2) {
         s16 pad = padButtonsPrev;
 
-        if (D_801D87CA == pad) {
+        if (padButtonsCur == pad) {
             D_801EA61C++;
         } else {
             stageDataBuffer[D_801EA624] = pad;
@@ -68,25 +68,25 @@ extern s32 gameState;
         }
     }
     if (D_801DCFE4 >= 0) {
-        if (D_801DCFE0 == 0 && D_801D87CA != 0) {
+        if (D_801DCFE0 == 0 && padButtonsCur != 0) {
             D_801D2360 = D_801DCFE4;
         }
         if (--D_801D2360 == 0) {
-            D_801D87CA |= 1;
+            padButtonsCur |= 1;
         }
     }
     if (D_801BE0E0 == 1) {
-        D_801DDC58 = D_801D87CA;
+        D_801DDC58 = padButtonsCur;
         if (--D_801EA61C < 0) {
             D_801EA624 += 2;
             D_801EA61C = (s16) stageDataBuffer[D_801EA624 + 1];
         }
-        D_801D87CA = stageDataBuffer[D_801EA624];
+        padButtonsCur = stageDataBuffer[D_801EA624];
     }
     D_801C4978 = padButtons;
     if (D_801BE0E0 != 0) {
         animFrameStep = 3;
-        padButtons = D_801D87CA;
+        padButtons = padButtonsCur;
     } else {
         remapPadButtons();
     }
@@ -145,18 +145,18 @@ extern s32 gameState;
         updateRotatingSprites();
         updateEffectSlots();
 #define FADE(mode) { s16 m = (mode); if (sceneExitStarted == 0) { sceneExitStarted = m; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
-        if (D_801BE0E0 == 0 && D_801DCFE4 >= 0 && (D_801D87CA & 1)) { if (sceneExitStarted == 0) { sceneExitStarted = 4; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
-        if (D_801BE0E0 != 0 && (D_801D87CA & 8)) { if (sceneExitStarted == 0) { sceneExitStarted = 3; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        if (D_801BE0E0 == 0 && D_801DCFE4 >= 0 && (padButtonsCur & 1)) { if (sceneExitStarted == 0) { sceneExitStarted = 4; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
+        if (D_801BE0E0 != 0 && (padButtonsCur & 8)) { if (sceneExitStarted == 0) { sceneExitStarted = 3; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
         if (D_801BE0E0 != 0 && D_801DDC58 != 0) { if (sceneExitStarted == 0) { s32 m = 4; sceneExitStarted = m; sceneTimer = 0x2E; setScreenFadeTarget(0, 0, 0, 3); } }
         tickFrameCounters();
         if (!(gTransitionFlags & 1)) {
             drawHudOverlay(0x20);
         } else {
-            D_8008A748 = 0;
+            glowFade = 0;
         }
         D_801C4978 = padButtons;
     }
-    if ((((D_801D87CA & 8) && !(padButtonsPrev & 8) && D_801BE0E0 == 0) || (D_801BE0E0 == 0 && D_801DD004 == 3)) && screenFadeLevel == 0x80) {
+    if ((((padButtonsCur & 8) && !(padButtonsPrev & 8) && D_801BE0E0 == 0) || (D_801BE0E0 == 0 && D_801DD004 == 3)) && screenFadeLevel == 0x80) {
         startMusicFadeOut();
         stopAllVoiceHandles();
         blinkTimer = 0;

@@ -41,7 +41,7 @@ extern u8 D_801D1A5D[];
 extern u8 slotValues[16];
 extern u8 D_801D1A70;
 extern s32 D_801D2158;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern char saveSectorBuffer[];
 extern s8 D_801DCE52;
 extern s32 waitState;
@@ -142,7 +142,7 @@ loop_4:
                 renderFrameAfterWait(2);
             } else {
                 gSpriteParticleCount = 0;
-                padButtonsPrev = D_801D87CA;
+                padButtonsPrev = padButtonsCur;
             }
             busy = stepFadeChannels();
             if (transitionFrames > 0) {
@@ -165,7 +165,7 @@ loop_4:
                 }
             }
             if (busy == 0) {
-                if ((scroll - target < 0x14 && (D_801D87CA & 0x20) && sel < D_80099150 + 3) || currentSlotIndex == -0x64) {
+                if ((scroll - target < 0x14 && (padButtonsCur & 0x20) && sel < D_80099150 + 3) || currentSlotIndex == -0x64) {
                     currentSlotIndex = -0x65;
                     if (pos < 0x13) {
                         if (D_80099150 + 3 < pos) {
@@ -188,7 +188,7 @@ loop_4:
                         playSoundClipCentered(0xE, 0x14F0, 0x20, 0x20);
                     }
                 }
-                if (scroll - target >= -0x13 && (D_801D87CA & 0x80) && sel > 0) {
+                if (scroll - target >= -0x13 && (padButtonsCur & 0x80) && sel > 0) {
                     if (pos >= 6) {
                         if (D_80099150 + 9 < pos) {
                             copyMenuTileSlot(pos + 0xB, slot);
@@ -322,17 +322,17 @@ loop_4:
                 i = 0x1F - i;
             }
             blue = ((i << 7) >> 4) + 0x7F;
-            if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && waitState == 0 && scroll == D_8008B310[sel] && busy == 0) {
+            if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000) && waitState == 0 && scroll == D_8008B310[sel] && busy == 0) {
                 waitState = 1;
                 transitionFrames = 0x17;
                 setScreenFadeTarget(0, 0, 0, 6);
                 playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);
             }
-            if ((D_801D87CA & 0x1000) && !(padButtonsPrev & 0x1000)) {
+            if ((padButtonsCur & 0x1000) && !(padButtonsPrev & 0x1000)) {
                 if (sel == D_8008B3A4[D_801BEB30[0]]) {
                     D_801BEB30[0]++;
                     if (D_8008B3A4[D_801BEB30[0]] == -0xFF) {
-                        D_801D87CA |= 0x500;
+                        padButtonsCur |= 0x500;
                         playSoundClip(-0x12, 0x80, 0x80, 0, 0, 0x1000);
                         D_801BEB30[0] = 0;
                     }
@@ -370,7 +370,7 @@ loop_4:
                     D_801BEB30[3] = 0;
                 }
             }
-            if ((D_801D87CA & 0x500) == 0x500) {
+            if ((padButtonsCur & 0x500) == 0x500) {
                 D_80099150 = 0xF;
             }
         }

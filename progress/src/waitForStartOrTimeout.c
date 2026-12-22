@@ -6,7 +6,7 @@ void stepFadeChannels(void);
 void noopStepHook(void);
 extern s32 D_8009B80C;
 extern u16 padButtonsPrev;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 D_801DCFE4;
 extern s32 menuDirtyFlags;
 
@@ -37,15 +37,15 @@ extern s32 menuDirtyFlags;
         if (framesLeft > 0) {
             framesLeft--;
             if (framesLeft == 0) {
-                D_801D87CA |= 1;
+                padButtonsCur |= 1;
             }
         }
-        if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && !finished) {
+        if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000) && !finished) {
             setScreenFadeTarget(0, 0, 0, 6);
             finished = 1;
             playSoundEvent(0x34, 0);
         }
-        if ((D_801D87CA & 1) && !finished && D_801DCFE4 >= 0) {
+        if ((padButtonsCur & 1) && !finished && D_801DCFE4 >= 0) {
             setScreenFadeTarget(0, 0, 0, 6);
             timedOut = 1;
             finished = 1;

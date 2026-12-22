@@ -16,7 +16,7 @@ s32 layoutAndDrawText();
 extern s32 dialogueSpeed;
 extern s32 localDialogueCount;
 extern u32 localDialogueTable[];
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 gMessagePointerCount;
 typedef struct {
     s16 m0;
@@ -69,7 +69,7 @@ extern s32 gameState;
         goto block_3;
     }
     dialogueSpeed = 2;
-    if (D_801D87CA & 0x4000) {
+    if (padButtonsCur & 0x4000) {
       speed = 6;
 block_3:
         dialogueSpeed = speed;

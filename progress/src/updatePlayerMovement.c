@@ -67,7 +67,7 @@ extern s16 D_801C4978;
 extern s16 sceneExitStarted;
 extern s16 D_801D1A7C;
 extern u32 D_801D1A94;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern s32 D_801DCFD0;
 extern s32 D_801DCFF8;
 extern Obj D_801DFF0C;
@@ -326,7 +326,7 @@ pushed:
         i = ~0x40;
         hold = padButtons & 0x4000;
         padButtons &= i;
-        D_801D87CA &= i;
+        padButtonsCur &= i;
         vy = 0x1000;
         if (hold) {
             vy = 0xC000;

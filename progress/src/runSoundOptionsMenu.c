@@ -45,7 +45,7 @@ extern s16 D_8008B278[];
 extern MenuPos D_8008B284[];
 extern u16 padButtonsPrev;
 extern s32 D_801D1A78;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern Settings saveSectorBuffer;
 extern s32 D_801DCFE4;
 extern s32 D_801DCFE8;
@@ -135,7 +135,7 @@ extern s32 transitionFrames;
         }
         if (inSub == 0) {
             if (pos == menuRowY[cursor]) {
-                if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000) && waitState == 0) {
+                if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000) && waitState == 0) {
                     inSub = 1;
                     playSoundClipCentered(0x10, 0xE10, 0x6E, 0x6E);
                     stereoTimer = 0;
@@ -143,12 +143,12 @@ extern s32 transitionFrames;
                     musicTimer = 0;
                     musicState = 0;
                 } else {
-                    if (((D_801D87CA & 0x10) != 0) & (cursor > 0)) {
+                    if (((padButtonsCur & 0x10) != 0) & (cursor > 0)) {
                         cursor--;
                         slide = -1;
                         playSoundClipCentered(0xE, 0x1400, 0x6E, 0x6E);
                     }
-                    if (((D_801D87CA & 0x40) != 0) & (cursor < 4)) {
+                    if (((padButtonsCur & 0x40) != 0) & (cursor < 4)) {
                         cursor++;
                         slide = 1;
                         playSoundClipCentered(0xE, 0x1400, 0x6E, 0x6E);
@@ -159,13 +159,13 @@ extern s32 transitionFrames;
                 pos -= (menuRowY[cursor] < pos);
             }
         }
-        if ((D_801D87CA & 0x1000) && !(padButtonsPrev & 0x1000) && ((waitState == 0) & (inSub == 0))) {
+        if ((padButtonsCur & 0x1000) && !(padButtonsPrev & 0x1000) && ((waitState == 0) & (inSub == 0))) {
             waitState = 1;
             transitionFrames = 0x17;
             setScreenFadeTarget(0, 0, 0, 6);
             playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);
         }
-        if ((D_801D87CA & 0x1000) && (((padButtonsPrev >> 12) ^ 1) & 1 & inSub)) {
+        if ((padButtonsCur & 0x1000) && (((padButtonsPrev >> 12) ^ 1) & 1 & inSub)) {
             inSub = 0;
             playSoundClipCentered(0x19, 0xFA0, 0x6E, 0x6E);
         }
@@ -183,10 +183,10 @@ extern s32 transitionFrames;
         noopDefaultHook(screenPosOffsetX, screenPosOffsetY);
         if (inSub == 1) {
             if (pos == menuRowY[0]) {
-                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && (saveSectorBuffer.sound & 0x7F) < 0xB) {
+                if ((padButtonsCur & 0x20) && !(padButtonsPrev & 0x20) && (saveSectorBuffer.sound & 0x7F) < 0xB) {
                     saveSectorBuffer.sound++;
                 }
-                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && (saveSectorBuffer.sound & 0x7F)) {
+                if ((padButtonsCur & 0x80) && !(padButtonsPrev & 0x80) && (saveSectorBuffer.sound & 0x7F)) {
                     saveSectorBuffer.sound--;
                 }
                 setSpriteFrame(0x4B, 0, frameB);
@@ -209,10 +209,10 @@ extern s32 transitionFrames;
                 }
             }
             if (pos == menuRowY[1]) {
-                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.sfxVolume < 0xF) {
+                if ((padButtonsCur & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.sfxVolume < 0xF) {
                     saveSectorBuffer.sfxVolume++;
                 }
-                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.sfxVolume != 0) {
+                if ((padButtonsCur & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.sfxVolume != 0) {
                     saveSectorBuffer.sfxVolume--;
                 }
                 {
@@ -242,10 +242,10 @@ extern s32 transitionFrames;
                 }
             }
             if (pos == menuRowY[2]) {
-                if ((D_801D87CA & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.musicVolume < 0xF) {
+                if ((padButtonsCur & 0x20) && !(padButtonsPrev & 0x20) && saveSectorBuffer.musicVolume < 0xF) {
                     saveSectorBuffer.musicVolume++;
                 }
-                if ((D_801D87CA & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.musicVolume != 0) {
+                if ((padButtonsCur & 0x80) && !(padButtonsPrev & 0x80) && saveSectorBuffer.musicVolume != 0) {
                     saveSectorBuffer.musicVolume--;
                 }
                 {
@@ -290,10 +290,10 @@ extern s32 transitionFrames;
                 }
             }
             if (pos == menuRowY[3]) {
-                if ((D_801D87CA & 0x20) && !(saveSectorBuffer.sound & 0x80)) {
+                if ((padButtonsCur & 0x20) && !(saveSectorBuffer.sound & 0x80)) {
                     saveSectorBuffer.sound |= 0x80;
                 }
-                if ((D_801D87CA & 0x80) && (saveSectorBuffer.sound & 0x80)) {
+                if ((padButtonsCur & 0x80) && (saveSectorBuffer.sound & 0x80)) {
                     saveSectorBuffer.sound &= 0x7F;
                 }
                 if (!(saveSectorBuffer.sound & 0x80)) {
@@ -335,7 +335,7 @@ extern s32 transitionFrames;
                     }
                 }
                 if (toggle == 0) {
-                    switch (D_801D87CA & 0xF0) {
+                    switch (padButtonsCur & 0xF0) {
                     case 0:
                         anim = NULL;
                         break;

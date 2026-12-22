@@ -40,7 +40,7 @@ extern s16 sceneExitStarted;
 extern u8 slotValues[];
 extern u8 D_801D1A70[];
 extern s32 D_801D2158;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern char playerPos[];
 extern char saveSectorBuffer[];
 extern u8 musicVolLeft;
@@ -149,7 +149,7 @@ load:
         goto done;
     }
 restart:
-    D_801D87CA = 0;
+    padButtonsCur = 0;
     padButtonsPrev = 0;
     gAnimFramesPaused = 0;
     blinkTimer = 0;
@@ -224,7 +224,7 @@ restart:
         goto menu;
     }
     if (D_801BE0E0 == 2) {
-        stageDataBuffer[D_801EA624] = D_801D87CA;
+        stageDataBuffer[D_801EA624] = padButtonsCur;
         stageDataBuffer[D_801EA624 + 1] = D_801EA61C;
         D_801EA624 += 2;
         if (D_801EA624 >= 0x800) {

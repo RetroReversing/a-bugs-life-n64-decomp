@@ -7,7 +7,7 @@ s32 drawHudOverlay();
 s32 setScreenFadeTarget();
 s32 spawnSpriteParticle();
 s32 noopStepHook();
-extern s32 D_8008A748;
+extern s32 glowFade;
 extern s16 gAnimFramesPaused;
 extern s32 animFrameStep;
 extern s16 blinkTimer;
@@ -15,7 +15,7 @@ extern u16 gTransitionFlags;
 extern u16 padButtonsPrev;
 extern s16 sceneExitStarted;
 extern s32 D_801D2360;
-extern s16 D_801D87CA;
+extern s16 padButtonsCur;
 extern char playerPos[];
 extern s32 D_801DCFD8;
 extern s32 D_801DCFE0;
@@ -31,7 +31,7 @@ extern u8 D_801E1A2F;
 extern s16 D_801EA250[];
 extern s32 menuPage;
 
-#define PRESSED(b) (((u16)D_801D87CA & (b)) && !(padButtonsPrev & (b)))
+#define PRESSED(b) (((u16)padButtonsCur & (b)) && !(padButtonsPrev & (b)))
 
 /* Per-frame menu update: blinks the highlight colours, polls the pad for page and
  * selection changes, and plays the matching menu sounds. */
@@ -88,10 +88,10 @@ void updateMenuFrame(void)
         spawnSpriteParticle(0x6B, 0x4E, 0x7E, 0, 0xC0, 0xC0, 0xC0, 0, 0x2000, 0x1400);
     }
     if (D_801DCFE4 >= 0) {
-        if (D_801DCFE0 == 0 && D_801D87CA != 0) {
+        if (D_801DCFE0 == 0 && padButtonsCur != 0) {
             D_801D2360 = D_801DCFE4;
         }
-        if (--D_801D2360 == 0 || ((u16)D_801D87CA & 1)) {
+        if (--D_801D2360 == 0 || ((u16)padButtonsCur & 1)) {
             sceneExitStarted = 4;
             gAnimFramesPaused = 0;
             sceneTimer = 0x2E;
@@ -112,7 +112,7 @@ void updateMenuFrame(void)
             drawHudOverlay(0);
         }
     } else {
-        D_8008A748 = 0;
+        glowFade = 0;
     }
     noopStepHook();
     submitFrameDisplayList(playerPos);

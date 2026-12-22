@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 finishTextureSlots();
 extern void *spriteInfoTable;
 extern s32 D_801C489C;
-extern s32 func_800010B0_raw_slot_19;
+extern s32 runRecordsScreen;
 
 /* Clears the 128-word block that ends at D_801C489C, copies a 4-row table into spriteInfoTable, then clears the first two fields of each sprite entry. */
 void resetSpriteInfoSlots(void) {
@@ -40,7 +40,7 @@ void resetSpriteInfoSlots(void) {
         clearPtr -= 4;
     } while (count >= 0);
     dstRow = &spriteInfoTable;
-    srcRow = (void *)(&func_800010B0_raw_slot_19); srcRow = (void *)((char *)srcRow + (s32)(0x34));
+    srcRow = (void *)(&runRecordsScreen); srcRow = (void *)((char *)srcRow + (s32)(0x34));
     srcEnd = srcRow + 0xC0;
     __repair_rows: {
         M2C_FIELD(dstRow, s32 **, 0) = M2C_FIELD(srcRow, s32 **, 0);

@@ -31,7 +31,7 @@ extern s32 slotFlagBitCount;
 extern s32 D_80005F50;
 extern u16 padButtonsPrev;
 extern s32 sharedWorkBuffer;
-extern u16 D_801D87CA;
+extern u16 padButtonsCur;
 extern void *messagePointerTable;
 
 typedef struct {
@@ -172,19 +172,19 @@ extern Rec_func_80001D88_raw_slot_20_D_801E002C slotX;
         }
         menuHighlightMask = var_v0;
         if (var_s3 == 0) {
-            if ((D_801D87CA & 0x4000) && !(padButtonsPrev & 0x4000)) {
+            if ((padButtonsCur & 0x4000) && !(padButtonsPrev & 0x4000)) {
                 var_s4 = 1;
             }
-            if (((s16) D_801D87CA & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
+            if (((s16) padButtonsCur & 0x8000) && !((s16) padButtonsPrev & 0x8000)) {
                 var_s4 = 2;
             }
-            if ((arg1 < menuCursor) && (D_801D87CA & 0x80) && !(padButtonsPrev & 0x80)) {
+            if ((arg1 < menuCursor) && (padButtonsCur & 0x80) && !(padButtonsPrev & 0x80)) {
                 playSoundClip(0xE, 0x80, 0x80, 0, 0, 0x1000);
                 var_s3 = 8;
                 D_80005EB0 = 1;
                 menuCursor -= 1;
             }
-            if ((menuCursor < (arg1 + 2)) && (D_801D87CA & 0x20) && !(padButtonsPrev & 0x20)) {
+            if ((menuCursor < (arg1 + 2)) && (padButtonsCur & 0x20) && !(padButtonsPrev & 0x20)) {
                 playSoundClip(0xE, 0x80, 0x80, 0, 0, 0x1000);
                 D_80005EB0 = 1;
                 menuCursor += 1;
