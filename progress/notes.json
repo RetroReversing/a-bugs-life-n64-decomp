@@ -3712,7 +3712,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:4b4faaea1c23fa6c71d28358ee21e7b4a64c9993cead96dca2a296ccca20493a"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Profile probe: this saved C scores 866687 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O2 (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1068198 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1796082767.5629382,
@@ -9617,7 +9617,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:3e629371203ae69c276d5901a3a338f2af7860dde7dc0bdb51a4942ac16b3a8b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Run9: 1068198 -> 1027080 (10.0% -> 13.5%) by defining the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)); the 163KB draft has 72 uses that otherwise compile to implicit jal calls. This is an 11875-instruction function with a 47500-byte target extent; even the best alternate profile (sn-n64-272-0001-as0004) scores 866687, and the machine draft is rejected by the judge as source too large. Not a bounded patch target; a full reconstruction is required.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796591616.532881,
@@ -9635,7 +9635,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a0b98a23105f5d8824208eaa304bb3c28700eaed70bee985b473637547ba23c5"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Run9. Rechecked saved_best 1068198 (10.0%, 11875 target / 11012 ours). Defined the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)), removing 72 implicit jal ?M2C_UNALIGNED32 calls: 1068198 -> 1027080 (13.5%), SN64-as0004 historically 866687 on the old C. Target extent is 47500 bytes and the saved C is 163742 bytes (near the judge's 262144-byte limit); the machine draft is rejected as source too large. Remaining diff: thousands of opcode/register/operand/reorder rows; no bounded patch can close an 11875-instruction function. This function needs a from-scratch reconstruction, not a repair.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796591658.556143,
@@ -9698,7 +9698,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a3144a15413210e9d6b856beba0ca1939739468db8aca548ffd06eb6908b3957"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Run 9: saved judge 36793 -> 33762 -> 31982 (62.3% -> 67.2%). Two systematic wins: (1) all `&func_80001674_raw_slot_20 + 0xNNN` raw-slot pointers were scaled by 4 because the extern was a scalar; replaced with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN`, with per-use casts `(s32 *)`/`(s16 *)` (var_s1_3 must be s16*), and func_80019B40 gets the byte pointer directly. (2) `extern M2C_UNK D_800881A0` -> `extern u16 D_800881A0[]` and all `*(&D_800881A0 + (X * 2))` -> `D_800881A0[X]` (target sll 1 + lhu/lh, not sll 3 + lw). SN64 profile 29992, KMC -g 34547. Remaining 515 rows: cached $s0 pointer to D_801DDE90 vs target $s6/direct $at, 14 lw $v1,($a1) vs direct symbol loads, addiu -0x800 vs +0x800 operand, 17 branch-target rows. Best C /tmp/w4r9_6d8_v4.c.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796591833.8374279,
@@ -9732,7 +9732,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Reusable run-9 finding: when an m2c draft declares a raw slot as a scalar (`extern M2C_UNK func_80001674_raw_slot_20;`) then writes `&func_80001674_raw_slot_20 + 0xNNN`, the offset is scaled by 4 and GCC folds it to a different overlapping slot symbol. Replace with `(s8 *)&func_80001674_raw_slot_20 + 0xNNN` and cast per use (`(s32 *)`/`(s16 *)`; the s16 table pointer must be `s16 *` so `+=2` advances 4 bytes). Also: table `D_800881A0` is a u16 array, so `extern u16 D_800881A0[]` + `D_800881A0[X]` emits target `sll $v0,$v0,1` / `lhu`/`lh`; a scalar `M2C_UNK` declaration + `*(&D_800881A0+(X*2))` emits `sll 3`/`lw`. Combined gain 36793 -> 31982.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796591932.231697,
@@ -10078,7 +10078,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:3e629371203ae69c276d5901a3a338f2af7860dde7dc0bdb51a4942ac16b3a8b"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Huge GFX display-list emitter (1071 insns, ~100 temps, two near-identical quad-emit blocks, 32-iteration loop). Not worked beyond a stub compile (too large). Closest saved attempt 53038. Next step: restore saved_best, try_compiler with sn-n64-272-0001, fold duplicated quad blocks, replace M2C_FIELD casts with Vtx/Gfx structs.",
   "by": "claude-sonnet-9",
   "created_at": 1796592936.653631,
@@ -10345,7 +10345,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:8499b166bc51fc4aa7c84794084814551f3748d02ac9205a673908d6bcfdacfe"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Cannot get closer: this is a bounded revisit with a 627-row structural gap (438 register rows, frame -0xb8 vs -0x80, 0x38-byte frame delta, arg0 $s0 vs $s1, two jump tables 4 bytes late). SN64 diagnostic 18051 confirms no profile fix; spill_normalization/stack_padding have no applicable variants. Needs whole-function rebuild from a twin, outside this revisit budget.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796593634.5388741,
@@ -10354,7 +10354,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Run 12: no improvement, saved 53038 retained (1026 candidate vs 1071 target insns, 913 diff rows). Tested and reverted: removing five dead u8 dead_count_* locals and their increments (53729, worse - frame grew 0x108->0x110); changing staged_field_global0 read from D_801DFF90 to (s32)D_8009B804 per the raw-address hint at row 435 (53168, worse); 'extern s32 volatile D_8008A700' (no effect); named locals c_gfx0/c_gfx8 for the two prologue GFX constants (no effect). SN64 diagnostic 52338 (not exact). Remaining blockers: frame 0x108 vs 0xf8, prologue constants in $a1/$a0 instead of $a0/$a1, target recomputes lui $a0,%hi(D_8008A700) x28 and addu $a2,$a0,$a1 x17 while candidate caches the value, 263 regalloc rows, 157 deleted/147 inserted rows because the two near-identical quad-emit blocks and 32-iteration loop are collapsed in the m2c draft. WHY IT CANNOT GET CLOSER IN THIS PASS: needs a full re-derived Vtx/Gfx struct rewrite with the duplicated quad-emit blocks un-collapsed and the display-list pointer flow repaired; that is far beyond a bounded 15-compile pass on a 4284-byte function; releasing so the remaining shard functions can be attempted.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796593689.995035,
@@ -10522,7 +10522,7 @@
   "score_after": 5
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 15 bounded revisit (1 compile). No score-0 closer attempt in handoff (best recorded 18051 SN64 diagnostic). Rechecked saved best 18631 (1012 target/995 candidate insns, 627 differing rows). Residual structural: frame -0xb8 vs -0x80 (0x38 delta), arg0 in $s0 target vs $s1 candidate, 438 register rows; linker diagnostics show .rodata+0x0 reference and both jump tables D_800831E8/D_80083210 emitted 4 bytes late (ROM entry 80 02 92 0c vs ours 80 02 92 10, and 80 02 94 84 vs ours 80 02 94 70 etc). Needs whole-function stack/regalloc + jump-table rebuild from a twin; cannot get closer within bounded revisit.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796593965.3191822,
@@ -10862,7 +10862,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:82dc3476528d9ff947854e4ddb912f2bba1a2fa74c8b9d74aed0e50bd1b33b74"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 16: IMPROVED 18631 -> 17506 (1125 points). Two reusable fixes: (1) m2c emitted unreachable `case 26..34: goto switch_1_26..34;` stubs in switch 1 even though an explicit `if ((u32)x < 0x1A)` guards the switch. GCC therefore built a 35-entry table, emitted an extra `sltiu $v0,$v1,0x23` bounds check, and produced a bogus `.rodata+0x0` reference. Deleting those 9 unreachable case labels (the labels themselves remain as switch-2 goto targets) removed the bad reference and improved 18631 -> 18346. (2) All three switch operands were declared `int` from `u16` loads, so GCC omitted the sign extension the target emits after the addiu/subiu (`sll $v0,$v0,0x10; sra $v1,$v0,0x10`). Casting each operand result to (s16) reproduced those pairs and improved 18346 -> 17506. Rule: check m2c switch-operand types when the target sign-extends a 16-bit index. Non-wins: 14-word pad (frame fixed to -0xb8 but 17661), direct arg0 instead of __repair_hdr_arg0 copy (19336), removing the redundant `<0x1A` guard (neutral 17506), volatile D_801C4980 (neutral). SN64 0001 diagnostic on the improved C is 16936. Residual is structural: frame -0x80 vs -0xb8 (0x38), arg0 in $s1 vs $s0, 427 register rows, three jump tables still at shifted case-code addresses.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796594708.068143,
@@ -10871,7 +10871,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 16: IMPROVED 18631 -> 17506 (1125 points), saved best. Fix 1: removed 9 unreachable m2c `case 26..34: goto switch_1_26..34;` stubs from switch 1 (guarded by an explicit `if ((u32)x<0x1A)`); this eliminated a bogus `.rodata+0x0` reference, a 35-entry table and an extra `sltiu 0x23` check (18631 -> 18346). Fix 2: cast all three switch operands to (s16) so GCC emits the target's `sll $v0,$v0,0x10; sra $v1,$v0,0x10` sign extension after each addiu/subiu (18346 -> 17506). add_note saved with both rules. Non-wins: pad_frame[14] last fixed frame to -0xb8 but scored 17661; using arg0 directly instead of the __repair_hdr_arg0 copy 19336; removing the redundant <0x1A guard neutral 17506; volatile D_801C4980 neutral 17506. SN64 0001 diagnostic 16936. Residual ~590 rows: frame -0x80 vs -0xb8 (0x38), arg0 in $s1 vs $s0, 427 register rows, three jump tables still shifted (D_80083180 case code +/-4..8 bytes, D_800831E8 +0xc, D_80083210 -4). Needs whole-function stack/regalloc + case-code rebuild.\nSaved best 17506 after removing unreachable switch cases and adding (s16) casts. pad_frame[14] fixed the frame but scored 17661; direct-arg0 scored 19336.\nBuild a fresh m2c draft that assigns arg0 to a variable whose declaration order makes GCC 2.7 allocate $s0 (target) rather than $s1, and re-derive the switch-2 case bodies so their code sits 12 bytes earlier; the three jump tables D_80083180/D_800831E8/D_80083210 must match the ROM case addresses byte-for-byte.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796594714.972777,
@@ -11195,7 +11195,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e91d374276194431d35c4a00c8ae2afaeb4739e0cd26977e2828ee81a78cf3b0"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 17: (1) The D_800881A0 sine-table reads in switch case 4 must be signed halfwords: change *(u16 *)(D_800881A0 + idx*2) to *(s16 *)... to emit lh instead of lhu (17506 -> 17406). (2) When an m2c expression adds a boolean (x & 8) != 0 to a pointer, name the boolean as an s32 local assigned immediately before the access: var_idx = (field & 8) != 0; M2C_FIELD((u8 *)temp_s6 + var_idx, u8 *, 0xE). This recovers 375 points (17406 -> 17031) by removing folded branch-selected offsets. Compare with ((x&8)>0) or a register hint: both neutral.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796595871.204922,
@@ -11222,7 +11222,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:195c92056df7c522cf001ec200499e6725c67034a7c7b2b9cc28b9cfc73840eb"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 17 release retry: saved best 17031 (improved from 17506 via signed D_800881A0 halfword loads and named var_idx boolean). Cannot get closer: residual ~618 rows are structural (0x38 frame gap, arg0 $s1 vs $s0, temp_s6 $s5 vs $s6, shifted jump tables, $fp-based global addressing); whole-function stack/regalloc rebuild required. Notes and add_note already saved; 17031 C is w2_r17_28dc8_idx.c.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796595943.599249,
@@ -11653,7 +11653,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a620ac7aaeb442cc0f58eab25b3bd0b8dbc31a4575091585cd244cb3758a82ca"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 18: a coherent prologue/regalloc edit (split temp_v0 = M2C_FIELD(arg0,u16*,0x60)-1 into two statements to force addu $v0,$a0,$zero + addiu $v0,$v0,-1; move char *var_s1 and void *temp_s6 declarations to the top of the local block) is EXACTLY neutral at 17031 with the same 618-row diff (reached 7 times). Confirms the target-vs-candidate register rotation (arg0 $s0 vs $s1, var_s1 $s1 vs $s0, var_s5 $s5 vs $s6, temp_s6 $s6 vs $s5, sll result $s4 vs $s3) and the 0x38 frame gap are a fixed GCC 2.7 whole-function allocator artifact, not responsive to source declaration/assignment order or small prologue scheduling changes. The three shifted jump tables and $fp-based D_800881A0/D_801C4980 bases are downstream of the same allocation; only a full source reconstruct from the target assembly can close this.",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796598314.377652,
@@ -11662,7 +11662,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Run 18 bounded revisit. Best unchanged 17031. Verified saved best, inspected target assembly/prologue and 618-row diff; try_local_repairs all 6 families neutral or worse (17041/19516); one coherent prologue/regalloc edit (split temp_v0 decrement + moved var_s1/temp_s6 declarations to top) neutral at 17031, same diff (7th occurrence). Residual structural: 0x38 frame gap, fixed GCC 2.7 register rotation (arg0/v_s1/v_s5/temp_s6), three shifted jump tables, $fp-based global bases. Needs whole-function rebuild; add_note saved.\ndeclaration order of var_s1/temp_s6, split staged decrement, frame padding (prior runs), 6 local-repair families, SN64 0001 profile\nframe -0x80 to -0xb8 (+14 stack-local words), arg0 $s1 to $s0, var_s1 $s0 to $s1, var_s5 $s6 to $s5, temp_s6 $s5 to $s6, sll result $s3 to $s4, D_800881A0/D_801C4980 bases $fp to $at, switch-1 case code and three jump tables to ROM offsets",
   "by": "manual-d71f18c3eec74326",
   "created_at": 1796598338.878398,
@@ -12514,7 +12514,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "978-insn function, saved best 31982 (67%). Only changed func_80019B40 prototype to K&R (no score change). Target uses separate lui/lw per raw_slot access (no cached base); candidate is 21 insns shorter. Next step: rewrite m2c raw-slot accesses as individual extern s32 symbols (func_80001674_raw_slot_20+0xNNN as separate globals) or a struct so each access re-emits lui.",
   "by": "claude-sonnet-9",
   "created_at": 1796602287.77923,
@@ -12523,7 +12523,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Still 17031 (618 diff rows). Target frame -0xb8 vs ours -0x80, s0 holds arg0 in target (we use s1). Local repairs (signedness, declaration_order) change nothing. Needs a real rewrite with a struct for arg0, not m2c M2C_FIELD draft.",
   "by": "claude-sonnet-9",
   "created_at": 1796602413.781593,
@@ -12608,7 +12608,7 @@
   "score_after": 488131
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Huge function (~14000 diff rows); revision 8e60aba418610541ca9b scores 1026526 (from 1027080 by merging temp_a0 into sp14, one local-repair batch). Candidate is still m2c-shaped: frame is 0x3c8 vs target 0x190, many pointer/int cast warnings. Hoist/signedness/decl-order/width variants did not change score. Next step: reduce the frame by replacing m2c stack scalars (sp78/7A/7C etc.) with real vector structs/arrays and merging temps; local repairs alone will not close this.",
   "by": "claude-sonnet-9",
   "created_at": 1796644595.208303,
@@ -16400,7 +16400,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session; saved candidate unchanged. A closer SN-compiler attempt (28679, sn-n64-272-0001) is in the brief. Next step: replace M2C_FIELD(&func_80001674_raw_slot_20,...) accesses with a typed struct or separate externs so each access re-emits lui.",
   "by": "claude-sonnet-9",
   "created_at": 1796777801.156922,
@@ -16481,7 +16481,7 @@
   "score_after": 700
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "16806 -> 16035 (rev 647913c310d1): clamp-block sine loads are s16 not s32; callback arg is a local struct {u16 a,b; void *p; s16 c,d}; func_800305E4 takes only &D_801E1998. Frame still -0x98 vs -0xb8, arg0 in s1 not s0. Replacing __repair_hdr_arg0 with arg0 alone worsened (18159).",
   "by": "claude-sonnet-9",
   "created_at": 1796778149.740072,
@@ -16498,7 +16498,7 @@
   "score_after": 18036
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "1071-insn display-list emitter, still ~50% after 100+ attempts; permuting the m2c draft is unproductive. Rechecked draft (dead_count increments removed): 53128; frame 0x108 vs target 0xf8, 44 insns short, target reloads D_8008A700/D_801E0030/D_801E1EEC far more than the draft (draft caches them in locals). Next step: rewrite from scratch with GBI-macro style Gfx/Vtx writes and a 0x20-byte struct array at D_801E0020 indexed by i, accessing fields directly instead of temps.",
   "by": "claude-sonnet-9",
   "created_at": 1796778225.449303,
@@ -16818,7 +16818,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b3d0cbb5661a800ab99a12bfa1fbf81022fed197bcaf18a34029a4fe8365a54a"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Huge function; revision 8e60aba418610541ca9b scores 1026526. Still m2c-shaped: frame 0x3c8 vs target 0x190, many cast warnings. Hoist/signedness/decl-order/width variants and local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars (sp78/7A/7C...) to shrink the frame.",
   "by": "claude-sonnet-9",
   "created_at": 1796780754.646701,
@@ -17745,7 +17745,7 @@
   "score_after": 700
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: 978-instruction function whose candidate is still a raw m2c draft (score ~30669); too large for the remaining session budget, so left unchanged for a long session.",
   "by": "claude-sonnet-9",
   "created_at": 1796786145.920798,
@@ -17820,7 +17820,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1a5abab0f2eb94c17194ea6ec86e4dfed51ddf6362b543dddc228a2968b83914"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 1012 instructions and the handoff calls for a full rewrite with a struct for arg0, which did not fit the session context. Earlier handoffs still apply.",
   "by": "claude-sonnet-9",
   "created_at": 1796786321.685869,
@@ -17852,7 +17852,7 @@
   "score_after": 18036
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: very large display-list function (m2c draft only, score ~52000) too big for this session's context; the claim brief exceeds the tool output limit. Next step: build with proper Gfx macros (gDP* / gSP*) rather than raw field stores, starting from the sn-n64-272-0001 candidate noted in the brief.",
   "by": "claude-sonnet-9",
   "created_at": 1796786387.168528,
@@ -17950,7 +17950,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:4938235d9cd46e9774d457a65971e818294eec5cbb35a0ed64f89b9f3934493e"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 978-instruction function whose candidate is still a raw m2c draft (~30669); moving on to spend the session on smaller functions. Untested next step: start from the kept sn-n64-272-0001 attempt (28679) in a long session.",
   "by": "claude-sonnet-9",
   "created_at": 1796787516.116267,
@@ -17958,7 +17958,7 @@
   "score_after": 30669
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: 1012-instruction function; moving on to smaller targets. Earlier handoffs still apply.",
   "by": "claude-sonnet-9",
   "created_at": 1796787522.101413,
@@ -17983,7 +17983,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:d8c6d220ca7e93bbeb66db6cb24dbd71d3576449e9d43ed52da4d9546024ed6a"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. ~900 differing rows; the m2c candidate (rev 39d9cc344d4def5e5eb9) is cluttered with automated-repair artifacts (dead_count_*, do/while(0)) and raw field stores. Next step: rewrite from scratch with gDP*/gSP* macros and Vtx struct writes rather than patching this candidate.",
   "by": "claude-sonnet-9",
   "created_at": 1796787634.207439,
@@ -18073,7 +18073,7 @@
   "score_after": 510505
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge function; revision 8e60aba418610541ca9b scores 1026526, still m2c-shaped (frame 0x3c8 vs target 0x190). Local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars.",
   "by": "claude-sonnet-9",
   "created_at": 1796788064.393093,
@@ -18116,7 +18116,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Rev 9115eda9673071c197ba, score 30524 (956 vs 978 insns), kmc. Fixed s32* var_s6 stepping (+=4 -> +=1). Next step: var_s0_2 += 4 is the same pointer-scaling bug (should be += 1), and var_s1_3 += 2 (u16*) likely += 1.",
   "by": "claude-sonnet-9",
   "created_at": 1796788500.88903,
@@ -18125,7 +18125,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Tried final switch as `switch(*(s16*)var_s1 - 5)` without sp20 temp: 16484 (worse than saved best 16035; keep saved_best). Target frame 0xb8, candidate 0x98: Next step: from saved_best, give the final callback message struct and sp44 locals their target stack layout (0x20 bytes missing).",
   "by": "claude-sonnet-9",
   "created_at": 1796788516.382452,
@@ -18143,7 +18143,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:1f76d5d1333656f1f6e38d35dcda6830d5c1b6fc183a054a8f7c31cc2e4838a6"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session either. Very large (~900 differing rows); needs a from-scratch rewrite with gDP*/gSP* macros and Vtx writes, not patches to the m2c candidate.",
   "by": "claude-sonnet-9",
   "created_at": 1796788567.704459,
@@ -18204,7 +18204,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:531e10f8bc63307f8e629c35025736cb36e9dc3ca3ae30509c4ba1030998cad8"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. At 3912 bytes with a raw m2c candidate, it is too large for this session's budget. Rev 9115eda9673071c197ba (30524) is unchanged. Next step (untested): change var_s0_2 += 4 to += 1 (an s32* pointer) and var_s1_3 += 2 to += 1 (a u16* pointer), then recompile.",
   "by": "claude-sonnet-9",
   "created_at": 1796788867.009073,
@@ -18253,7 +18253,7 @@
   "score_after": 510505
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge, m2c-shaped (frame 0x3c8 vs 0x190). Next step: rewrite with real local vector/struct arrays instead of m2c stack scalars.",
   "by": "claude-sonnet-9",
   "created_at": 1796789142.205749,
@@ -18293,7 +18293,7 @@
   "score_after": 35973
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (3912 bytes, raw m2c, score 30524 unchanged, rev 9115eda9673071c197ba). Next step: change var_s0_2 += 4 to += 1 (s32*) and var_s1_3 += 2 to += 1 (u16*), fix func_80019B40 prototype (3 args) and u16** temp_a1_3 type warnings, then recompile.",
   "by": "claude-sonnet-9",
   "created_at": 1796789795.384654,
@@ -19101,7 +19101,7 @@
   "score_after": 5
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Reproduced 1026526 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Dropped five spurious fourth arguments to the matched three-argument callee (1026386), fixed entry byte offsets (1026166), changed the command cursor to byte increments with halfword dereferences (1022231), and fixed 36 record reads based at D_802FD008 to signed halfwords at byte offsets (1003236). Remaining major blocker is frame 0x3c8 vs 0x190 and widespread repeated m2c typing errors across the dispatch. Verify the repeated six-byte vertex walks against their target load sequences and reconstruct the overlapping stack views before tuning register or scheduling rows. Jump-table targets still differ. The all-families generator was stopped before yielding trials on this very large source.",
   "by": "manual-cbd43f976c9a448f",
   "created_at": 1797021103.613552,
@@ -19217,7 +19217,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ec3fecc07969cd1912e6c73f9ad675d75b3b7c433bee3de462b8ddb2b3418ab4"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Follow-up saved 478381 (59.7%) on the current SN 2.7.2 profile. Restored short-vector stack copies, signed shift bounds, 16-bit texture tables, typed projected vertices and display-list buckets, and paired command words. Project revision 7f9355c7c65941b6f92d has an app-preserved compiler trial 866992e89e4b0a5bd8f8 at 439395 with -fno-strength-reduce -fno-cse-follow-jumps; it is diagnostic and unapplied. Current frame 0x2a0 versus 0x190 target. Splitting the large cull expressions into goto guards and simplifying packet conditionals gave identical bytes. Blanket volatile scalars and reusing same-named locals across cases regressed. The short-vector repair merged as decomp-repair #2969; the learning entry merged as decompdecomp #6268.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797022686.761311,
@@ -19290,7 +19290,7 @@
   "score_after": 350
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Live saved score 393052 (66.9%), revision f5113a6b63715bc16359. Packed screen coordinates now use full word reads as in the target call sites. A matched neighboring renderer gave the typed output vertex cursor and source order x/y/z/s/t/rg/ba; that took 438981 to 395860. Scoping the relative vector pointer in triangle projections then took it to 393052. SN diagnostics with -fno-strength-reduce -fno-cse-follow-jumps scored 357355 (trial 62ee1f6a7cc6111758bd), unapplied. Current frame 0x180 vs 0x190, prologue spill locations still differ. Related vector re-read repair merged at decomp-repair #2977, evidence in decompdecomp #6283.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797024587.891304,
@@ -19442,7 +19442,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:cdbe2ef330adabc791978be99bc991897322d0537c70116386b385b9dcaf6589"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Latest SN -O2 verified score 344538. Miss-first projection cache branches (13 reversals) improved 373824\u2192360279. Three packed screen-coordinate word loads in the projected triangle improved to 359679. Packed native UV stores and staging component byte reads before packet writes improved to 345926, and staging the fourth S for the ordinary quads to 344538. Alternative compiler trial a151f3f5c7014ce7f862 scored 305221 with -fno-strength-reduce -fno-thread-jumps; profile remains unchanged. Current candidate uses frame 0x1d8, target 0x190. Per-case block analysis showed the last projection normalization calls within a few instructions and a remaining deficit in color/packet emission. Capturing two vertex pointers, splitting UV across cases, and forcing volatile color locals all regressed.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797026850.220952,
@@ -19585,7 +19585,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:234b53408b169cf902dd01139824e1217a35fbefcae4acae557e2a1330df10b1"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "The exploratory 239684 source separated native and projected opacity for the first two vertices. Target code uses common stack bytes 0xE7 and 0xEF, and some native branches can read them without a new assignment. Treat that saved candidate as a diagnostic until the shared value is preserved. The preceding 245026 candidate keeps opacity shared. Keep the native UV/color staging and case 2 Z staging from that candidate.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797031242.657777,
@@ -19594,7 +19594,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "The recorded 239571 revision now carries forward both projected opacity bytes into the native values whenever they change. Both projected primary arms initialize the bytes before emission. The optional overlay either recomputes them or keeps those primary values. This preserves the later native no-assignment path that made the 239684 revision provisional.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797031328.162788,
@@ -19637,7 +19637,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Latest live score 221524 under the configured SN GCC 2.7.2 profile. Direct typed post-decrement for the primary projected setup cursor avoids temporary stack writes. Keeping the helper in the other cursor group performed better. The native UV scalars hold values from byte unpacking, so s16 retains their full range and improved register allocation. Camera capture reads the saved camera pointer once per projection unit while keeping referenced camera coordinate reads on their original sides of the scale call.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797033308.103918,
@@ -19646,7 +19646,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "The isolated linked judge reproduced the saved 221524 score with the same checksum-matching SN 2.7.2 build 0001 compiler in a local x86 VM. A shared bounded u16 palette selector, advancing the existing packet base through each paired write, restoring it at scope exit, and using the late short-circuit blend condition reach 202618 in that judge. The running app returned its 20-second compiler timeout for the resulting source. The recorded best is still 221524. The lower isolated result is not a recorded match.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797035277.047022,
@@ -19823,7 +19823,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:23b628756b40108ec525ea69502d3f7991c1c243f520b744600b5ebf13a532df"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 54 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 4187 differing rows (97 opcode, 2095 register, 525 stack, 7 branch target, 571 operand, 318 reordered, 256 inserted, 318 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797057253.3171499,
@@ -19912,7 +19912,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3801 differing rows (91 opcode, 1918 register, 619 stack, 7 branch target, 442 operand, 234 reordered, 227 inserted, 263 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797074640.778676,
@@ -19937,7 +19937,7 @@
   "score_after": 490
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Actor script and motion routine 80028DC8 remains open at 1862 (98.1%), improved from 14899 in this scope. Ordinary immutable attempt 193273559555, SHA 53ce3c69c6c331f8bccb72aa7bea00004c4efba623dd1351db70ab9158ab7715. Actual stock SN sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, native target SHA c12f2c0bbedb553c5ce801c91d82d91f43e659336421b06788c1a736f85aa2ad. Independent verified linked 49b1d172467e7667ee072b738ae239e3ac728ffa6b6474e6cf07bb4c532d44a0, 1011 vs 1012 target words, 329 observations and 19+1 calls. Relative to ROM, all 16 third entries are exact, 13/26 first exact, all 9 second +4. No profile changes. Detailed artifact and axis evidence is in target-80028DC8-private-score-ledger.md.\n\nLive source preserves all true context reads, writes and guarded effects recovered in this effort, including signed frame and chunk domains, actor and descriptor real offsets, one-word cursor publications and ordered RNG reads, the original terrain access paths and distinct observed reloads, and wrapped signed O32 motion arithmetic. Final measured gain restores true steering accumulator v0 and two exact instructions after the existing RNG/cursor and first observed yaw read. Native bias ADDIU is still the equivalent ORI (byte in 0..255), and one subsequent ADDU still commutes its register sources. Late quotient and signed bias experiments do not improve and destabilize proven roles.\n\nCurrent private byte-identical fidelity witness target-80028DC8-typed-script-callbacks.c SHA 2bebf7b1a957200c10898cf89145e3f8d655c6002c9902f846ac5fd37d1bad21, linked same body and all 51 table values, whole allocated text/data/reloc equality. It adds the exact saved spawn ABI, fixes native low-word fallback immediate and interpolation outputs and radial projection products/anchor sums, and uses exact four direct script callback prototypes. No ordinary tie submission. Heterogeneous final indirect callback retained observed O32 ABI; all ten known actual callback producers run independently matched code, but their exported C signature types differ. The final argument has 12 initialized bytes and the return is ignored. The historical ignored a0 to 305E4 is kept like ROM. Native O32 valid object backing assumptions are documented separately from proven authored extents.\n\nIndependent all-table exact source target-80028DC8-case4-separate-second-product.c SHA 2013c3605ef3fcb2eb79003135792ae0930934365effe73192e0a5eae936c9d7, private 2412, linked b45c260bf45778836000503ec8679fe122300c699ff3ab16fafc798d5eef5e1d. All 26+9+16 linked table values exactly ROM. Original case9/11/20 branch and true common script-advance shape recovered. This requires an authentic signed HI timer copy; invariant stock -da proves Combine first retains native signed LW plus SI\u2192HI copy, and the first scheduler then moves both early ahead of independent descriptor bytes. Hard a1/a2 replace native a0/v0 roles, attracting worse prologue/frame score. Width and ordering controls already tie or lose. Do not use a phantom pressure or fake stack repair. Frame of live is 0x98 vs target 0xB8 (all six observed true homes exact; remaining gap is unobserved). All-table source has a real extra eight-byte compiler home and frame 0xA0. Other known live reconstruction gaps include the true missing 29AFC projected-Y MOVE coalesced away, some switch layout offsets and real s5/s6 mode/descriptor register swap.\n\nNext approved action is governed by official scope clock and coordinator. Live 1862 is frozen. Source/target digests and replay instructions refer to private scratch only.",
   "by": "manual-97b8f6d43c104e6f",
   "created_at": 1797079457.165163,
@@ -19946,7 +19946,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Handed off at durable 1862 (attempt 193273559555). The checkpoint includes a byte-identical coherent source, independent exact 51-entry table witness at 2412, and the measured compiler blockers.",
   "by": "manual-97b8f6d43c104e6f",
   "created_at": 1797079458.020301,
@@ -19990,7 +19990,7 @@
   "score_after": 40
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3525 differing rows (84 opcode, 1843 register, 573 stack, 9 branch target, 336 operand, 264 reordered, 192 inserted, 224 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797084603.531965,
@@ -20071,7 +20071,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:7ae08b508a5483f0dab142139a7daf2bc9d11e91f16ba8eab7930be7295fc978"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "bug-36: 1862 -> 42 (app). Latest candidate (attempt score 42) is the cleanest: natural switch labels for all three m2c offset switches, plain friction clamps, obj->40 &= 0xFFFF, D_80086FAE[i]. Left: frame 0xa8 vs 0xb8 (two unused 8-byte slots after all real spills and locals, which already match) and loop_166 lb/copy registers a0/v1 swapped. The unused slots are combine's dead address sums of table reads sharing one symbol pseudo (docs/learnings/finding/sn64-table-read-dead-address-sums.md): case 4 pair 1, yaw pair 1, steering pair 2 (its symbol pseudo outlives it into the post-call pair kept in $s1), *D_801BE0DC++ x2 1, s8 byte local subreg 1. Any int/s16 byte local loses that last one. Remaining scaffolding: volatile re-reads of obj 0x14/0x1c/0x24/0x4/0x8 (the target reloads just-stored fields; removing any one costs 177-1032; a pos pointer costs 3172), the steering bias block local.",
   "by": "manual-424e944f51e24ea2",
   "created_at": 1797090781.937034,
@@ -20155,7 +20155,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:35eeffa827615e3458507aa389b867e56336eafffd86e9d95270c4fddd164c9f"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 760 differing rows (17 opcode, 270 register, 4 stack, 7 branch target, 95 operand, 157 reordered, 105 inserted, 105 deleted; advisory).\nTarget: lui $a0, 0xba00\nCandidate: lui $a1, 0xba00\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0xf8\nr T: lui $a0, 0xba00 | C: lui $a1, 0xba00\nr T: ori $a0, $a0, 0xe02 | C: ori $a1, $a1, 0xe02\n  = lui $v1, %hi(D_801BE558)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-97b8f6d43c104e6f",
   "created_at": 1797101251.3880808,
@@ -20191,7 +20191,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Hand-off of func_80028DC8: best 22 (22 differing rows) in w/b1.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xb8 | addiu $sp, $sp, -0xa8\n  s | sw $s0, 0x90($sp) | sw $s0, 0x80($sp)\n  s | sw $ra, 0xb4($sp) | sw $ra, 0xa4($sp)\n  s | sw $fp, 0xb0($sp) | sw $fp, 0xa0($sp)\n  s | sw $s7, 0xac($sp) | sw $s7, 0x9c($sp)\n  s | sw $s6, 0xa8($sp) | sw $s6, 0x98($sp)\n  s | sw $s5, 0xa4($sp) | sw $s5, 0x94($sp)\n  s | sw $s4, 0xa0($sp) | sw $s4, 0x90($sp)\n  s | sw $s3, 0x9c($sp) | sw $s3, 0x8c($sp)\n  s | sw $s2, 0x98($sp) | sw $s2, 0x88($sp)\n  s | sw $s1, 0x94($sp) | sw $s1, 0x84($sp)\n  s | lw $ra, 0xb4($sp) | lw $ra, 0xa4($sp)\n  s | lw $fp, 0xb0($sp) | lw $fp, 0xa0($sp)\n  s | lw $s7, 0xac($sp) | lw $s7, 0x9c($sp)\n  s | lw $s6, 0xa8($sp) | lw $s6, 0x98($sp)\n  s | lw $s5, 0xa4($sp) | lw $s5, 0x94($sp)\n  s | lw $s4, 0xa0($sp) | lw $s4, 0x90($sp)\n  s | lw $s3, 0x9c($sp) | lw $s3, 0x8c($sp)\n  s | lw $s2, 0x98($sp) | lw $s2, 0x88($sp)\n  s | lw $s1, 0x94($sp) | lw $s1, 0x84($sp)\n  s | lw $s0, 0x90($sp) | lw $s0, 0x80($sp)\n  s | addiu $sp, $sp, 0xb8 | addiu $sp, $sp, 0xa8\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - byte loop: copy the s8 into function-wide var_a0 at the top of the != -1 arm, cursor p+1 kept in var_a2 (both dead after the label): 42 -> 22, all registers right (family narrow_test_wide_copy)\n  - case 4: obj->0x5E++ instead of = old + 1: code-neutral, adds one unused frame slot (0xa8 -> 0xb0 on the 42 source)\n  - andi on (u8)s8-local with the copy for the test (restores the loop's narrow-subreg slot, frame 0xb0): 42 with lb/move registers reversed; 327 with var_a2 as cursor\n  - every library family child of the 22 source (7,585, judged with the frame read): none grows the frame without changing code\n  - narrow retypes of every function-level local (140): no code-neutral frame growth\n  - shared table pointers for D_80086FAE / D_801C4980 reads: 732-1757 (pointer kept in a register)\n  - do{}while(0) fences in place of the volatile re-reads: 272-1032\n  - top-tested / for(;;) loop forms for the byte loop and the script loop: 547-1217\n  - s16 local for the 0x4A turn rate (u16 gives 0xb0 frame but adds andi): 577\n  - byte local for the 0x48/0x49 speed: 52-1142, no frame change\n\nFindings:\nOnly the frame differs at 22: 0xa8 vs 0xb8, 20 saved-register rows. Real spill slots (sp2C..sp4C) already match; the target has 8 unused slots after them, ours 6. Each unused slot is a pseudo whose only ref is a (use (reg N)) combine.c distribute_notes inserts at a block's label when a REG_DEAD note finds no insn before it: dead table address sums whose symbol pseudo lives on, and the third pseudo of a load+sll+sra that combine merges into lh/lb while the narrow HI/QI pseudo keeps a narrow use (field++ or (u8)x). Score has no frame term, so prove_chain cannot see a one-slot step. Scaffolding in the source: volatile re-reads of obj 0x14/0x1c/0x24/0x4/0x8, block locals in the steering math, the var_a0/var_a2 reuse in the byte loop, and 0x5E++. Learnings: docs/learnings/finding/sn64-byte-test-copy-in-reused-word.md and sn64-table-read-dead-address-sums.md.",
   "by": "manual-9cf807c6576f43df",
   "created_at": 1797111122.843287,
@@ -20200,7 +20200,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "handed off at 22: see the note (10 approaches tried)",
   "by": "manual-9cf807c6576f43df",
   "created_at": 1797111122.861775,
@@ -20305,7 +20305,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:7ae08b508a5483f0dab142139a7daf2bc9d11e91f16ba8eab7930be7295fc978"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 62 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3200 differing rows (73 opcode, 1972 register, 445 stack, 8 branch target, 189 operand, 230 reordered, 123 inserted, 160 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797119548.339836,
@@ -20332,7 +20332,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Verified live func_8005F2C8 at 28475 (73.4%), ordinary attempt 193273560019, diff 347888da2baa84e6, predecessor 28610. Source SHA-256 21893c162fc664d23ede0bff350f607c1379a741c2617af7afbb6ab9a0a8b224, canonical linked SHA-256 665f86cdb2bee620ab67698496330f1983d60e047ee7d87a6136c1fdd7862919, target SHA-256 4a1b5a8a7d5bb49c3f03b81b1e5e5807172ff55e83bb38d621b341a5b8b37d9a. Pinned stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Candidate 1049 words / 0xD8 frame; ROM 1071 / 0xF8. No jump tables. Final seven changed linked words restore full-strip FD W1 above E600 W0 and GFX +8. FD W1 and F550 W0 still trade order within disjoint ordinary packet words.\n\nThe inherited 38924 used malformed coordinate/pitch backing and can emit wrong reachable graphics. Verified source uses the native 32\u00d732-byte writable record and true field widths, and retains 16 actual pitch observations (10 LH, six LHU), 43 direct GFX cursor publications, 13 direct GFX cursor reads, 16 Vtx publications, eight Vtx cursor reads, 114 SH instructions, two texture calls, six signed DIV and 12 BREAK. The native outer loop performs exactly 32 active mask updates and the recovered ordinal stack store in the branch delay. Confirmed actual natural 1416 GFX / 576 Vtx bytes, controlled color 1464 / 704, controlled crossed signed X/Y/pitch extrema 1672 / 832, and packed pitch modes 32/64/128/256 at two full strips plus terminal 1672 / 832. Both genuine texture call argument tuples are exact. An independent zero-height replay confirms the font publication before the original BREAK7 plus identical prefix words, vertex cursor and mask at the trap. A native write-watch comparison independently confirms ordered GFX and Vtx cursor, glyph, mask, line selector, slot0 buffer and height writes on the natural, color and custom strip fixtures (177/36, 183/44, 203/44 dynamic GFX/Vtx counts).\n\nResidual stock optimizer constraints: invariant -da verified all 4196 text bytes and 262 relocations, exact canonical link and score. At Expand the eight true volatile GFX store address definitions are separate. CSE reduces to four, Loop merges to pseudo309 and GREG rank57 loses to real pixel buffer p83 rank56; eight GFX store sites are then correctly emitted direct. A ninth weighted address reference raises priority above the pixel buffer and sends eight existing stores through a persistent t9, even though true cursor effects are preserved (36125). Short-entry E600 W1 interleaving can replace one qualified observation without losing any physical cursor transaction (28480), but F300 W0 then crosses the two publications. Applying the freed reference to full +8 restored actual early order at 28635; B218 +24/+32 at 29110. A stock 31955 witness recovered the native full BLEZL/ANDI and direct cursor but forwarded a real F540 LHU, and restoring that observation at 33574 lost the native delay. Short guard alternatives, mode and buffer home, pure width projections, and packet root sharing were measured without a coherent improvement. A genuinely later pitch root can recover the native LI64 branch delay and same fill-X shots (28615) but forfeits other placement. No known C shape rivals 28475 while preserving all measured effects; frame, absolute static placement, native BLEZL timing and selected buffer/mode stack transport remain unmatched.\n\nPrivate evidence under /tmp/dd-bugs-sol-one. Immutable source target-8005F2C8-native-owner-durable-full-fd-pointer-original-packet-sink.c, retained compiler output func-8005F2C8-native-owner-durable-full-fd-pointer-original-packet-sink-normal, pass evidence func-8005F2C8-native-owner-durable-28475-rtl, and full history target-8005F2C8-private-evidence.md. Replays 5F2C8-replay-four-native-pitch-dispatches.py, 5F2C8-replay-immutable-zero-gradient.py, 5F2C8-audit-dynamic-publications.py, 5F2C8-compare-native-frame.py, 5F2C8-compare-native-call-args.py and 5F2C8-compare-extreme-coordinate-and-gradient.py.",
   "by": "manual-97b8f6d43c104e6f",
   "created_at": 1797121783.76257,
@@ -20341,7 +20341,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Handed off at verified 28475 (attempt 193273560019). See checkpoint for native replay, true field/cursor effects and stock allocator stall evidence.",
   "by": "manual-97b8f6d43c104e6f",
   "created_at": 1797121784.0077388,
@@ -20368,7 +20368,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:14098b67004dbce3a77269ab71a96cdcd37ed299ed5e1f3b3d627f2e5484cd38"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "bug-63 (Opus): clean typed rewrite with SDK-faithful gDPLoadTextureBlock_4b / TLUT macros, Vtx with s16 fields, vertex x stored via *(s16 *)D_8009B804, switch case order 0x80,0x40,0x20,default, per-branch sy0=(0x78-yy)<<2 and sx1=(x+pitch+0xA0)<<18 (decomp-repair repeated_shifted_sum_stage). The instruction multiset is within ~15 of the target; what remains is allocation. Open point: the target recomputes y+0xE in the fill quad after the second gfx_load_texture (addiu a0,fp,0xE) and keeps the shadow quad's y+0xE/y+0x32 in s6/s5, while every source tried lets CSE carry y+0xE across that call; the call-crossing pseudo takes a callee-saved reg, which keeps shift out of t2 (caller-saved at 0xC0 in the target) and r out of s7. Something in the original ends CSE's block between the shadow vertices and the B9000002/1 command (the fill's HI x copy in s2 is also made fresh just before call 2). Target: rows spilled at 0xCC after reload evicts it from t4, b0 spilled at 0x34, r s7 g s5 b s6 a s3, x s0, y fp. Best saved 13652 (prove_chain scaffolding: held / do-while fences).",
   "by": "manual-d946f668de4a4b28",
   "created_at": 1797129692.433436,
@@ -20377,7 +20377,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Remaining difference: register allocation only (instruction multiset within ~15). The target recomputes y+0xE in the fill quad after the second gfx_load_texture and keeps the shadow quad y values in s6/s5; every source tried lets CSE carry y+0xE across that call, so shift loses t2/caller-save and r loses s7. Tried: clean typed rewrite (40649 -> 25892), s16 fill-quad locals (23726), prove_chain over all families in four rounds (16089 -> 13652), declaration-order hill climb (no gain), CSE-break experiments around the border block (do-while fences, split ifs, s16/s32 and reused locals: none recompute y+0xE). Next step: find the construct that ends a CSE block between the shadow vertices and the B9000002/1 command (a loop of the original, or a helper inlined per quad) and rebuild the border block with it.",
   "by": "manual-d946f668de4a4b28",
   "created_at": 1797129711.235033,
@@ -20439,7 +20439,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a620ac7aaeb442cc0f58eab25b3bd0b8dbc31a4575091585cd244cb3758a82ca"
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Hand-off of func_80028DC8: best 22 (22 differing rows) in v4/c1e.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xb8 | addiu $sp, $sp, -0xa8\n  s | sw $s0, 0x90($sp) | sw $s0, 0x80($sp)\n  s | sw $ra, 0xb4($sp) | sw $ra, 0xa4($sp)\n  s | sw $fp, 0xb0($sp) | sw $fp, 0xa0($sp)\n  s | sw $s7, 0xac($sp) | sw $s7, 0x9c($sp)\n  s | sw $s6, 0xa8($sp) | sw $s6, 0x98($sp)\n  s | sw $s5, 0xa4($sp) | sw $s5, 0x94($sp)\n  s | sw $s4, 0xa0($sp) | sw $s4, 0x90($sp)\n  s | sw $s3, 0x9c($sp) | sw $s3, 0x8c($sp)\n  s | sw $s2, 0x98($sp) | sw $s2, 0x88($sp)\n  s | sw $s1, 0x94($sp) | sw $s1, 0x84($sp)\n  s | lw $ra, 0xb4($sp) | lw $ra, 0xa4($sp)\n  s | lw $fp, 0xb0($sp) | lw $fp, 0xa0($sp)\n  s | lw $s7, 0xac($sp) | lw $s7, 0x9c($sp)\n  s | lw $s6, 0xa8($sp) | lw $s6, 0x98($sp)\n  s | lw $s5, 0xa4($sp) | lw $s5, 0x94($sp)\n  s | lw $s4, 0xa0($sp) | lw $s4, 0x90($sp)\n  s | lw $s3, 0x9c($sp) | lw $s3, 0x8c($sp)\n  s | lw $s2, 0x98($sp) | lw $s2, 0x88($sp)\n  s | lw $s1, 0x94($sp) | lw $s1, 0x84($sp)\n  s | lw $s0, 0x90($sp) | lw $s0, 0x80($sp)\n  s | addiu $sp, $sp, 0xb8 | addiu $sp, $sp, 0xa8\n\nRegister pairs (explain_regs.py):\n  none\n\nTried (approach: score):\n  - prove_chain --families all --max-judged 0 on the saved best: 3764 children, none below 22\n  - volatile re-reads of vel X/Z and pos X replaced by natural order (o->vx = (s32)((u32)a*c+(u32)b*s)/4096; o->vz = (s32)(-(a*s)+b*c)/4096; o->x += o->vx; o->z += o->vz; dx=(o->x-o->ax)>>5; dz=...): 22, frame 0xA8 (plain int vx: 37)\n  - 0x14 yaw volatile written plain: 22\n  - 0x8 pos.y volatile in the flags&4 arm: plain 502, do{}while(0) around first load 562, load in both arms of previous if 422\n  - 277 statements wrapped in do{}while(0): no frame change\n  - 510 assignments given an s32/u32 temporary: no frame change\n  - 85 narrow retypes / sine casts / ++ vs +=1: no frame change\n  - s16 sine-table pointer local at some sites: 22 no frame change; all sites 1947\n  - byte-walk (loop_166) mask reading the s8 var + fresh u8* cursor: +1 slot (0xB0) but 42 (a0/v1 swap; target tests the int copy); ~600 spellings\n  - o->5E = old + 1 instead of ++: -1 slot (0xA0)\n\nFindings:\nOnly the frame differs: 0xA8 vs target 0xB8 (8 unused 8-byte slots vs our 6). Unused slots = pseudos with REG_N_REFS>0 never allocated (sign-extend temps of s16 field tests, (use) insns combine leaves at labels, table address sums). Need two more such pseudos with code unchanged. Source here = saved best with the natural-order velocity block (same 22). Full record: docs/learnings/experiment/sn64-volatile-reread-natural-order-frame-gap.md (PR #6436).",
   "by": "manual-e45446c36dbe4170",
   "created_at": 1797137396.680651,
@@ -20447,7 +20447,7 @@
   "score_after": 22
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] handed off at 22: see the note (10 approaches tried)",
   "by": "manual-e45446c36dbe4170",
   "created_at": 1797137397.024835,
@@ -20464,7 +20464,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b845ccf2c4c6442a0db870229d47a0c2ea172aae6aef084a8f0c81f29d09f0bb"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "bug-77 (13652 -> 13362 recorded): prove_chain --families all found gbi_command_swap (shadow vertex z after s; B2180004 before B2180002 in the full-strip arm) and allocation_lever. Remaining diff is register allocation: the target keeps `shift` in t2 through caller-save (slot 0xC0) because all nine saved registers are taken in the border block (x s0, i-offset s1, x-HI copy s2, border alpha s3, a0 s4, y+0x32 s5, y+0xE s6, border s7, y fp); reload's spill register is then t4. Ours keeps shift in a saved register, so the spill register is t2. Findings: (1) a do{}while(0) fence does not stop the y+0xE CSE across the second gfx_load_texture (cse1 merges before the loop pass; cse2 ignores LOOP_END notes). (2) Spelling the division as `q = border - 1; q = (q < 0 ? q + 15 : q) >> 4;` does end the CSE block (the fill recomputes y+0xE after the call, as the target does), but it scores worse alone (14462-15517), so the allocation has to be fixed together with it. (3) The target reads border with lbu then beqz, with no andi, so border is probably s32, but s32 alone scores 14007. (4) Coordinate descent over 14 choices (border type, switch fences, division spelling, loop counter split, sy0/sy1 spellings, held/wide_800 temporaries, buf step spelling, vertex order) from 13362: no single change helps.",
   "by": "manual-3441612620c740df",
   "created_at": 1797139440.794609,
@@ -20498,7 +20498,7 @@
   "score_after": 40
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Verified scoped handoff. Saved 1280 on attempt 193273560134, from 21106. Exact source SHA256 7a3da14948b7dc1859d40db0387e95373fe0cfff8af78190632c19f476594c4d, canonical link 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774. Original stock SN0001 flags -G0 -mips3 -O2 -mgas -meb -mhard-float. Exact 978-word range 800006D8\u201380001620, 28 physical JAL anchors and targets, original 0x90 frame, physical fourth ambient word read by 345DC at caller SP+2C. No synthetic initialization of that word. Native S0 signed second RNG correction/trigger Z/waypoint delta Z, S1 signed spawn X/rotation/smoothing/waypoint X, S2 yaw and ordinal, S3 spawned Z/held phase base/waypoint Z, S6 actor and counter cursor. Original six real level14 58-point chunks with count/stride and phases independently established from the actual RNC archive and resident loader. Both true directory/header and six signed vertex reads retained. Fully ordered first particle ABI with four stack stores, signed/low-word second particle and its two RNG publications, exact six trigger reads, normalized X/Z current outputs, ten-entry terminal call, six-loop contact and final callback arguments verified against native fixtures. Second-spawn effects from first RNG SW through both calls match original; preceding fixed independent reads still differ in order. Wake timer/yaw has one disjoint SW/LW scheduling crossover. Initial zero branch at 0708 skips native second 1E88 LW; known writer calls from independent synchronous menu route, no justified volatile. The ten-entry loop has only terminal constant def/compare S5 vs S4. Remaining core register swap is Y/terminal S5 vs native S4, denominator/trigger/waypoint X delta S4 vs native S5. Scoped alternatives restored S4 Y but displaced actor to S5 or added footprint. Latest actual raw sqrt/shifted quotient compositions scored 1300/1520 and were held. Final status reject delay SLTI differs, with identical signed test and path effects; multiple real scopes invariant/regressed. Same-slot 800004C0 tail name is absent from normal resolver; existing alias still links to exactly the native address. Private audited witnesses and pass notes preserved. Official handoff gate passed and current scoped stock alternatives exhausted.",
   "by": "manual-8d48defd26ca4463",
   "created_at": 1797163768.24666,
@@ -20507,7 +20507,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Saved 1280. See the verified scope note.",
   "by": "manual-8d48defd26ca4463",
   "created_at": 1797163768.26342,
@@ -20622,7 +20622,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Actor update remains open at durable score 22. Compiler profile sn-n64-272-0001, -G0 -mips3 -O2 -mgas -meb -mhard-float. Native 1012 words, start 80028DC8 and end exclusive 80029D98. Target c12f2c0bbedb553c5ce801c91d82d91f43e659336421b06788c1a736f85aa2ad. Verified stock linked body 7b60d1d7078198d4bc81581687addf35007e2c683bdf2748b7055ab4be35e088. The only 22 differing words are SP allocation/release and ten saved-register stores/reloads. Native 0xB8 vs candidate 0xA8. All body effects, 19 JALs and one JALR, and all three switch tables (26/9/16 words) exact. Body has 31 real stack data accesses at 13 offsets up through +0x4E. The only derived stack address passed is SP+0x18 for the true 12-byte callback message. Source's eleven independent identifier renames were linked against the same actual addresses with byte parity. Last verified source SHA ea29b584314e8810a9f0663ec03ec58d579e996773aae33d4aa5fd8070b29722.\n\nByte-invariant stock -da preserves exact preprocessed, allocated and linked bytes and named relocs. The empty stack reservations are real compiler artifacts: p173 (+0x54) of original +0x6C LH sign extension and five Combine orphan USEs at +0x5C/64/6C/74/7C. Four derive from eliminated real sine address sums (p218/552/642/652) and one from old Actor+0x5E sign extension (p251). The sixth Combine orphan USE is on a hard register and consumes no slot. Original source causes two more unused 8-byte reservations; causal source remains unidentified. No live attempt was made in this scope.\n\nPreserve exact current frame alongside source controls in private /tmp/dd-bugs-sol-two/func_80028DC8-current-22-private-evidence.md. True typed 4096-entry Q14 sine backing, inlined signed LH, exact three switch bias stages, real flags/index/countdown backing, exact signed animation projection, true callback data/home layouts, named ABI prototypes, wrapped radial math and updates, and explicit two RNG publishes all tie. An 11-edit faithful composition also ties. Scoped unsigned next frame loses one silent reservation (0xA0 with exact body); structured interpreter loop merges sine bases and breaks raw table alignment. Narrow actual case22 byte outputs incorrectly reduce two physical script LHUs to LBUs and were rejected. Earlier closest evidence in notes 193273554807, 193273554779, 193273554765. Last true old narrow animation index/coordinate/phase storage control breaks native allocation and extent. Future source candidates must preserve all 1012 words and table entries and come from the actual compiler mechanism or a genuine measured source representation.\n\nOfficial clock 45.8 min worked, 45.8 min since improvement.",
   "by": "manual-8d48defd26ca4463",
   "created_at": 1797166603.905299,
@@ -20630,7 +20630,7 @@
   "score_after": 22
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at durable 22. See the verified scope note for exact frame analysis and compiler controls.",
   "by": "manual-8d48defd26ca4463",
   "created_at": 1797166603.931304,
@@ -20766,7 +20766,7 @@
   "score_after": 145
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "Verified scoped revisit at unchanged 22. Full target c12f2c0bbedb553c5ce801c91d82d91f43e659336421b06788c1a736f85aa2ad; canonical candidate 7b60d1d7078198d4bc81581687addf35007e2c683bdf2748b7055ab4be35e088. Pinned SN N64 GCC 2.7.2 build0001 -G0 -mips3 -O2 -mgas -meb -mhard-float. Exactly 1012 words; 19 direct call sites and one indirect with all true delays, all 51 absolute switch entries, and all body bytes exact. Remaining 22 words are the SP decrement/increment and all 20 save/restore displacements; original 0xB8 versus current 0xA8. Original 31 physical body stack accesses across 13 offsets end at +0x4E; callback passes real 12-byte payload at +0x18. Such payload precludes larger permanent outgoing area as an explanation of the inactive reserve.\n\nReproduced stock invariant pass evidence. Current six inactive eight-byte-rounded reservations are old signed override timer and five Combine orphan USEs, for first case3 sine address, signed old frame index, first inverse sine address, and both forward sine addresses. Full typed actual actor (0x84), signed/raw script words, true chunk/stream union, backed flexible absolute-frame format, defined relative address, case3 signed low-word products and wrapped animation rate corrections all produce exactly the current raw 22. Latest coherent private candidate 7faf331f80bf06deac069dacd10ab7217d0354df5992e85a24ed1b76eb61fd75, source target-80028DC8-defined-native-rate-and-sine-backing.c in /tmp/dd-bugs-sol-one-1bf2c. Detailed stock artifacts, immutable evidence and executable body verifier in that folder. No live submission on this revisit.\n\nCommon sine origin collapses to 0x88. Isolated numeric second case3 and inverse addresses collapse to 0x98, both exact in all 51 table links but change two real actor store positions. Real native three-coordinate steering snapshot, inverse result pair, and inverse basis pair grow stack to 0xB0 by introducing real stores/loads/changed physical homes, and do not explain the two original inactive gaps. Matched sibling updateFloatingObject uses genuine projection division by 4096 and same Combine orphan mechanism; explicit inverse/forward division controls score 232/407 with no frame improvement. Actual post-bearing numeric sine-address narrowing loses one 8-byte slot and disturbs radial allocation; genuine narrow signed inline radial helper ties. Native shared one-word script tail control moves the real case21 SW and +2 delay and loses one body word, score 642. Prior peer exact 22 evidence in note 193273554829. The two additional native inactive reservations remain unexplained by source provenance.\n\nExact source SHA at handoff 3b1cb1fd2561844d27a732101558c03084c08b2f40b7c523d8679d2c0045819d. Official gate verified at 45.4 minutes worked and 45.4 minutes since improvement.",
   "by": "manual-605ab1a140c94d42",
   "created_at": 1797172504.522128,
@@ -20774,7 +20774,7 @@
   "score_after": 22
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Handed off at unchanged 22. Audited evidence in note 193273554847. Official gate verified at 45.4 minutes worked and 45.4 minutes since improvement.",
   "by": "manual-605ab1a140c94d42",
   "created_at": 1797172504.925478,
@@ -20782,7 +20782,7 @@
   "score_after": 22
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Verified repair of a captured identifier introduced by project renaming. Prior recorded score 1280 was attached to current source ff88bca0, which compiles to 2424 and lets a local playerPosX shadow the actual global player base. Reverting six local occurrences to player restores the independently audited 1280 linked artifact 3c27cda625643e6f8b3271abd1e2c50822f33cb1a9c40c874cdb296f8a5cb774, 978 words, original 0x90 frame, all 28 native call addresses/targets, and the native full player root 0x801E1998 with three word and one signed halfword read at exact original addresses. Immutable verified source f1456f80e14dc9c2357ec59685f2f73d182a4a526dcb4cbae6927b500f854dc9.\n(The best attempt is now C that does what the game does, score 1280: the lower-scoring C before it doesn't.)",
   "by": "manual-605ab1a140c94d42",
   "created_at": 1797172660.143855,
@@ -20807,7 +20807,7 @@
   "score_after": 4805
  },
  {
-  "function": "func_80028DC8",
+  "function": "runObjectAnimScript",
   "text": "MATCHED (bug-80). Last diff was frame only (0xA8 vs 0xB8, 2 orphan 8-byte slots missing). Fix: temp_a1_4 = ((s16)((u16 *)sinTable)[(0x1000 - yaw) & 0xFFF] >> 2) + (((u16 *)sinTable)[0] & 0x10000); combine folds the extra read to 0 but it keeps the sinTable pseudo live, so each real lookup combine leaves a USE-only orphan pseudo that reload gives a slot. Same pad on the forward or vecToAngle lookups gives +1 slot, on case 3 changes code. Frame-aware judging (count only non-save-row diffs) was needed: the score is 22 at 0xA8 and 0xB0 alike.",
   "by": "manual-a55856a67efb4459",
   "created_at": 1797181762.484676,
@@ -20832,7 +20832,7 @@
   "score_after": 145
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Private checkpoint for func_8005F2C8. Durable 12930 open, latest normal attempt 193273561238, source SHA 7780bed7fa7e834caa647e49054a340815f45635fd47f7d75d6f4c19ccbaaddd, linked canonical 503df7defa5a4c1a816e913e71bb29a1f8fa7e89f1d02d6838ab8c16c6b4bbfd. Source func_8005F2C8-revisit-12950-native-single-green-gradient-update.private.c. Native target SHA 4a1b5a8a7d5bb49c3f03b81b1e5e5807172ff55e83bb38d621b341a5b8b37d9a. Pinned stock SN N64 GCC 2.7.2 Build0001, -G0 -mips3 -O2 -mgas -meb -mhard-float, timeout20. Candidate and target 1071 words from 8005F2C8 to separate next entry 80060384, no switch table. Target frame F8, durable E8. Both texture calls to 800109E0. First call PC exact at 8005F6B4; second native 8005F878, durable 8005F884. Both delays guard real caller-saved blue input t9/SP+B0; native real pitch tile nibble shift t2/SP+C0 instead.\n \nOrdinary gains: 13362\u219213153 (193273561225) repaired original full strip B2180002/B2180004 complete vertices previously swapped on 72 fixtures. 13153\u219212998 (193273561227) restored exact single gradient-height LBU, defined signed gradient scaling, correct early setup GFX sample and real short first-pair command order. 12998\u219212950 (193273561231) restored exact 1071 words and signed Y fp through a real blue accumulator stage and native guarded inner do latch. 12950\u219212930 removes the inherited single-iteration wrapper from the one actual green accumulation, changing exactly 28 register fields and improving four corresponding matches.\n \nAudited 400 model fixtures plus 72 mixed signed-descriptor and long-strip fixtures, covering actual GFX/VTX bytes, ordered non-stack samples, output write multiset, both actual O32 ABI tuples, roots, publications and zero-divisor traps. Read/write interleaving retains disjoint packet write/publication scheduling differences. Two genuine ROM VI365 replay cases on parent12950 independently confirmed the actual native callback words and complete output ranges. The final true shadow geometry pre-write batch ties 12930 byte-for-byte.\n\nStock invariant allocation traces prove removing two inherited false pitch loops lowers real shift p87's weighted refs 18 to 10 in Flow, then GREG rank46 to 58 and actual native t2. Immutable16468 and composed14243 have exact extent and a still-short E8 frame. 14243 uses original shift caller-save at +B0 rather than native +C0, with the second call +8. Original short-path row home has one SW and three LW still carried in registers by faithful source. The largest aligned discrepancy is 113 common reload scratch rows using t2 in durable and t4 in ROM. Private16468 uses t5 and puts the actual inner slot index p576 in t4. The local full-strip B2180002 W0 takes native inner t3 across 84 instructions. Shared true W0 private14799 fixes inner t3 and t2 shift, loses five words in the short arm and gives Reload scratch t9; true prior packed RG p95 takes t4. Both signed-word and u16 RG trials preserve the same placement; they pass 2048-strip extreme fixtures and don't recover words/frame. Preserve exact durable extent rather than transferring the artificial stack uses from historical volatile or dead-USE work.\n\nByte-identical source-fidelity witness 585c696185dbf87d1c6c537ebacbf437c32172fdeeb2931833d504acc6f1a4a0 defines low-word coordinates and heights and uses real signed TextBox usedW with explicit u16 at its low-half consumers. Kept private because score ties. Detailed evidence and full note under /tmp/dd-bugs-sol-two/func_8005F2C8-revisit-private-current.md and /tmp/dd-bugs-sol-two/func_8005F2C8-revisit-handoff.private.txt. No boundary or compiler change.\n\nOfficial gate verified: 130.8 minutes worked, 45.1 since gain.",
   "by": "manual-deae99e6aa794e40",
   "created_at": 1797182340.284971,
@@ -20841,7 +20841,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Durable 12930 retained. Companion handoff note records verified effects, traces and remaining frame/allocator differences.",
   "by": "manual-deae99e6aa794e40",
   "created_at": 1797182361.490877,
@@ -20866,7 +20866,7 @@
   "score_after": 145
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Retained raw slot 14 at durable score 60, ordinary attempt 193273561253, source d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666 in /tmp/dd-bugs-sol-one-raw14/target-800006D8-raw14-native-trigger-rotation-then-real-y-phase-on-140.c. Native target SHA dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011, linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Stock sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, 20 seconds. All 978 instructions and frame0x90, all 28 native direct calls, targets and delay words, no switch tables. Everything outside precisely D2C/D30/D34 is byte-exact.\n\nRemaining native D2C is MOVE A0,S2, D30 is SRA S0,S0,3, D34 is ADDU S0,V0,S0. Stock output gives exactly the same three instruction encodings as SRA, ADDU, MOVE at those positions. D38 native JAL vecToAngle and the D3C second argument MOVE A1,S0 agree. A0 input is independent of the two Z instructions. The local audit replayed all 65,536 actual jitter byte pairs across four signed/wrapped-coordinate boundary tuples, 262,144 cases total, reproducing ordered RNG LBU/cursor SW/RNG LBU/player-Z LW and both true signed vecToAngle arguments. Trigger's 9,729 signed/modular guard tapes and the two authored path loops' 81 fixtures passed including all exact native stack and callback phases.\n\nInvariant stock 295 and 80 dumps see the same pure bearing join and SCHED1/SCHED2 priority=1 stable LUID tie. Early MOVE before SRA/SUBU in exact aimAtNearestTarget only happens in SCHED2 when GREG adds its real Z stack reload at +0x24. updateOrbitCamera has an actual Z load immediately before the early A0 setup too. A read-only inventory of 29 matched direct vecToAngle calls found no third early-A0 sample; no ROM evidence of such a memory phase in raw14. Explicit sign correction +7, widened bounded signed shift, scoped helper/call arrangement controls and typed or proven const scoped callee pointer all left the ordering or regressed. Sharing true player Z snapshot then raw displacement moves a physical read before cursor SW; proper branch-owned one dynamic read per path still makes two physical LW sites and regresses. No indication of a C implementation defect or ABI/argument gap in the saved answer. No synthetic barrier, scratch call, profile variation, allocator constraint, or fake observation justified.\n\nRead-only evidence and exact per-probe source/attempt chronology /tmp/dd-bugs-sol-one-raw14/raw14-current-private-evidence.md. Final repairs include true retained original waypoint 6+10 loop anchors, two independent rejection paths to SLTI, native ramp SP+0x64 spill, real accepted-only counter reread, and exact trigger V0/V1 roles. Durable source verified and ordinary progress retained.\n\nOfficial gate verified at 272.4 minutes worked and 45.0 since gain.",
   "by": "manual-fb927002853e4336",
   "created_at": 1797189059.7767,
@@ -20875,7 +20875,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ad1a054bf2c929fbf489dda27f81bf90a73079152e86cd524401849963086eed"
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Durable 60 and all native behavior evidence preserved in the associated handoff note.",
   "by": "manual-fb927002853e4336",
   "created_at": 1797189065.520902,
@@ -20900,7 +20900,7 @@
   "score_after": 145
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "Raw14 remains open at 60, attempt 193273561253, exact saved C d3de66e1ee9dfe3e91d95d2c7d5e5435c8977cc64b5025db110c92e8532ea666. Stock SN N64 2.7.2 -G0 -mips3 -O2 -mgas -meb -mhard-float. Native target dd23eda7c810300f2a93fed7ac84de372b7f0a2992aaf0d20027a0c5fd6c4011 and current compiled linked b137e9853e61f46f1959ba92355b74b3192501e0724945f663a818ff31a8a1ed. Frames and extent match (0x90, 978 words); all 28 JALs and each delay slot match. No jump tables.\n\nOnly D2C/D30/D34 differ. Native moves S2 to A0 before shifting Z's jitter and adding it to the scaled Z. Stock performs these same instructions in opposite relative order against the independent MOVE. Both paths reach the same common block at D2C. The actual bearing call at D38 and A1 MOVE in its delay are exact. 262,144 ordered fixtures through bearing and sqrt verify all 65,536 original byte combinations across four coordinate contexts. Includes cursor publication and player-Z read in original order, exact signed arguments, both signed low-word squares, unsigned sum and mask. Earlier notes cover 9,729 trigger and 81 waypoint fixtures.\n\nNewer source controls after reacquisition. A true standalone postcall Z square is 85 and swaps five later words while leaving bearing order intact. Reusing the earlier X carrier for normalized angle on that witness gives 755 and incorrectly moves player-Z before the original RNG cursor publication and byte read. Authentic by-value inline bearing helper around the two already computed signed arguments scores 60 with every linked byte identical, no helper symbol emitted, and all replay fixtures pass. No new durable attempts. Source hashes and artifacts indexed in raw14-current-private-evidence.md.\n\nStock trace assigns equal backward scheduler priority at the pure common block and retains original Expand order for MOVE and ALU. A native matched donor with the same broad ordering (aimAtNearestTarget) reaches early A0 through a real stack reload and its consumer priorities; raw14 has no corresponding memory operation. Archive covers direct/wide/narrow arithmetic, original compensation CFG, scoped roles, true typed call pointer, by-reference inline and by-value inline. Preserve original three-word near match absent a distinct grounded compiler mechanism.\n\nOfficial gate verified at 45.4 minutes worked and 45.4 since gain.",
   "by": "manual-4a576a70038749b0",
   "created_at": 1797195625.873487,
@@ -20908,7 +20908,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Durable 60 and all native behavior evidence preserved in the associated handoff note.",
   "by": "manual-4a576a70038749b0",
   "created_at": 1797195634.413737,
@@ -20916,7 +20916,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800006D8_raw_slot_14",
+  "function": "updateSceneTimeline",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released a stale renewal of this already handed-off scope. Durable 60 and note 193273554863 remain authoritative.",
   "by": "manual-4a576a70038749b0",
   "created_at": 1797196485.636984,
@@ -20924,7 +20924,7 @@
   "score_after": 60
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 2921 differing rows (76 opcode, 1733 register, 467 stack, 9 branch target, 165 operand, 218 reordered, 101 inserted, 152 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-87c6919751864c1d",
   "created_at": 1797196503.824484,
@@ -20949,7 +20949,7 @@
   "score_after": 145
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2418 differing rows (57 opcode, 1617 register, 105 stack, 14 branch target, 139 operand, 251 reordered, 101 inserted, 134 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1a8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1a8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x180($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-ff43218d1a8f4b28",
   "created_at": 1797227081.096214,
@@ -20974,7 +20974,7 @@
   "score_after": 145
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2227 differing rows (39 opcode, 1476 register, 122 stack, 13 branch target, 143 operand, 251 reordered, 83 inserted, 100 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1c8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1c8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1a0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-c63fdad54aa84eec",
   "created_at": 1797399321.742487,
@@ -20983,7 +20983,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2043 differing rows (40 opcode, 1421 register, 114 stack, 9 branch target, 116 operand, 198 reordered, 66 inserted, 79 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1d8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1d8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1b0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-c63fdad54aa84eec",
   "created_at": 1797430143.312844,
@@ -21008,7 +21008,7 @@
   "score_after": 145
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1969 differing rows (35 opcode, 1382 register, 113 stack, 8 branch target, 117 operand, 194 reordered, 52 inserted, 68 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1d8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1d8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1b0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-9970f7a6aba8470f",
   "created_at": 1797475339.836183,
@@ -21017,7 +21017,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 37 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1912 differing rows (26 opcode, 1420 register, 111 stack, 9 branch target, 95 operand, 136 reordered, 49 inserted, 66 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1a8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1a8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x180($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-bb012ccec87a41b7",
   "created_at": 1797524152.75053,
@@ -21026,7 +21026,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1791 differing rows (23 opcode, 1326 register, 100 stack, 7 branch target, 108 operand, 136 reordered, 40 inserted, 51 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-bb012ccec87a41b7",
   "created_at": 1797545408.588168,
@@ -21035,7 +21035,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1692 differing rows (23 opcode, 1248 register, 102 stack, 7 branch target, 91 operand, 134 reordered, 39 inserted, 48 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-bb012ccec87a41b7",
   "created_at": 1797567890.690689,
@@ -21044,7 +21044,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 42 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1606 differing rows (25 opcode, 1222 register, 96 stack, 7 branch target, 68 operand, 109 reordered, 34 inserted, 45 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-bb012ccec87a41b7",
   "created_at": 1797617999.7339451,
@@ -21053,7 +21053,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8003C858",
+  "function": "drawSceneMeshPackets",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 316; 1391 differing rows (25 opcode, 1088 register, 67 stack, 6 branch target, 50 operand, 76 reordered, 31 inserted, 48 deleted; advisory).\nTarget: sll $t5, $a0, 4\nCandidate: sll $s6, $a0, 4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $v1, -2($s1)\n  = andi $a0, $a0, 0xff\nr T: sll $t5, $a0, 4 | C: sll $s6, $a0, 4\n  = srl $v0, $v1, 8\n  = sll $t8, $v0, 4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "manual-bb012ccec87a41b7",
   "created_at": 1797684528.222717,
@@ -21062,7 +21062,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "claude-opus (2026-12-20): 11681 -> 9338 (saved). Library chain, uncapped (--max-judged 0): subtrahend_block_stage, assignment_run_move, embedded_assign_first_use, statement_slide_far, struct_field_copy_fold_one, guarded_sentinel_while, declaration_scope_sink, statement_slide (9448); the default 400 cap stopped it at 9764. Frame: removing BOTH do{}while(0) wrappers around the pitch switch gives the target frame 0xF8 exactly (region 0 exact) and shift in $t2 caller-saved at 0xC0 as in the target, but scores 9677; the uncapped chain from there reaches 9313, though only with dead_count_* counters and a triple wrapper (both stripped: 9561 without a wrapper and frame right, 9338 with one wrapper and frame wrong). The frame-right source is the better seed. Remaining mass: regions 0x914-0xc40 (~2100, full-strip arm) and 0xce0-0x101c (~4400, short arm). In the short arm the target spills rows (n+1) to 0xCC and reloads it three times, keeps the slot offset in $t3, and computes yy/sy0/ybot/sy1 inside the LOAD_TEX block. Moving those statements by hand: 13971-17706 (much worse). Also worse: plain buf read without volatile (+371); separate g0 statement in the frame-right seed (+99); s32 borderIndex (+145), although the target does border-1 with no sign extension.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797725278.45413,
@@ -21071,7 +21071,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "claude-opus round 2 (2026-12-20): 9338 -> 9313 (a = a0 << 8 moved up; prove_chain with --combine 4 --lookahead 3 is otherwise exhausted at 9313). Source facts read from the target: (1) the 0xB2180000/2/4/6 packets are gSPModifyVertex(pkt, n, G_MWO_POINT_XYSCREEN=0x18, ((sx*4)<<16) + sy*4); the volatile firstRect/secondRect and D_801BE558 stores are search scaffolding. (2) The target keeps r0/g0/b0 on the stack (0x24/0x2C/0x34) and the shifted accumulators in their own registers: b = b0 << 8 is a separate variable (the saved best reuses b0), border/g/a likewise. (3) In the full arm the target computes sy0 = (0x78-yy)<<2 and sy1 = (0x68-yy)<<2 right after the texture load (t6/t5) and the first vertex y is yy; (x+0xA0)<<18 is a loop invariant spilled to 0xB4; rows (n+1) is spilled to 0xCC in the short arm. (4) Six command words are hoisted out of the outer loop and spilled (0x6C B9000002, 0x74 0400103F, 0x7C B1000204, 0x84 40600, 0x94 7080600, 0xA4 80600). Each of these written faithfully moves the whole allocation: separate b +7900 (frame grows to 0x108), plain gSPModifyVertex rects +600, clean full-arm coordinates +7000, so the saved best is a local optimum tuned to the wrong structure. A from-scratch source with all of them together has not been tried. WARNING: an uncapped chain from the separate-b seed reached 12089 only through two library bugs (initialized_local_merge merging a block-local into the loop-carried border accumulator; compound_update_local typing local b as u8 from a header struct member), fixed in decomp-repair #3728 (needs pinning); faithful it is 16397.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797732497.533652,
@@ -21080,7 +21080,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "claude-opus from-scratch rebuild (2026-12-20): a clean source (plain gSPModifyVertex packets, separate r/g/b/a accumulators, buf += pitch*8, no wrappers or volatile views) scored 39513. The best faithful version found reached 23542, and prove_chain uncapped took it to 22253 (later steps used phantom_wide_local/address_taken_local, so not all faithful). That is far worse than the saved 9313, so the rebuild was not submitted. Allocation facts it established, each measured: (1) dr..da written as ((end-start)*256/height)*16 in one expression (-1400). (2) Declaration order buf, tlut, r0, g0, b0, dr, dg, db, da, h, i gives the target spill slot order 0x14..0x64. (3) The x copy in s2 and at 0xAE is CSE making a halfword copy of x for the s16 vertex stores, so no extra variable is needed. (4) In the border block, declaring s32 top = y+0xE, bottom = y+0x32 BEFORE alpha (-8000) and s32 index = border - 1 at its declaration (-5000) puts top/bottom in saved registers (sched1 moves their sets past the gfx_load_texture call, but flow had already marked them call-crossing), shift lands in t2 with a caller-save at 0xC0, and rAcc/bAcc get s7/s6 as in the target. Grafting (4) into the saved best makes it worse (9858). (5) Still open: the target's reload uses only t4 and evicts buf (0x14) and rows (0xCC); the target loads sy0/sy1 and the 0xB218000N words early in each strip arm (t0-t2, t5, t6), which pushes ba0 to s2, rg0 to t8 and ba to t9; ours loads them late; moving the statements earlier in the C did not reproduce it.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797768198.604403,
@@ -21089,7 +21089,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Session claude-3258ff, 2026-12-20, second pass. Saved best still 9313. (1) Separate blue accumulator in the saved best (bAcc instead of reusing b0): 18257, worse. (2) Saved best's strip loop grafted onto the rebuild head: 15699 (head regions worse, loop unchanged at ~7k). (3) Target folds the full arm's second screen row to (0x68 - yy)<<2 and recomputes yy+16 later; writing (0x78 - (yy + 16)) directly: 10962-11367, worse; a chain from there returned to 9313. (4) New library family call_crossing_sum_local (decomp-repair #3730, merged, not yet pinned): stages the border block's repeated x-0x22, y+0xE, y+0x32 etc. at the block head; rebuild r3 38258 -> 28020, chain from there 24776. On the saved best no child improves (best 9703). Remaining gap is global register allocation in the strip loop: target x=s0, row=t7, ba=t9, rg0=t8, shift caller-saved in t2 (slot 0xC0), (x+0xA0)<<18 spilled at 0xB4.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797774639.780013,
@@ -21098,7 +21098,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Session 3 (Opus): 9313 -> 6495, all submitted sources faithful.\n- Plain gCmd rect commands in both arms (no Gfx*volatile cursor alias) beat the alias form: 7757.\n- Target reads the slot's u8 border without a sign extension before the /16: borderIndex = (s16)border - 1 as s32 (6505 -> 6495); target folds (border-1)+15 to border+14.\n- Target: shift is NOT in a saved register (stack 0xC0, reloaded into t2); plain switch with no do/while fences gives that (6738), but moves other s-regs.\n- Target computes quad1's y+0xE (s6) and y+0x32 (s5) before the first gfx_load_texture (y+0xE in the jal delay slot) and RECOMPUTES y+0xE after the second call (a0); ours cse shares one y+0xE across call 2 (s1). A loop end does not split it (cse2 ignores loop ends). Not solved.\n- Region 10 (full arm, ~2900) is register roles: target rg s4, ba t9, rg0 t8, ba0 s2.\n- Library bugs fixed on the way (decomp-repair #3731, #3732): outer_local_reuse took a loop-carried accumulator, arm_constant_fence_local set a constant in one arm only, statement_slide crossed a bare block.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797786602.878323,
@@ -21107,7 +21107,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Session 3, continued (Opus): best 6394 (chain from a separate b accumulator).\n- Target: y+0xE and y+0x32 are computed AFTER the first gfx_load_texture into s6/s5 (the b/g accumulators' registers) and used only in quad 1; quad 2 recomputes y+0xE (a0). Ours: cse joins them. A loop end between the quads splits them in cse1, but cse2 (after loop) joins them again, so the target has a boundary cse2 cannot follow, or the values differ in form. Unsolved.\n- b accumulator separate from b0 (b = b0 << 8): 13382 alone, chain -> 6394 (renamed into a0/g0, both dead there). Red accumulator split too (r0 = r0 << 8): 8915 -> 7307 plateau, worse.\n- Remaining: region 10 (strip loop, ~3100): rg0 s2 (target t8), ba0 s4 (s2), rg t8 (s4), b-acc s5 (t9), g t9 (s5). alloc_roles what-if: sy0 x0.7, rg0 x0.85.\n- Scaffolding in the 6394 source: if (0) goto ladder around the shift switch, loopConst locals, do-while(0) fences, volatile buffer read.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797795566.879703,
@@ -21116,7 +21116,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Session 5 (claude-3258ff), best 2400 (97.7%), source = this session's last submission.\nSteps that worked, in order (all faithful):\n1. 6334 -> 6284: quad 1's y+0xE / y+0x32 through s16 locals (puts y in fp).\n2. -> 6139: sy0 = k - yy; sy0 <<= 2; then sy1 from the literal 0x78 through page.\n3. -> 5064: chain (fences removed, one store moved out of a fence).\n4. -> 4533: KEY: the target recomputes y+0xE after call 2 because quad 1's top lives in a variable that is reassigned before quad 2 (cse loses the equivalence). Split a0 into the alpha start and a new blue accumulator b, write quad 1 as b = y + 0xE; g = y + 0x32 (the target's s6/s5 are those accumulators), and retarget the dead store between the quads to b (b = colorHeight). Each of the three edits alone is worse (10795, 6658).\n5. -> 2933: chain; b = borderIndex / 16; page = 0x7E - b reuses b too. A chain step that swapped two gCmd B218 commands was UNFAITHFUL (target stores 0,2,4,6) and was undone; decomp-repair #3737 fixes gbi_command_swap.\n6. -> 2500: split g0: the green start (target: stack slot 0x2C, like r0 0x24 and b0 0x34) and the strip loop's row word (new local ba, target t9). Then chain.\n7. -> 2400: g0 = startColor[1]; as its own statement before dg (target loads start before end).\nDead ends at 2400: height split from x (chain merges it back), borderIndex without the (s16) cast (3155, chain 2436), tile split (2825-3145), sy1 computed just before its use (6874), fewer refs for sy0 (2595).\nStill off: sy0/sy1 t5/t6 swap (equal refs, live 217/221); y s6 (target fp), rg fp (target s2), b s2 (target s6: b's votes s6 4, v1 2, s3 2, s7 1, so b still carries roles the target keeps elsewhere); region 10 scheduling (target computes sy1 late among the texture commands).\nScaffolding in the best: dead store b = colorHeight; if (0) goto ladders; do-while(0) fences; *(u8 *const volatile *) buffer read.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797812916.890652,
@@ -21125,7 +21125,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "CORRECTION (claude-3258ff): every source submitted from 4533 down to 2390 is UNFAITHFUL. Quad 2's vertices 1 and 2 store x = ba0, and the step that retargeted 'ba0 = colorHeight;' to 'b = colorHeight;' left ba0 unassigned there (a stale read). The target does copy x (s0) into s2 at that point (addu s2,s0,zero in the bgez delay slot after borderIndex) and stores s2 for those two vertices, so the store is live: keep 'ba0 = colorHeight;' right after 'borderIndex = ... - 1;'. A fresh local for the copy scores 8607 (cse propagates it away): the target's variable is multi-set, like ba0.\nFaithful base now 2547: that store restored, the loop constants written as plain literals (loop.c hoists them in the order they appear in the loop: B9000002, 0400103F, B1000204, 00040600, which is the target's spill order 0x6C/0x74/0x7C/0x84), 'buf += textSlots[i].pitch * 8;' (no (s16) shift pair: that left a (use) pseudo and an extra 8-byte frame slot, frame 0x100 vs 0xF8). Regions 0 and 1 match with those.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797817828.059854,
@@ -21134,7 +21134,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Progress (claude-3258ff), faithful best 1287 (98.7%), same instruction count as the target. Steps after 2107:\n- k, kb (0x68) and the 0x800 local written as constants; sy1 = (0x68 - yy) << 2 lands late (after the second pitch lh) only once the reload register is v1 (anti-dependence keeps sched2 from hoisting it). sy0 = (u32)(0x78 - yy) << 2 as ONE statement fixes the sy0/sy1 t6/t5 swap (equal refs, sy1 shorter life).\n- Vertex 1 of the full strip: compute its x into an s16 local before 'gVtxCursor->ba = ba; gVtxCursor++;' (s16 makes the pitch load lhu like the target; an int temp gives lh and costs ~475).\nOpen: a0 (alpha start, target s4) / alpha (target s3) / rg (target s4) - global.c gives rg (23 refs, 365 live, 2520) before alpha (27, 517, 2088); target allocates alpha first. Raising alpha to 32 refs overshoots (3179 beats pseudo 94, target s2): the window is 2520..2538. Moving rg0 = rg to the loop top, or dropping the do{}while(0) fences around rg0 = rg / b = borderIndex/16, is far worse (8000-30000). Region 10's remaining rows: vertex 1's y store and yy += 16 come before the ba store in ours; target after.",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797828126.155415,
@@ -21143,7 +21143,7 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
  },
  {
-  "function": "func_8005F2C8",
+  "function": "drawTextSlots",
   "text": "Progress (claude-3258ff), faithful best 782. Steps after 1287:\n- GCC 2.7.2's scheduler lets a struct-member store (p->y = ...) pass the store of the global cursor (gVtxCursor++); a plain store cannot. Writing vertex 1's y and vertex 0's ba in the full strip as *(u16 *)&gVtxCursor->f = v; pins them where the target has them (1287 -> 1187 -> 1097). *&p->y and *(s16 *)&p->y fold back into the member and change nothing.\n- alpha = a0 << 8; moved from beside border/g/b down below the fifth display-list command before the loop set-up (1097 -> 782): alpha's shorter life raises its priority so alpha gets s3 as in the target. Right before its first use is worse.\nOpen: rg/a0 want s4 (now s3). Copying rg0 = rg once after the if/else (fenced) instead of in each arm, and dropping the border/g fences, gives rg/a0 s4 and alpha s3 exactly, but g/b swap s5/s6 and region 10 costs more (923; a chain from there reached 802 with scaffolding). Target loop top: border, g, b, alpha increments, then rg before ba. a0 and rg share s4 in the target (they never overlap).",
   "by": "manual-fa6771337a62405c",
   "created_at": 1797842583.086692,

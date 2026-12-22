@@ -61,7 +61,7 @@ extern s32 D_801EA630[];
     gCmd(gfxDlCursor++, _SHIFTL(0xF5, 24, 8) | _SHIFTL(2, 21, 3) | _SHIFTL(0, 19, 2) | _SHIFTL(((((width) >> 1) + 7) >> 3), 9, 9) | _SHIFTL(0, 0, 9), _SHIFTL(0, 24, 3) | _SHIFTL(0, 20, 4) | _SHIFTL(2, 18, 2) | _SHIFTL(0, 14, 4) | _SHIFTL(1, 10, 4) | _SHIFTL(2, 8, 2) | _SHIFTL(0, 4, 4) | _SHIFTL(shift, 0, 4)); \
     gCmd(gfxDlCursor++, 0xF2000000, _SHIFTL(0, 24, 3) | _SHIFTL((u32)((width) - 1) << 2, 12, 12) | _SHIFTL(((height) - 1) << 2, 0, 12))
 
-void func_8005F2C8(void) {
+/* Draws every active text slot: a coloured border and background, then the glyph rows as textured quads with a colour gradient, and resets the text state at the end. */ void drawTextSlots(void) {
     u8 *buf;
     u16 size;
     s32 held;

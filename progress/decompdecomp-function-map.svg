@@ -170,7 +170,7 @@
 <g><title>initObjectAtBasePos: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_800006D8_raw_slot_14: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSceneTimeline: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="160" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initPhysicsDefaults: {&#x27;matched&#x27;: 1}</title>
@@ -1145,7 +1145,7 @@
 <g><title>setObjectAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80028DC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>runObjectAnimScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateActiveObjects: {&#x27;matched&#x27;: 1}</title>
@@ -1478,7 +1478,7 @@
 <g><title>drawSpriteParticles: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8003C858: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSceneMeshPackets: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setSlotOffsetRotation: {&#x27;matched&#x27;: 1}</title>
@@ -1577,7 +1577,7 @@
 <g><title>layoutAndDrawText: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8005F2C8: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTextSlots: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="220" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drawHudImage: {&#x27;matched&#x27;: 1}</title>

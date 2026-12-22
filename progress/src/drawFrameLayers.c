@@ -38,7 +38,7 @@ void updateExitTimer(void);
 void drawSpriteParticles(void);
 void drawParticleSprites(void);
 void drawRadialGlow(void);
-void func_8005F2C8(void);
+void drawTextSlots(void);
 
 extern u8 D_1EA280[];
 extern u8 D_1EA598[];
@@ -421,5 +421,5 @@ extern struct { u8 pad0[0x274]; s32 m274; } runMenuSequence;
     GCMD(0xE7000000, 0);
     drawParticleSprites();
     drawRadialGlow();
-    func_8005F2C8();
+    drawTextSlots();
 }

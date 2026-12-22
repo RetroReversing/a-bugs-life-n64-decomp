@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1797946067.731438,
- "revision": 9587,
+ "saved_at": 1797946501.239256,
+ "revision": 9594,
  "title": "A Bug's Life",
  "platform": "n64",
  "game": {
@@ -9060,11 +9060,10 @@
    "readable": true,
    "build": "src/raw_slot_04_00/initObjectAtBasePos.c"
   },
-  "func_800006D8_raw_slot_14": {
+  "updateSceneTimeline": {
    "vram": 2147485400,
    "matched_by": "manual-e9ed00131cdf47ce",
-   "readable": false,
-   "build": "src/raw_slot_14_01/func_800006D8_raw_slot_14.c"
+   "readable": true
   },
   "initPhysicsDefaults": {
    "vram": 2147485440,
@@ -9782,14 +9781,12 @@
   "buildAndSendFrameTask": {
    "vram": 2147545760,
    "matched_by": "claude-sonnet-9",
-   "readable": true,
-   "build": "src/code_8000E010/buildAndSendFrameTask.c"
+   "readable": true
   },
   "drawSceneNodeList": {
    "vram": 2147547436,
    "matched_by": "manual-7177f9aac66f4e76",
-   "readable": true,
-   "build": "src/code_8000E010/drawSceneNodeList.c"
+   "readable": true
   },
   "gfx_load_texture": {
    "vram": 2147551712,
@@ -10955,17 +10952,15 @@
    "readable": true,
    "build": "src/code_80025D94/setObjectAnim.c"
   },
-  "func_80028DC8": {
+  "runObjectAnimScript": {
    "vram": 2147651016,
    "matched_by": "manual-a55856a67efb4459",
-   "readable": false,
-   "build": "src/code_80025D94/func_80028DC8.c"
+   "readable": true
   },
   "updateActiveObjects": {
    "vram": 2147655064,
    "matched_by": "claude-sonnet-9",
-   "readable": true,
-   "build": "src/code_80029D98/updateActiveObjects.c"
+   "readable": true
   },
   "func_8002A1C4": {
    "vram": 2147656132,
@@ -11635,11 +11630,10 @@
    "readable": true,
    "build": "src/code_80029D98/drawSpriteParticles.c"
   },
-  "func_8003C858": {
+  "drawSceneMeshPackets": {
    "vram": 2147731544,
    "matched_by": "manual-5602af2b7b7b4c38",
-   "readable": false,
-   "build": "src/code_80029D98/func_8003C858.c"
+   "readable": true
   },
   "setSlotOffsetRotation": {
    "vram": 2147779044,
@@ -11832,10 +11826,10 @@
    "readable": true,
    "build": "src/code_8005C0A4_059C38/layoutAndDrawText.c"
   },
-  "func_8005F2C8": {
+  "drawTextSlots": {
    "vram": 2147873480,
    "matched_by": "manual-fa6771337a62405c",
-   "readable": false
+   "readable": true
   },
   "drawHudImage": {
    "vram": 2147877764,
@@ -14741,7 +14735,7 @@
    "status": "open"
   },
   {
-   "name": "func_800006D8_raw_slot_14",
+   "name": "updateSceneTimeline",
    "vram": 2147485400,
    "size": 3912,
    "status": "open"
@@ -16726,7 +16720,7 @@
    "status": "open"
   },
   {
-   "name": "func_80028DC8",
+   "name": "runObjectAnimScript",
    "vram": 2147651016,
    "size": 4048,
    "status": "open"
@@ -17413,7 +17407,7 @@
    "status": "open"
   },
   {
-   "name": "func_8003C858",
+   "name": "drawSceneMeshPackets",
    "vram": 2147731544,
    "size": 47500,
    "status": "open"
@@ -17611,7 +17605,7 @@
    "status": "open"
   },
   {
-   "name": "func_8005F2C8",
+   "name": "drawTextSlots",
    "vram": 2147873480,
    "size": 4284,
    "status": "open"
@@ -20789,7 +20783,7 @@
    "kind": "func"
   },
   {
-   "name": "func_800006D8_raw_slot_14",
+   "name": "updateSceneTimeline",
    "address": 2147485400,
    "size": 3912,
    "kind": "func"
@@ -22903,6 +22897,12 @@
    "kind": "func"
   },
   {
+   "name": "runObjectAnimScript",
+   "address": 2147651016,
+   "size": 4048,
+   "kind": "func"
+  },
+  {
    "name": "updateActiveObjects",
    "address": 2147655064,
    "size": 1068,
@@ -23563,6 +23563,12 @@
    "kind": "func"
   },
   {
+   "name": "drawSceneMeshPackets",
+   "address": 2147731544,
+   "size": 47500,
+   "kind": "func"
+  },
+  {
    "name": "setSlotOffsetRotation",
    "address": 2147779044,
    "size": 236,
@@ -23752,6 +23758,12 @@
    "name": "layoutAndDrawText",
    "address": 2147871800,
    "size": 1680,
+   "kind": "func"
+  },
+  {
+   "name": "drawTextSlots",
+   "address": 2147873480,
+   "size": 4284,
    "kind": "func"
   },
   {
@@ -28971,7 +28983,7 @@
   },
   {
    "address": 2148041120,
-   "type": "u16[]",
+   "type": "char[]",
    "source": "match"
   },
   {
@@ -30176,7 +30188,7 @@
   },
   {
    "address": 2149441168,
-   "type": "Obj[]",
+   "type": "Raw14Actor[64]",
    "source": "match"
   },
   {
@@ -30301,7 +30313,7 @@
   },
   {
    "address": 2149456280,
-   "type": "Player",
+   "type": "s32",
    "source": "match"
   },
   {
