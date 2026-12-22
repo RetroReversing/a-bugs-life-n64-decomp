@@ -3712,15 +3712,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:4b4faaea1c23fa6c71d28358ee21e7b4a64c9993cead96dca2a296ccca20493a"
  },
  {
-  "function": "func_8003C858",
-  "text": "Profile probe: this saved C scores 866687 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O2 (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1068198 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1796082767.5629382,
-  "score_before": 1068198,
-  "score_after": 866687,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:7880e14bc3dd3405128e65f7356196996254baf0b1823fbe231b00e0021977a5"
- },
- {
   "function": "resetPlayerSpawn",
   "text": "Profile probe: this saved C scores 145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-cse-follow-jumps -fno-cse-skip-blocks -g (109 functions of this project were built with it), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -9599,15 +9590,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:3e629371203ae69c276d5901a3a338f2af7860dde7dc0bdb51a4942ac16b3a8b"
  },
  {
-  "function": "func_8003C858",
-  "text": "Run9: 1068198 -> 1027080 (10.0% -> 13.5%) by defining the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)); the 163KB draft has 72 uses that otherwise compile to implicit jal calls. This is an 11875-instruction function with a 47500-byte target extent; even the best alternate profile (sn-n64-272-0001-as0004) scores 866687, and the machine draft is rejected by the judge as source too large. Not a bounded patch target; a full reconstruction is required.",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796591616.532881,
-  "score_before": 1027080,
-  "score_after": 1027080,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "updatePlayerTargeting",
   "text": "Run 11. Baseline unchanged 12260 (747 target / 753 candidate insns, 293 differing rows: 184 register, 30 operand, 26 inserted, 20 deleted, 18 reordered). Target caches &D_801E19F4 in $v1 at entry and reuses it for 9 accesses; candidate re-materializes the lui 9 times. Introducing a named s32 *base_19f4 local and replacing all loads/stores regressed to 13380 under project profile / 13405 SN64 (GCC keeps re-materializing because of intervening stores to the same global). No profile reaches near-match (SN64 14220/16057 known handoff). Residual needs whole-block reconstruction: target loads a0 from the cached base, keeps var_t0=0x57E40 in t0, and uses s1 for the D_8009B6F0 head.",
   "by": "manual-d71f18c3eec74326",
@@ -9615,15 +9597,6 @@
   "score_before": 13400,
   "score_after": 12260,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:a0b98a23105f5d8824208eaa304bb3c28700eaed70bee985b473637547ba23c5"
- },
- {
-  "function": "func_8003C858",
-  "text": "Run9. Rechecked saved_best 1068198 (10.0%, 11875 target / 11012 ours). Defined the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)), removing 72 implicit jal ?M2C_UNALIGNED32 calls: 1068198 -> 1027080 (13.5%), SN64-as0004 historically 866687 on the old C. Target extent is 47500 bytes and the saved C is 163742 bytes (near the judge's 262144-byte limit); the machine draft is rejected as source too large. Remaining diff: thousands of opcode/register/operand/reorder rows; no bounded patch can close an 11875-instruction function. This function needs a from-scratch reconstruction, not a repair.",
-  "by": "manual-d71f18c3eec74326",
-  "created_at": 1796591658.556143,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "updateRopePhysics",
@@ -12480,15 +12453,6 @@
   "created_at": 1796639173.829297,
   "score_before": 488131,
   "score_after": 488131
- },
- {
-  "function": "func_8003C858",
-  "text": "Huge function (~14000 diff rows); revision 8e60aba418610541ca9b scores 1026526 (from 1027080 by merging temp_a0 into sp14, one local-repair batch). Candidate is still m2c-shaped: frame is 0x3c8 vs target 0x190, many pointer/int cast warnings. Hoist/signedness/decl-order/width variants did not change score. Next step: reduce the frame by replacing m2c stack scalars (sp78/7A/7C etc.) with real vector structs/arrays and merging temps; local repairs alone will not close this.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796644595.208303,
-  "score_before": 1027080,
-  "score_after": 1026526,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "setMusChannelFlags",
@@ -16607,14 +16571,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:b3d0cbb5661a800ab99a12bfa1fbf81022fed197bcaf18a34029a4fe8365a54a"
  },
  {
-  "function": "func_8003C858",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge function; revision 8e60aba418610541ca9b scores 1026526. Still m2c-shaped: frame 0x3c8 vs target 0x190, many cast warnings. Hoist/signedness/decl-order/width variants and local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars (sp78/7A/7C...) to shrink the frame.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796780754.646701,
-  "score_before": 1026526,
-  "score_after": 1026526
- },
- {
   "function": "findGroundHeight",
   "text": "[Released without compiling it once; notes not checked by a compile.] SN 0001 45 source (px/margin swapped s3/s4) still closest. Literal 0x2000/0x100 instead of margin/edge vars is far worse (3018), so they are real vars. SN trials on rev 756ba92: moving margin= earlier = no change (60); do{}while(0) around px or dx computation 510-765; margin+width order 65; margin=edge<<5 80; sn 0006/281 far worse.",
   "by": "claude-sonnet-9",
@@ -17805,14 +17761,6 @@
   "score_after": 510505
  },
  {
-  "function": "func_8003C858",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge function; revision 8e60aba418610541ca9b scores 1026526, still m2c-shaped (frame 0x3c8 vs target 0x190). Local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796788064.393093,
-  "score_before": 1026526,
-  "score_after": 1026526
- },
- {
   "function": "updateFinaleSequence",
   "text": "Likely SN-compiled: judge with try_compiler sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (3665 there with current candidate + `Light{s32 x,y,z,pad,color}` struct for D_800858D0). Candidate now 5440 under KMC (index loop over D_8009B6F0; dx/dz temps in 2nd spawn branch). Still differs under SN: (1) light stores: target keeps &D_800858D0 in s0 and stores y/z/color via `addiu v0,s0,4/8/0x10`; plain struct, v[3], s32[][5], local pointer, wrapper struct all failed in micro-tests. (2) D_801BE0DC pointer in spawn block uses t1 vs target t0. (3) 2nd spawn branch: 0xFFFF4000 hoisted too early / rand value register. (4) target keeps &D_801E1998 in s2 somewhere.",
   "by": "claude-sonnet-9",
@@ -17958,14 +17906,6 @@
   "created_at": 1796789115.952663,
   "score_before": 510505,
   "score_after": 510505
- },
- {
-  "function": "func_8003C858",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge, m2c-shaped (frame 0x3c8 vs 0x190). Next step: rewrite with real local vector/struct arrays instead of m2c stack scalars.",
-  "by": "claude-sonnet-9",
-  "created_at": 1796789142.205749,
-  "score_before": 1026526,
-  "score_after": 1026526
  },
  {
   "function": "updateFinaleSequence",
@@ -18775,15 +18715,6 @@
   "score_after": 5
  },
  {
-  "function": "func_8003C858",
-  "text": "Reproduced 1026526 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Dropped five spurious fourth arguments to the matched three-argument callee (1026386), fixed entry byte offsets (1026166), changed the command cursor to byte increments with halfword dereferences (1022231), and fixed 36 record reads based at D_802FD008 to signed halfwords at byte offsets (1003236). Remaining major blocker is frame 0x3c8 vs 0x190 and widespread repeated m2c typing errors across the dispatch. Verify the repeated six-byte vertex walks against their target load sequences and reconstruct the overlapping stack views before tuning register or scheduling rows. Jump-table targets still differ. The all-families generator was stopped before yielding trials on this very large source.",
-  "by": "manual-cbd43f976c9a448f",
-  "created_at": 1797021103.613552,
-  "score_before": 1026526,
-  "score_after": 1003236,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "osAiSetFrequency",
   "text": "Boundary: osAiSetFrequency body matches; only the 7 trailing words after jr ra at 0x80081800 (stray tail of another routine) differ. Reported with report_boundary end 0x80081808.",
   "by": "manual-1af79851fe564fb8",
@@ -18891,15 +18822,6 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:ec3fecc07969cd1912e6c73f9ad675d75b3b7c433bee3de462b8ddb2b3418ab4"
  },
  {
-  "function": "func_8003C858",
-  "text": "Follow-up saved 478381 (59.7%) on the current SN 2.7.2 profile. Restored short-vector stack copies, signed shift bounds, 16-bit texture tables, typed projected vertices and display-list buckets, and paired command words. Project revision 7f9355c7c65941b6f92d has an app-preserved compiler trial 866992e89e4b0a5bd8f8 at 439395 with -fno-strength-reduce -fno-cse-follow-jumps; it is diagnostic and unapplied. Current frame 0x2a0 versus 0x190 target. Splitting the large cull expressions into goto guards and simplifying packet conditionals gave identical bytes. Blanket volatile scalars and reusing same-named locals across cases regressed. The short-vector repair merged as decomp-repair #2969; the learning entry merged as decompdecomp #6268.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797022686.761311,
-  "score_before": 664758,
-  "score_after": 478381,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "initSpriteInfoTable",
   "text": "bug-11: best stays 170 (16 rows). Only structural diff: target loop 3 has lh a1; move v1,a1; sh v1 (extra copy pseudo, 3 local quantities in block) and frame 0x20; siblings (slot_15/17, 8006419C) have no move. Not found: ~40 spellings of the copy (s16/u16/int locals, block/top scope, pointer local, volatile field, bitfields, field type grid 216 combos in toy), prove_chain --families all --combine 8 (106 children, none better). Other profile kmc scores 330.",
   "by": "manual-6becfb6b1a6445bd",
@@ -18962,15 +18884,6 @@
   "created_at": 1797023787.807822,
   "score_before": 350,
   "score_after": 350
- },
- {
-  "function": "func_8003C858",
-  "text": "Live saved score 393052 (66.9%), revision f5113a6b63715bc16359. Packed screen coordinates now use full word reads as in the target call sites. A matched neighboring renderer gave the typed output vertex cursor and source order x/y/z/s/t/rg/ba; that took 438981 to 395860. Scoping the relative vector pointer in triangle projections then took it to 393052. SN diagnostics with -fno-strength-reduce -fno-cse-follow-jumps scored 357355 (trial 62ee1f6a7cc6111758bd), unapplied. Current frame 0x180 vs 0x190, prologue spill locations still differ. Related vector re-read repair merged at decomp-repair #2977, evidence in decompdecomp #6283.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797024587.891304,
-  "score_before": 478381,
-  "score_after": 393052,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "updateRopeSwing",
@@ -19090,15 +19003,6 @@
   "score_before": 8533,
   "score_after": 6805,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:cdbe2ef330adabc791978be99bc991897322d0537c70116386b385b9dcaf6589"
- },
- {
-  "function": "func_8003C858",
-  "text": "Latest SN -O2 verified score 344538. Miss-first projection cache branches (13 reversals) improved 373824\u2192360279. Three packed screen-coordinate word loads in the projected triangle improved to 359679. Packed native UV stores and staging component byte reads before packet writes improved to 345926, and staging the fourth S for the ordinary quads to 344538. Alternative compiler trial a151f3f5c7014ce7f862 scored 305221 with -fno-strength-reduce -fno-thread-jumps; profile remains unchanged. Current candidate uses frame 0x1d8, target 0x190. Per-case block analysis showed the last projection normalization calls within a few instructions and a remaining deficit in color/packet emission. Capturing two vertex pointers, splitting UV across cases, and forcing volatile color locals all regressed.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797026850.220952,
-  "score_before": 393052,
-  "score_after": 344538,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "drawHudImage",
@@ -19235,24 +19139,6 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:234b53408b169cf902dd01139824e1217a35fbefcae4acae557e2a1330df10b1"
  },
  {
-  "function": "func_8003C858",
-  "text": "The exploratory 239684 source separated native and projected opacity for the first two vertices. Target code uses common stack bytes 0xE7 and 0xEF, and some native branches can read them without a new assignment. Treat that saved candidate as a diagnostic until the shared value is preserved. The preceding 245026 candidate keeps opacity shared. Keep the native UV/color staging and case 2 Z staging from that candidate.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797031242.657777,
-  "score_before": 344538,
-  "score_after": 239684,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8003C858",
-  "text": "The recorded 239571 revision now carries forward both projected opacity bytes into the native values whenever they change. Both projected primary arms initialize the bytes before emission. The optional overlay either recomputes them or keeps those primary values. This preserves the later native no-assignment path that made the 239684 revision provisional.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797031328.162788,
-  "score_before": 239684,
-  "score_after": 239571,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "initSpriteInfoTable",
   "text": "Open at saved 170, reproduced under the live SN64 `sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float` recipe with 54 target and 53 candidate words. Archived receipt `06cfc8c289c0d06af06f` source SHA `07b9e51039081130ae73d71464fb31c1d8caf1703061a89703e3f59c9bd4a7c0` and native target SHA `ff75bc27cc3e0ed5425720414a27d7c77e641b50a81fc230b46fe8cf831c2168`. The residual is 14 register rows, one target-only `addu v1,a1,zero` at 80064300 between native `lh a1,0(a0)` and `sh v1,4(a0)`, and its induced branch displacement. Keep the second native LW of the slot after the SH and the three exact initial calls. The final callee reads no incoming args.\n\nThe exact middle copy runs 15 groups over the initialized 60 pointer words at source 8008B0C0 and the first 60 of the 128 slots at destination 801C46A0. This source starts on a separate data label, and the next table starts exactly 0xF0 later. The preceding clear covers 128 aligned slots ending at 801C489C inclusive. A true O32 integer destination-address phase on the real signed i counter tied 170 (SHA `5cf79a61d99982cb26cf92aada753d6473abd4967772288a311cf2087bef1b86`): counters become a0, forward cursor a1, exact four-word copy remains a3, and MOVE stays missing. Expand creates separate advancing p77, uses `movstrsi_internal` with v0/v1/a0/a1 scratch conflicts, and Combine folds the original counter's intermediate address into p77. Global allocation retains counter p72 at 16 refs/18 live priority 3.556 vs cursor at 9/11 priority 2.455. In the unchanged 170 trace the counter metric is 14/18 priority 2.333, so the cursor wins a0 first and counter takes a1. The counter has no a3 conflict. Scratch capacity and actual advancing copy lifetime give p77 a3 independently.\n\nA distinct scalar-copy diagnostic (SHA `9244e7be50ddde7ac6dce8f23155c05d27c35537e4cfc4789c9c0d93ce503038`) used the native source table member and destination pointer slots under their proven bounds, with four typed loads before four corresponding stores for 15 iterations. It retained four LWs before four SWs and the same data scratches, but scored 1825, 57 words, because GCC expressed separate base/base+12 inductions and added four instructions. Clear/scan counter was a2, scan cursor a0, and LH still forwarded directly. Native `movstrsi_internal` is the only measured exact copy. Do not use a differently typed aggregate overlay to force copy registers.\n\nArchived c2419b51e826836737a4 `063d691a1bf023f034115c212fa379f3eb0646b56cf5464f0639552cc19b2c32` also scores 170 on the stock profile. Its two full expressions make a real copy p95<-p87 at Expand insn120 with SH insn132 consuming the low halfword of p95. The first CSE removes insn120 and changes SH to the low halfword of p87, before Combine makes native `extendhisi2` and well before register allocation. The chained source has SH using the original producer even at Expand. Adjacent exact native 80063F80 independently copies the same signed start halfword directly into cur with no physical move, then rereads the slot and clears count. It has the same native destination and scan guard shape. No real second consumer justifies a separate load/copy; repeated copy spellings will not affect this measured CSE. Keep 170 preserved for a materially distinct explanation of the standalone copy or real hard-register preference.\n\nRecorded profile minima also tie 170 on stock SN, SN as0004 and KMC `-g`, including KMC `-fno-cse-follow-jumps -fno-cse-skip-blocks -g`. KMC stock is 330, SN0006 is 590, and SN281 is 810. The flags restricting CSE traversal leave this same-block copy vulnerable to the observed first CSE. No compiler/range/profile or saved-source setting changed.",
   "by": "manual-97b8f6d43c104e6f",
@@ -19285,24 +19171,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:bdb19bb552c513893706b54a88d001ff4897c326e95c864f880500e0277dd0ff"
- },
- {
-  "function": "func_8003C858",
-  "text": "Latest live score 221524 under the configured SN GCC 2.7.2 profile. Direct typed post-decrement for the primary projected setup cursor avoids temporary stack writes. Keeping the helper in the other cursor group performed better. The native UV scalars hold values from byte unpacking, so s16 retains their full range and improved register allocation. Camera capture reads the saved camera pointer once per projection unit while keeping referenced camera coordinate reads on their original sides of the scale call.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797033308.103918,
-  "score_before": 239571,
-  "score_after": 221524,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8003C858",
-  "text": "The isolated linked judge reproduced the saved 221524 score with the same checksum-matching SN 2.7.2 build 0001 compiler in a local x86 VM. A shared bounded u16 palette selector, advancing the existing packet base through each paired write, restoring it at scope exit, and using the late short-circuit blend condition reach 202618 in that judge. The running app returned its 20-second compiler timeout for the resulting source. The recorded best is still 221524. The lower isolated result is not a recorded match.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797035277.047022,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "updateFinaleSequence",
@@ -19473,15 +19341,6 @@
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:23b628756b40108ec525ea69502d3f7991c1c243f520b744600b5ebf13a532df"
  },
  {
-  "function": "func_8003C858",
-  "text": "Low progress after 54 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 4187 differing rows (97 opcode, 2095 register, 525 stack, 7 branch target, 571 operand, 318 reordered, 256 inserted, 318 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797057253.3171499,
-  "score_before": 221524,
-  "score_after": 118600,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "updateNearbyObjectInteractions",
   "text": "# func_800278E4 checkpoint\n\nLive 12057 to 1725. Latest attempt 193273559399, source\nbd9b0f1ce72e813ed58bb9d0d433bbddf28d155008dab295952eb4339c22d3a5\n(target-800278E4-rotated-distance-x-square-first.c), verified by\nordinary scoped judge and read-only persistence. Target word hash\n2e9e9be30ed821a1b8d054c275af6bfa31efd42bad173a559f88baca67723d53.\nStock SN0001 actual GNU C, -G0 -mips3 -O2 -mgas -meb -mhard-float.\nFull canonical link report in func-800278E4-rotated-distance-x-square-first-normal/linked.result.\n\n- 686 linked instruction words, exact frame 0x68 and original saves,\n  three native player address bases, original geometry inputs/outputs,\n  actor pointer/flag-pair/box/info layouts, exact stack index and\n  ordinal controls, all five native table t6 pairs at original offsets.\n- Fixed original inherited uninitialized table pointer. Matched repeated\n  numeric addr type*5+unsigned slot by O32 modular formation. Verified\n  actual 64\u00d75 backing for bounded accesses with original widths; authored\n  types 0..41 and direct slots 0..4, unproven dynamic writer caveat remains.\n- Action mode source now has both native dynamic signed reads. Second\n  uses proven alias +0x76(fp) at same address as +0(s6). Both gate delays\n  have original LI24 and actual accepted 8/10 call has native NOP.\n- Raw residuals are narrowly localized. Boxed X quotient/result carrier\n  swap, two distinct impulse and gentle-count constant scheduling\n  corridors, actor mask carrier exchange, original a0 branch-delay\n  argument and earliest bearing prep duplicated by across-call capture\n  needed for table remats, three ordinary in place of likely bearing\n  outcomes, and timer-before-X setup around true 27428. No unaccounted\n  target extent or switch table.\n- Orthogonal results: 1725 tied SX carrier restores later s0 but loses\n  earliest a2 boxed sum; 1725 tied actor phase restores BNEZ v0 but\n  independent raw LW remains wrong; 2155 moves native timer LH before\n  direct X setup but broad register rotation; 3315 eliminates pre-bearing\n  MOVE with a0 branch slots but loses all five per-use remats and nine\n  words; 2265 native donor postincrement restores arithmetic but swaps\n  actual stage/count SW order. Actual read/write ordering controls remain\n  more faithful in live source and must be maintained.\n- Earlier validated supporting results and receipts are in\n  target-800278E4-event-gate-witnesses.md / target-800278E4-readonly-provenance.md.",
   "by": "manual-97b8f6d43c104e6f",
@@ -19562,15 +19421,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8003C858",
-  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3801 differing rows (91 opcode, 1918 register, 619 stack, 7 branch target, 442 operand, 234 reordered, 227 inserted, 263 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797074640.778676,
-  "score_before": 118600,
-  "score_after": 96139,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
   "function": "func_80028DC8",
   "text": "Actor script and motion routine 80028DC8 remains open at 1862 (98.1%), improved from 14899 in this scope. Ordinary immutable attempt 193273559555, SHA 53ce3c69c6c331f8bccb72aa7bea00004c4efba623dd1351db70ab9158ab7715. Actual stock SN sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float, native target SHA c12f2c0bbedb553c5ce801c91d82d91f43e659336421b06788c1a736f85aa2ad. Independent verified linked 49b1d172467e7667ee072b738ae239e3ac728ffa6b6474e6cf07bb4c532d44a0, 1011 vs 1012 target words, 329 observations and 19+1 calls. Relative to ROM, all 16 third entries are exact, 13/26 first exact, all 9 second +4. No profile changes. Detailed artifact and axis evidence is in target-80028DC8-private-score-ledger.md.\n\nLive source preserves all true context reads, writes and guarded effects recovered in this effort, including signed frame and chunk domains, actor and descriptor real offsets, one-word cursor publications and ordered RNG reads, the original terrain access paths and distinct observed reloads, and wrapped signed O32 motion arithmetic. Final measured gain restores true steering accumulator v0 and two exact instructions after the existing RNG/cursor and first observed yaw read. Native bias ADDIU is still the equivalent ORI (byte in 0..255), and one subsequent ADDU still commutes its register sources. Late quotient and signed bias experiments do not improve and destabilize proven roles.\n\nCurrent private byte-identical fidelity witness target-80028DC8-typed-script-callbacks.c SHA 2bebf7b1a957200c10898cf89145e3f8d655c6002c9902f846ac5fd37d1bad21, linked same body and all 51 table values, whole allocated text/data/reloc equality. It adds the exact saved spawn ABI, fixes native low-word fallback immediate and interpolation outputs and radial projection products/anchor sums, and uses exact four direct script callback prototypes. No ordinary tie submission. Heterogeneous final indirect callback retained observed O32 ABI; all ten known actual callback producers run independently matched code, but their exported C signature types differ. The final argument has 12 initialized bytes and the return is ignored. The historical ignored a0 to 305E4 is kept like ROM. Native O32 valid object backing assumptions are documented separately from proven authored extents.\n\nIndependent all-table exact source target-80028DC8-case4-separate-second-product.c SHA 2013c3605ef3fcb2eb79003135792ae0930934365effe73192e0a5eae936c9d7, private 2412, linked b45c260bf45778836000503ec8679fe122300c699ff3ab16fafc798d5eef5e1d. All 26+9+16 linked table values exactly ROM. Original case9/11/20 branch and true common script-advance shape recovered. This requires an authentic signed HI timer copy; invariant stock -da proves Combine first retains native signed LW plus SI\u2192HI copy, and the first scheduler then moves both early ahead of independent descriptor bytes. Hard a1/a2 replace native a0/v0 roles, attracting worse prologue/frame score. Width and ordering controls already tie or lose. Do not use a phantom pressure or fake stack repair. Frame of live is 0x98 vs target 0xB8 (all six observed true homes exact; remaining gap is unobserved). All-table source has a real extra eight-byte compiler home and frame 0xA0. Other known live reconstruction gaps include the true missing 29AFC projected-Y MOVE coalesced away, some switch layout offsets and real s5/s6 mode/descriptor register swap.\n\nNext approved action is governed by official scope clock and coordinator. Live 1862 is frozen. Source/target digests and replay instructions refer to private scratch only.",
   "by": "manual-97b8f6d43c104e6f",
@@ -19622,15 +19472,6 @@
   "created_at": 1797082692.709773,
   "score_before": 40,
   "score_after": 40
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3525 differing rows (84 opcode, 1843 register, 573 stack, 9 branch target, 336 operand, 264 reordered, 192 inserted, 224 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797084603.531965,
-  "score_before": 96139,
-  "score_after": 87418,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "drawActiveObjects",
@@ -19919,15 +19760,6 @@
   "score_before": 11257,
   "score_after": 100,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:7ae08b508a5483f0dab142139a7daf2bc9d11e91f16ba8eab7930be7295fc978"
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 62 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3200 differing rows (73 opcode, 1972 register, 445 stack, 8 branch target, 189 operand, 230 reordered, 123 inserted, 160 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797119548.339836,
-  "score_before": 87418,
-  "score_after": 72375,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "func_8006289C",
@@ -20325,42 +20157,6 @@
   "score_before": 22,
   "score_after": 0,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:9267860cc9012c9517b4aab468f4428576cae1a10489e41dcc04a805c5431a71"
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 2921 differing rows (76 opcode, 1733 register, 467 stack, 9 branch target, 165 operand, 218 reordered, 101 inserted, 152 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-87c6919751864c1d",
-  "created_at": 1797196503.824484,
-  "score_before": 70491,
-  "score_after": 66402,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2418 differing rows (57 opcode, 1617 register, 105 stack, 14 branch target, 139 operand, 251 reordered, 101 inserted, 134 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1a8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1a8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x180($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-ff43218d1a8f4b28",
-  "created_at": 1797227081.096214,
-  "score_before": 65680,
-  "score_after": 61650,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2227 differing rows (39 opcode, 1476 register, 122 stack, 13 branch target, 143 operand, 251 reordered, 83 inserted, 100 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1c8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1c8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1a0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-c63fdad54aa84eec",
-  "created_at": 1797399321.742487,
-  "score_before": 56193,
-  "score_after": 50882,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
- },
- {
-  "function": "func_8003C858",
-  "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2043 differing rows (40 opcode, 1421 register, 114 stack, 9 branch target, 116 operand, 198 reordered, 66 inserted, 79 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1d8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1d8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1b0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-c63fdad54aa84eec",
-  "created_at": 1797430143.312844,
-  "score_before": 50882,
-  "score_after": 43779,
-  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  },
  {
   "function": "func_800010B0_raw_slot_19",
@@ -21096,5 +20892,263 @@
   "score_before": 1287,
   "score_after": 782,
   "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:ce3b8596338d341aa451c512fa3d09e17beb1e1baff3d831cdda7954e0416f1c"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Profile probe: this saved C scores 866687 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O2 (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1068198 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1796082767.5629382,
+  "score_before": 1068198,
+  "score_after": 866687,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:7880e14bc3dd3405128e65f7356196996254baf0b1823fbe231b00e0021977a5"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Run9: 1068198 -> 1027080 (10.0% -> 13.5%) by defining the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)); the 163KB draft has 72 uses that otherwise compile to implicit jal calls. This is an 11875-instruction function with a 47500-byte target extent; even the best alternate profile (sn-n64-272-0001-as0004) scores 866687, and the machine draft is rejected by the judge as source too large. Not a bounded patch target; a full reconstruction is required.",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796591616.532881,
+  "score_before": 1027080,
+  "score_after": 1027080,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Run9. Rechecked saved_best 1068198 (10.0%, 11875 target / 11012 ours). Defined the undefined M2C_UNALIGNED32(x) macro as (*(s32 *)&(x)), removing 72 implicit jal ?M2C_UNALIGNED32 calls: 1068198 -> 1027080 (13.5%), SN64-as0004 historically 866687 on the old C. Target extent is 47500 bytes and the saved C is 163742 bytes (near the judge's 262144-byte limit); the machine draft is rejected as source too large. Remaining diff: thousands of opcode/register/operand/reorder rows; no bounded patch can close an 11875-instruction function. This function needs a from-scratch reconstruction, not a repair.",
+  "by": "manual-d71f18c3eec74326",
+  "created_at": 1796591658.556143,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Huge function (~14000 diff rows); revision 8e60aba418610541ca9b scores 1026526 (from 1027080 by merging temp_a0 into sp14, one local-repair batch). Candidate is still m2c-shaped: frame is 0x3c8 vs target 0x190, many pointer/int cast warnings. Hoist/signedness/decl-order/width variants did not change score. Next step: reduce the frame by replacing m2c stack scalars (sp78/7A/7C etc.) with real vector structs/arrays and merging temps; local repairs alone will not close this.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796644595.208303,
+  "score_before": 1027080,
+  "score_after": 1026526,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge function; revision 8e60aba418610541ca9b scores 1026526. Still m2c-shaped: frame 0x3c8 vs target 0x190, many cast warnings. Hoist/signedness/decl-order/width variants and local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars (sp78/7A/7C...) to shrink the frame.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796780754.646701,
+  "score_before": 1026526,
+  "score_after": 1026526
+ },
+ {
+  "function": "func_8003C858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge function; revision 8e60aba418610541ca9b scores 1026526, still m2c-shaped (frame 0x3c8 vs target 0x190). Local repairs don't move it. Next step: rewrite section by section with real local vector/struct arrays instead of m2c stack scalars.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796788064.393093,
+  "score_before": 1026526,
+  "score_after": 1026526
+ },
+ {
+  "function": "func_8003C858",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Huge, m2c-shaped (frame 0x3c8 vs 0x190). Next step: rewrite with real local vector/struct arrays instead of m2c stack scalars.",
+  "by": "claude-sonnet-9",
+  "created_at": 1796789142.205749,
+  "score_before": 1026526,
+  "score_after": 1026526
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Reproduced 1026526 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Dropped five spurious fourth arguments to the matched three-argument callee (1026386), fixed entry byte offsets (1026166), changed the command cursor to byte increments with halfword dereferences (1022231), and fixed 36 record reads based at D_802FD008 to signed halfwords at byte offsets (1003236). Remaining major blocker is frame 0x3c8 vs 0x190 and widespread repeated m2c typing errors across the dispatch. Verify the repeated six-byte vertex walks against their target load sequences and reconstruct the overlapping stack views before tuning register or scheduling rows. Jump-table targets still differ. The all-families generator was stopped before yielding trials on this very large source.",
+  "by": "manual-cbd43f976c9a448f",
+  "created_at": 1797021103.613552,
+  "score_before": 1026526,
+  "score_after": 1003236,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Follow-up saved 478381 (59.7%) on the current SN 2.7.2 profile. Restored short-vector stack copies, signed shift bounds, 16-bit texture tables, typed projected vertices and display-list buckets, and paired command words. Project revision 7f9355c7c65941b6f92d has an app-preserved compiler trial 866992e89e4b0a5bd8f8 at 439395 with -fno-strength-reduce -fno-cse-follow-jumps; it is diagnostic and unapplied. Current frame 0x2a0 versus 0x190 target. Splitting the large cull expressions into goto guards and simplifying packet conditionals gave identical bytes. Blanket volatile scalars and reusing same-named locals across cases regressed. The short-vector repair merged as decomp-repair #2969; the learning entry merged as decompdecomp #6268.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797022686.761311,
+  "score_before": 664758,
+  "score_after": 478381,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Live saved score 393052 (66.9%), revision f5113a6b63715bc16359. Packed screen coordinates now use full word reads as in the target call sites. A matched neighboring renderer gave the typed output vertex cursor and source order x/y/z/s/t/rg/ba; that took 438981 to 395860. Scoping the relative vector pointer in triangle projections then took it to 393052. SN diagnostics with -fno-strength-reduce -fno-cse-follow-jumps scored 357355 (trial 62ee1f6a7cc6111758bd), unapplied. Current frame 0x180 vs 0x190, prologue spill locations still differ. Related vector re-read repair merged at decomp-repair #2977, evidence in decompdecomp #6283.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797024587.891304,
+  "score_before": 478381,
+  "score_after": 393052,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Latest SN -O2 verified score 344538. Miss-first projection cache branches (13 reversals) improved 373824\u2192360279. Three packed screen-coordinate word loads in the projected triangle improved to 359679. Packed native UV stores and staging component byte reads before packet writes improved to 345926, and staging the fourth S for the ordinary quads to 344538. Alternative compiler trial a151f3f5c7014ce7f862 scored 305221 with -fno-strength-reduce -fno-thread-jumps; profile remains unchanged. Current candidate uses frame 0x1d8, target 0x190. Per-case block analysis showed the last projection normalization calls within a few instructions and a remaining deficit in color/packet emission. Capturing two vertex pointers, splitting UV across cases, and forcing volatile color locals all regressed.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797026850.220952,
+  "score_before": 393052,
+  "score_after": 344538,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "The exploratory 239684 source separated native and projected opacity for the first two vertices. Target code uses common stack bytes 0xE7 and 0xEF, and some native branches can read them without a new assignment. Treat that saved candidate as a diagnostic until the shared value is preserved. The preceding 245026 candidate keeps opacity shared. Keep the native UV/color staging and case 2 Z staging from that candidate.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797031242.657777,
+  "score_before": 344538,
+  "score_after": 239684,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "The recorded 239571 revision now carries forward both projected opacity bytes into the native values whenever they change. Both projected primary arms initialize the bytes before emission. The optional overlay either recomputes them or keeps those primary values. This preserves the later native no-assignment path that made the 239684 revision provisional.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797031328.162788,
+  "score_before": 239684,
+  "score_after": 239571,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Latest live score 221524 under the configured SN GCC 2.7.2 profile. Direct typed post-decrement for the primary projected setup cursor avoids temporary stack writes. Keeping the helper in the other cursor group performed better. The native UV scalars hold values from byte unpacking, so s16 retains their full range and improved register allocation. Camera capture reads the saved camera pointer once per projection unit while keeping referenced camera coordinate reads on their original sides of the scale call.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797033308.103918,
+  "score_before": 239571,
+  "score_after": 221524,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "The isolated linked judge reproduced the saved 221524 score with the same checksum-matching SN 2.7.2 build 0001 compiler in a local x86 VM. A shared bounded u16 palette selector, advancing the existing packet base through each paired write, restoring it at scope exit, and using the late short-circuit blend condition reach 202618 in that judge. The running app returned its 20-second compiler timeout for the resulting source. The recorded best is still 221524. The lower isolated result is not a recorded match.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797035277.047022,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 54 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 4187 differing rows (97 opcode, 2095 register, 525 stack, 7 branch target, 571 operand, 318 reordered, 256 inserted, 318 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797057253.3171499,
+  "score_before": 221524,
+  "score_after": 118600,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3801 differing rows (91 opcode, 1918 register, 619 stack, 7 branch target, 442 operand, 234 reordered, 227 inserted, 263 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797074640.778676,
+  "score_before": 118600,
+  "score_after": 96139,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3525 differing rows (84 opcode, 1843 register, 573 stack, 9 branch target, 336 operand, 264 reordered, 192 inserted, 224 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797084603.531965,
+  "score_before": 96139,
+  "score_after": 87418,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 62 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 3200 differing rows (73 opcode, 1972 register, 445 stack, 8 branch target, 189 operand, 230 reordered, 123 inserted, 160 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797119548.339836,
+  "score_before": 87418,
+  "score_after": 72375,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:9717d17983ac183a3a1fbcb6882457a0d5bc1e2b386a8d41c96a43491f1fe796:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 14; 2921 differing rows (76 opcode, 1733 register, 467 stack, 9 branch target, 165 operand, 218 reordered, 101 inserted, 152 deleted; advisory).\nTarget: sw $a1, 0x8c($sp)\nCandidate: sw $a1, 0x38($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s2, 0x170($sp)\n  = sw $s1, 0x16c($sp)\ns T: sw $a1, 0x8c($sp) | C: sw $a1, 0x38($sp)\n  = addiu $v0, $v0, 1\n  = lui $at, %hi(D_80092724)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-87c6919751864c1d",
+  "created_at": 1797196503.824484,
+  "score_before": 70491,
+  "score_after": 66402,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2418 differing rows (57 opcode, 1617 register, 105 stack, 14 branch target, 139 operand, 251 reordered, 101 inserted, 134 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1a8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1a8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x180($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-ff43218d1a8f4b28",
+  "created_at": 1797227081.096214,
+  "score_before": 65680,
+  "score_after": 61650,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2227 differing rows (39 opcode, 1476 register, 122 stack, 13 branch target, 143 operand, 251 reordered, 83 inserted, 100 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1c8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1c8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1a0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-c63fdad54aa84eec",
+  "created_at": 1797399321.742487,
+  "score_before": 56193,
+  "score_after": 50882,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 2043 differing rows (40 opcode, 1421 register, 114 stack, 9 branch target, 116 operand, 198 reordered, 66 inserted, 79 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1d8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1d8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1b0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-c63fdad54aa84eec",
+  "created_at": 1797430143.312844,
+  "score_before": 50882,
+  "score_after": 43779,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1969 differing rows (35 opcode, 1382 register, 113 stack, 8 branch target, 117 operand, 194 reordered, 52 inserted, 68 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1d8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1d8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x1b0($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-9970f7a6aba8470f",
+  "created_at": 1797475339.836183,
+  "score_before": 43774,
+  "score_after": 39163,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 37 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1912 differing rows (26 opcode, 1420 register, 111 stack, 9 branch target, 95 operand, 136 reordered, 49 inserted, 66 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x1a8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x1a8\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x180($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-bb012ccec87a41b7",
+  "created_at": 1797524152.75053,
+  "score_before": 37492,
+  "score_after": 32921,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1791 differing rows (23 opcode, 1326 register, 100 stack, 7 branch target, 108 operand, 136 reordered, 40 inserted, 51 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-bb012ccec87a41b7",
+  "created_at": 1797545408.588168,
+  "score_before": 32921,
+  "score_after": 29450,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1692 differing rows (23 opcode, 1248 register, 102 stack, 7 branch target, 91 operand, 134 reordered, 39 inserted, 48 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-bb012ccec87a41b7",
+  "created_at": 1797567890.690689,
+  "score_before": 29450,
+  "score_after": 28442,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 42 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 2; 1606 differing rows (25 opcode, 1222 register, 96 stack, 7 branch target, 68 operand, 109 reordered, 34 inserted, 45 deleted; advisory).\nTarget: addiu $sp, $sp, -0x190\nCandidate: addiu $sp, $sp, -0x198\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80092724)\n  = lbu $v0, %lo(D_80092724)($v0)\ns T: addiu $sp, $sp, -0x190 | C: addiu $sp, $sp, -0x198\ns T: sw $s0, 0x168($sp) | C: sw $s0, 0x170($sp)\n  = move $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-bb012ccec87a41b7",
+  "created_at": 1797617999.7339451,
+  "score_before": 28442,
+  "score_after": 25456,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
+ },
+ {
+  "function": "func_8003C858",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 316; 1391 differing rows (25 opcode, 1088 register, 67 stack, 6 branch target, 50 operand, 76 reordered, 31 inserted, 48 deleted; advisory).\nTarget: sll $t5, $a0, 4\nCandidate: sll $s6, $a0, 4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $v1, -2($s1)\n  = andi $a0, $a0, 0xff\nr T: sll $t5, $a0, 4 | C: sll $s6, $a0, 4\n  = srl $v0, $v1, 8\n  = sll $t8, $v0, 4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-bb012ccec87a41b7",
+  "created_at": 1797684528.222717,
+  "score_before": 25456,
+  "score_after": 22297,
+  "handoff_inputs": "61af5cd812fb1c5937b18b92aa3163c5dc31b88864ea8fca98f1f873233f132e:0206570d03f56c087bcc3821ae0612ca4309ed8ad741eb2cb07196d27c0f5f2d:e591e384a678644bdb9c849667a2e3363464d9381ad3324510cdf03108c7622b"
  }
 ]
